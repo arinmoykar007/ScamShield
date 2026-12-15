@@ -1,0 +1,27 @@
+# Dependencies, builds and coverage
+node_modules/
+/dist/
+/dist-ssr/
+/build/
+/coverage/
+.vite/
+*.tsbuildinfo
+
+# Package manager lockfiles
+package-lock.json
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+bun.lock
+bun.lockb
+
+# Environment files
+.env
+.env.*
+
+# Generated assets and source maps
+/public/generated/
+/src/assets/generated/
+*.min.js
+*.min.css
+*.map
