@@ -4,17 +4,25 @@ ScamShield is a digital safety project that aims to help people check suspicious
 
 ## Current status
 
-F01 covers project initialization. The frontend runs the original React and Vite starter site. Tailwind CSS is configured and visually verified. The approved design and source folders are ready for future work. Scanners, accounts, routing and backend services are still planned.
+F00 and F01 are complete. F02 covers documentation and GitHub publishing and remains in progress. F02.1 extraction is approved. F03 design system implementation awaits separate approval. This local project still runs the React and Vite starter with Tailwind CSS configured and tested. It has no published GitHub repository or deployed application.
+
+Planned features include message and email analysis, screenshot OCR, URL reputation checks, explainable risk indicators, highlighted warnings and safety advice. Future accounts will support scan history, community reporting, a Learning Centre with quizzes, profiles and settings. The plan includes an administrator panel and English, Hindi and Bengali interfaces.
 
 ## Technology
 
-- React, TypeScript, Vite, Tailwind CSS v4 and ESLint are in use.
-- Planned interface tools include Lucide React, React Router, React Hook Form, Zod, Recharts and i18next with React bindings. These libraries are installed.
-- Backend and database choices remain open.
+- React, TypeScript, Vite, Tailwind CSS v4, ESLint and Prettier are configured.
+- Planned interface tools include Lucide React, React Router, React Hook Form, Zod with Hook Form resolvers, clsx, tailwind-merge, Recharts and i18next with React bindings. These libraries are installed.
+- The planned backend uses Node.js, Express, MongoDB and Mongoose for private data, authentication and analysis services. Backend work follows the frontend roadmap. No database or external API is configured.
+
+## Repository layout
+
+- [frontend/](frontend/README.md) contains the starter, package manifests and development tools.
+- [docs/](docs/PROJECT_OVERVIEW.md) contains the product plan, roadmap, mappings and [verified design specifications](docs/design-system/README.md).
+- [Figma design system](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) is the original design reference.
 
 ## Run the frontend
 
-Use Node.js and npm. Open a terminal at the project root and enter the frontend folder.
+Use Node.js 24 and npm as in the verified setup. Open a terminal at the project root and enter the frontend folder.
 
 ```sh
 cd frontend
@@ -34,6 +42,6 @@ From the frontend folder, run `npm run build` to check TypeScript and create a p
 
 - [Scope and planned features](docs/PROJECT_OVERVIEW.md)
 - [Where files belong](docs/FOLDER_STRUCTURE.md)
-- [Development progress](docs/DEVELOPMENT_PROGRESS.md)
+- [Development progress and F00–F17 roadmap](docs/DEVELOPMENT_PROGRESS.md)
 - [Figma page mapping](docs/FIGMA_MAPPING.md)
 - [Instructions for coding agents](AGENTS.md)

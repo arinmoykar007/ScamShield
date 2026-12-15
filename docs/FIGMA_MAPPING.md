@@ -1,26 +1,28 @@
 # Figma to React mapping
 
-Use the [approved ScamShield design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield) as the visual reference. This plan follows the project owner's page list. Individual frames were not inspected during F01.6.
+The [original design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) and the owner’s supplied inventory identify 15 pages. F02.2 checked the mapping locally. Page IDs establish references only. Visual approval, exact frame IDs and route paths remain pending unless documented separately in the [design system](design-system/README.md).
 
-Frontend paths are relative to `frontend/src/`. The `docs/` directory is at the project root. These destinations describe future work.
+Destinations are relative to `frontend/src/` except for root `docs/`. Supporting pages 10, 11, 12 and 14 inform the work without creating website routes.
 
-| Figma page | Planned destination |
-| --- | --- |
-| 00 — Design System | `components/ui/` and `styles/` |
-| 01 — Public Website | `pages/public/` |
-| 02 — Authentication | `pages/auth/` |
-| 03 — User Dashboard | `pages/dashboard/` |
-| 04 — Scam Analysis | `pages/analysis/` |
-| 05 — Scan History | `pages/history/` |
-| 06 — Reporting & Community | `pages/community/` |
-| 07 — Learning Centre | `pages/learning/` |
-| 08 — Profile & Settings | `pages/settings/` |
-| 09 — Admin Panel | `pages/admin/` |
-| 10 — Interactive Prototype | `routes/` and component interactions |
-| 11 — Developer Handoff | `docs/` |
-| 12 — UX Research | `docs/` |
-| 13 — Shared States & Modals | `components/shared/` |
-| 14 — Design Review | `docs/` and future tests |
+| Figma page | Page ID | Stage or use | Planned destination |
+| --- | --- | --- | --- |
+| 00 — Design System | [0:1](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) | F03 | `components/ui/` and `styles/` |
+| 01 — Public Website | [1:2](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-2) | F05 | `pages/public/` |
+| 02 — Authentication | [1:3](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-3) | F06 | `pages/auth/` |
+| 03 — User Dashboard | [1:4](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-4) | F07 | `pages/dashboard/` |
+| 04 — Scam Analysis | [1:5](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-5) | F08 | `pages/analysis/` |
+| 05 — Scan History | [1:6](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-6) | F09 | `pages/history/` |
+| 06 — Reporting & Community | [1:7](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-7) | F10 | `pages/community/` |
+| 07 — Learning Centre | [1:8](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-8) | F11 | `pages/learning/` |
+| 08 — Profile & Settings | [1:9](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-9) | F12 | `pages/settings/` |
+| 09 — Admin Panel | [1:10](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=1-10) | F13 | `pages/admin/` |
+| 10 — Interactive Prototype | [2:2](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-2) | Interaction reference | `routes/` and component interactions |
+| 11 — Developer Handoff | [2:3](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-3) | F17 handoff | `docs/` |
+| 12 — UX Research | [2:4](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-4) | Research reference | `docs/` |
+| 13 — Shared States & Modals | [2:5](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-5) | F14 | `components/shared/` |
+| 14 — Design Review | [2:6](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-6) | F16 review | `docs/` and future tests |
+
+F04 draws on shared layout and navigation references across pages. F14 also uses shared components from page 00. F15 covers languages and accessibility across applicable pages. F16 compares the browser with original frames. F17 prepares service contracts and integration boundaries using the handoff material.
 
 ## Translating frames into components
 

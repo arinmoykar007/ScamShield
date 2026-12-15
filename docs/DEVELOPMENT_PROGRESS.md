@@ -1,5 +1,9 @@
 # Development progress
 
+## Current status
+
+F00 — Development Environment Setup and F01 — Project Initialization are complete. F02 — Project Documentation & GitHub is in progress. F02.1, F02.1.7, F02.2 and F02.3 are complete and approved. F02.4 is the authorized local documentation checkpoint. F03–F17 have not started.
+
 ## F01 — Project initialization
 
 | Milestone | Status | Evidence |
@@ -100,3 +104,107 @@ Verified the local repository at `C:\Projects\ScamShield` on `main`. Before this
 ### Planned work
 
 The design reference and [page mapping](FIGMA_MAPPING.md) are available. Product screens, navigation, translations, scanner logic, backend services and database integration remain unimplemented.
+
+## F02 — Project Documentation & GitHub
+
+The existing F02.1.x identifiers cover design system documentation and verification. Design system implementation belongs to F03. F02 remains in progress. The repository is local and GitHub publishing remains pending.
+
+### F02.1 — Extract Figma Design Tokens (complete and approved)
+
+- F02.1.1 — Design System Structural Audit — Complete.
+- F02.1.2 — Extract Colour Variables — Complete.
+- F02.1.3 — Extract Typography Styles — Complete.
+- F02.1.4 — Extract Spacing and Layout Variables — Complete.
+- F02.1.5 — Extract Borders, Effects and Component Dimensions — Complete.
+- F02.1.6 — Structured Design Token Documentation — Complete.
+- F02.1.7 — Final Figma Token Verification — Complete and approved.
+
+### F02.1.6.1 — Create Documentation Foundation (complete)
+
+Created the [design system documentation](design-system/README.md) and updated the folder guide. All eight files are present. The JSON parser confirmed 11 empty categories, and all internal Markdown links resolved. The frontend build, ESLint and Prettier checks passed.
+
+The project brief reports initial inspection and extraction complete for F02.1.1 through F02.1.5. Final verification of design tokens was pending at this stage. No design values or frontend implementation were added.
+
+### F02.1.6.2 — Populate Extracted Design Specifications (complete for the supplied extraction records)
+
+**Batch A complete — Colours and Typography.** The [colour guide](design-system/COLORS.md) records 32 primitives and 55 semantic references. The [typography guide](design-system/TYPOGRAPHY.md) records 21 styles across three families. The [verification log](design-system/VERIFICATION.md) tracks open checks, including high-risk variants and dashboard metric sizing. Final design verification was pending at this stage.
+
+**Batch B complete — Spacing, Layout, Borders and Effects.** The [spacing and layout guide](design-system/SPACING_AND_LAYOUT.md) records 39 dimension variables and 22 layout variables. The [borders and effects guide](design-system/BORDERS_AND_EFFECTS.md) reuses the extracted scales and records the scope of the effects audit. All 169 supplied specification records are documented across Batches A and B (148 variable references and 21 typography styles). Direct verification of the 11 reported layout aliases, frame-specific measurements and final token approval were pending at this stage.
+
+**Batch C complete — Component Dimensions and Verification.** The [component guide](design-system/COMPONENT_DIMENSIONS.md) documents 146 linked component and asset samples, including 141 measured rows and five focus nodes without extracted bounds. These observations are separate from the 169 specifications. The [verification log](design-system/VERIFICATION.md) recorded the form count question later resolved in F02.1.7.
+
+The supplied node IDs and link formats were checked locally. The production build, ESLint and Prettier passed. Direct Figma verification, variant review and browser checks were pending at this stage.
+
+### F02.1.6.3 — Create Machine-Readable JSON Tokens (complete)
+
+Populated the [JSON reference](design-system/DESIGN_TOKENS.json) with 148 variable references and 21 typography styles. The 146 linked component and asset records are counted separately. Local checks passed for syntax, unique keys, source consistency, reported aliases and derived calculations. The [verification log](design-system/VERIFICATION.md) records the remaining design questions.
+
+The frontend build, ESLint and Prettier passed. No frontend implementation was added. Direct Figma review, browser checks and final implementation approval were pending at this stage.
+
+### F02.1.6.4 — Documentation Validation (complete)
+
+All eight design system files passed local validation. The 169 specifications and 146 linked component and asset records matched the supplied documentation. JSON structure, alias consistency, internal links and tables passed. The production build, ESLint and Prettier also passed. See the existing verification log for open design questions.
+
+**F02.1.6 — Structured Design Token Documentation is complete** for the supplied records. Implementation approval remains pending.
+
+### F02.1.7 — Final Figma Token Verification and Documentation Reconciliation (complete)
+
+The supplied ChatGPT inspection confirmed 148 variables and 21 styles. Local reconciliation restored 22 exact semantic names and 52 direct targets. All 66 aliases resolve. The 146 measured references include five newly populated focus examples. Forms contain 18 families across 17 sets and one standalone component. The queued progress indicator is hidden.
+
+Strict UTF-8 JSON, unique keys and IDs, recursive aliases, Markdown consistency, 74 links and 53 tables passed local validation. The TypeScript and production build, ESLint and Prettier checks passed. The reconciled JSON is 162,170 bytes with SHA-256 `87b9db88df1f4ccf35e1e4f4f97915d201c92c6e73ea08d5d5c08d890149d672`.
+
+**F02.1 — Extract Figma Design Tokens is complete.** The verification log separates these results from 20 pending visual checks, page-specific design decisions and browser testing. F02 remains in progress with documentation and GitHub publishing outstanding. F03 has not started. Implementation requires separate approval.
+
+### F02.2 — Final Project Documentation and Roadmap Consistency (complete)
+
+Reconciled project guides, development instructions and frontend setup with the approved roadmap, supplied Figma page inventory and actual workspace. The design system remains read-only. Implementation approval and all 20 visual checks remain pending.
+
+Verified all 18 stages, historical task identifiers, 15 page mappings, 30 empty source directories, 27 installed direct packages and six npm scripts. UTF-8 decoding, 91 internal links and 53 tables passed across 14 Markdown files. TypeScript, the Vite build, ESLint, Prettier and Git whitespace checks passed.
+
+Of 37 project files, only the seven authorized guides changed. All eight design system hashes matched the baseline, including the F02.1.7 JSON checksum above. No new Figma inspection, browser test, security review or publishing was performed in F02.2.
+
+### F02.3 — Pre-commit Review and Security Checks (complete and approved by ChatGPT)
+
+Reviewed the full tracked diff and eight untracked design system files on local `main` at `918a6cc`. Both commits contained the expected 29 files. The second changed only this log. All seven modified guides and eight new design references are suitable for a separately approved local commit. No staged files, remotes or local commit blockers were found.
+
+- **Local inspection.** Checked current project files, both committed trees, hidden project configuration, starter assets and ignored build output. Pattern checks and contextual review found no suspected secrets or private uploads. Dependency code was outside the project secret scan. These checks cannot rule out every secret.
+- **Git handling.** Native checks excluded 40 test paths and kept 41 eligible. No tracked file matched ignore rules. All 22 attribute cases and tracked line endings matched policy. All eight protected file hashes matched F02.2.
+- **Dependencies.** Verified 27 direct packages, lockfile sources and installed tree. Initial sandbox registry requests failed. Both full and production-only npm audits succeeded on retry against the official registry with exit code 0 and zero known vulnerabilities at every severity.
+- **Validation.** TypeScript, Vite production build, ESLint, Prettier, UTF-8, JSON and TypeScript configuration parsing, 91 internal links, 53 tables and Git whitespace checks passed.
+- **Publication.** Both commits retain the previously accepted personal email metadata. Future identity changes would leave existing history intact. Decide GitHub visibility and confirm Figma sharing and asset redistribution or attribution requirements before public release. Publishing the link exposes the file identifier without changing Figma permissions.
+
+### F02.4 — Commit Verified Design System Documentation
+
+The project owner authorized one local commit with the message `docs: finalize verified ScamShield project documentation`. The checkpoint covers the seven modified guides and eight new design system files reviewed in F02.3. Only this progress record changed during preparation.
+
+All 37 project files matched the reviewed baseline before preparation. The eight protected files retained their checksums. TypeScript, the Vite build, ESLint and Prettier passed. All 91 internal links and 53 tables passed validation, as did UTF-8 decoding, design token JSON syntax and duplicate-key checks.
+
+GitHub visibility remains undecided. Confirm Figma sharing and review third-party starter asset licensing and attribution before public distribution. The accepted Git identity and personal email exposure decision remain unchanged. No publishing is authorized at this checkpoint.
+
+### Remaining F02 tasks
+
+- F02.5 — GitHub Repository Setup and Publishing — Pending approval.
+- F02.6 — Final F02 Verification and Approval — Pending.
+
+## Approved high-level frontend roadmap
+
+This list preserves the original phase order. Completion is recorded in the individual task entries above.
+
+- F00 — Development Environment Setup.
+- F01 — Project Initialization.
+- F02 — Project Documentation & GitHub.
+- F03 — Design System Implementation.
+- F04 — Global Layout & Navigation.
+- F05 — Public Website.
+- F06 — Authentication.
+- F07 — User Dashboard & Scanners.
+- F08 — Scam Analysis Results.
+- F09 — Scan History.
+- F10 — Reporting & Community.
+- F11 — Learning Centre.
+- F12 — Profile & Settings.
+- F13 — Administrator Panel.
+- F14 — Shared States & Modals.
+- F15 — Multilingual & Accessibility.
+- F16 — Frontend Testing & Design Comparison.
+- F17 — Backend Integration Preparation.

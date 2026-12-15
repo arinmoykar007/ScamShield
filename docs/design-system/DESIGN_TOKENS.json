@@ -1,0 +1,5251 @@
+{
+  "metadata": {
+    "project": "ScamShield",
+    "designSystem": "ScamShield Design System",
+    "schemaVersion": "1.0.0",
+    "format": "Project-specific JSON reference",
+    "task": "F02.1.7 — Final Figma Token Verification",
+    "figma": {
+      "fileKey": "QtA9ItN5LsvAzb3telRszF",
+      "pageId": "0:1",
+      "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1",
+      "boards": [
+        {
+          "section": "00.1",
+          "name": "Logo & Brand Identity",
+          "nodeId": "3:8",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=3-8",
+          "figmaName": "00.1 Logo & Brand Identity"
+        },
+        {
+          "section": "00.1",
+          "name": "Logo assets",
+          "nodeId": "7:70",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=7-70",
+          "figmaName": "00.1 Logo assets"
+        },
+        {
+          "section": "00.2",
+          "name": "Colour Variables",
+          "nodeId": "5:124",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=5-124",
+          "figmaName": "\t00.2 Colour Variables"
+        },
+        {
+          "section": "00.3",
+          "name": "Typography Styles",
+          "nodeId": "9:125",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=9-125",
+          "figmaName": "00.3 Typography Styles"
+        },
+        {
+          "section": "00.4",
+          "name": "Spacing & Layout Grids",
+          "nodeId": "11:127",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=11-127",
+          "figmaName": "00.4 Spacing & Layout Grids"
+        },
+        {
+          "section": "00.5",
+          "name": "Icons & Illustrations",
+          "nodeId": "11:128",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=11-128",
+          "figmaName": "00.5 Icons & Illustrations"
+        },
+        {
+          "section": "00.6",
+          "name": "Buttons & Variants",
+          "nodeId": "14:556",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=14-556",
+          "figmaName": "00.6 Buttons & Variants"
+        },
+        {
+          "section": "00.7",
+          "name": "Input Fields & Forms",
+          "nodeId": "17:2727",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=17-2727",
+          "figmaName": "00.7 Input Fields & Forms"
+        },
+        {
+          "section": "00.8",
+          "name": "Sidebar & Navigation",
+          "nodeId": "17:6583",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=17-6583",
+          "figmaName": "00.8 Sidebar & Navigation"
+        },
+        {
+          "section": "00.9",
+          "name": "Cards & Risk Indicators",
+          "nodeId": "33:13591",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=33-13591",
+          "figmaName": "00.9 Cards & Risk Indicators"
+        },
+        {
+          "section": "00.10",
+          "name": "Tables & Charts",
+          "nodeId": "43:17967",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-17967",
+          "figmaName": "00.10 Tables & Charts"
+        },
+        {
+          "section": "00.11",
+          "name": "Modals & Notifications",
+          "nodeId": "52:18061",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18061",
+          "figmaName": "00.11 Modals & Notifications"
+        },
+        {
+          "section": "00.12",
+          "name": "Shared States & Design System Guidelines",
+          "nodeId": "55:18188",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18188",
+          "figmaName": "00.12 Shared States & Design System Guidelines"
+        }
+      ],
+      "previouslyReported": {
+        "sections": 12,
+        "boards": 13,
+        "componentNodesIncludingVariants": 778,
+        "componentSets": 73,
+        "individualAuditComplete": false
+      },
+      "structureVerified": true
+    },
+    "sources": [
+      "docs/design-system/BORDERS_AND_EFFECTS.md",
+      "docs/design-system/COLORS.md",
+      "docs/design-system/COMPONENT_DIMENSIONS.md",
+      "docs/design-system/README.md",
+      "docs/design-system/SPACING_AND_LAYOUT.md",
+      "docs/design-system/TYPOGRAPHY.md",
+      "docs/design-system/VERIFICATION.md",
+      "docs/DEVELOPMENT_PROGRESS.md",
+      "docs/FIGMA_MAPPING.md"
+    ],
+    "documentationStatus": "documentedReference",
+    "finalVerificationStatus": "verifiedAgainstSuppliedEvidence",
+    "approvedForImplementation": false,
+    "units": {
+      "length": "px",
+      "letterSpacing": "%",
+      "fontWeight": "unitless",
+      "counts": "unitless",
+      "colors": "hex"
+    },
+    "conventions": {
+      "ids": "Local identifiers only. Record names and Figma IDs are separate fields.",
+      "missing": "Null measurements were unavailable. Zero is measured. Null alias targets denote literals.",
+      "references": "Source and unit defaults apply to nested records. Named references use the exact documented name. Aliases require a reported binding.",
+      "aliasStatus": "verified uses the direct target. literal has no target. hex and value hold resolved values.",
+      "status": "Verification against supplied evidence is separate from implementation approval."
+    },
+    "inventory": {
+      "primitiveColors": 32,
+      "semanticColors": 55,
+      "dimensions": 39,
+      "layout": 22,
+      "typography": 21,
+      "variables": 148,
+      "specifications": 169,
+      "aliases": {
+        "semantic": 55,
+        "layout": 11,
+        "total": 66
+      }
+    },
+    "componentInventory": {
+      "namedFamilies": 87,
+      "componentRows": 138,
+      "brandRows": 8,
+      "linkedRows": 146,
+      "measuredRows": 146,
+      "nodeOnly": 0,
+      "distinctFigmaNodes": 160,
+      "labelledSamples": 92,
+      "generalReferences": 46,
+      "supplementarySetIds": 17,
+      "supplementaryChildIds": 3,
+      "totalDistinctNodes": 180
+    },
+    "evidence": "User-supplied ChatGPT read-only Figma inspection. Local reconciliation covers specifications, node names and bounds, plus selected internal observations. Browser and page reviews remain open."
+  },
+  "colors": {
+    "source": "docs/design-system/COLORS.md",
+    "collectionNames": [
+      "ScamShield / Primitives",
+      "ScamShield / Semantic"
+    ],
+    "reportedModesPerCollection": [
+      "Default"
+    ],
+    "separateDarkModeFound": false,
+    "primitives": [
+      {
+        "id": "color.primitive.slate-and-neutral.slate-50",
+        "group": "Slate and neutral",
+        "name": "slate/50",
+        "figmaName": "slate/50",
+        "hex": "#F8FAFC",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-100",
+        "group": "Slate and neutral",
+        "name": "slate/100",
+        "figmaName": "slate/100",
+        "hex": "#F1F5F9",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-200",
+        "group": "Slate and neutral",
+        "name": "slate/200",
+        "figmaName": "slate/200",
+        "hex": "#E2E8F0",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-300",
+        "group": "Slate and neutral",
+        "name": "slate/300",
+        "figmaName": "slate/300",
+        "hex": "#CBD5E1",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-400",
+        "group": "Slate and neutral",
+        "name": "slate/400",
+        "figmaName": "slate/400",
+        "hex": "#94A3B8",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-500",
+        "group": "Slate and neutral",
+        "name": "slate/500",
+        "figmaName": "slate/500",
+        "hex": "#64748B",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-600",
+        "group": "Slate and neutral",
+        "name": "slate/600",
+        "figmaName": "slate/600",
+        "hex": "#475569",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-700",
+        "group": "Slate and neutral",
+        "name": "slate/700",
+        "figmaName": "slate/700",
+        "hex": "#334155",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.slate-900",
+        "group": "Slate and neutral",
+        "name": "slate/900",
+        "figmaName": "slate/900",
+        "hex": "#0F172A",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.slate-and-neutral.neutral-white",
+        "group": "Slate and neutral",
+        "name": "neutral/white",
+        "figmaName": "neutral/white",
+        "hex": "#FFFFFF",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-50",
+        "group": "Blue",
+        "name": "blue/50",
+        "figmaName": "blue/50",
+        "hex": "#EFF6FF",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-100",
+        "group": "Blue",
+        "name": "blue/100",
+        "figmaName": "blue/100",
+        "hex": "#DBEAFE",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-400",
+        "group": "Blue",
+        "name": "blue/400",
+        "figmaName": "blue/400",
+        "hex": "#60A5FA",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-500",
+        "group": "Blue",
+        "name": "blue/500",
+        "figmaName": "blue/500",
+        "hex": "#3B82F6",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-600",
+        "group": "Blue",
+        "name": "blue/600",
+        "figmaName": "blue/600",
+        "hex": "#2563EB",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-700",
+        "group": "Blue",
+        "name": "blue/700",
+        "figmaName": "blue/700",
+        "hex": "#1D4ED8",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.blue.blue-800",
+        "group": "Blue",
+        "name": "blue/800",
+        "figmaName": "blue/800",
+        "hex": "#1E40AF",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.green.green-50",
+        "group": "Green",
+        "name": "green/50",
+        "figmaName": "green/50",
+        "hex": "#F0FDF4",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.green.green-600",
+        "group": "Green",
+        "name": "green/600",
+        "figmaName": "green/600",
+        "hex": "#16A34A",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.green.green-800",
+        "group": "Green",
+        "name": "green/800",
+        "figmaName": "green/800",
+        "hex": "#166534",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.amber.amber-50",
+        "group": "Amber",
+        "name": "amber/50",
+        "figmaName": "amber/50",
+        "hex": "#FFFBEB",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.amber.amber-600",
+        "group": "Amber",
+        "name": "amber/600",
+        "figmaName": "amber/600",
+        "hex": "#D97706",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.amber.amber-800",
+        "group": "Amber",
+        "name": "amber/800",
+        "figmaName": "amber/800",
+        "hex": "#92400E",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.red.red-50",
+        "group": "Red",
+        "name": "red/50",
+        "figmaName": "red/50",
+        "hex": "#FEF2F2",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.red.red-100",
+        "group": "Red",
+        "name": "red/100",
+        "figmaName": "red/100",
+        "hex": "#FEE2E2",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.red.red-600",
+        "group": "Red",
+        "name": "red/600",
+        "figmaName": "red/600",
+        "hex": "#DC2626",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.red.red-700",
+        "group": "Red",
+        "name": "red/700",
+        "figmaName": "red/700",
+        "hex": "#B91C1C",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.red.red-800",
+        "group": "Red",
+        "name": "red/800",
+        "figmaName": "red/800",
+        "hex": "#991B1B",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.additional-colours.cyan-600",
+        "group": "Additional colours",
+        "name": "cyan/600",
+        "figmaName": "cyan/600",
+        "hex": "#0891B2",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.additional-colours.purple-600",
+        "group": "Additional colours",
+        "name": "purple/600",
+        "figmaName": "purple/600",
+        "hex": "#7C3AED",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.additional-colours.orange-50",
+        "group": "Additional colours",
+        "name": "orange/50",
+        "figmaName": "orange/50",
+        "hex": "#FFF7ED",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      },
+      {
+        "id": "color.primitive.additional-colours.orange-800",
+        "group": "Additional colours",
+        "name": "orange/800",
+        "figmaName": "orange/800",
+        "hex": "#9A3412",
+        "aliasTarget": null,
+        "nameStatus": "verified",
+        "aliasStatus": "literal",
+        "alpha": 1
+      }
+    ],
+    "semantic": [
+      {
+        "id": "color.semantic.brand.brand-navy",
+        "group": "Brand",
+        "name": "brand/navy",
+        "figmaName": "brand/navy",
+        "hex": "#0F172A",
+        "aliasTarget": "slate/900",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.brand.brand-primary",
+        "group": "Brand",
+        "name": "brand/primary",
+        "figmaName": "brand/primary",
+        "hex": "#2563EB",
+        "aliasTarget": "blue/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.brand.brand-accent",
+        "group": "Brand",
+        "name": "brand/accent",
+        "figmaName": "brand/accent",
+        "hex": "#3B82F6",
+        "aliasTarget": "blue/500",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.brand.brand-light",
+        "group": "Brand",
+        "name": "brand/light",
+        "figmaName": "brand/light",
+        "hex": "#60A5FA",
+        "aliasTarget": "blue/400",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.background-and-surfaces.background-workspace",
+        "group": "Background and surfaces",
+        "name": "background/workspace",
+        "figmaName": "background/workspace",
+        "hex": "#F1F5F9",
+        "aliasTarget": "slate/100",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.background-and-surfaces.surface-default",
+        "group": "Background and surfaces",
+        "name": "surface/default",
+        "figmaName": "surface/default",
+        "hex": "#FFFFFF",
+        "aliasTarget": "neutral/white",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.background-and-surfaces.surface-subtle",
+        "group": "Background and surfaces",
+        "name": "surface/subtle",
+        "figmaName": "surface/subtle",
+        "hex": "#F8FAFC",
+        "aliasTarget": "slate/50",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.background-and-surfaces.background-sidebar",
+        "group": "Background and surfaces",
+        "name": "background/sidebar",
+        "figmaName": "background/sidebar",
+        "hex": "#0F172A",
+        "aliasTarget": "slate/900",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.text.text-primary",
+        "group": "Text",
+        "name": "text/primary",
+        "figmaName": "text/primary",
+        "hex": "#0F172A",
+        "aliasTarget": "slate/900",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.text.text-secondary",
+        "group": "Text",
+        "name": "text/secondary",
+        "figmaName": "text/secondary",
+        "hex": "#475569",
+        "aliasTarget": "slate/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.text.text-muted",
+        "group": "Text",
+        "name": "text/muted",
+        "figmaName": "text/muted",
+        "hex": "#64748B",
+        "aliasTarget": "slate/500",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.text.text-inverse",
+        "group": "Text",
+        "name": "text/inverse",
+        "figmaName": "text/inverse",
+        "hex": "#FFFFFF",
+        "aliasTarget": "neutral/white",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.text.text-sidebar-secondary",
+        "group": "Text",
+        "name": "text/sidebar-secondary",
+        "figmaName": "text/sidebar-secondary",
+        "hex": "#CBD5E1",
+        "aliasTarget": "slate/300",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.text.text-disabled",
+        "group": "Text",
+        "name": "text/disabled",
+        "figmaName": "text/disabled",
+        "hex": "#94A3B8",
+        "aliasTarget": "slate/400",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.borders.border-default",
+        "group": "Borders",
+        "name": "border/default",
+        "figmaName": "border/default",
+        "hex": "#E2E8F0",
+        "aliasTarget": "slate/200",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.borders.border-strong",
+        "group": "Borders",
+        "name": "border/strong",
+        "figmaName": "border/strong",
+        "hex": "#CBD5E1",
+        "aliasTarget": "slate/300",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.borders.border-focus",
+        "group": "Borders",
+        "name": "border/focus",
+        "figmaName": "border/focus",
+        "hex": "#2563EB",
+        "aliasTarget": "blue/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.borders.border-dark",
+        "group": "Borders",
+        "name": "border/dark",
+        "figmaName": "border/dark",
+        "hex": "#334155",
+        "aliasTarget": "slate/700",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.primary-default",
+        "group": "Actions",
+        "name": "action/primary/default",
+        "figmaName": "action/primary/default",
+        "hex": "#2563EB",
+        "aliasTarget": "blue/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.primary-hover",
+        "group": "Actions",
+        "name": "action/primary/hover",
+        "figmaName": "action/primary/hover",
+        "hex": "#1D4ED8",
+        "aliasTarget": "blue/700",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.primary-pressed",
+        "group": "Actions",
+        "name": "action/primary/pressed",
+        "figmaName": "action/primary/pressed",
+        "hex": "#1E40AF",
+        "aliasTarget": "blue/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.disabled-background",
+        "group": "Actions",
+        "name": "action/disabled/background",
+        "figmaName": "action/disabled/background",
+        "hex": "#CBD5E1",
+        "aliasTarget": "slate/300",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.selected-background",
+        "group": "Actions",
+        "name": "action/selected/background",
+        "figmaName": "action/selected/background",
+        "hex": "#DBEAFE",
+        "aliasTarget": "blue/100",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.destructive-default",
+        "group": "Actions",
+        "name": "action/destructive/default",
+        "figmaName": "action/destructive/default",
+        "hex": "#DC2626",
+        "aliasTarget": "red/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.destructive-hover",
+        "group": "Actions",
+        "name": "action/destructive/hover",
+        "figmaName": "action/destructive/hover",
+        "hex": "#B91C1C",
+        "aliasTarget": "red/700",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.destructive-pressed",
+        "group": "Actions",
+        "name": "action/destructive/pressed",
+        "figmaName": "action/destructive/pressed",
+        "hex": "#991B1B",
+        "aliasTarget": "red/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.action-disabled-text",
+        "group": "Actions",
+        "name": "action/disabled/text",
+        "figmaName": "action/disabled/text",
+        "hex": "#64748B",
+        "aliasTarget": "slate/500",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.actions.action-outline-border",
+        "group": "Actions",
+        "name": "action/outline/border",
+        "figmaName": "action/outline/border",
+        "hex": "#64748B",
+        "aliasTarget": "slate/500",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.low-risk.base",
+        "group": "Low risk",
+        "name": "risk/low/base",
+        "figmaName": "risk/low/base",
+        "hex": "#16A34A",
+        "aliasTarget": "green/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.low-risk.background",
+        "group": "Low risk",
+        "name": "risk/low/background",
+        "figmaName": "risk/low/background",
+        "hex": "#F0FDF4",
+        "aliasTarget": "green/50",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.low-risk.text",
+        "group": "Low risk",
+        "name": "risk/low/text",
+        "figmaName": "risk/low/text",
+        "hex": "#166534",
+        "aliasTarget": "green/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.moderate-risk.base",
+        "group": "Moderate risk",
+        "name": "risk/moderate/base",
+        "figmaName": "risk/moderate/base",
+        "hex": "#D97706",
+        "aliasTarget": "amber/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.moderate-risk.background",
+        "group": "Moderate risk",
+        "name": "risk/moderate/background",
+        "figmaName": "risk/moderate/background",
+        "hex": "#FFFBEB",
+        "aliasTarget": "amber/50",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.moderate-risk.text",
+        "group": "Moderate risk",
+        "name": "risk/moderate/text",
+        "figmaName": "risk/moderate/text",
+        "hex": "#92400E",
+        "aliasTarget": "amber/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.high-risk.base",
+        "group": "High risk",
+        "name": "risk/high/base",
+        "figmaName": "risk/high/base",
+        "hex": "#DC2626",
+        "aliasTarget": "red/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.high-risk.background",
+        "group": "High risk",
+        "name": "risk/high/background",
+        "figmaName": "risk/high/background",
+        "hex": "#FEF2F2",
+        "aliasTarget": "red/50",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.high-risk.text",
+        "group": "High risk",
+        "name": "risk/high/text",
+        "figmaName": "risk/high/text",
+        "hex": "#B91C1C",
+        "aliasTarget": "red/700",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.critical-risk.base",
+        "group": "Critical risk",
+        "name": "risk/critical/base",
+        "figmaName": "risk/critical/base",
+        "hex": "#991B1B",
+        "aliasTarget": "red/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.critical-risk.background",
+        "group": "Critical risk",
+        "name": "risk/critical/background",
+        "figmaName": "risk/critical/background",
+        "hex": "#FEE2E2",
+        "aliasTarget": "red/100",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.critical-risk.text",
+        "group": "Critical risk",
+        "name": "risk/critical/text",
+        "figmaName": "risk/critical/text",
+        "hex": "#991B1B",
+        "aliasTarget": "red/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.additional-high-risk-orange-variant.background",
+        "group": "Additional high-risk orange variant",
+        "name": "risk/high-orange/background",
+        "figmaName": "risk/high-orange/background",
+        "hex": "#FFF7ED",
+        "aliasTarget": "orange/50",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.additional-high-risk-orange-variant.foreground",
+        "group": "Additional high-risk orange variant",
+        "name": "risk/high-orange/foreground",
+        "figmaName": "risk/high-orange/foreground",
+        "hex": "#9A3412",
+        "aliasTarget": "orange/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.information-feedback.feedback-information-base",
+        "group": "Information feedback",
+        "name": "feedback/information/base",
+        "figmaName": "feedback/information/base",
+        "hex": "#2563EB",
+        "aliasTarget": "blue/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.information-feedback.feedback-information-background",
+        "group": "Information feedback",
+        "name": "feedback/information/background",
+        "figmaName": "feedback/information/background",
+        "hex": "#EFF6FF",
+        "aliasTarget": "blue/50",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.information-feedback.feedback-information-text",
+        "group": "Information feedback",
+        "name": "feedback/information/text",
+        "figmaName": "feedback/information/text",
+        "hex": "#1E40AF",
+        "aliasTarget": "blue/800",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-blue",
+        "group": "Chart colours",
+        "name": "chart/blue",
+        "figmaName": "chart/blue",
+        "hex": "#2563EB",
+        "aliasTarget": "blue/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-cyan",
+        "group": "Chart colours",
+        "name": "chart/cyan",
+        "figmaName": "chart/cyan",
+        "hex": "#0891B2",
+        "aliasTarget": "cyan/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-green",
+        "group": "Chart colours",
+        "name": "chart/green",
+        "figmaName": "chart/green",
+        "hex": "#16A34A",
+        "aliasTarget": "green/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-amber",
+        "group": "Chart colours",
+        "name": "chart/amber",
+        "figmaName": "chart/amber",
+        "hex": "#D97706",
+        "aliasTarget": "amber/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-red",
+        "group": "Chart colours",
+        "name": "chart/red",
+        "figmaName": "chart/red",
+        "hex": "#DC2626",
+        "aliasTarget": "red/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-purple",
+        "group": "Chart colours",
+        "name": "chart/purple",
+        "figmaName": "chart/purple",
+        "hex": "#7C3AED",
+        "aliasTarget": "purple/600",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.chart-colours.chart-slate",
+        "group": "Chart colours",
+        "name": "chart/slate",
+        "figmaName": "chart/slate",
+        "hex": "#64748B",
+        "aliasTarget": "slate/500",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.navigation.navigation-sidebar-hover",
+        "group": "Navigation",
+        "name": "navigation/sidebar-hover",
+        "figmaName": "navigation/sidebar-hover",
+        "hex": "#334155",
+        "aliasTarget": "border/dark",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.navigation.navigation-sidebar-heading",
+        "group": "Navigation",
+        "name": "navigation/sidebar-heading",
+        "figmaName": "navigation/sidebar-heading",
+        "hex": "#94A3B8",
+        "aliasTarget": "slate/400",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "color.semantic.navigation.navigation-focus-on-dark",
+        "group": "Navigation",
+        "name": "navigation/focus-on-dark",
+        "figmaName": "navigation/focus-on-dark",
+        "hex": "#60A5FA",
+        "aliasTarget": "brand/light",
+        "nameStatus": "verified",
+        "aliasStatus": "verified"
+      }
+    ],
+    "nameVerification": "verified",
+    "aliasVerification": "verified",
+    "pendingNameIds": [],
+    "highRisk": {
+      "variants": [
+        "High risk",
+        "Additional high-risk orange variant"
+      ],
+      "defaultVariant": null,
+      "usageStatus": "pendingDirectFigmaVerification"
+    },
+    "reportedAliasIds": [
+      "color.semantic.brand.brand-navy",
+      "color.semantic.brand.brand-primary",
+      "color.semantic.brand.brand-accent",
+      "color.semantic.brand.brand-light",
+      "color.semantic.background-and-surfaces.background-workspace",
+      "color.semantic.background-and-surfaces.surface-default",
+      "color.semantic.background-and-surfaces.surface-subtle",
+      "color.semantic.background-and-surfaces.background-sidebar",
+      "color.semantic.text.text-primary",
+      "color.semantic.text.text-secondary",
+      "color.semantic.text.text-muted",
+      "color.semantic.text.text-inverse",
+      "color.semantic.text.text-sidebar-secondary",
+      "color.semantic.text.text-disabled",
+      "color.semantic.borders.border-default",
+      "color.semantic.borders.border-strong",
+      "color.semantic.borders.border-focus",
+      "color.semantic.borders.border-dark",
+      "color.semantic.actions.primary-default",
+      "color.semantic.actions.primary-hover",
+      "color.semantic.actions.primary-pressed",
+      "color.semantic.actions.disabled-background",
+      "color.semantic.actions.selected-background",
+      "color.semantic.actions.destructive-default",
+      "color.semantic.actions.destructive-hover",
+      "color.semantic.actions.destructive-pressed",
+      "color.semantic.actions.action-disabled-text",
+      "color.semantic.actions.action-outline-border",
+      "color.semantic.low-risk.base",
+      "color.semantic.low-risk.background",
+      "color.semantic.low-risk.text",
+      "color.semantic.moderate-risk.base",
+      "color.semantic.moderate-risk.background",
+      "color.semantic.moderate-risk.text",
+      "color.semantic.high-risk.base",
+      "color.semantic.high-risk.background",
+      "color.semantic.high-risk.text",
+      "color.semantic.critical-risk.base",
+      "color.semantic.critical-risk.background",
+      "color.semantic.critical-risk.text",
+      "color.semantic.additional-high-risk-orange-variant.background",
+      "color.semantic.additional-high-risk-orange-variant.foreground",
+      "color.semantic.information-feedback.feedback-information-base",
+      "color.semantic.information-feedback.feedback-information-background",
+      "color.semantic.information-feedback.feedback-information-text",
+      "color.semantic.chart-colours.chart-blue",
+      "color.semantic.chart-colours.chart-cyan",
+      "color.semantic.chart-colours.chart-green",
+      "color.semantic.chart-colours.chart-amber",
+      "color.semantic.chart-colours.chart-red",
+      "color.semantic.chart-colours.chart-purple",
+      "color.semantic.chart-colours.chart-slate",
+      "color.semantic.navigation.navigation-sidebar-hover",
+      "color.semantic.navigation.navigation-sidebar-heading",
+      "color.semantic.navigation.navigation-focus-on-dark"
+    ],
+    "collectionMetadata": [
+      {
+        "name": "ScamShield / Primitives",
+        "id": "VariableCollectionId:8:117",
+        "mode": "Default",
+        "modeId": "8:0",
+        "count": 32
+      },
+      {
+        "name": "ScamShield / Semantic",
+        "id": "VariableCollectionId:8:118",
+        "mode": "Default",
+        "modeId": "8:1",
+        "count": 55
+      }
+    ]
+  },
+  "typography": {
+    "source": "docs/design-system/TYPOGRAPHY.md",
+    "units": {
+      "fontSize": "px",
+      "lineHeight": "px",
+      "letterSpacing": "%",
+      "fontWeight": "unitless"
+    },
+    "interWeights": {
+      "Regular": 400,
+      "Medium": 500,
+      "Semi Bold": 600,
+      "Bold": 700
+    },
+    "styles": [
+      {
+        "id": "type.display-large",
+        "name": "ScamShield/Display/Large",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 48,
+        "fontWeight": 700,
+        "lineHeight": 60,
+        "letterSpacing": -2,
+        "usage": "Display · Large",
+        "fullNameStatus": "verified",
+        "fontStyle": "Bold",
+        "variations": {
+          "wght": 700,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.display-small",
+        "name": "ScamShield/Display/Small",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 40,
+        "fontWeight": 700,
+        "lineHeight": 48,
+        "letterSpacing": -2,
+        "usage": "Display · Small",
+        "fullNameStatus": "verified",
+        "fontStyle": "Bold",
+        "variations": {
+          "wght": 700,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.heading-h1",
+        "name": "ScamShield/Heading/H1",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 32,
+        "fontWeight": 700,
+        "lineHeight": 40,
+        "letterSpacing": -1,
+        "usage": "Heading · H1",
+        "fullNameStatus": "verified",
+        "fontStyle": "Bold",
+        "variations": {
+          "wght": 700,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.heading-h2",
+        "name": "ScamShield/Heading/H2",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 24,
+        "fontWeight": 600,
+        "lineHeight": 32,
+        "letterSpacing": -1,
+        "usage": "Heading · H2",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.heading-h3",
+        "name": "ScamShield/Heading/H3",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 20,
+        "fontWeight": 600,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "usage": "Heading · H3",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.heading-h4",
+        "name": "ScamShield/Heading/H4",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 18,
+        "fontWeight": 600,
+        "lineHeight": 26,
+        "letterSpacing": 0,
+        "usage": "Heading · H4",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.body-large",
+        "name": "ScamShield/Body/Large",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 18,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "usage": "Body · Large",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "variations": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.body-default",
+        "name": "ScamShield/Body/Default",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "usage": "Body · Default",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "variations": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.body-small",
+        "name": "ScamShield/Body/Small",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 20,
+        "letterSpacing": 0,
+        "usage": "Body · Small",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "variations": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.label-default",
+        "name": "ScamShield/Label/Default",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": 20,
+        "letterSpacing": 0,
+        "usage": "Label · Default",
+        "fullNameStatus": "verified",
+        "fontStyle": "Medium",
+        "variations": {
+          "wght": 500,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.label-small",
+        "name": "ScamShield/Label/Small",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "usage": "Label · Small",
+        "fullNameStatus": "verified",
+        "fontStyle": "Medium",
+        "variations": {
+          "wght": 500,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.button-large",
+        "name": "ScamShield/Button/Large",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "usage": "Button · Large",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.button-default",
+        "name": "ScamShield/Button/Default",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontWeight": 600,
+        "lineHeight": 20,
+        "letterSpacing": 0,
+        "usage": "Button · Default",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.button-small",
+        "name": "ScamShield/Button/Small",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "usage": "Button · Small",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.caption-default",
+        "name": "ScamShield/Caption/Default",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 12,
+        "fontWeight": 400,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "usage": "Caption · Default",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "variations": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.overline-default",
+        "name": "ScamShield/Overline/Default",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "lineHeight": 16,
+        "letterSpacing": 5,
+        "usage": "Overline · Default",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.data-metric",
+        "name": "ScamShield/Data/Metric",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 32,
+        "fontWeight": 700,
+        "lineHeight": 40,
+        "letterSpacing": 0,
+        "usage": "Data · Metric",
+        "fullNameStatus": "verified",
+        "fontStyle": "Bold",
+        "variations": {
+          "wght": 700,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.data-table",
+        "name": "ScamShield/Data/Table",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": 20,
+        "letterSpacing": 0,
+        "usage": "Data · Table",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "variations": {
+          "wght": 400,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.data-tableheader",
+        "name": "ScamShield/Data/TableHeader",
+        "language": "English",
+        "fontFamily": "Inter",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "lineHeight": 16,
+        "letterSpacing": 0,
+        "usage": "Data · TableHeader",
+        "fullNameStatus": "verified",
+        "fontStyle": "Semi Bold",
+        "variations": {
+          "wght": 600,
+          "slnt": 0
+        }
+      },
+      {
+        "id": "type.multilingual-hindi-body",
+        "name": "ScamShield/Multilingual/Hindi/Body",
+        "language": "Hindi",
+        "fontFamily": "Noto Sans Devanagari",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "usage": "Multilingual · Hindi · Body",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "weightSource": "CSS equivalent of Regular"
+      },
+      {
+        "id": "type.multilingual-bengali-body",
+        "name": "ScamShield/Multilingual/Bengali/Body",
+        "language": "Bengali",
+        "fontFamily": "Noto Sans Bengali",
+        "fontSize": 16,
+        "fontWeight": 400,
+        "lineHeight": 28,
+        "letterSpacing": 0,
+        "usage": "Multilingual · Bengali · Body",
+        "fullNameStatus": "verified",
+        "fontStyle": "Regular",
+        "variations": {
+          "wght": 400,
+          "wdth": 100
+        }
+      }
+    ],
+    "proposedDashboardMetric": {
+      "status": "proposedImplementationGuidance",
+      "usage": "Important dashboard statistics where approved",
+      "fontSize": 40,
+      "fontWeight": 700,
+      "lineHeight": null,
+      "letterSpacing": null,
+      "replacesExtractedStyle": false,
+      "frameReview": "pendingDirectFigmaVerification"
+    },
+    "multilingual": {
+      "fallbackOrder": null,
+      "rendering": "pendingBrowserVerification",
+      "guidance": "Use the script-specific family, preserve hierarchy and allow wrapping and vertical growth. Check loaded weights, mixed scripts, vowel marks, conjuncts, errors, buttons and tables for clipping."
+    }
+  },
+  "spacing": {
+    "source": "docs/design-system/SPACING_AND_LAYOUT.md",
+    "collection": "ScamShield / Dimensions",
+    "records": [
+      {
+        "id": "dimension.space-0",
+        "group": "Spacing",
+        "name": "space/0",
+        "value": 0,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-4",
+        "group": "Spacing",
+        "name": "space/4",
+        "value": 4,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-8",
+        "group": "Spacing",
+        "name": "space/8",
+        "value": 8,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-12",
+        "group": "Spacing",
+        "name": "space/12",
+        "value": 12,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-16",
+        "group": "Spacing",
+        "name": "space/16",
+        "value": 16,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-20",
+        "group": "Spacing",
+        "name": "space/20",
+        "value": 20,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-24",
+        "group": "Spacing",
+        "name": "space/24",
+        "value": 24,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-32",
+        "group": "Spacing",
+        "name": "space/32",
+        "value": 32,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-40",
+        "group": "Spacing",
+        "name": "space/40",
+        "value": 40,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-48",
+        "group": "Spacing",
+        "name": "space/48",
+        "value": 48,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-64",
+        "group": "Spacing",
+        "name": "space/64",
+        "value": 64,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-80",
+        "group": "Spacing",
+        "name": "space/80",
+        "value": 80,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.space-96",
+        "group": "Spacing",
+        "name": "space/96",
+        "value": 96,
+        "unit": "px",
+        "aliasStatus": "literal"
+      }
+    ]
+  },
+  "dimensions": {
+    "source": "docs/design-system/SPACING_AND_LAYOUT.md",
+    "collection": "ScamShield / Dimensions",
+    "records": [
+      {
+        "id": "dimension.size-control-small",
+        "group": "Control size",
+        "name": "size/control/small",
+        "value": 32,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-control-default",
+        "group": "Control size",
+        "name": "size/control/default",
+        "value": 40,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-control-large",
+        "group": "Control size",
+        "name": "size/control/large",
+        "value": 48,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-icon-small",
+        "group": "Icon size",
+        "name": "size/icon/small",
+        "value": 16,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-icon-default",
+        "group": "Icon size",
+        "name": "size/icon/default",
+        "value": 20,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-icon-large",
+        "group": "Icon size",
+        "name": "size/icon/large",
+        "value": 24,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-icon-extra-large",
+        "group": "Icon size",
+        "name": "size/icon/extra-large",
+        "value": 32,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-avatar-small",
+        "group": "Avatar size",
+        "name": "size/avatar/small",
+        "value": 24,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-avatar-default",
+        "group": "Avatar size",
+        "name": "size/avatar/default",
+        "value": 32,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-avatar-large",
+        "group": "Avatar size",
+        "name": "size/avatar/large",
+        "value": 40,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-avatar-extra-large",
+        "group": "Avatar size",
+        "name": "size/avatar/extra-large",
+        "value": 48,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-textarea-default",
+        "group": "Textarea size",
+        "name": "size/textarea/default",
+        "value": 160,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-textarea-large",
+        "group": "Textarea size",
+        "name": "size/textarea/large",
+        "value": 240,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.navigation-item-height",
+        "group": "Navigation",
+        "name": "navigation/item-height",
+        "value": 44,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.navigation-avatar-medium",
+        "group": "Navigation",
+        "name": "navigation/avatar-medium",
+        "value": 36,
+        "unit": "px",
+        "aliasStatus": "literal"
+      }
+    ],
+    "collectionMetadata": {
+      "name": "ScamShield / Dimensions",
+      "id": "VariableCollectionId:12:117",
+      "mode": "Mode 1",
+      "modeId": "12:0",
+      "type": "FLOAT",
+      "count": 39
+    }
+  },
+  "layout": {
+    "source": "docs/design-system/SPACING_AND_LAYOUT.md",
+    "collectionMetadata": {
+      "name": "ScamShield / Layout",
+      "id": "VariableCollectionId:12:118",
+      "mode": "Mode 1",
+      "modeId": "12:1",
+      "type": "FLOAT",
+      "count": 22
+    },
+    "records": [
+      {
+        "id": "layout.desktop-width",
+        "name": "desktop/width",
+        "value": 1440,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.desktop-reference-height",
+        "name": "desktop/reference-height",
+        "value": 1024,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.sidebar-expanded-width",
+        "name": "sidebar/expanded-width",
+        "value": 248,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.sidebar-collapsed-width",
+        "name": "sidebar/collapsed-width",
+        "value": 72,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.navigation-height",
+        "name": "navigation/height",
+        "value": 72,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.dashboard-content-padding",
+        "name": "dashboard/content-padding",
+        "value": 32,
+        "unit": "px",
+        "aliasTarget": "space/32",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.dashboard-content-width",
+        "name": "dashboard/content-width",
+        "value": 1128,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.public-content-margin",
+        "name": "public/content-margin",
+        "value": 64,
+        "unit": "px",
+        "aliasTarget": "space/64",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.public-max-content-width",
+        "name": "public/max-content-width",
+        "value": 1312,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.grid-columns",
+        "name": "grid/columns",
+        "value": 12,
+        "unit": "unitless",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.grid-gutter",
+        "name": "grid/gutter",
+        "value": 24,
+        "unit": "px",
+        "aliasTarget": "space/24",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.card-padding",
+        "name": "card/padding",
+        "value": 24,
+        "unit": "px",
+        "aliasTarget": "space/24",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.card-gap",
+        "name": "card/gap",
+        "value": 24,
+        "unit": "px",
+        "aliasTarget": "space/24",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.section-gap",
+        "name": "section/gap",
+        "value": 32,
+        "unit": "px",
+        "aliasTarget": "space/32",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.auth-form-max-width",
+        "name": "auth/form-max-width",
+        "value": 440,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.dashboard-workspace-width",
+        "name": "dashboard/workspace-width",
+        "value": 1192,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.dashboard-column-width",
+        "name": "dashboard/column-width",
+        "value": 72,
+        "unit": "px",
+        "aliasTarget": null,
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "layout.card-compact-padding",
+        "name": "card/compact-padding",
+        "value": 16,
+        "unit": "px",
+        "aliasTarget": "space/16",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.public-section-gap",
+        "name": "public/section-gap",
+        "value": 80,
+        "unit": "px",
+        "aliasTarget": "space/80",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.public-section-gap-large",
+        "name": "public/section-gap-large",
+        "value": 96,
+        "unit": "px",
+        "aliasTarget": "space/96",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.auth-field-gap",
+        "name": "auth/field-gap",
+        "value": 16,
+        "unit": "px",
+        "aliasTarget": "space/16",
+        "aliasStatus": "verified"
+      },
+      {
+        "id": "layout.auth-section-gap",
+        "name": "auth/section-gap",
+        "value": 24,
+        "unit": "px",
+        "aliasTarget": "space/24",
+        "aliasStatus": "verified"
+      }
+    ],
+    "aliasVerification": "verified",
+    "calculations": [
+      {
+        "id": "expandedWorkspace",
+        "expression": "1440 - 248",
+        "value": 1192,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "expandedContent",
+        "expression": "1192 - 32 - 32",
+        "value": 1128,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "columnArea",
+        "expression": "12 * 72",
+        "value": 864,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "gutterArea",
+        "expression": "11 * 24",
+        "value": 264,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "expandedGrid",
+        "expression": "12 * 72 + 11 * 24",
+        "value": 1128,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "publicContent",
+        "expression": "1440 - 64 - 64",
+        "value": 1312,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "collapsedWorkspace",
+        "expression": "1440 - 72",
+        "value": 1368,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": null
+      },
+      {
+        "id": "collapsedContent",
+        "expression": "1368 - 32 - 32",
+        "value": 1304,
+        "unit": "px",
+        "kind": "derived",
+        "assumption": "Unchanged 32px padding on each side"
+      }
+    ],
+    "desktopGuidance": {
+      "status": "proposedImplementationGuidance",
+      "testWidths": [
+        1024,
+        1280,
+        1366,
+        1440,
+        1600,
+        1920
+      ],
+      "unit": "px",
+      "minimumSupportedWidth": null,
+      "breakpointsApproved": false,
+      "behaviour": "Use the canvas as a reference. Adapt to both sidebar states, preserve intentional spacing, alignment and visible icons. Let translated text wrap and containers grow. Avoid overflow and unintended right gaps. Verify admin frames independently."
+    }
+  },
+  "borders": {
+    "source": "docs/design-system/SPACING_AND_LAYOUT.md",
+    "collection": "ScamShield / Dimensions",
+    "records": [
+      {
+        "id": "dimension.size-border-standard",
+        "group": "Border width",
+        "name": "size/border/standard",
+        "value": 1,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.size-border-focus",
+        "group": "Border width",
+        "name": "size/border/focus",
+        "value": 2,
+        "unit": "px",
+        "aliasStatus": "literal"
+      }
+    ],
+    "colorReferences": [
+      "border/default",
+      "border/strong",
+      "border/focus",
+      "border/dark",
+      "action/outline/border",
+      "navigation/focus-on-dark"
+    ],
+    "guidance": {
+      "source": "docs/design-system/BORDERS_AND_EFFECTS.md",
+      "status": "proposedImplementationGuidance",
+      "focusWidthRef": "size/border/focus",
+      "destructiveExampleRef": "color.semantic.actions.destructive-default",
+      "focus": "Preserve focus colours, visibility and surrounding positions. Check clipping at edges. Consider outlines or reserved space."
+    }
+  },
+  "radii": {
+    "source": "docs/design-system/SPACING_AND_LAYOUT.md",
+    "collection": "ScamShield / Dimensions",
+    "records": [
+      {
+        "id": "dimension.radius-none",
+        "group": "Corner radius",
+        "name": "radius/none",
+        "value": 0,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-xs",
+        "group": "Corner radius",
+        "name": "radius/xs",
+        "value": 4,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-sm",
+        "group": "Corner radius",
+        "name": "radius/sm",
+        "value": 6,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-default",
+        "group": "Corner radius",
+        "name": "radius/default",
+        "value": 8,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-md",
+        "group": "Corner radius",
+        "name": "radius/md",
+        "value": 12,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-lg",
+        "group": "Corner radius",
+        "name": "radius/lg",
+        "value": 16,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-xl",
+        "group": "Corner radius",
+        "name": "radius/xl",
+        "value": 24,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-2xl",
+        "group": "Corner radius",
+        "name": "radius/2xl",
+        "value": 32,
+        "unit": "px",
+        "aliasStatus": "literal"
+      },
+      {
+        "id": "dimension.radius-full",
+        "group": "Corner radius",
+        "name": "radius/full",
+        "value": 9999,
+        "unit": "px",
+        "aliasStatus": "literal"
+      }
+    ],
+    "observedUsage": {
+      "source": "docs/design-system/BORDERS_AND_EFFECTS.md",
+      "status": "pendingDirectFigmaVerification",
+      "unit": "px",
+      "examples": [
+        {
+          "examples": "Standard buttons and icon-only buttons",
+          "radius": 8
+        },
+        {
+          "examples": "Input field examples",
+          "radius": 8
+        },
+        {
+          "examples": "Card containers",
+          "radius": 12
+        },
+        {
+          "examples": "Account menu and notification menu",
+          "radius": 12
+        },
+        {
+          "examples": "Table containers and chart containers",
+          "radius": 12
+        },
+        {
+          "examples": "Modal containers",
+          "radius": 12
+        },
+        {
+          "examples": "Risk badges and status badges",
+          "radius": 9999
+        }
+      ]
+    }
+  },
+  "effects": {
+    "source": "docs/design-system/BORDERS_AND_EFFECTS.md",
+    "savedLocalEffectStyles": 0,
+    "inlineEffectsReported": false,
+    "scope": "Inspected design system frames, components, instances and rectangles only",
+    "pageLevelAudit": "pendingDirectFigmaVerification",
+    "records": [],
+    "guidance": "Verify page effects and record actual layers, offsets, blur, spread, colour and opacity before implementation.",
+    "savedStylesVerified": true,
+    "inlineEvidence": "Earlier design system inspection only"
+  },
+  "components": {
+    "source": "docs/design-system/COMPONENT_DIMENSIONS.md",
+    "status": "referenceNamesAndBoundsVerified",
+    "unit": "px",
+    "measurementKind": "referenceBounds",
+    "rules": "Family observations apply to the sampled examples only. Sample observations override family values. Unlisted properties were not extracted. Verify resizing and painted strokes before implementation. Bounds do not impose fixed CSS constraints. All linked records inherit the component source, status and pixel unit. Numeric counts are unitless. Internal measurements are earlier evidence unless identified in targetedChecks. Root stroke weight does not establish visibility.",
+    "reportedLogoVariants": 7,
+    "brandSymbolIsSeparate": true,
+    "iconsAndIllustrations": {
+      "icons": {
+        "count": 68,
+        "boardReference": {
+          "width": 24,
+          "height": 24
+        },
+        "sizeRefs": [
+          "size/icon/small",
+          "size/icon/default",
+          "size/icon/large",
+          "size/icon/extra-large"
+        ],
+        "mapping": "pendingDirectFigmaVerification"
+      },
+      "illustrations": {
+        "count": 12,
+        "boardReference": {
+          "width": 240,
+          "height": 180
+        },
+        "exportStatus": "pending"
+      },
+      "guidance": "Confirm Lucide React mappings against original artwork."
+    },
+    "reportedButtonVariants": 252,
+    "formInventory": {
+      "named": 18,
+      "componentSets": 17,
+      "standalone": 1,
+      "componentNodes": 144,
+      "status": "resolved"
+    },
+    "formGuidance": {
+      "controlHeightRefs": [
+        "size/control/small",
+        "size/control/default",
+        "size/control/large"
+      ],
+      "standardRadius": 8,
+      "focusWidth": 2,
+      "requirements": "Allow feedback to grow. Preserve labels, states, focus and Hindi and Bengali text clearance."
+    },
+    "navigationObservations": {
+      "sidebarGroup": {
+        "expandedWidth": 216,
+        "height": null,
+        "gap": 4,
+        "nodeId": null
+      },
+      "avatar": {
+        "sizes": [
+          24,
+          32,
+          36,
+          40,
+          48
+        ],
+        "radius": 9999,
+        "nodeId": null
+      }
+    },
+    "cardGapRef": "card/gap",
+    "riskGuidance": "Retain both high-risk variants. Scores are not calibrated probabilities. No thresholds are defined.",
+    "chartPreferences": {
+      "status": "userPreference",
+      "scope": "pendingDirectFigmaVerification",
+      "items": [
+        "Clear horizontal gridlines",
+        "Visible axis labels",
+        "Slender blue bars",
+        "Green highlight for the highest bar where intended"
+      ]
+    },
+    "interactionGuidance": {
+      "status": "proposedImplementationGuidance",
+      "items": [
+        "Provide accessible modal titles and visible close controls",
+        "Support keyboard navigation, appropriate Escape dismissal, focus management and restoration",
+        "Keep essential content visible under notifications",
+        "Evaluate shared and card-specific state reuse"
+      ]
+    },
+    "groups": {
+      "brandAssets": [
+        {
+          "name": "Brand/Logo/Horizontal/Light",
+          "nodeId": "6:26",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-26",
+          "width": 374.3673095703125,
+          "height": 88,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Logo/Horizontal/Dark",
+          "nodeId": "6:41",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-41",
+          "width": 374.3673095703125,
+          "height": 88,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Logo/Stacked",
+          "nodeId": "6:59",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-59",
+          "width": 98,
+          "height": 68,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Logo/Icon",
+          "nodeId": "7:75",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=7-75",
+          "width": 41.6548957824707,
+          "height": 48,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Logo/Monochrome/Navy",
+          "nodeId": "6:74",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-74",
+          "width": 167.71240234375,
+          "height": 39.999996185302734,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Logo/Monochrome/White",
+          "nodeId": "6:85",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-85",
+          "width": 167.71240234375,
+          "height": 39.999996185302734,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Logo/With Tagline",
+          "nodeId": "6:96",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-96",
+          "width": 177.65489196777344,
+          "height": 48,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        },
+        {
+          "name": "Brand/Symbol",
+          "nodeId": "6:16",
+          "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=6-16",
+          "width": 41.6548957824707,
+          "height": 48,
+          "heightApproximate": false,
+          "sizing": "Preserve original proportions and source artwork",
+          "status": "referenceNamesAndBoundsVerified"
+        }
+      ],
+      "buttons": [
+        {
+          "family": "Button/Standard",
+          "reportedVariantCount": 144,
+          "sizing": "Width follows content and variant. Size-specific metrics are recorded on the three primary size samples.",
+          "observations": {
+            "radius": 8,
+            "gap": 8,
+            "paddingVertical": 0,
+            "iconSlots": [
+              "leading",
+              "trailing",
+              "loading"
+            ]
+          },
+          "samples": [
+            {
+              "state": "Primary small",
+              "nodeId": "15:718",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-718",
+              "width": 77,
+              "height": 32,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 12,
+                "iconSize": 16,
+                "fontSize": 12
+              }
+            },
+            {
+              "state": "Primary default",
+              "nodeId": "15:628",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-628",
+              "width": 94,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 16,
+                "iconSize": 20,
+                "fontSize": 14
+              }
+            },
+            {
+              "state": "Primary large",
+              "nodeId": "15:808",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-808",
+              "width": 119,
+              "height": 48,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 24,
+                "iconSize": 24,
+                "fontSize": 16
+              }
+            },
+            {
+              "state": "Primary default focus",
+              "nodeId": "15:673",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-673",
+              "width": 94,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Primary default loading",
+              "nodeId": "15:703",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-703",
+              "width": 122,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Button/IconOnly",
+          "reportedVariantCount": 108,
+          "sizing": null,
+          "observations": {
+            "radius": 8,
+            "gap": 0,
+            "padding": 0
+          },
+          "samples": [
+            {
+              "state": "Small",
+              "nodeId": "15:2843",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-2843",
+              "width": 32,
+              "height": 32,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Default",
+              "nodeId": "15:2789",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-2789",
+              "width": 40,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Large",
+              "nodeId": "15:2897",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-2897",
+              "width": 48,
+              "height": 48,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Default focus reference",
+              "nodeId": "15:2816",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-2816",
+              "width": 40,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "forms": [
+        {
+          "family": "Form/TextField",
+          "reportedVariantCount": 24,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "labelHeight": 20,
+            "gap": 8,
+            "controlAndFeedbackHeights": [
+              56,
+              64,
+              72
+            ]
+          },
+          "samples": [
+            {
+              "state": "Small",
+              "nodeId": "18:3655",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-3655",
+              "width": 300,
+              "height": 84,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Default",
+              "nodeId": "18:3816",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-3816",
+              "width": 300,
+              "height": 92,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Large",
+              "nodeId": "18:3977",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-3977",
+              "width": 300,
+              "height": 100,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Focus",
+              "nodeId": "18:3854",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-3854",
+              "width": 300,
+              "height": 92,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:4138"
+        },
+        {
+          "family": "Form/PasswordField",
+          "reportedVariantCount": 9,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": null,
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:4139",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-4139",
+              "width": 300,
+              "height": 112,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "State=Focus, Visibility=Hidden",
+              "nodeId": "18:4197",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-4197",
+              "width": 300,
+              "height": 112,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 1
+              }
+            }
+          ],
+          "setId": "18:4409"
+        },
+        {
+          "family": "Form/SearchField",
+          "reportedVariantCount": 4,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": null,
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:4410",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-4410",
+              "width": 300,
+              "height": 92,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:4480"
+        },
+        {
+          "family": "Form/URLField",
+          "reportedVariantCount": 5,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": null,
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:4481",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-4481",
+              "width": 300,
+              "height": 112,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:4556"
+        },
+        {
+          "family": "Form/TextArea",
+          "reportedVariantCount": 24,
+          "sizing": "Full field includes more than the control",
+          "observations": {
+            "controlHeightRefs": [
+              "size/textarea/default",
+              "size/textarea/large"
+            ],
+            "controlAndFeedbackHeights": [
+              204,
+              284
+            ]
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:4670",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-4670",
+              "width": 300,
+              "height": 232,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Large",
+              "nodeId": "18:4783",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-4783",
+              "width": 300,
+              "height": 312,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:4896"
+        },
+        {
+          "family": "Form/Select",
+          "reportedVariantCount": 7,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "labelHeight": 20,
+            "controlHeight": 40,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:6759",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-6759",
+              "width": 284,
+              "height": 68,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:6954"
+        },
+        {
+          "family": "Form/SelectOption",
+          "reportedVariantCount": 5,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "innerRadius": 8,
+            "strokeWidth": 1,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:6703",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-6703",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "State=Focus",
+              "nodeId": "18:6725",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-6725",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 1
+              }
+            }
+          ],
+          "setId": "18:6758"
+        },
+        {
+          "family": "Form/Checkbox",
+          "reportedVariantCount": 12,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "innerRadius": 8,
+            "strokeWidth": 1,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:7519",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-7519",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Value=Unchecked, State=Focus",
+              "nodeId": "18:7531",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-7531",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 1
+              }
+            }
+          ],
+          "setId": "18:7607"
+        },
+        {
+          "family": "Form/Radio",
+          "reportedVariantCount": 8,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "innerRadius": 8,
+            "strokeWidth": 1,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:7608",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-7608",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Value=Unselected, State=Focus",
+              "nodeId": "18:7620",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-7620",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 1
+              }
+            }
+          ],
+          "setId": "18:7660"
+        },
+        {
+          "family": "Form/Switch",
+          "reportedVariantCount": 8,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "innerRadius": 8,
+            "strokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:7661",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-7661",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Focus",
+              "nodeId": "18:7675",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-7675",
+              "width": 284,
+              "height": 44,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:7717"
+        },
+        {
+          "family": "Form/FileUpload",
+          "reportedVariantCount": 7,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "radius": 8,
+            "padding": 16,
+            "gap": 8,
+            "iconSize": 24,
+            "browseButton": {
+              "width": 97,
+              "height": 32
+            }
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:2372",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-2372",
+              "width": 392,
+              "height": 174,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:2642"
+        },
+        {
+          "family": "Form/FileItem",
+          "reportedVariantCount": 4,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "radius": 8,
+            "padding": 12,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "Queued",
+              "nodeId": "18:2643",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-2643",
+              "width": 392,
+              "height": 90,
+              "heightApproximate": false,
+              "observations": {
+                "padding": 12,
+                "gap": 8,
+                "children": [
+                  {
+                    "nodeId": "18:2644",
+                    "name": "File and actions",
+                    "width": 366,
+                    "height": 40,
+                    "visible": true
+                  },
+                  {
+                    "nodeId": "18:2670",
+                    "name": "Status row",
+                    "width": 366,
+                    "height": 16,
+                    "visible": true
+                  },
+                  {
+                    "nodeId": "18:2677",
+                    "name": "Progress indicator",
+                    "width": 366,
+                    "height": 100,
+                    "visible": false
+                  }
+                ]
+              }
+            }
+          ],
+          "setId": "18:2831"
+        },
+        {
+          "family": "Form/OTPField",
+          "reportedVariantCount": 6,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "gap": 8,
+            "digits": 6,
+            "cellGroup": {
+              "width": 328,
+              "height": 48
+            },
+            "resendButton": {
+              "width": 100,
+              "height": 32
+            }
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:5879",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-5879",
+              "width": 384,
+              "height": 140,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:6150"
+        },
+        {
+          "family": "Form/PasswordStrength",
+          "reportedVariantCount": 4,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "gap": 8,
+            "strengthIndicator": {
+              "width": 384,
+              "height": 4
+            }
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:6151",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-6151",
+              "width": 384,
+              "height": 116,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:6261"
+        },
+        {
+          "family": "Form/DateField",
+          "reportedVariantCount": 5,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "gap": 4
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:2291",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-2291",
+              "width": 320,
+              "height": 88,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:2371"
+        },
+        {
+          "family": "Form/FieldLabel",
+          "reportedVariantCount": 1,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "gap": 4,
+            "helpIconSize": 16
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:2247",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-2247",
+              "width": 320,
+              "height": 20,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "standalone": true
+        },
+        {
+          "family": "Form/HelperText",
+          "reportedVariantCount": 5,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "gap": 8,
+            "statusIconSize": 16
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:2256",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-2256",
+              "width": 320,
+              "height": 16,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:2290"
+        },
+        {
+          "family": "Form/LanguageSelect",
+          "reportedVariantCount": 6,
+          "sizing": "Allow labels and feedback to increase height",
+          "observations": {
+            "gap": 4
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "18:8139",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=18-8139",
+              "width": 284,
+              "height": 68,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ],
+          "setId": "18:8418"
+        }
+      ],
+      "navigation": [
+        {
+          "family": "UserSidebar",
+          "reportedVariantCount": null,
+          "sizing": "Verify full-page height independently",
+          "observations": {
+            "padding": 16,
+            "sectionGap": 24,
+            "navigationItemHeightRef": "navigation/item-height"
+          },
+          "samples": [
+            {
+              "state": "expanded",
+              "nodeId": "32:7524",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-7524",
+              "width": 248,
+              "height": 640,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "collapsed",
+              "nodeId": "32:7695",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-7695",
+              "width": 72,
+              "height": 640,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "AdminSidebar",
+          "reportedVariantCount": null,
+          "sizing": "Verify full-page height independently",
+          "observations": {
+            "padding": 16,
+            "sectionGap": 24,
+            "navigationItemHeightRef": "navigation/item-height"
+          },
+          "samples": [
+            {
+              "state": "expanded",
+              "nodeId": "32:7864",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-7864",
+              "width": 248,
+              "height": 640,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "collapsed",
+              "nodeId": "32:8069",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-8069",
+              "width": 72,
+              "height": 640,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "SidebarHeader",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "expanded",
+              "nodeId": "32:5601",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5601",
+              "width": 216,
+              "height": 36,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "collapsed",
+              "nodeId": "32:5610",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5610",
+              "width": 40,
+              "height": 32,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "SidebarFooter",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": "expanded",
+              "nodeId": "32:7437",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-7437",
+              "width": 216,
+              "height": 177,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "collapsed",
+              "nodeId": "32:7481",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-7481",
+              "width": 40,
+              "height": 157,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Topbar",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "paddingHorizontal": 32,
+            "gap": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "32:9244",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-9244",
+              "width": 1192,
+              "height": 72,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "AppShell",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": null,
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "32:12494",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-12494",
+              "width": 1440,
+              "height": 1024,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "PublicHeader",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "paddingHorizontal": 64
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "32:5630",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5630",
+              "width": 1296,
+              "height": 80,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 64,
+                "paddingVertical": 0
+              }
+            }
+          ]
+        },
+        {
+          "family": "AccountTrigger",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 8,
+            "padding": 4,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "default",
+              "nodeId": "32:6289",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6289",
+              "width": 173,
+              "height": 48,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "focus",
+              "nodeId": "32:6313",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6313",
+              "width": 177,
+              "height": 48,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "compact",
+              "nodeId": "32:6337",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6337",
+              "width": 68,
+              "height": 48,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "AccountMenu",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 8,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "32:6485",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6485",
+              "width": 304,
+              "height": 240,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "NotificationTrigger",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 8
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "32:6615",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6615",
+              "width": 40,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "NotificationItem",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 8,
+            "padding": 12,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": "read",
+              "nodeId": "32:6688",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6688",
+              "width": 334,
+              "height": 88,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "focus",
+              "nodeId": "32:6716",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6716",
+              "width": 334,
+              "height": 92,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "unread",
+              "nodeId": "32:6730",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6730",
+              "width": 334,
+              "height": 108,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "NotificationMenu",
+          "reportedVariantCount": null,
+          "sizing": "Height varies by state",
+          "observations": {
+            "radius": 12,
+            "padding": 12,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "unread",
+              "nodeId": "32:6773",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6773",
+              "width": 360,
+              "height": 579,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "empty",
+              "nodeId": "32:6981",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6981",
+              "width": 360,
+              "height": 197,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "MenuItem",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 8,
+            "padding": 8,
+            "gap": 12,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "32:6386",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-6386",
+              "width": 284,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "PublicLink",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 8,
+            "paddingHorizontal": 12,
+            "gap": 4
+          },
+          "samples": [
+            {
+              "state": "default",
+              "nodeId": "32:5619",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5619",
+              "width": 64,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "focus",
+              "nodeId": "32:5626",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5626",
+              "width": 68,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "BreadcrumbItem",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "gap": 4
+          },
+          "samples": [
+            {
+              "state": "default",
+              "nodeId": "32:5832",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5832",
+              "width": 82,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "focus",
+              "nodeId": "32:5856",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-5856",
+              "width": 86,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Tooltip",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": null,
+          "samples": [
+            {
+              "state": "right",
+              "nodeId": "32:10291",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-10291",
+              "width": 114,
+              "height": 32,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "top",
+              "nodeId": "32:10301",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=32-10301",
+              "width": 108,
+              "height": 38,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "family": "Card/Base",
+          "reportedVariantCount": 13,
+          "sizing": "Padding varies by sample. Verify resizing in each frame.",
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": null
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "34:13896",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13896",
+              "width": 412,
+              "height": 295,
+              "heightApproximate": false,
+              "observations": {
+                "padding": 24
+              }
+            },
+            {
+              "state": "Compact",
+              "nodeId": "34:14010",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-14010",
+              "width": 412,
+              "height": 279,
+              "heightApproximate": false,
+              "observations": {
+                "padding": 16
+              }
+            },
+            {
+              "state": "Spacious",
+              "nodeId": "34:14110",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-14110",
+              "width": 412,
+              "height": 311,
+              "heightApproximate": false,
+              "observations": {
+                "padding": 32
+              }
+            }
+          ]
+        },
+        {
+          "family": "Card/Stat",
+          "reportedVariantCount": 4,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:16455",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-16455",
+              "width": 300,
+              "height": 186,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/QuickAction",
+          "reportedVariantCount": 5,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:16635",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-16635",
+              "width": 300,
+              "height": 194,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "focus",
+              "nodeId": "34:16657",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-16657",
+              "width": 300,
+              "height": 196,
+              "heightApproximate": false,
+              "observations": {
+                "focusStrokeWidth": 2
+              }
+            }
+          ]
+        },
+        {
+          "family": "Card/ScanResult",
+          "reportedVariantCount": 5,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:17140",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-17140",
+              "width": 404,
+              "height": 304,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "unknown",
+              "nodeId": "34:17467",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-17467",
+              "width": 404,
+              "height": 280,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/ScanHistory",
+          "reportedVariantCount": 2,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:20471",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-20471",
+              "width": 404,
+              "height": 166,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "compact",
+              "nodeId": "34:20501",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-20501",
+              "width": 404,
+              "height": 150,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/Evidence",
+          "reportedVariantCount": 3,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:17809",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-17809",
+              "width": 404,
+              "height": 260,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/AIExplanation",
+          "reportedVariantCount": 6,
+          "sizing": "Grow with translated content",
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": "English",
+              "nodeId": "34:18093",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-18093",
+              "width": 620,
+              "height": 384,
+              "heightApproximate": false,
+              "observations": {
+                "padding": 24,
+                "gap": 12
+              }
+            },
+            {
+              "state": "Hindi",
+              "nodeId": "34:18492",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-18492",
+              "width": 620,
+              "height": 400,
+              "heightApproximate": false,
+              "observations": {
+                "padding": 24,
+                "gap": 12
+              }
+            }
+          ]
+        },
+        {
+          "family": "Card/SafetyAction",
+          "reportedVariantCount": 3,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:19374",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-19374",
+              "width": 580,
+              "height": 134,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/SafetyPlan",
+          "reportedVariantCount": 1,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:19483",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-19483",
+              "width": 620,
+              "height": 870,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/URLReputation",
+          "reportedVariantCount": 6,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:19947",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-19947",
+              "width": 408,
+              "height": 350,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/CommunityReport",
+          "reportedVariantCount": 3,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:20721",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-20721",
+              "width": 408,
+              "height": 318,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/LearningArticle",
+          "reportedVariantCount": 1,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:21099",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-21099",
+              "width": 408,
+              "height": 446,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/Quiz",
+          "reportedVariantCount": 1,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:21561",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-21561",
+              "width": 408,
+              "height": 426,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/AdminSummary",
+          "reportedVariantCount": 1,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 0
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:21851",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-21851",
+              "width": 408,
+              "height": 154,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/SystemStatus",
+          "reportedVariantCount": 4,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:21980",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-21980",
+              "width": 408,
+              "height": 174,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/EmptyState",
+          "reportedVariantCount": 1,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:22174",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-22174",
+              "width": 408,
+              "height": 188,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/ErrorState",
+          "reportedVariantCount": 1,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "34:22515",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-22515",
+              "width": 408,
+              "height": 208,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Card/Skeleton",
+          "reportedVariantCount": 6,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "gap": 12,
+            "strokeWidth": 1,
+            "padding": 24
+          },
+          "samples": [
+            {
+              "state": "statistic",
+              "nodeId": "34:22849",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-22849",
+              "width": 408,
+              "height": 142,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "scan result",
+              "nodeId": "34:22855",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-22855",
+              "width": 408,
+              "height": 202,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "evidence",
+              "nodeId": "34:22863",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-22863",
+              "width": 408,
+              "height": 158,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "riskAndStatus": [
+        {
+          "family": "Risk/Badge",
+          "reportedVariantCount": 10,
+          "sizing": null,
+          "observations": {
+            "radius": 9999,
+            "paddingVertical": 4,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "34:13178",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13178",
+              "width": 110,
+              "height": 30,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 12
+              }
+            },
+            {
+              "state": "Compact",
+              "nodeId": "34:13212",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13212",
+              "width": 90,
+              "height": 26,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 8
+              }
+            }
+          ]
+        },
+        {
+          "family": "Status/Badge",
+          "reportedVariantCount": 10,
+          "sizing": null,
+          "observations": {
+            "radius": 9999,
+            "paddingVertical": 4,
+            "gap": 4
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "34:16843",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-16843",
+              "width": 105,
+              "height": 30,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 12
+              }
+            },
+            {
+              "state": "Compact",
+              "nodeId": "34:16876",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-16876",
+              "width": 85,
+              "height": 26,
+              "heightApproximate": false,
+              "observations": {
+                "paddingHorizontal": 8
+              }
+            }
+          ]
+        },
+        {
+          "family": "Risk/Score",
+          "reportedVariantCount": 3,
+          "sizing": null,
+          "observations": {
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "34:13338",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13338",
+              "width": 244,
+              "height": 96,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Compact",
+              "nodeId": "34:13349",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13349",
+              "width": 244,
+              "height": 84,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Large",
+              "nodeId": "34:13360",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13360",
+              "width": 244,
+              "height": 104,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Risk/Gauge",
+          "reportedVariantCount": 5,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 12,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "Reference",
+              "nodeId": "34:13478",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13478",
+              "width": 232,
+              "height": 226,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Risk/ProgressBar",
+          "reportedVariantCount": 15,
+          "sizing": null,
+          "observations": {
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": "Default",
+              "nodeId": "34:13598",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13598",
+              "width": 248,
+              "height": 60,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "Compact",
+              "nodeId": "34:13713",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-13713",
+              "width": 248,
+              "height": 52,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "EvidenceHighlight",
+          "reportedVariantCount": 5,
+          "sizing": null,
+          "observations": {
+            "radius": 4,
+            "padding": 8,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": "Reference",
+              "nodeId": "34:17787",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=34-17787",
+              "width": 101,
+              "height": 34,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "family": "Table/Header",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "paddingVertical": 14,
+            "paddingHorizontal": 10,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:17974",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-17974",
+              "width": 1020,
+              "height": 28,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 1,
+                "gap": 0
+              }
+            }
+          ]
+        },
+        {
+          "family": "Table/Row",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "paddingVertical": 14,
+            "paddingHorizontal": 10,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": "default",
+              "nodeId": "43:17987",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-17987",
+              "width": 1020,
+              "height": 28,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 1,
+                "gap": 0
+              }
+            },
+            {
+              "state": "focus",
+              "nodeId": "43:18026",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18026",
+              "width": 1024,
+              "height": 32,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 2
+              }
+            }
+          ]
+        },
+        {
+          "family": "Table/Toolbar",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18056",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18056",
+              "width": 773,
+              "height": 134,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Table/Pagination",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 24
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18089",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18089",
+              "width": 485,
+              "height": 59,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Table/Sort",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 8
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "49:18088",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=49-18088",
+              "width": 136,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Table/PageControl",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 8,
+            "focusStrokeWidth": 2
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "49:18095",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=49-18095",
+              "width": 40,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "State=Focus",
+              "nodeId": "49:18101",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=49-18101",
+              "width": 40,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": {
+                "rootStrokeWeight": 2
+              }
+            }
+          ]
+        },
+        {
+          "family": "Table/ScanHistory",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 0
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18096",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18096",
+              "width": 1160,
+              "height": 369,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Table/Reports",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 0
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18181",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18181",
+              "width": 1160,
+              "height": 166,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Table/Rules",
+          "reportedVariantCount": null,
+          "sizing": "Check available container width",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 0
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18221",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18221",
+              "width": 1160,
+              "height": 166,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "charts": [
+        {
+          "family": "Chart/Line",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18264",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18264",
+              "width": 620,
+              "height": 366,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Chart/Area",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18292",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18292",
+              "width": 620,
+              "height": 366,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Chart/Bar",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18322",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18322",
+              "width": 620,
+              "height": 366,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Chart/Distribution",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18351",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18351",
+              "width": 620,
+              "height": 374,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Chart/Legend",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "gap": 16
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18379",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18379",
+              "width": 280,
+              "height": 17,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Chart/Tooltip",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 8
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "43:18386",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18386",
+              "width": 240,
+              "height": 84,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Chart/Range",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 8
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "49:18106",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=49-18106",
+              "width": 136,
+              "height": 40,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Data/State",
+          "reportedVariantCount": null,
+          "sizing": "Check fit in the available container",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": "loading",
+              "nodeId": "43:18389",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18389",
+              "width": 620,
+              "height": 141,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "empty",
+              "nodeId": "43:18394",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-18394",
+              "width": 620,
+              "height": 93,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "modals": [
+        {
+          "family": "Modal/Size",
+          "reportedVariantCount": null,
+          "sizing": "Content-dependent height",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": "small",
+              "nodeId": "52:18080",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18080",
+              "width": 360,
+              "height": 147,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "medium",
+              "nodeId": "52:18088",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18088",
+              "width": 480,
+              "height": 147,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "large",
+              "nodeId": "52:18096",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18096",
+              "width": 640,
+              "height": 147,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Modal/Confirmation",
+          "reportedVariantCount": null,
+          "sizing": "Content-dependent height",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "52:18108",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18108",
+              "width": 480,
+              "height": 147,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Modal/Security",
+          "reportedVariantCount": null,
+          "sizing": "Content-dependent height",
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": "high risk",
+              "nodeId": "52:18144",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18144",
+              "width": 480,
+              "height": 164,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "suspicious URL",
+              "nodeId": "52:18152",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18152",
+              "width": 480,
+              "height": 147,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "notifications": [
+        {
+          "family": "Notification/Toast",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "52:18172",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18172",
+              "width": 400,
+              "height": 95,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Notification/Banner",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "52:18188",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18188",
+              "width": 620,
+              "height": 95,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Notification/Item",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 20,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "52:18204",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18204",
+              "width": 480,
+              "height": 95,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "empty",
+              "nodeId": "52:18210",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18210",
+              "width": 480,
+              "height": 90,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ],
+      "sharedStates": [
+        {
+          "family": "Shared EmptyState",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 24,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "55:18195",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18195",
+              "width": 620,
+              "height": 155,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "no saved content",
+              "nodeId": "55:18222",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18222",
+              "width": 620,
+              "height": 103,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Shared Loading",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 24,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "55:18229",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18229",
+              "width": 620,
+              "height": 151,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "processing",
+              "nodeId": "55:18234",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18234",
+              "width": 620,
+              "height": 123,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Shared Error",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 24,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "55:18243",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18243",
+              "width": 620,
+              "height": 155,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        },
+        {
+          "family": "Shared Success",
+          "reportedVariantCount": null,
+          "sizing": null,
+          "observations": {
+            "radius": 12,
+            "padding": 24,
+            "gap": 12
+          },
+          "samples": [
+            {
+              "state": null,
+              "nodeId": "55:18283",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18283",
+              "width": 620,
+              "height": 155,
+              "heightApproximate": false,
+              "observations": null
+            },
+            {
+              "state": "settings",
+              "nodeId": "55:18301",
+              "url": "https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18301",
+              "width": 620,
+              "height": 103,
+              "heightApproximate": false,
+              "observations": null
+            }
+          ]
+        }
+      ]
+    },
+    "targetedChecks": [
+      "Focus root weights for four form samples and PageControl",
+      "Queued FileItem padding, gap and child geometry and visibility",
+      "Table header and row padding and root weights, header and default row gap",
+      "PublicHeader padding",
+      "English and Hindi AI explanation padding and gap"
+    ]
+  },
+  "verification": {
+    "source": "docs/design-system/VERIFICATION.md",
+    "localValidation": {
+      "status": "locallyValidated",
+      "scope": "Supplied evidence compared with Markdown and JSON, including direct aliases, resolved values, all reference bounds and targeted findings."
+    },
+    "checks": [
+      {
+        "id": "exact-semantic-names-and-aliases",
+        "description": "All 55 names and direct targets reconciled, including 22 descriptive labels and 52 missing bindings.",
+        "status": "verified"
+      },
+      {
+        "id": "colour-contrast",
+        "description": "Check foreground and background pairs in their actual states.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "red-and-orange-high-risk-variants",
+        "description": "Identify the frames and roles that use each variant.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "dashboard-metric-sizing",
+        "description": "Check style bindings and overrides for the 32px and 40px sizes.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "browser-font-rendering",
+        "description": "Confirm availability, weight selection and glyph shaping.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "multilingual-overflow",
+        "description": "Exercise translated content and mixed scripts in each layout.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "layout-aliases",
+        "description": "11 layout aliases and 11 literals confirmed.",
+        "status": "verified"
+      },
+      {
+        "id": "individual-component-variants",
+        "description": "Inspect unreviewed variant internals, resizing and constraints.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "page-level-effects",
+        "description": "Inspect individual page layers beyond the design system audit.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "admin-layouts",
+        "description": "Confirm admin-specific geometry in the original frames.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "keyboard-focus",
+        "description": "Check visibility, clipping and stability through keyboard navigation.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "desktop-viewports",
+        "description": "Test both sidebar states, content growth and minimum usable width.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "frame-level-visual-verification",
+        "description": "Compare every implemented page with its source frame.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "typography-full-name",
+        "description": "All 21 full style names and measurements confirmed.",
+        "status": "verified"
+      },
+      {
+        "id": "form-inventory",
+        "description": "18 families, 17 sets and one standalone component, totalling 144 nodes.",
+        "status": "verified"
+      },
+      {
+        "id": "focus-bounds",
+        "description": "Five missing focus bounds and root weights confirmed.",
+        "status": "verified",
+        "nodeIds": [
+          "18:4197",
+          "18:6725",
+          "18:7531",
+          "18:7620",
+          "49:18101"
+        ]
+      },
+      {
+        "id": "focus-geometry",
+        "description": "Keep focus visible without moving adjacent elements. Compare occupied bounds with visual bounds.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "header-width",
+        "description": "Check how pages position the 1296px public header with 64px horizontal padding against the 1312px maximum.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "row-insets",
+        "description": "Confirm child bounds given 14px top and bottom padding in the reported 28px row.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "file-item-bounds",
+        "description": "The queued progress indicator is hidden. No visible overflow established.",
+        "status": "verified"
+      },
+      {
+        "id": "icon-mapping",
+        "description": "Verify individual mappings and illustration assets.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "final-approval",
+        "description": "Resolve discrepancies or record accepted exceptions. Record design revision, approval and date before implementation.",
+        "status": "pendingApproval"
+      },
+      {
+        "id": "stroke-visibility",
+        "status": "pendingDirectFigmaVerification",
+        "description": "Confirm stroke paint and visibility for each card variant."
+      },
+      {
+        "id": "keyboard-modal",
+        "status": "pendingBrowserVerification",
+        "description": "Check accessible titles, focus entry and return, Escape where appropriate, close controls and unobscured notifications."
+      },
+      {
+        "id": "language-fallback",
+        "status": "pendingBrowserVerification",
+        "description": "Verify fallback order, glyph coverage, line breaks and translated controls under enlargement."
+      },
+      {
+        "id": "control-targets",
+        "status": "pendingBrowserVerification",
+        "description": "Check interaction targets independently from visual icon bounds and verify non-colour risk cues."
+      },
+      {
+        "id": "file-item-uploading",
+        "description": "Test progress visibility and layout during upload.",
+        "status": "pendingBrowserVerification"
+      }
+    ],
+    "discrepancies": [
+      {
+        "id": "review-scan-history-table",
+        "label": "Scan history table",
+        "observation": "1160px compared with 1128px dashboard content, a 32px difference",
+        "action": "Adapt ScanHistory, Reports and Rules to their containers. All three reference widths are 1160px.",
+        "status": "pendingBrowserVerification",
+        "measurementVerified": true
+      },
+      {
+        "id": "review-table-row-focus",
+        "label": "Table row focus",
+        "observation": "Default 1020 × 28px, focused 1024 × 32px",
+        "action": "Determine whether the extra bounds affect layout. Keep focus visible without moving adjacent rows.",
+        "status": "pendingBrowserVerification",
+        "measurementVerified": true
+      },
+      {
+        "id": "review-switch-focus",
+        "label": "Switch focus",
+        "observation": "Default height 40px, focused height 44px",
+        "action": "Avoid shifting adjacent controls on focus.",
+        "status": "pendingBrowserVerification",
+        "measurementVerified": true
+      },
+      {
+        "id": "review-navigation",
+        "label": "Navigation",
+        "observation": "Dashboard navigation 72px, public header 80px",
+        "action": "Preserve distinct components and check page-specific widths.",
+        "status": "pendingBrowserVerification",
+        "measurementVerified": true
+      },
+      {
+        "id": "review-card-padding",
+        "label": "Card padding",
+        "observation": "General padding 24px, observed table and chart padding 20px",
+        "action": "Preserve the 20px examples and check the component-specific inset before applying a general rule.",
+        "status": "pendingDirectFigmaVerification"
+      },
+      {
+        "id": "review-ai-explanation-card",
+        "label": "AI explanation card",
+        "observation": "English 620 × 384px, Hindi 620 × 400px",
+        "action": "Allow language-dependent growth. Test wrapping and clipping in English, Hindi and Bengali.",
+        "status": "pendingBrowserVerification",
+        "measurementVerified": true
+      },
+      {
+        "id": "review-queued-fileitem",
+        "label": "Queued FileItem",
+        "observation": "The 366 × 100px child is hidden inside the queued 392 × 90px item.",
+        "action": "No visible overflow established. Test uploading separately.",
+        "status": "resolved",
+        "measurementVerified": true
+      },
+      {
+        "id": "review-fixed-reference-dimensions",
+        "label": "Fixed reference dimensions",
+        "observation": "Component frames show example sizes",
+        "action": "Verify resizing behaviour before imposing any fixed CSS width or height.",
+        "status": "pendingDirectFigmaVerification"
+      }
+    ],
+    "focusGeometry": [
+      {
+        "id": "focus-quickaction",
+        "label": "QuickAction",
+        "axis": "Height",
+        "reference": [
+          194
+        ],
+        "focused": [
+          196
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      },
+      {
+        "id": "focus-accounttrigger",
+        "label": "AccountTrigger",
+        "axis": "Width",
+        "reference": [
+          173
+        ],
+        "focused": [
+          177
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      },
+      {
+        "id": "focus-notificationitem",
+        "label": "NotificationItem",
+        "axis": "Height",
+        "reference": [
+          88
+        ],
+        "focused": [
+          92
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      },
+      {
+        "id": "focus-publiclink",
+        "label": "PublicLink",
+        "axis": "Width",
+        "reference": [
+          64
+        ],
+        "focused": [
+          68
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      },
+      {
+        "id": "focus-breadcrumbitem",
+        "label": "BreadcrumbItem",
+        "axis": "Width",
+        "reference": [
+          82
+        ],
+        "focused": [
+          86
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      },
+      {
+        "id": "focus-switch",
+        "label": "Switch",
+        "axis": "Height",
+        "reference": [
+          40
+        ],
+        "focused": [
+          44
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      },
+      {
+        "id": "focus-table-row",
+        "label": "Table row",
+        "axis": "Both",
+        "reference": [
+          1020,
+          28
+        ],
+        "focused": [
+          1024,
+          32
+        ],
+        "unit": "px",
+        "status": "pendingBrowserVerification",
+        "geometryVerified": true
+      }
+    ],
+    "preferences": {
+      "status": "userPreference",
+      "frameReview": "pendingDirectFigmaVerification",
+      "items": [
+        "Use the proposed 40px Bold option for important statistics only where approved.",
+        "Use full-width blue actions on intended category cards.",
+        "Align information labels left and actions right.",
+        "Avoid duplicate sections and preserve approved frame structures."
+      ]
+    },
+    "visualChecklist": [
+      {
+        "id": "visual-frame-state",
+        "description": "Compare each component and state with its original Figma reference.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-actions",
+        "description": "Check for missing buttons or actions and test each interaction.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-geometry",
+        "description": "Verify alignment, widths and heights with short, long and translated content.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-focus",
+        "description": "Check that focus transitions preserve layout and that keyboard navigation reaches every action.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-dropdown-modal",
+        "description": "Check dropdown and modal positioning, focus management and dismissal.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-sidebar",
+        "description": "Exercise sidebar expansion and collapse on desktop and laptop viewports.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-table-chart",
+        "description": "Check table overflow and chart clipping separately.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-english-wrapping",
+        "description": "Verify English font rendering and multilingual text wrapping.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-contrast",
+        "description": "Verify accessibility contrast in every relevant state.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-reuse",
+        "description": "Check for unnecessary duplicate components and UI sections.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-page-frame",
+        "description": "Compare the page with its original Figma frame.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-overlap",
+        "description": "Confirm that no elements overlap.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-assets",
+        "description": "Check that every required icon and illustration is present.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-right-gaps",
+        "description": "Check for unintended right-side gaps.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-spacing",
+        "description": "Confirm consistent padding and spacing.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-clipping",
+        "description": "Check that no text is clipped.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-shifts",
+        "description": "Confirm that state changes cause no unintended layout shifts.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-horizontal-overflow",
+        "description": "Check for horizontal overflow.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-frame-structure",
+        "description": "Confirm that approved Figma layouts have no unnecessary changes.",
+        "status": "pendingBrowserVerification"
+      },
+      {
+        "id": "visual-hindi-bengali",
+        "description": "Check Hindi and Bengali for broken rendering, including marks and conjuncts.",
+        "status": "pendingBrowserVerification"
+      }
+    ],
+    "approvalStatus": "pendingApproval"
+  }
+}

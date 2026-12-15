@@ -10,15 +10,55 @@ The project runs a React and Vite starter page. Tailwind CSS is configured, and 
 
 | Area | What people will be able to do |
 | --- | --- |
-| Scan | Check a message, email or URL, or upload a screenshot. Optical character recognition (OCR) will extract text from images. |
-| Understand | Review a risk assessment, see the warning signs behind it and get personalized safety recommendations. |
+| Scan | Analyze messages and emails, check suspicious URLs against reputation sources or upload a screenshot. Optical character recognition (OCR) will extract text from images. |
+| Understand | Review an explainable risk score, see highlighted urgency, impersonation, payment and credential requests and get personalized safety recommendations. |
 | Revisit | Find previous checks in scan history. |
-| Participate | Report suspected scams and learn from community awareness posts. |
+| Participate | Report suspected scams and learn from anonymized community awareness posts. |
 | Learn | Explore the learning centre, take quizzes and practice with a scam simulator. |
 | Manage an account | Sign in, use a dashboard, update a profile and adjust settings. |
 | Administer | Use a dedicated admin panel for administrative work. |
 | Choose a language | Use the interface in English, Hindi or Bengali. |
 
 During early interface development, sample results must be clearly labeled as simulated. Genuine detection and persistent history require future implementation.
+
+## Interpreting results
+
+Scores indicate risk and have no established statistical interpretation as fraud probabilities. Low risk cannot guarantee safety. Show unknown or unavailable analysis separately. Explain the evidence and limitations of AI-generated guidance so readers understand that conclusions can be wrong. Scoring weights and thresholds require validation before adoption.
+
+## Architecture and delivery
+
+The frontend comes first. The [frontend guide](../frontend/README.md) documents installed tooling. F17 prepares service contracts and integration boundaries. Backend implementation falls outside F00–F17.
+
+- The planned Node.js and Express backend would use MongoDB with Mongoose and provide authorized access to scan history and private uploads.
+- Planned analysis combines rule-based detection, a suitable LLM API for assisted explanations, OCR (potentially Tesseract.js) and URL reputation integrations.
+- Vitest and Playwright are candidate testing tools. Vercel, Render and MongoDB Atlas are deployment or hosting options. No backend server, database, API integration or deployment is configured.
+
+## Planned authentication and privacy
+
+Users and administrators share a login. The backend verifies roles and directs regular users to their dashboard. Administrators must complete two-factor authentication before accessing admin functions. Provision the initial administrator through an authorized backend process. Public administrator registration is prohibited. Every admin API must enforce server-side authorization and reject unauthorized access. Client route guards and visibly simulated authentication provide no production authorization.
+
+Possible production choices include opaque sessions, secure cookies with appropriate HttpOnly and SameSite settings, and TOTP for administrators. Prefer same-origin API access. Cross-origin deployments require explicit credential handling, restricted CORS and appropriate CSRF protection.
+
+Treat messages, URLs and screenshots as untrusted data. Never follow instructions embedded in scanned content. Avoid executing or automatically opening suspicious links. Future server-side URL analysis must guard against SSRF and unsafe redirects. Validate upload types and sizes on the server and enforce limits. Store uploads privately outside publicly served folders.
+
+Keep credentials and private keys out of code, frontend environment variables and bundles. Authorize access to each private history record. Minimize retention, keep sensitive content and credentials out of logs and share only anonymized community information. Private scans must stay out of public reports.
+
+## Desktop design and quality
+
+Use the original logo, navy sidebar, light workspace and blue primary actions. Reuse controls and keep typography, borders, spacing and alignment consistent. Adapt to laptop and desktop widths around the 1440 × 1024 reference. Proposed test widths are 1024, 1280, 1366, 1440, 1600 and 1920px. These are test cases only. Mobile layouts are outside current scope.
+
+Apply the following preferences only to the intended components.
+
+- Keep the extracted 32px metric. Use 40px Bold for important dashboard statistics where approved.
+- Give designated category cards full-width blue actions. Align horizontal information labels left and actions right.
+- On designated bar charts, use readable labels, horizontal gridlines, slender blue bars and a green highlight for the highest bar.
+
+All 20 [visual checks](design-system/VERIFICATION.md) remain open. Compare actual interactions and original frames, including sidebar changes, missing elements, overlap, gaps, padding, alignment, clipping, overflow, duplicate UI, table and chart sizing, focus movement and overlay positioning.
+
+## Languages and accessibility
+
+Organize translations by language and support switching between English, Hindi and Bengali. Follow the [typography specifications](design-system/TYPOGRAPHY.md) for Inter, Noto Sans Devanagari and Noto Sans Bengali respectively. Check script fallback, wrapping and content-driven heights to avoid clipping.
+
+Target WCAG 2.2 AA where applicable. Use semantic HTML, accessible form labels, meaningful button and icon names, keyboard navigation and visible focus. Make status and risk information available to screen readers and pair colour with text or other cues. Test contrast and interactions before claiming compliance.
 
 See [development progress](DEVELOPMENT_PROGRESS.md) for verified milestones and [Figma mapping](FIGMA_MAPPING.md) for planned screen locations.

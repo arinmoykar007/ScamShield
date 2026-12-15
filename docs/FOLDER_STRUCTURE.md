@@ -1,17 +1,32 @@
 # Folder structure
 
-The project root contains the frontend, these guides in `docs/`, the startup guide in `README.md`, project rules in `AGENTS.md` and shared exclusions in `.gitignore`. Backend work has not started.
+The project root contains the frontend, these guides in `docs/`, the startup guide in `README.md`, project rules in `AGENTS.md` and shared exclusions in `.gitignore`. Root `.gitattributes` defines line endings and binary handling. The planned backend has no directory or approved internal folder layout yet. Future services, data models and private upload storage belong outside the public frontend.
+
+## Design system documentation
+
+The [design system index](design-system/README.md) links the guides in `docs/design-system/`. The directory separates source measurements from approved implementation requirements.
+
+| File | Responsibility |
+| --- | --- |
+| [README.md](design-system/README.md) | Explain the source, naming principles and review workflow. |
+| [COLORS.md](design-system/COLORS.md) | Trace colour roles, aliases, states and modes. |
+| [TYPOGRAPHY.md](design-system/TYPOGRAPHY.md) | Map text styles and script-specific behaviour. |
+| [SPACING_AND_LAYOUT.md](design-system/SPACING_AND_LAYOUT.md) | Record spacing, grids and desktop layout behaviour. |
+| [BORDERS_AND_EFFECTS.md](design-system/BORDERS_AND_EFFECTS.md) | Review borders, radii, focus and elevation. |
+| [COMPONENT_DIMENSIONS.md](design-system/COMPONENT_DIMENSIONS.md) | Separate component measurements from sizing constraints. |
+| [DESIGN_TOKENS.json](design-system/DESIGN_TOKENS.json) | Organize machine-readable specifications by category. |
+| [VERIFICATION.md](design-system/VERIFICATION.md) | Track evidence, discrepancies and approval checks. |
 
 ## Frontend
 
-- `public/` holds files served directly, including the starter icons.
+- `public/` holds files served directly, including `favicon.svg` and `icons.svg`. Never put private uploads here.
 - `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` and `App.css` render and style the starter site.
 - `package.json` lists dependencies and scripts. `package-lock.json` records resolved versions.
-- Vite, TypeScript and ESLint configuration files live alongside `index.html` in `frontend/`.
+- Vite, TypeScript, Prettier and ESLint configuration files live alongside `index.html` in `frontend/`.
 
 ## Where future source files belong
 
-All paths below are relative to `frontend/src/`. New folders are intentionally empty.
+All paths below are relative to `frontend/src/`. The existing `assets/` folder contains `hero.png`, `react.svg` and `vite.svg`. Its four subfolders and all other leaf directories listed below are empty on this workstation (30 total). Git does not track empty directories, so a fresh checkout may lack them. The responsibilities describe future files.
 
 | Folder | Responsibility |
 | --- | --- |
@@ -19,7 +34,7 @@ All paths below are relative to `frontend/src/`. New folders are intentionally e
 | `components/ui/` | Reusable controls such as buttons and input fields. |
 | `components/shared/` | Composed elements used across screens, such as dialogs and empty states. |
 | `layouts/` | Shared page structure, such as a sidebar and content area. |
-| `pages/` | Screen-level components grouped by the nine areas in the [Figma mapping](FIGMA_MAPPING.md). |
+| `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
 | `context/` | React providers for state shared across the component tree. |

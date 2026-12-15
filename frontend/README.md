@@ -1,73 +1,28 @@
-# React + TypeScript + Vite
+# ScamShield frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This workspace runs the React and Vite starter. Tailwind CSS v4 loads its theme and utilities through the Vite plugin. Preflight is intentionally omitted to preserve the starter appearance. Product screens, routing, authentication and scanners are planned.
 
-Currently, two official plugins are available:
+## Local setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js and npm. The verified environment uses Node.js 24.19.0 and npm 12.0.2. From the repository root, run `cd frontend`. On a fresh checkout, run `npm ci` to install the locked dependencies. Skip installation when the dependencies are already present and current.
 
-## React Compiler
+Run `npm run dev` and open the address Vite prints. Stop the server with Ctrl+C.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Commands
 
-## Expanding the ESLint configuration
+- `npm run build` runs TypeScript project checks and builds the production files in `dist/`.
+- `npm run preview` serves the last production build locally. Run the build first.
+- `npm run lint` checks the frontend with ESLint.
+- `npm run format:check` checks Prettier formatting without writing files.
+- `npm run format` rewrites eligible files across this workspace. Use it only when formatting changes are in scope.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Installed tools
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+These versions come from the [lockfile](package-lock.json) and installed packages. The [manifest](package.json) lists all direct dependencies and scripts.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Starter and styling use React 19.3.1, React DOM 19.3.1, TypeScript 6.0.3, Vite 8.4.4, Tailwind CSS 4.3.5 and `@tailwindcss/vite` 4.3.5.
+- ESLint 10.17.0 and Prettier 3.10.3 check code and formatting.
+- Installed for future UI work are `react-router-dom` 7.18.7, `lucide-react` 1.92.0, `recharts` 3.11.3, `clsx` 2.1.1 and `tailwind-merge` 3.7.3.
+- Form and translation libraries are `react-hook-form` 7.93.0, `@hookform/resolvers` 7.0.20, `zod` 4.6.7, `i18next` 27.2.13 and `react-i18next` 18.0.3. These features still need implementation.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+See the [project overview](../docs/PROJECT_OVERVIEW.md), [folder guide](../docs/FOLDER_STRUCTURE.md), [design system](../docs/design-system/README.md) and [development progress](../docs/DEVELOPMENT_PROGRESS.md).
