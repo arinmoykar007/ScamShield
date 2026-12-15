@@ -76,15 +76,26 @@ Prettier, ESLint, TypeScript and the production build passed without warnings or
 
 Git was initialized at the ScamShield project root on `main`. The frontend shares the root repository.
 
-### F01.8.5 — Initial Git commit
+### F01.8.5 — Initial Git commit (complete)
 
 - **Part 1 complete.** The pre-commit review identified 28 eligible files and no suspected credentials. The build, ESLint and Prettier checks passed.
 - **Part 2 complete.** Prepared and staged the 28 approved files. Added ignore rules for `/frontend/uploads/` and `/frontend/public/uploads/`.
 - **Part 3 complete.** Added root `.gitattributes` rules and verified them with `git check-attr`. Text files including SVG use LF by default. Windows batch scripts use CRLF on checkout. Listed binary assets are exempt from line-ending conversion.
 - The project owner chose to retain the existing Git author identity.
-- **Initial commit pending explicit approval.**
+- **Part 4 complete.** Created the initial local commit `b69017f4c293883bb71a15f38f48f3c9e8b455a3` with the message `chore: initialize ScamShield project foundation`. All 29 committed files matched the reviewed staging area. The working tree was clean after the frontend checks.
 
 Never store private user uploads in `frontend/public/`. Git ignore rules do not prevent web access to public files.
+
+### F01.8.6 — Final repository verification and documentation (complete)
+
+Verified the local repository at `C:\Projects\ScamShield` on `main`. Before this documentation update, the initial commit was the only commit. All 29 files were tracked, with no staged, unstaged or untracked changes. The Git author identity was unchanged. No remote was configured and nothing was pushed to GitHub.
+
+- **Ignore rules.** Git confirmed that dependencies, build output, local environment files, logs and private upload paths were excluded.
+- **Line endings.** The index and working tree agreed. Of 29 files, 26 used LF, two single-line SVGs had no line breaks and one PNG was binary. Git confirmed CRLF checkout for Windows batch scripts and disabled text conversion for binary fonts.
+- **Security review.** No suspected credentials or sensitive files were detected in the reviewed contents. Filename and pattern checks cannot guarantee that every secret was detected.
+- **Frontend checks.** TypeScript compilation and the Vite production build passed. ESLint reported no errors or warnings. Prettier found no formatting differences.
+
+**F01.8 is complete.** The repository remains local. The frontend still displays the React and Vite starter site.
 
 ### Planned work
 
