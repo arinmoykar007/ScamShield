@@ -47,3 +47,22 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `styles/` | Shared design tokens and styles. The current Tailwind imports stay in `index.css`. |
 | `locales/` | English translations in `en/`, Hindi in `hi/` and Bengali in `bn/`. |
 | `data/` | Static reference data and clearly labeled mock examples. |
+
+## F03 planning and future paths
+
+The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The 30 empty local directories above remain intact, including all nine page folders and the three locale folders. Under `frontend/src/`, the existing asset subfolders are `assets/logos/`, `assets/images/`, `assets/illustrations/` and `assets/fonts/`.
+
+The following extensions are proposals only. Create them with their first approved files.
+
+| Proposed paths under frontend/src/ | Purpose |
+| --- | --- |
+| `assets/icons/` | Original approved icons without verified Lucide equivalents. |
+| `styles/tokens/` | Colour, typography, dimension and layout mappings. Font declarations, theme bridge and globals live directly in the existing styles folder. |
+| `components/ui/buttons/`, `components/ui/forms/`, `components/ui/cards/`, `components/ui/badges/` | Generic controls and presentation. |
+| `components/ui/navigation/`, `components/ui/tables/`, `components/ui/charts/` | Navigation and data display primitives. |
+| `components/ui/overlays/`, `components/ui/feedback/`, `components/ui/layout/` | Layered surfaces, shared states and reusable geometry. Application composition stays in `layouts/`. |
+| `components/shared/brand/`, `components/shared/risk/`, `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
+| `pages/design-system/` | Development-only showcase planned for F03.17. |
+| `test/` | Shared test setup, rendering helpers and synthetic fixtures. Keep component tests beside their component as `Name.test.tsx`. |
+
+Proposed locations outside src are `frontend/tests/tokens/` for mapping checks and `frontend/tests/browser/` for browser specs and reviewed reference images beside each spec. Keep generated screenshots and diffs under ignored `frontend/test-results/`. Store only approved, non-sensitive baselines in version control.

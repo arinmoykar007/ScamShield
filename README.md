@@ -4,7 +4,9 @@ ScamShield is a digital safety project that aims to help people check suspicious
 
 ## Current status
 
-F00 and F01 are complete. F02 covers documentation and GitHub publishing and remains in progress. F02.1 extraction is approved. F03 design system implementation awaits separate approval. This local project still runs the React and Vite starter with Tailwind CSS configured and tested. It has no published GitHub repository or deployed application.
+F00, F01 and F02 are complete and approved. F03 planning is underway. Local `main` tracks `origin/main` on the [private GitHub repository](https://github.com/arinmoykar007/ScamShield). The frontend still runs the React and Vite starter with Tailwind CSS configured and tested. The product and backend have not been implemented or deployed.
+
+Before public release, confirm Figma sharing, asset licensing and attribution, and the exposure of personal Git email metadata. Repository visibility changes require explicit approval.
 
 Planned features include message and email analysis, screenshot OCR, URL reputation checks, explainable risk indicators, highlighted warnings and safety advice. Future accounts will support scan history, community reporting, a Learning Centre with quizzes, profiles and settings. The plan includes an administrator panel and English, Hindi and Bengali interfaces.
 
