@@ -11,6 +11,7 @@ import './locales/setup';
 import './layouts/site.css';
 import { SessionProvider } from './context/SessionProvider';
 import {
+  scanPaths,
   publicPages,
   authPages,
   workspaceRoles,
@@ -22,6 +23,7 @@ import { PublicLayout } from './layouts/PublicLayout';
 import { Workspace, Fallback } from './layouts/Workspace';
 import { AuthLayout } from './layouts/AuthLayout';
 
+const ScanPages = lazy(() => import('./features/scans/ScanPages'));
 const PublicPage = lazy(() => import('./pages/public/PublicPage'));
 const AuthPage = lazy(() => import('./pages/auth/AuthPage'));
 const Showcase = import.meta.env.DEV
@@ -91,13 +93,17 @@ export function AppRoutes() {
                     key={r.path}
                     path={r.path}
                     element={
-                      <div className="stub">
-                        <strong>Simulated {role} workspace · Temporary placeholder</strong>
-                        <p>Client-side access is for demonstration only.</p>
-                        <Link to="/faq" className="site-link">
-                          FAQ &amp; Help
-                        </Link>
-                      </div>
+                      role === 'user' && scanPaths.includes(r.path) ? (
+                        <ScanPages />
+                      ) : (
+                        <div className="stub">
+                          <strong>Simulated {role} workspace · Temporary placeholder</strong>
+                          <p>Client-side access is for demonstration only.</p>
+                          <Link to="/faq" className="site-link">
+                            FAQ &amp; Help
+                          </Link>
+                        </div>
+                      )
                     }
                   />
                 ))}

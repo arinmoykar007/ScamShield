@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07, F08 and F09 are implemented and visually approved. F10 has not started.
 
 ## F01 — Project initialization
 
@@ -385,7 +385,13 @@ See the [coverage matrix, verification results and discrepancy register](F03_FIN
 - F05 implements all eight public pages, the 12 feature examples, FAQ search and topics, quiz feedback, policy navigation and simulated contact submission.
 - F06 adds a single fictional login flow, mandatory demo admin verification, user registration, onboarding, recovery preview, expiry and confirmed logout. No backend, delivery, persistence or real authorization.
 - The full suite passed 788/788 tests including 10 new cases. Build passed. React lint findings in the session timer and submission handler and a locale formatting issue were corrected. After corrections, 10/10 affected tests passed along with lint, formatting, build and session checks. Chrome verification covered six desktop widths. All six screenshots passed final visual review without blocking issues.
-- See the [implementation notes](F04_F06_IMPLEMENTATION.md) for route behaviour, comparison results, the six local review screenshots, adaptations and remaining limitations. Existing F03 exceptions remain open. F07–F13 destinations contain placeholders only.
+- See the [implementation notes](F04_F06_IMPLEMENTATION.md) for route behaviour, comparison results, the six local review screenshots, adaptations and remaining limitations. Existing F03 exceptions remain open. At the F06 checkpoint, F07–F13 destinations were placeholders.
+
+## F07–F09 — Implemented and visually approved
+
+- F07 adds the dashboard, notifications and four scanners. F08 adds illustrative analysis, localized explanations, actions and feedback. F09 adds session history, comparison, management and privacy-reviewed export.
+- All 799 tests passed in the full run, including 11 new cases. Build, lint and formatting passed. After fixture, comparison and draft-reset adjustments, 21 affected tests passed along with TypeScript, targeted lint and formatting.
+- Chrome checks covered 1024, 1280, 1366, 1440, 1600 and 1920px. All nine screenshots passed visual review, including the updated inline evidence highlights and comparison indicators. The images remain in the ignored `frontend/test-results/f07-09/` directory. See [coverage, adaptations and limitations](F07_F09_IMPLEMENTATION.md). All earlier exceptions remain open.
 
 ## Approved high-level frontend roadmap
 

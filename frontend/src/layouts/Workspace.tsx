@@ -8,7 +8,8 @@ import { Dialog } from '../components/ui/feedback/Dialog';
 import { SharedState } from '../components/ui/feedback/SharedState';
 import { useSession } from '../context/session';
 import { guest, demos } from '../services/demo';
-import { overview, workspaces, type Role } from '../routes/manifest';
+import { useScans } from '../features/scans/repository';
+import { scanPaths, overview, workspaces, type Role } from '../routes/manifest';
 import { WorkspaceFrame } from './WorkspaceFrame';
 
 export function Fallback({ denied = false }: { denied?: boolean }) {
@@ -33,17 +34,24 @@ export function Fallback({ denied = false }: { denied?: boolean }) {
 }
 
 export function Workspace({ role }: { role: Role }) {
-  const { session, update } = useSession();
-  const navigate = useNavigate();
+  const { session } = useSession();
   const { pathname } = useLocation();
-  const [collapsed, toggle] = useState(false);
-  const [logout, setLogout] = useState(false);
-  const [unread, setUnread] = useState(true);
-  const { t, i18n } = useTranslation();
   if (session.stage === 'challenge') return <Navigate replace to="/verify-admin" />;
   if (session.stage !== 'active')
     return <Navigate replace to="/login" state={{ from: pathname }} />;
   if (session.role !== role) return <Navigate replace to="/access-denied" />;
+  return <ActiveWorkspace role={role} />;
+}
+function ActiveWorkspace({ role }: { role: Role }) {
+  const scans = useScans();
+  const { update } = useSession();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const core = role === 'user' && scanPaths.includes(pathname);
+  const [collapsed, toggle] = useState(false);
+  const [logout, setLogout] = useState(false);
+  const [unread, setUnread] = useState(true);
+  const { t, i18n } = useTranslation();
   const admin = role === 'admin',
     routes = workspaces[role];
   const items = routes.map((r, i) => ({
@@ -64,6 +72,7 @@ export function Workspace({ role }: { role: Role }) {
         routes[i].label === label ||
         (admin && label === 'Settings' && r.label === 'Admin settings'),
     );
+    if (match?.path === '/scan') scans.patch({ draft: undefined });
     navigate(match?.path ?? overview(role));
   }
   const controls = {
@@ -88,30 +97,44 @@ export function Workspace({ role }: { role: Role }) {
       language={i18n.language}
       onLanguage={(l) => void i18n.changeLanguage(l)}
       onAction={select}
-      notices={[
-        {
-          id: 'sample',
-          title: 'Demo notification',
-          description: 'Welcome to the workspace preview.',
-          icon: 'Flag',
-          iconSize: 24,
-          unread,
-        },
-      ]}
-      onRead={() => setUnread(false)}
-      onReadAll={() => setUnread(false)}
+      notices={
+        admin
+          ? [
+              {
+                id: 'sample',
+                title: 'Demo notification',
+                description: 'Welcome to the workspace preview.',
+                icon: 'Flag',
+                iconSize: 24,
+                unread,
+              },
+            ]
+          : scans.notices
+      }
+      onRead={admin ? () => setUnread(false) : (id) => scans.read(id)}
+      onReadAll={admin ? () => setUnread(false) : () => scans.read()}
     />
   );
   return (
     <div className="live-workspace" lang={i18n.language}>
       <WorkspaceFrame side={side} bar={bar}>
         <ContentArea key={pathname} label={root}>
-          <main>
-            <PageHeader title={current.label} lang={i18n.language} description={t('placeholder')} />
-            <Outlet />
-            <Link className="site-link" to="/">
-              Back to home
-            </Link>
+          <main className={core ? 'scan-page' : undefined}>
+            {core ? (
+              <Outlet />
+            ) : (
+              <>
+                <PageHeader
+                  title={current.label}
+                  lang={i18n.language}
+                  description={t('placeholder')}
+                />
+                <Outlet />
+                <Link className="site-link" to="/">
+                  Back to home
+                </Link>
+              </>
+            )}
           </main>
         </ContentArea>
       </WorkspaceFrame>

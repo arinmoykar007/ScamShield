@@ -57,5 +57,6 @@ export const workspaces: Record<Role, Destination[]> = {
     { path: '/admin/profile', label: 'Profile', icon: 'UserRound' },
   ],
 };
+export const scanPaths = ['/dashboard', '/scan', '/results', '/history', '/notifications'];
 export const overview = (role: Role) => workspaces[role][0].path;
 export const workspaceRoles: Role[] = ['user', 'admin'];

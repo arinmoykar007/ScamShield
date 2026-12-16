@@ -115,7 +115,7 @@ export function Credentials({ id }: { id: Kind }) {
         navigate('/verify-admin', { replace: true });
         return;
       }
-      update(active('user', values.remember));
+      update(active('user', values.remember), signup);
       const dest = workspaces.user.find((r) => r.path === location.state?.from);
       navigate(signup ? '/welcome' : (dest?.path ?? '/dashboard'), { replace: true });
     } catch (e) {
