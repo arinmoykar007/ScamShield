@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete, bringing F03 to 11/18 tasks (61.1%). F03.12 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 and F03.13 are complete and approved, bringing F03 to 13/18 tasks (72.2%). Phase D remains in progress. F03.14 has not started.
 
 ## F01 — Project initialization
 
@@ -332,7 +332,27 @@ From clean main at `758694a`, the [navigation components](../frontend/src/compon
 - Controlled selection and collapse, named icon controls, tooltips, breadcrumb disclosure and local notification updates use native buttons. Anchored disclosures use Tab, Escape, outside dismissal and focus return. The existing LanguageSelect supplies its own listbox. Open topbar samples show inert placement references until interaction switches to live controls. All demo data is local.
 - Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px showed all 106 specimens without detected overlap, page overflow or missing artwork. Checked icon centring, 12px row gaps, panel bounds and keyboard dismissal. At 1024px additional checks covered short sidebar scrolling, mixed scripts, long names, read updates, language selection and stable focus bounds across 47 controls. Screenshots and measurements are ignored under `frontend/test-results/f03-11/`.
 - The initial full run passed 718 of 719 tests. The expected family-count array omitted the shell group. All 601 existing tests passed in that run. The corrected navigation suite passed all 118 tests in a separate run, bringing the combined passing inventory to 719. Build, lint and formatting passed after corrections. No second full-suite run.
-- Final visual approval covers all 106 configurations across 21 families (20 reusable navigation families and one temporary AppShell reference family), with six desktop widths verified. Phase C is complete. Approved progress is 11/18 (61.1%). Five contrast concerns, 20 visual checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. No claim of complete Figma parity or WCAG compliance.
+- Final visual approval covers all 106 configurations across 21 families (20 reusable navigation families and one temporary AppShell reference family), with six desktop widths verified. Phase C is complete. Approved progress at the F03.11 checkpoint was 11/18 (61.1%). Five contrast concerns, 20 visual checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. No claim of complete Figma parity or WCAG compliance.
+
+## F03.12 — Tables, Filters & Pagination · Complete and approved
+
+The [table components](../frontend/src/components/ui/tables/) cover nine families and 19 configurations on [board 00.10](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=43-17967). Read-only comparison included nested form controls, records, badges and row states. The Data collection preserves the five source scans and both report and rule pairs. Another 123 deterministic fictional records exercise all 26 pages. Search descriptions and categories are illustrative. Actions give local feedback only.
+
+- Shared semantic columns keep headers aligned with 48px composed rows despite differing source widths. The standalone header and rows retain 28px height. Focus outlines preserve geometry. Tables fit their containers and have a keyboard-focusable horizontal scroll region for narrow widths. Working pagination uses 40px controls instead of the static text line. The toolbar reuses SearchField, Select and Button. Compact risk and status badges use the approved components.
+- Sort direction is exposed on column headers. Missing scores stay unavailable and sort last. Applying a new filter resets the page. Empty data and no filter matches have distinct messages.
+
+## F03.13 — Charts & Data Visualization · Complete and approved
+
+The [charts](../frontend/src/components/ui/charts/) and [shared data states](../frontend/src/components/shared/data/) cover eight families and 13 configurations. The [inventory](../frontend/src/pages/design-system/dataInventory.ts) records all 32 original nodes across the two tasks. The Data collection loads Recharts on demand. Its daily counts, distribution and paginated records are independent illustrative examples. The 30-day and 90-day datasets are local examples.
+
+- The reference week uses 24, 40, 32, 58, 46, 70 and 62 scans. The 560×220 plot uses linear segments, a 3px stroke, five gridlines, a light blue area and 36px bars at reference size. All bars use the source blue, including tied maxima. Tick labels follow the rendered points or bar centres and thin out for longer ranges. Daily values are available through arrow-key tooltips, screen-reader text and an expandable list.
+- The visible distribution and hidden legacy layer disagree. The seven-day example consistently derives segments and summaries from Message 64 (50%), URL 40 (31.25%) and Screenshot 24 (18.75%), totalling 128. URL uses the approved cyan chart and legend token in place of the separate teal vector fill. The ring shrinks at narrower widths. Zero counts never generate a fabricated slice. No Figma changes were made.
+
+### Shared F03.12 and F03.13 verification
+
+- All 741 tests passed in the combined run. Build and formatting passed. After lint identified a mixed component and helper export, column helpers moved to `recordColumns.tsx`. All 22 affected tests and the affected lint, build and formatting checks passed.
+- Installed Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px showed aligned columns and no detected page overflow. Checked sorting, page boundaries, combined filters, no results, range changes and keyboard tooltips. Narrow-container checks included mixed Bengali and Hindi text and local table scrolling. All five screenshots received final visual approval with no blocking issues. They remain excluded from Git under `frontend/test-results/f03-12-13/`.
+- Final technical and visual approval covers all 17 families and 32 configurations. F03 is 13/18 complete (72.2%). Phase D remains in progress. Five contrast concerns, 20 pending visual checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. Full visual parity and accessibility compliance remain unverified.
 
 ## Approved high-level frontend roadmap
 

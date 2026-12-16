@@ -1,6 +1,6 @@
+import { lazy, Suspense, useState } from 'react';
 import { NavigationGallery } from './NavigationGallery';
 import { CardGallery } from './CardGallery';
-import { useState } from 'react';
 import { FlaskConical, Palette, Type, Ruler, Columns3 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -181,6 +181,9 @@ function Colours() {
   );
 }
 
+const DataGallery = lazy(() =>
+  import('./DataGallery').then((module) => ({ default: module.DataGallery })),
+);
 export default function Foundations() {
   const [active, setActive] = useState<string>('Colours');
   return (
@@ -224,6 +227,15 @@ export default function Foundations() {
                 <span className="ss-type-label-small">{count}</span>
               </button>
             ))}
+            <button
+              type="button"
+              className="ss-type-button-default"
+              aria-pressed={active === 'Data'}
+              onClick={() => setActive('Data')}
+            >
+              <Icon name="ChartNoAxesColumn" size={16} />
+              Data <span className="ss-type-label-small">32</span>
+            </button>
             <button
               type="button"
               className="ss-type-button-default"
@@ -273,7 +285,11 @@ export default function Foundations() {
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Navigation' ? (
+        {active === 'Data' ? (
+          <Suspense fallback={<p role="status">Loading examples...</p>}>
+            <DataGallery />
+          </Suspense>
+        ) : active === 'Navigation' ? (
           <NavigationGallery />
         ) : active === 'Cards' ? (
           <CardGallery />

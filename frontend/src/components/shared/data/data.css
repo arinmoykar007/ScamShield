@@ -1,0 +1,63 @@
+@layer components {
+  .sd-surface {
+    padding: var(--ss-space-20);
+    background: var(--ss-color-surface-default);
+    border: var(--ss-size-border-standard) solid var(--ss-color-border-default);
+    border-radius: var(--ss-radius-md);
+    color: var(--ss-color-text-primary);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .sd-state {
+    display: grid;
+    gap: var(--ss-space-12);
+  }
+  .sd-state h3 {
+    line-height: 22px;
+  }
+  .sd-state p {
+    line-height: 17px;
+  }
+  .sd-state > span {
+    display: block;
+    height: var(--ss-space-12);
+    width: min(100%, 540px);
+    background: var(--ss-color-border-default);
+  }
+  .sd-state > span:last-child {
+    width: min(66.67%, 360px);
+  }
+  .sd-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ss-space-4);
+    min-height: var(--ss-size-control-default);
+    min-width: var(--ss-size-control-default);
+    border-radius: var(--ss-radius-default);
+    border: 1px solid #ccd6e3;
+    background: var(--ss-color-surface-default);
+    color: #1f2e47;
+  }
+  .sd-control:enabled {
+    cursor: pointer;
+  }
+  .sd-control:enabled:hover,
+  .sd-control[data-preview='Hover'] {
+    background: #ebf2ff;
+  }
+  .sd-control[aria-current='page'] {
+    background: var(--ss-color-action-primary-default);
+    color: var(--ss-color-text-inverse);
+  }
+  .sd-control:disabled {
+    color: #8c96a6;
+    cursor: not-allowed;
+  }
+  .sd-control:focus-visible,
+  .sd-control[data-preview='Focus'] {
+    outline: var(--ss-size-border-focus) solid var(--ss-color-border-focus);
+    outline-offset: -2px;
+  }
+}
