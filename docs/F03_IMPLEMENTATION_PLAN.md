@@ -2,7 +2,7 @@
 
 ## Scope and decisions
 
-The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 and F03.7 are complete and approved, bringing F03 to 7/18 tasks (38.9%). F03.8 has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
+The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 through F03.8 are complete and approved. Phase B is complete, bringing F03 to 8/18 tasks (44.4%). F03.9 has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
 
 Use the [design index](design-system/README.md), [JSON reference](design-system/DESIGN_TOKENS.json), [component guide](design-system/COMPONENT_DIMENSIONS.md) and [verification log](design-system/VERIFICATION.md) together. Board IDs below refer to the [original Figma design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1). This plan uses local evidence. The protected JSON flag `approvedForImplementation` remains false. See the [progress log](DEVELOPMENT_PROGRESS.md) for the approved foundation scope and browser evidence.
 
@@ -20,7 +20,7 @@ Read each row with the common technical, visual and accessibility checks below. 
 | F03.4 — Spacing, Grids, Borders & Dimensions | Produce dimensions.css and layout.css with scales and grid references. | F03.3, Layout 11:127, spacing and border guides. | Check 39 literals, 22 layout records and 11 bindings. Recalculate grid and focus widths. Reserve visual reflow proof for integration. No hardcoded page widths. |
 | F03.5 — Global CSS & Tailwind Theme | Integrate theme and globals at the existing entry point. Deliver a browser fixture for the foundation. | F03.2–F03.4, Vite, Tailwind, type and effects guides. | Check production CSS, aliases, font loading, script samples, contrast, focus and six widths. Close deferred foundation checks before promoting styles. No routes or product shell. |
 
-### Phase B — Brand Assets & Interactive Controls
+### Phase B — Brand Assets & Interactive Controls (complete and approved)
 
 | Approved task | Objective and deliverable | Prerequisites and references | Acceptance checks and exclusions |
 | --- | --- | --- | --- |
@@ -105,6 +105,12 @@ Map names such as `--color-ss-brand-navy` to the corresponding semantic property
 - Prefer a native button with an explicit default button type, real links for navigation and associated labels for inputs. Compose slots only where content varies. Inputs either receive a controlled value or checked flag plus update callback, or an initial default with native state. Never switch modes during a mount. Forward refs for focus and form registration. Connect help and errors through stable IDs.
 - Model loading, disabled, invalid and selected states explicitly. Prevent repeated activation, retain an accessible busy label and distinguish focus-visible styling from persistent state. Keep focusable disabled patterns deliberate. Accept translations or localized content, typed data and callbacks. Feature adapters own data and side effects. No backend imports in presentation components.
 - F03.7 maps [Standard](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-2788) and [IconOnly](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=15-3761) to native Button and IconButton. Both accept size, appearance, disabled, loading, native refs and explicit form types. Button supports fullWidth, leadingIcon and trailingIcon. IconButton requires an icon and a non-empty aria-label and excludes Link and DestructiveOutline. Loading disables activation, sets aria-busy and replaces glyphs with one LoaderCircle. Only the gallery forces visual states. See [progress](DEVELOPMENT_PROGRESS.md) for evidence and geometry differences.
+
+### F03.8 form implementation
+
+[Forms](../frontend/src/components/ui/forms/) share label and description IDs, feedback and scoped control styles. Native inputs accept refs, names, default values and controlled values. The select uses an accessible combobox with a native form value and a viewport-positioned listbox. OTP entry uses one text input with six visual cells so leading zeros, editing and paste work without moving focus between inputs. File state, progress, retry, removal, resend and strength information belong to the consumer. Client checks cannot establish trust.
+
+The [showcase inventory](../frontend/src/pages/design-system/formInventory.ts) records 24 text, 9 password, 4 search, 5 URL, 24 textarea, 7 select, 5 option, 12 checkbox, 8 radio, 8 switch, 7 upload, 4 file item, 6 OTP, 4 strength, 5 date, 1 label, 5 helper and 6 language specimens. Forced states stay inside the temporary gallery. See [progress](DEVELOPMENT_PROGRESS.md) for verification and reference differences.
 
 ### Class conflict policy
 

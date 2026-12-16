@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 and F03.7 are complete and approved, bringing F03 to 7/18 tasks (38.9%). F03.8 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete, bringing F03 to 8/18 tasks (44.4%). F03.9 has not started.
 
 ## F01 — Project initialization
 
@@ -291,6 +291,19 @@ The [button components](../frontend/src/components/ui/buttons/) use the existing
 - Chrome measured Continue widths about 0.34 to 0.80px below the rounded Figma references for Primary and Outline. Widths follow content. To avoid movement, Secondary paints its pressed border inside the button instead of growing 2px. Disabled outlined buttons retain 2px of transparent border space. The 2px focus outline sits 2px outside the rounded button. Loading may expand a text-only button to fit its indicator.
 - The full run passed all 50 prior tests and 255 new tests. Two focus assertions initially selected label spans. After targeting the native button, all 257 button tests passed in a focused rerun. Build, ESLint and formatting passed.
 - Disabled text retains the supplied low-contrast pairing (3.21:1) only for inactive controls. Local Hindi and Bengali faces provide regular weight only. Screen-reader behavior and broader visual parity remain unverified. The five contrast concerns, 20 pending visual checks and unresolved master-symbol identity remain open.
+
+### F03.8 — Input fields and form components (complete and approved)
+
+Final approval covers all 18 families, 144 configurations and three targeted corrections. Earlier browser verification covered six desktop widths. Both corrected 1440px screenshots received visual approval. The combined inventory of 462 tests comprises 307 previously passing tests and 155 form tests that passed after corrections. No fresh full-suite run was performed for this checkpoint.
+
+The [form controls](../frontend/src/components/ui/forms/) cover all 18 families. Grouped read-only inspection of [board 17:2727](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=17-2727) confirmed 144 configurations. The [inventory](../frontend/src/pages/design-system/formInventory.ts) preserves their node IDs and axes. The temporary Forms collection separates inert specimens from seven interactive demos for authentication, message and URL checks, screenshot selection, reporting, history filters and profile preferences.
+
+- The initial run covered 307 existing tests and 154 new tests (461 passed). The new tests include one case per configuration and checks for unique IDs, feedback, refs, React Hook Form submission, keyboard behavior, validation and file handling. After moving the shared hook for Fast Refresh and refining date and select behavior, the 154 form tests, affected lint and formatting checks and production build passed.
+- Installed Chrome rendered all 144 specimens at 1024, 1280, 1366, 1440, 1600 and 1920px desktop widths. Sample bounds, principal fills and strokes, visible icon counts, wrapping and page overflow were checked against the inspected variants. Both focused switches intentionally stay 40px high instead of 44px. The other 142 specimen boxes matched the reference sizes. Focus did not move the tested control rows.
+- Chrome checks included password visibility, OTP editing with a leading zero, URL rejection, search clearing, radio and switch changes, local drag/drop validation, long filenames and removal. Keyboard selection and Escape worked. The Bengali menu opened above the trigger near the bottom of the viewport. English used Inter and the Hindi and Bengali runs used their local Noto faces. Eight screenshots and per-width reports are local under frontend/test-results/f03-8/.
+- Reference widths apply only to specimens. Native date formatting follows the browser, and the helper now directs users to the displayed format. The impossible 31 Feb 2026 error sample uses an empty invalid field with guidance. The browser supplies the textarea resize handle and dashed upload border spacing. Counters reflect actual text length. No full visual parity or accessibility compliance is claimed.
+- Targeted visual correction at 1440px. Figma 18:6894 styles the placeholder as selected. The showcase intentionally selects Phishing instead. The controlled select test verifies that both the trigger and form value follow the parent. Figma 18:7626 shows an empty disabled radio. Mixed-state styling is now limited to checkboxes because Chrome also matches unselected radio groups with :indeterminate. All 155 form tests, build, lint and formatting passed. Only selection-1440.png and verification-and-language-1440.png were regenerated.
+- Upload checks are local convenience checks only. No file is uploaded or stored publicly. URL input never opens links. The OTP, password strength examples and status messages provide no authentication, security assessment or backend results. The five contrast concerns, 20 pending visual checks, regular-only multilingual fonts and unconfirmed master-symbol provenance remain open.
 
 ## Approved high-level frontend roadmap
 

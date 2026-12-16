@@ -8,6 +8,7 @@ import { BrandLogo } from '../../components/shared/brand/BrandLogo';
 import { Icon } from '../../components/shared/brand/Icon';
 import { AssetGallery } from './AssetGallery';
 import { ButtonGallery } from './ButtonGallery';
+import { FormGallery } from './FormGallery';
 import './foundation.css';
 
 const sections = [
@@ -204,7 +205,11 @@ export default function Foundations() {
       </header>
       <div className="bar">
         <div className="wrap toolbar">
-          <div role="group" aria-label="Token collections" className="collections">
+          <div
+            role="group"
+            aria-label="Token collections"
+            className="collections flex-wrap justify-between w-full"
+          >
             {sections.map(([name, Icon, count]) => (
               <button
                 key={name}
@@ -217,6 +222,15 @@ export default function Foundations() {
                 <span className="ss-type-label-small">{count}</span>
               </button>
             ))}
+            <button
+              type="button"
+              className="ss-type-button-default"
+              aria-pressed={active === 'Forms'}
+              onClick={() => setActive('Forms')}
+            >
+              <Icon name="ListChecks" size={16} />
+              Forms <span className="ss-type-label-small">144</span>
+            </button>
             <button
               type="button"
               className="ss-type-button-default"
@@ -239,7 +253,9 @@ export default function Foundations() {
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Buttons' ? (
+        {active === 'Forms' ? (
+          <FormGallery />
+        ) : active === 'Buttons' ? (
           <ButtonGallery />
         ) : active === 'Assets' ? (
           <AssetGallery />

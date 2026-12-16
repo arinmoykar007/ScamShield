@@ -1,0 +1,135 @@
+@layer components {
+  .form-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-space-16);
+  }
+  .form-gallery h2:not(:first-child),
+  .form-gallery h3[id] {
+    margin-top: var(--ss-space-24);
+  }
+  .form-gallery h3[id] {
+    scroll-margin: var(--ss-space-24);
+  }
+  .form-gallery .toolbar select {
+    border: 1px solid var(--ss-color-action-outline-border);
+    padding: var(--ss-space-8);
+    border-radius: var(--ss-radius-default);
+  }
+  .form-examples,
+  .form-samples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(392px, 1fr));
+    gap: var(--ss-space-16);
+  }
+  .form-example,
+  .form-samples article {
+    display: grid;
+    align-content: start;
+    gap: var(--ss-space-16);
+    min-width: 0;
+    border-radius: var(--ss-radius-md);
+    padding: var(--ss-space-16);
+    border: var(--ss-size-border-standard) solid var(--ss-color-border-default);
+  }
+  .form-example output:empty {
+    display: none;
+  }
+  .form-example > .ss-button {
+    justify-self: start;
+  }
+  .form-samples {
+    margin-top: var(--ss-space-12);
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(calc(var(--reference, 300px) + var(--ss-space-32) + 2px), 1fr)
+    );
+  }
+  .form-samples article {
+    gap: var(--ss-space-12);
+  }
+  .form-samples [data-node] {
+    max-width: 100%;
+    width: var(--reference, 300px);
+    justify-self: center;
+  }
+  .form-gallery
+    :is(
+      [data-family='Select'],
+      [data-family='SelectOption'],
+      [data-family='Checkbox'],
+      [data-family='Radio'],
+      [data-family='Switch'],
+      [data-family='LanguageSelect']
+    ) {
+    --reference: 284px;
+  }
+  .form-gallery
+    :is([data-family='DateField'], [data-family='HelperText'], [data-family='FieldLabel']) {
+    --reference: 320px;
+  }
+  .form-gallery :is([data-family='OTPField'], [data-family='PasswordStrength']) {
+    --reference: 384px;
+  }
+  .form-gallery :is([data-family='FileUpload'], [data-family='FileItem']) {
+    --reference: 392px;
+  }
+  .sf-preview-select {
+    display: grid;
+    gap: var(--ss-space-4);
+  }
+  .form-samples [data-state='Hover'] :is(.sf-control, .sf-option, .sf-choice, .sf-upload) {
+    background: var(--ss-color-surface-subtle);
+  }
+  .form-samples [data-state='Hover'] :is(input, textarea)::placeholder {
+    color: var(--ss-color-text-secondary);
+  }
+  .form-samples :is([data-state='Focus'], [data-state='Focused'], [data-state='Open']) .sf-control,
+  .form-samples [data-state='Focus'] .sf-choice,
+  .form-samples [data-state='Focused'] .sf-cells span:first-of-type,
+  .form-samples [data-state='Partially filled'] .sf-cells span:nth-of-type(4) {
+    outline: var(--ss-size-border-focus) solid var(--ss-color-border-focus);
+    outline-offset: calc(-1 * var(--ss-size-border-focus));
+    border-color: var(--ss-color-border-focus);
+  }
+  .form-samples [data-state='Focus'] .sf-choice,
+  .form-samples [data-state='Focused'] .sf-cells span:first-of-type,
+  .form-samples [data-state='Partially filled'] .sf-cells span:nth-of-type(4) {
+    background: var(--ss-color-feedback-information-background);
+  }
+  .form-samples [data-state='DragOver'] .sf-upload {
+    background: var(--ss-color-feedback-information-background);
+    border: 1px solid var(--ss-color-border-focus);
+  }
+  .form-samples [data-state='Open'] .sf-trigger > span {
+    color: var(--ss-color-text-muted);
+  }
+}
+
+@layer components {
+  .foundation .collections {
+    gap: var(--ss-space-8);
+  }
+  .foundation .collections button {
+    gap: var(--ss-space-4);
+  }
+}
+
+@layer components {
+  .form-example:last-child {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-example:last-child :is(h3, output) {
+    grid-column: 1/-1;
+  }
+  .form-example:last-child > .ss-button {
+    justify-self: end;
+  }
+  .form-examples .sf-upload {
+    min-width: 0;
+  }
+  .form-example:has(.sf-file) {
+    overflow-wrap: anywhere;
+  }
+}
