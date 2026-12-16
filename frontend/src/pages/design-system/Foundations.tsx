@@ -1,3 +1,4 @@
+import { NavigationGallery } from './NavigationGallery';
 import { CardGallery } from './CardGallery';
 import { useState } from 'react';
 import { FlaskConical, Palette, Type, Ruler, Columns3 } from 'lucide-react';
@@ -226,6 +227,15 @@ export default function Foundations() {
             <button
               type="button"
               className="ss-type-button-default"
+              aria-pressed={active === 'Navigation'}
+              onClick={() => setActive('Navigation')}
+            >
+              <Icon name="Menu" size={16} />
+              Navigation <span className="ss-type-label-small">106</span>
+            </button>
+            <button
+              type="button"
+              className="ss-type-button-default"
               aria-pressed={active === 'Cards'}
               onClick={() => setActive('Cards')}
             >
@@ -263,7 +273,9 @@ export default function Foundations() {
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Cards' ? (
+        {active === 'Navigation' ? (
+          <NavigationGallery />
+        ) : active === 'Cards' ? (
           <CardGallery />
         ) : active === 'Forms' ? (
           <FormGallery />

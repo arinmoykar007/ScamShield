@@ -37,7 +37,8 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `layouts/` | Shared page structure, such as a sidebar and content area. |
 | [components/shared/risk/](../frontend/src/components/shared/risk/) | Typed score presentation in `risk.ts`, six indicator families in `Indicators.tsx` and scoped `indicators.css`. |
 | [components/ui/cards/](../frontend/src/components/ui/cards/) | `Cards.tsx`, `ScanCards.tsx` and `ContentCards.tsx` share `cards.css`. `Cards.test.tsx` covers both cards and indicators. |
-| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. Cards uses `CardGallery.tsx`, `CardSpecimen.tsx`, `cardInventory.ts` and `card-gallery.css`. |
+| [components/ui/navigation/](../frontend/src/components/ui/navigation/) | Sidebar, account, notification and header components in `Sidebar.tsx`, `Account.tsx`, `Notifications.tsx` and `Headers.tsx`. `Popover.tsx` handles anchored disclosures and tips. Shared styling and tests live in `navigation.css` and `Navigation.test.tsx`. |
+| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. Cards uses `CardGallery.tsx`, `CardSpecimen.tsx`, `cardInventory.ts` and `card-gallery.css`. Navigation uses `NavigationGallery.tsx`, `NavigationSpecimen.tsx`, `navigationInventory.ts` and `navigation-gallery.css`, including four temporary shell references. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
@@ -67,7 +68,7 @@ The following extensions are proposals only. Create them with their first approv
 | Proposed paths under frontend/src/ | Purpose |
 | --- | --- |
 | `components/ui/badges/` | Future generic badges if needed. The current status badge shares the indicator implementation. |
-| `components/ui/navigation/`, `components/ui/tables/`, `components/ui/charts/` | Navigation and data display primitives. |
+| `components/ui/tables/`, `components/ui/charts/` | Data display primitives. |
 | `components/ui/overlays/`, `components/ui/feedback/`, `components/ui/layout/` | Layered surfaces, shared states and reusable geometry. Application composition stays in `layouts/`. |
 | `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
 | Component folders | Colocate future component tests as `Name.test.tsx`. Add shared rendering helpers and synthetic fixtures to the existing `src/test/` when needed. |

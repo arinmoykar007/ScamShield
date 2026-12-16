@@ -1,0 +1,178 @@
+@layer components {
+  @media (max-width: 1180px) {
+    .foundation .collections button span {
+      display: none;
+    }
+  }
+  .sg-gallery,
+  .sg-gallery section,
+  .sg-sample,
+  .sg-intro,
+  .sg-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ss-space-16);
+    min-width: 0;
+  }
+  .foundation .wrap.content:has(.sg-gallery) {
+    width: 100%;
+  }
+  .sg-gallery > .sg-intro,
+  .sg-gallery > section {
+    width: min(
+      calc(100% - 2 * var(--ss-layout-public-content-margin)),
+      var(--ss-layout-public-max-content-width)
+    );
+    align-self: center;
+  }
+  .sg-gallery {
+    justify-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--ss-space-40);
+    color: var(--ss-color-text-primary);
+  }
+  .sg-gallery > * {
+    grid-column: 1/-1;
+  }
+  .sg-gallery > [data-nav='UserSidebar'],
+  .sg-gallery > [data-nav='AdminSidebar'] {
+    grid-column: auto;
+    align-self: start;
+    justify-self: center;
+    width: fit-content;
+  }
+  .sg-gallery > [data-nav='UserSidebar'] .sg-grid,
+  .sg-gallery > [data-nav='AdminSidebar'] .sg-grid {
+    justify-content: center;
+  }
+  .sg-intro nav,
+  .sg-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ss-space-24);
+    align-items: flex-start;
+  }
+  .sg-intro nav {
+    color: var(--ss-color-action-primary-hover);
+  }
+  .sg-intro a:hover {
+    text-decoration: underline;
+  }
+  .sg-sample,
+  .sg-placeholder {
+    gap: var(--ss-space-8);
+  }
+  .sg-sample {
+    max-width: 100%;
+  }
+  .sg-stage {
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .sg-stage.sn-dark {
+    padding: var(--ss-space-16);
+    border-radius: var(--ss-radius-md);
+  }
+  .sg-stage.sn-dark[data-mode='Expanded'] {
+    width: var(--ss-layout-sidebar-expanded-width);
+  }
+  .sg-stage.sn-dark[data-mode='Collapsed'] {
+    width: var(--ss-layout-sidebar-collapsed-width);
+  }
+  .sg-stage.sn-dark:has(.sn-toggle[aria-expanded='false']) {
+    width: var(--ss-layout-sidebar-collapsed-width);
+  }
+  .sg-stage.sn-dark:has(.sn-toggle[aria-expanded='true']) {
+    width: var(--ss-layout-sidebar-expanded-width);
+  }
+  .sg-stage.sn-dark:has(> .sn-toggle) {
+    width: fit-content;
+  }
+  .sg-sidebar {
+    height: 640px;
+  }
+  [data-nav='SidebarItem'] .sg-sample {
+    min-width: 128px;
+  }
+  [data-nav='MenuItem'] .sg-stage {
+    width: 284px;
+  }
+  [data-nav='NotificationItem'] .sg-stage {
+    width: 334px;
+  }
+  [data-nav='Avatar'] .sg-sample {
+    width: 160px;
+  }
+  [data-nav='Tooltip'] .sg-stage {
+    margin: var(--ss-space-8);
+  }
+  [data-nav='Tooltip'] .sg-grid,
+  [data-nav='PublicLink'] .sg-grid,
+  [data-nav='NotificationTrigger'] .sg-grid {
+    gap: var(--ss-space-48);
+  }
+  [data-nav='Breadcrumb'] .sg-sample {
+    flex-basis: 100%;
+  }
+  .sg-gallery > section:is([data-nav='PublicHeader'], [data-nav='Topbar'], [data-nav='AppShell']) {
+    align-self: center;
+    width: min(calc(100vw - 32px), 1296px);
+  }
+  .sg-gallery > section[data-nav='Topbar'] {
+    width: min(calc(100vw - 32px), var(--ss-layout-dashboard-workspace-width));
+  }
+  .sg-gallery > section[data-nav='AppShell'] {
+    width: min(100%, var(--ss-layout-desktop-width));
+  }
+  .sg-gallery
+    :is([data-nav='PublicHeader'], [data-nav='Topbar'], [data-nav='AppShell'])
+    :is(.sg-sample, .sg-stage) {
+    width: 100%;
+  }
+  .sg-gallery [data-nav='AppShell'] > h2,
+  .sg-gallery [data-nav='AppShell'] .sg-sample > div:first-child {
+    padding-inline: var(--ss-space-16);
+  }
+  .sg-main {
+    flex: 1;
+    min-width: 0;
+  }
+  .sg-shell {
+    display: flex;
+    background: var(--ss-color-background-workspace);
+    height: var(--ss-layout-desktop-reference-height);
+  }
+  .sg-placeholder {
+    padding: var(--ss-layout-dashboard-content-padding);
+  }
+  .sg-bar,
+  .sn-public {
+    outline: 1px solid var(--ss-color-border-default);
+  }
+  .sg-open {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--ss-space-4) var(--ss-space-32) var(--ss-space-16);
+    background: var(--ss-color-background-workspace);
+  }
+  .sg-open .sf-menu {
+    width: 284px;
+  }
+  .sg-bar[data-panel='Notifications open'] .sg-open {
+    padding-right: 217px;
+  }
+  .sg-bar[data-panel='Language open'] .sg-open {
+    padding-right: 269px;
+  }
+  .sg-bar[data-panel='Account open'] .sn-account {
+    background: var(--ss-color-action-selected-background);
+  }
+  .sg-bar[data-panel='Notifications open'] .sn-bell button {
+    background: var(--ss-color-background-workspace);
+  }
+  .sg-bar[data-panel='Language open'] .sf-trigger {
+    border-color: var(--ss-color-border-focus);
+  }
+}

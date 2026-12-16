@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 and F03.10 are complete and approved, bringing F03 to 10/18 tasks (55.6%). Phase C remains in progress. F03.11 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete, bringing F03 to 11/18 tasks (61.1%). F03.12 has not started.
 
 ## F01 — Project initialization
 
@@ -321,7 +321,18 @@ The [six families](../frontend/src/components/shared/risk/) cover **48 configura
 - Installed Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px rendered 114 specimens at each width. No observed specimen overlap, horizontal overflow, missing artwork or console/network errors. Keyboard checks covered selection, disclosure, action feedback, language selection, task completion and reset.
 - Targeted review at 1440px replaced repeated status labels with Scheduled, In progress, On time, Due soon and Overdue. Evidence highlights now use Delivery update, Reply today, Pay to unlock, Send your PIN and Parcel reference. All ten source badges use Clock, so the examples describe timing. All five ScanResult variants preserve the intentional 40px score-to-track gap (12px card spacing, 20px reserved label row and 8px progress spacing). Only `risk-indicators-1440.png` was refreshed. The 139 affected tests, build, lint and formatting passed. Final screenshot approval covers all 24 families and 114 configurations, including the refined examples.
 - Nine review screenshots and measurements are local under `frontend/test-results/f03-9-10/`. Comparison used original nested properties and representative Figma screenshots. Full visual parity and accessibility compliance remain unverified.
-- Five contrast concerns, 20 pending visual checks, regular-only Hindi and Bengali fonts and unconfirmed master-symbol provenance remain open. Approved progress is 10/18 (55.6%).
+- Five contrast concerns, 20 pending visual checks, regular-only Hindi and Bengali fonts and unconfirmed master-symbol provenance remain open. Approved progress at the F03.10 checkpoint was 10/18 (55.6%).
+
+## F03.11 — Navigation Components · Complete and approved
+
+From clean main at `758694a`, the [navigation components](../frontend/src/components/ui/navigation/) cover 20 reusable families and 102 configurations from [board 00.8](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=17-6583). The [gallery inventory](../frontend/src/pages/design-system/navigationInventory.ts) includes four additional User/Admin × Expanded/Collapsed AppShell references for a total of 21 families and 106 specimens. These are temporary compositions only. The production shell, routing, authentication and authorization remain out of scope.
+
+- Read-only comparison covered nested geometry, visible layers, icon swaps, text and reference styling. The approved 24px overrides apply to composed Dashboard and Admin Overview (standalone 20px), AccountMenu Profile (20px) and the first inbox Flag (16px). Typed sizes use the existing Icon component. The profile-image specimen reproduces the source Image glyph. A local image can be supplied with initials fallback.
+- The PublicHeader specimen retains 1296px at reference size. The separate public content maximum remains 1312px. The dashboard topbar is 72px high and the public header is 80px. Narrow windows reduce public padding and allow wrapping. Focus strokes use outlines to preserve geometry. Long account names retain their full accessible names.
+- Controlled selection and collapse, named icon controls, tooltips, breadcrumb disclosure and local notification updates use native buttons. Anchored disclosures use Tab, Escape, outside dismissal and focus return. The existing LanguageSelect supplies its own listbox. Open topbar samples show inert placement references until interaction switches to live controls. All demo data is local.
+- Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px showed all 106 specimens without detected overlap, page overflow or missing artwork. Checked icon centring, 12px row gaps, panel bounds and keyboard dismissal. At 1024px additional checks covered short sidebar scrolling, mixed scripts, long names, read updates, language selection and stable focus bounds across 47 controls. Screenshots and measurements are ignored under `frontend/test-results/f03-11/`.
+- The initial full run passed 718 of 719 tests. The expected family-count array omitted the shell group. All 601 existing tests passed in that run. The corrected navigation suite passed all 118 tests in a separate run, bringing the combined passing inventory to 719. Build, lint and formatting passed after corrections. No second full-suite run.
+- Final visual approval covers all 106 configurations across 21 families (20 reusable navigation families and one temporary AppShell reference family), with six desktop widths verified. Phase C is complete. Approved progress is 11/18 (61.1%). Five contrast concerns, 20 visual checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. No claim of complete Figma parity or WCAG compliance.
 
 ## Approved high-level frontend roadmap
 
