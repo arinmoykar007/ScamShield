@@ -16,6 +16,18 @@ Run `npm run dev` and open the address Vite prints. Stop the server with Ctrl+C.
 - `npm run format:check` checks Prettier formatting without writing files.
 - `npm run format` rewrites eligible files across this workspace. Use it only when formatting changes are in scope.
 
+## Testing
+
+Run `npm test` for one complete run or `npm run test:watch` for interactive development (press q to quit). Use `npm test -- src/test/react-smoke.test.tsx` to run one file. Run `npm run build` separately for TypeScript checks.
+
+[Vitest configuration](vitest.config.ts) shares the Vite plugins and discovers `src/**/*.test.ts` and `src/**/*.test.tsx`. Import Vitest helpers explicitly. DOM tests use jsdom with [Jest DOM matchers and cleanup](src/test/setup.ts). Pure tests can select Node with a leading `// @vitest-environment node` comment. Keep browser specs separate.
+
+- Vitest 5.1.2 and jsdom 31.3.0 provide the runner and simulated DOM.
+- `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2, `@testing-library/user-event` 14.6.15 and `@testing-library/jest-dom` 8.0.0 support interaction tests. All six test packages are exact development dependencies.
+- The smoke suite covers spies, accessible queries, typing, clicks, disabled controls, cleanup and class merging. The custom utility cases describe current library behaviour. Verify generated CSS and rendered styles separately once the theme exists.
+
+These tests cannot verify browser layout or accessibility compliance. Playwright and axe integration remain deferred.
+
 ## Installed tools
 
 These versions come from the [lockfile](package-lock.json) and installed packages. The [manifest](package.json) lists all direct dependencies and scripts.

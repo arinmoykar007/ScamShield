@@ -20,20 +20,21 @@ The [design system index](design-system/README.md) links the guides in `docs/des
 ## Frontend
 
 - `public/` holds files served directly, including `favicon.svg` and `icons.svg`. Never put private uploads here.
-- `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` and `App.css` render and style the starter site.
+- `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` loads the temporary design-system preview. The original `App.css` is unused.
 - `package.json` lists dependencies and scripts. `package-lock.json` records resolved versions.
 - Vite, TypeScript, Prettier and ESLint configuration files live alongside `index.html` in `frontend/`.
 
 ## Where future source files belong
 
-All paths below are relative to `frontend/src/`. The existing `assets/` folder contains `hero.png`, `react.svg` and `vite.svg`. Its four subfolders and all other leaf directories listed below are empty on this workstation (30 total). Git does not track empty directories, so a fresh checkout may lack them. The responsibilities describe future files.
+All paths below are relative to `frontend/src/`. The existing `assets/` folder contains `hero.png`, `react.svg` and `vite.svg`. The three asset subfolders for logos, images and illustrations and 25 other scaffold directories are empty on this workstation. The styles folder now contains token files. Git does not track empty directories, so a fresh checkout may lack them. The responsibilities describe future files.
 
 | Folder | Responsibility |
 | --- | --- |
-| `assets/` | Keep existing starter assets in place. Put future brand marks in `logos/`, photos in `images/`, artwork in `illustrations/` and font files in `fonts/`. |
+| `assets/` | Keep existing starter assets in place. Put future brand marks in `logos/`, photos in `images/`, artwork in `illustrations/` and licensed WOFF2 files with notices in [fonts/](../frontend/src/assets/fonts/README.md). |
 | `components/ui/` | Reusable controls such as buttons and input fields. |
 | `components/shared/` | Composed elements used across screens, such as dialogs and empty states. |
 | `layouts/` | Shared page structure, such as a sidebar and content area. |
+| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
@@ -44,25 +45,29 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `constants/` | Fixed values used in multiple places. |
 | `config/` | Public application settings. Keep secrets outside the frontend. |
 | `routes/` | Future navigation and URL definitions. |
-| `styles/` | Shared design tokens and styles. The current Tailwind imports stay in `index.css`. |
+| `styles/` | `tokens/` contains colors.css, typography.css, dimensions.css and layout.css with colocated tests. `fonts.css` defines local faces and language selectors. `globals.css` sets base rules after Preflight. `theme.css` maps semantic colours and provides typography recipes. |
 | `locales/` | English translations in `en/`, Hindi in `hi/` and Bengali in `bn/`. |
 | `data/` | Static reference data and clearly labeled mock examples. |
 
 ## F03 planning and future paths
 
-The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The 30 empty local directories above remain intact, including all nine page folders and the three locale folders. Under `frontend/src/`, the existing asset subfolders are `assets/logos/`, `assets/images/`, `assets/illustrations/` and `assets/fonts/`.
+The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The remaining 28 empty local directories are preserved, including all nine page folders and the three locale folders. Under `frontend/src/`, the existing asset subfolders are `assets/logos/`, `assets/images/`, `assets/illustrations/` and `assets/fonts/`.
+
+### Existing testing infrastructure
+
+`frontend/vitest.config.ts` shares Vite plugins and is checked by `tsconfig.node.json`. The app TypeScript project already includes `frontend/src/test/`. It contains `setup.ts` for matchers and cleanup, `environment.test.ts` for Node and spy checks, `react-smoke.test.tsx` for jsdom interactions and `tailwind-merge.test.ts` for utility string behaviour. The production entry does not import these files.
+
+### Planned extensions
 
 The following extensions are proposals only. Create them with their first approved files.
 
 | Proposed paths under frontend/src/ | Purpose |
 | --- | --- |
 | `assets/icons/` | Original approved icons without verified Lucide equivalents. |
-| `styles/tokens/` | Colour, typography, dimension and layout mappings. Font declarations, theme bridge and globals live directly in the existing styles folder. |
 | `components/ui/buttons/`, `components/ui/forms/`, `components/ui/cards/`, `components/ui/badges/` | Generic controls and presentation. |
 | `components/ui/navigation/`, `components/ui/tables/`, `components/ui/charts/` | Navigation and data display primitives. |
 | `components/ui/overlays/`, `components/ui/feedback/`, `components/ui/layout/` | Layered surfaces, shared states and reusable geometry. Application composition stays in `layouts/`. |
 | `components/shared/brand/`, `components/shared/risk/`, `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
-| `pages/design-system/` | Development-only showcase planned for F03.17. |
-| `test/` | Shared test setup, rendering helpers and synthetic fixtures. Keep component tests beside their component as `Name.test.tsx`. |
+| Component folders | Colocate future component tests as `Name.test.tsx`. Add shared rendering helpers and synthetic fixtures to the existing `src/test/` when needed. |
 
-Proposed locations outside src are `frontend/tests/tokens/` for mapping checks and `frontend/tests/browser/` for browser specs and reviewed reference images beside each spec. Keep generated screenshots and diffs under ignored `frontend/test-results/`. Store only approved, non-sensitive baselines in version control.
+Token tests live beside their styles under `frontend/src/styles/tokens/` for existing Vitest discovery and TypeScript checking. Future browser specs and reviewed reference images are planned under `frontend/tests/browser/`. Keep generated screenshots and diffs under ignored `frontend/test-results/`. Store only approved, non-sensitive baselines in version control.

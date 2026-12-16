@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 — Design System Implementation is in planning. ChatGPT and the project owner approved F03.1. F03.2 through F03.18 and F04–F17 have not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete with 5/18 F03 tasks approved (27.8%). F03.6 is next and has not started.
 
 ## F01 — Project initialization
 
@@ -209,7 +209,65 @@ The 27 direct packages matched the lockfile. TypeScript, Vite, ESLint, Prettier 
 
 Vitest, Testing Library, jsdom, Playwright and optional Jest DOM and axe integration await separate installation approval and runtime testing. No implementation, asset acquisition, new Figma inspection or browser verification occurred. All 20 visual checks remain pending.
 
-**Next planned task** — F03.2 — Brand Colours & Semantic Tokens, subject to review and explicit authorization.
+F03.1 closed with synchronized commit `2826c847b4a53000bba44ff441c4f312f5d959bc`. The owner approved the F03.2 sequence and authorized its testing setup.
+
+### F03.2 — Brand Colours & Semantic Tokens (complete and approved)
+
+**F03.2.1 — Testing Infrastructure Setup** was reviewed and approved by ChatGPT. No colours were implemented during that setup batch.
+
+- Installed Vitest 5.1.2, jsdom 31.3.0 and Testing Library packages `@testing-library/react` 16.3.3, DOM 10.4.2, User Event 14.6.15 and Jest DOM 8.0.0 as exact development dependencies. The installed tree passed with 33 direct packages. Existing versions and runtime declarations were preserved.
+- Added `frontend/vitest.config.ts`, shared setup and three test files in `frontend/src/test/`. The Node TypeScript project includes the config. Use `npm test` or `npm run test:watch`. Repeated runs passed all 14 tests with no failures or skips. A temporary incorrect expectation returned exit 1 and was removed.
+- Tests cover spy restoration, React state, typing, disabled clicks, DOM cleanup and Tailwind Merge behaviour. Keep the documented custom utility conflicts open for real theme regression checks. Runtime assembly of utility samples restored byte-identical production output.
+- Build, lint and formatting passed. Both full and production npm audits reported zero known vulnerabilities at check time. These results cannot guarantee future security. jsdom cannot verify browser rendering or accessibility compliance. Playwright, axe and browser binaries remain deferred. All 20 visual checks remain pending.
+
+**F03.2.2 — Primitive Colour Implementation** is complete and approved.
+
+- Added 32 unique literal properties in [colors.css](../frontend/src/styles/tokens/colors.css). Names and uppercase HEX values match the supplied inventory, protected JSON and colour guide. A rule-level Prettier directive preserves source casing. No semantic aliases or global imports were added.
+- The [Node tests](../frontend/src/styles/tokens/colors.test.ts) derive the palette from the JSON and reject malformed, duplicate, missing and extra declarations. All 14 baseline tests passed before implementation. The expanded suite passed 26 tests across four files.
+- The first build required a Node type reference in the new test. With the existing types, TypeScript, Vite, ESLint and Prettier passed. All eight production output files matched the baseline byte for byte. No fresh Figma or browser inspection occurred. All 20 visual checks remain pending.
+
+**F03.2.3 — Semantic Colours** and **F03.2.4 — Final Colour Verification** are complete and approved. All 32 primitives remain intact. The 55 aliases include two navigation paths through semantic roles. Tests compare all 87 names and resolved values, check direct and terminal targets and reject invalid references. Global integration remains scheduled for F03.5.
+
+#### Contrast review
+
+These are candidate opaque sRGB pairs from the documented roles. Ratios use WCAG relative luminance, with decisions made before rounding. Normal text needs 4.5:1, large text (18pt regular or 14pt bold and above) needs 3:1, and necessary visual cues for active controls and meaningful graphics need 3:1 against adjacent colours. Inactive controls are exempt. Decorative separators need separate contextual judgment.
+
+| Foreground and background | Contrast ratios in listed order | Review |
+| --- | --- | --- |
+| Primary, secondary, muted on default | 17.85, 7.58, 4.76 | All meet normal text. |
+| Primary, secondary, muted on subtle | 17.06, 7.24, 4.55 | All meet normal text. |
+| Primary, secondary, muted on workspace | 16.30, 6.92, 4.34 | Muted misses normal text. |
+| Sidebar heading on sidebar and hover | 6.96, 4.04 | Hover pairing misses normal text if used. |
+| Inverse on primary default, hover, pressed | 5.17, 6.70, 8.72 | All meet normal text. |
+| Inverse on destructive default, hover, pressed | 4.83, 6.47, 8.31 | All meet normal text. |
+| Primary text and brand primary on selected | 14.63, 4.24 | Brand primary misses normal text. |
+| Disabled text on default and disabled action text on disabled background | 2.56, 3.21 | Exemption applies only when inactive. |
+| Low, moderate, high red, critical and high orange text on respective backgrounds | 6.81, 6.84, 5.91, 6.80, 6.88 | All meet normal text. Confirm red versus orange per frame. |
+| Low, moderate, high red and critical bases on respective backgrounds | 3.15, 3.07, 4.41, 6.80 | Meet 3:1. First three miss normal text. |
+| Information text and base on information background | 8.01, 4.75 | Both meet normal text. |
+| Default, strong, outline and focus borders on white | 1.23, 1.48, 4.76, 5.17 | First two fail as sole required boundaries. |
+| Dark focus on sidebar and hover | 7.02, 4.07 | Both meet 3:1. |
+| Selected fill on white and sidebar hover on sidebar | 1.22, 1.72 | Insufficient alone if a 3:1 state cue is required. |
+| Chart cyan, green and amber on white | 3.68, 3.30, 3.19 | Meet 3:1 for graphics but miss normal text. |
+
+Leave all source colours unchanged. Confirm actual backgrounds, opacity, text sizes, focus geometry and independent state cues in the browser. These calculations establish no accessibility approval. All 20 visual checks remain pending.
+
+### F03.3 and F03.4 — Complete and approved
+
+- **Typography and multilingual fonts.** All 21 styles map to 105 properties. Sizes and line heights use px, weights are unitless and percentage tracking is divided by 100 for em. Data/Metric stays 32px with 40px leading. The separate 40px dashboard preference awaits component review. Hindi and Bengali body styles retain 16px/28px.
+- [Local font sources, attribution and licences](../frontend/src/assets/fonts/README.md) cover three Google Fonts WOFF2 subsets under SIL OFL 1.1. FontTools verified upright Inter Latin (variable, exposed at 400–700), Devanagari and Bengali Regular 400 and sample character coverage. Tests check the local URLs and file digests. Browser loading, mixed-script fallback, shaping, wrapping and translated heading weights remain open. Select one type recipe per element during F03.5 because Tailwind Merge can retain competing recipes.
+- **Dimensions and layout.** All 39 measurements use px, including zero and the 1px standard and 2px focus widths. All 22 layout definitions match, with 11 direct references to literal spacing values. Only column count is unitless. At the 1440 × 1024 reference, the 12-column grid spans 1128px and public content spans 1312px. Adapt to available desktop space. Collapsed padding and reflow, admin geometry, 20px table/chart padding, header constraints and component radii still need frame checks.
+- **Verification.** All 41 tests passed in seven files (33 previous and eight new). ESLint and Prettier passed. TypeScript and Vite passed after retrying with build-cache write access. All eight production files matched their previous SHA-256 hashes. No new stylesheet is imported. The protected token checksum is unchanged, implementation approval remains false and all 20 visual checks are pending. This was the pre-integration baseline.
+
+### F03.5 — Global CSS and Tailwind theme
+
+Complete and approved. The temporary design-system preview replaces the starter interface. Technical verification covered six desktop viewports, and ChatGPT reviewed all 12 screenshots. Phase A implements 169 original specifications through 253 CSS properties, with 44 automated tests passing. Five contrast concerns and 20 visual checks remain pending. Approval covers the foundation only. Full Figma parity and accessibility compliance remain unverified.
+
+- The layered CSS entry loads the four token files, Preflight, local fonts, base rules, theme bridge and utilities. The production bundle contains 253 unique properties covering 169 specifications. All 55 semantic colours have inline theme mappings. The preview uses 21 separate type recipes and variable-backed dimensions. Tailwind scans application TypeScript and excludes tests and setup. No test-only utility was found in the bundle.
+- All 44 tests passed (41 previous and three integration tests). TypeScript, Vite, ESLint and Prettier passed. Palette grouping uses ES2023-compatible code. Chrome caught a Preflight font conflict and a missing favicon request, both resolved. Final preview checks showed no console or network errors.
+- In headless Chrome on Windows at 1×, the body used Inter 16/24 with zero margin and border-box sizing. The metric stayed 32/40 at 700. Local Noto Sans Devanagari and Bengali rendered the samples at 16/28 over two lines. The merged copy action kept Inter 600 at 14/20, inverse text, 8px/16px padding, 8px radius, a 1px coloured border, distinct hover and pressed colours and a visible 2px keyboard outline. Keep one recipe per element and hint border lengths.
+- Checked all collections and both sidebar states at 1024, 1280, 1366, 1440, 1600 and 1920px by 1024px. No page overflow, clipping, overlap or uneven outer margins observed. At 1440px available width, the specimen measured 248px sidebar, 1192px workspace and 1128px content with 12 × 72px columns and 24px gutters. A 15px scrollbar reduced workspace and content to 1177px and 1113px. Screenshots are local under `frontend/test-results/f03-5/`.
+- The contrast review above still applies. This fixture uses primary or secondary text and distinct selection and focus cues. Mixed-script fallback, translated heading weights, frame comparisons and visual approval remain open. The eight protected documents, false implementation flag and 20 pending visual checks are unchanged. No Figma extraction or production shell work occurred.
 
 ## Approved high-level frontend roadmap
 

@@ -1,0 +1,40 @@
+/* Preflight supplies border-box sizing and clears browser margins. */
+html:lang(en) {
+  font-family: var(--ss-type-body-default-family), sans-serif;
+}
+html:lang(hi) {
+  font-family: var(--ss-type-multilingual-hindi-body-family), sans-serif;
+}
+html:lang(bn) {
+  font-family: var(--ss-type-multilingual-bengali-body-family), sans-serif;
+}
+
+body {
+  background: var(--ss-color-surface-default);
+  color: var(--ss-color-text-primary);
+  font-size: var(--ss-type-body-default-size);
+  font-weight: var(--ss-type-body-default-weight);
+  line-height: var(--ss-type-body-default-line-height);
+  letter-spacing: var(--ss-type-body-default-tracking);
+}
+:is(body:lang(hi), [lang]:lang(hi)) {
+  line-height: var(--ss-type-multilingual-hindi-body-line-height);
+}
+:is(body:lang(bn), [lang]:lang(bn)) {
+  line-height: var(--ss-type-multilingual-bengali-body-line-height);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button:enabled {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: var(--ss-size-border-focus) solid var(--ss-color-border-focus);
+  outline-offset: var(--ss-size-border-focus);
+}

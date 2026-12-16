@@ -23,3 +23,8 @@
 # Other binary assets
 *.pdf binary
 *.zip binary
+
+# Preserve upstream SIL licence whitespace.
+frontend/src/assets/fonts/inter-OFL.txt whitespace=-blank-at-eol
+frontend/src/assets/fonts/notosansbengali-OFL.txt whitespace=-blank-at-eol
+frontend/src/assets/fonts/notosansdevanagari-OFL.txt whitespace=-blank-at-eol

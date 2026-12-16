@@ -1,0 +1,160 @@
+@layer components {
+  .foundation .wrap {
+    width: min(
+      calc(100% - 2 * var(--ss-layout-public-content-margin)),
+      var(--ss-layout-public-max-content-width)
+    );
+    margin-inline: auto;
+  }
+  .mast {
+    position: relative;
+    padding-block: var(--ss-space-32) var(--ss-space-48);
+  }
+  .mast h1 {
+    margin-block: var(--ss-space-40) var(--ss-space-8);
+  }
+  .blueprint {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    max-width: 42%;
+    pointer-events: none;
+  }
+  .bar {
+    border-bottom: var(--ss-size-border-standard) solid var(--ss-color-border-default);
+  }
+  .toolbar,
+  .collections,
+  .collections button,
+  .switch,
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: var(--ss-space-8);
+  }
+  .toolbar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .collections {
+    gap: var(--ss-space-32);
+  }
+  .collections button {
+    padding-block: var(--ss-space-20);
+    color: var(--ss-color-text-secondary);
+    border-bottom: var(--ss-size-border-focus) solid transparent;
+  }
+  .collections button:hover,
+  .sample:hover {
+    color: var(--ss-color-brand-primary);
+  }
+  .collections button[aria-pressed='true'] {
+    color: var(--ss-color-brand-primary);
+    border-color: currentColor;
+  }
+  .collections span {
+    background: var(--ss-color-background-workspace);
+    padding-inline: var(--ss-space-8);
+    border-radius: var(--ss-radius-full);
+  }
+  .collections [aria-pressed='true'] span {
+    background: var(--ss-color-feedback-information-background);
+    color: var(--ss-color-feedback-information-text);
+  }
+  .content {
+    padding-block: var(--ss-space-40);
+  }
+  .switch {
+    background: var(--ss-color-background-workspace);
+    padding: var(--ss-space-4);
+    border-radius: var(--ss-radius-default);
+    gap: 0;
+  }
+  .switch button {
+    padding: var(--ss-space-4) var(--ss-space-16);
+    border-radius: var(--ss-radius-sm);
+    color: var(--ss-color-text-secondary);
+  }
+  .switch [aria-pressed='true'] {
+    color: var(--ss-color-text-primary);
+    background: var(--ss-color-surface-default);
+    outline: var(--ss-size-border-standard) solid var(--ss-color-action-outline-border);
+  }
+  .switch button:focus-visible {
+    outline: var(--ss-size-border-focus) solid var(--ss-color-border-focus);
+  }
+  .hint {
+    margin-top: var(--ss-space-8);
+  }
+  .hues {
+    margin-top: var(--ss-space-32);
+  }
+  .ramps {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    column-gap: var(--ss-space-16);
+  }
+  .swatches {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--ss-space-16);
+    margin-top: var(--ss-space-16);
+  }
+  .swatches.roles {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .sample {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: var(--ss-space-4);
+    border-radius: var(--ss-radius-default);
+    overflow-wrap: anywhere;
+  }
+  .paint {
+    width: 100%;
+    height: var(--ss-space-96);
+    border-radius: var(--ss-radius-default);
+    margin-bottom: var(--ss-space-8);
+    border: var(--ss-size-border-standard) solid var(--ss-color-border-default);
+  }
+  .sample:hover .paint {
+    outline: var(--ss-size-border-focus) solid var(--ss-color-border-focus);
+    outline-offset: var(--ss-size-border-focus);
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: var(--ss-space-24);
+    align-items: center;
+    padding-block: var(--ss-space-20);
+    border-bottom: var(--ss-size-border-standard) solid var(--ss-color-border-default);
+  }
+  .entry p[lang] {
+    max-width: var(--ss-layout-auth-form-max-width);
+  }
+  .measure {
+    max-width: 100%;
+    width: var(--ss-space-96);
+    height: var(--ss-space-48);
+    background: var(--ss-color-action-selected-background);
+    border-color: var(--ss-color-brand-primary);
+  }
+  .specimen,
+  .workspace {
+    display: grid;
+  }
+  .workspace {
+    padding: var(--ss-layout-dashboard-content-padding);
+    gap: var(--ss-layout-grid-gutter);
+    grid-template-columns: repeat(var(--ss-layout-grid-columns), minmax(0, 1fr));
+    background: var(--ss-color-surface-subtle);
+  }
+  .workspace span {
+    text-align: center;
+    padding-block: var(--ss-space-48);
+  }
+}

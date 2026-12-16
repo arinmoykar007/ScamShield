@@ -1,0 +1,24 @@
+:root {
+  --ss-layout-desktop-width: 1440px;
+  --ss-layout-desktop-reference-height: 1024px;
+  --ss-layout-sidebar-expanded-width: 248px;
+  --ss-layout-sidebar-collapsed-width: 72px;
+  --ss-layout-navigation-height: 72px;
+  --ss-layout-dashboard-content-padding: var(--ss-space-32);
+  --ss-layout-dashboard-content-width: 1128px;
+  --ss-layout-public-content-margin: var(--ss-space-64);
+  --ss-layout-public-max-content-width: 1312px;
+  --ss-layout-grid-columns: 12;
+  --ss-layout-grid-gutter: var(--ss-space-24);
+  --ss-layout-card-padding: var(--ss-space-24);
+  --ss-layout-card-gap: var(--ss-space-24);
+  --ss-layout-section-gap: var(--ss-space-32);
+  --ss-layout-auth-form-max-width: 440px;
+  --ss-layout-dashboard-workspace-width: 1192px;
+  --ss-layout-dashboard-column-width: 72px;
+  --ss-layout-card-compact-padding: var(--ss-space-16);
+  --ss-layout-public-section-gap: var(--ss-space-80);
+  --ss-layout-public-section-gap-large: var(--ss-space-96);
+  --ss-layout-auth-field-gap: var(--ss-space-16);
+  --ss-layout-auth-section-gap: var(--ss-space-24);
+}

@@ -1,0 +1,127 @@
+:root {
+  --ss-type-display-large-family: 'Inter';
+  --ss-type-display-large-weight: 700;
+  --ss-type-display-large-size: 48px;
+  --ss-type-display-large-line-height: 60px;
+  --ss-type-display-large-tracking: -0.02em;
+
+  --ss-type-display-small-family: 'Inter';
+  --ss-type-display-small-weight: 700;
+  --ss-type-display-small-size: 40px;
+  --ss-type-display-small-line-height: 48px;
+  --ss-type-display-small-tracking: -0.02em;
+
+  --ss-type-heading-h1-family: 'Inter';
+  --ss-type-heading-h1-weight: 700;
+  --ss-type-heading-h1-size: 32px;
+  --ss-type-heading-h1-line-height: 40px;
+  --ss-type-heading-h1-tracking: -0.01em;
+
+  --ss-type-heading-h2-family: 'Inter';
+  --ss-type-heading-h2-weight: 600;
+  --ss-type-heading-h2-size: 24px;
+  --ss-type-heading-h2-line-height: 32px;
+  --ss-type-heading-h2-tracking: -0.01em;
+
+  --ss-type-heading-h3-family: 'Inter';
+  --ss-type-heading-h3-weight: 600;
+  --ss-type-heading-h3-size: 20px;
+  --ss-type-heading-h3-line-height: 28px;
+  --ss-type-heading-h3-tracking: 0em;
+
+  --ss-type-heading-h4-family: 'Inter';
+  --ss-type-heading-h4-weight: 600;
+  --ss-type-heading-h4-size: 18px;
+  --ss-type-heading-h4-line-height: 26px;
+  --ss-type-heading-h4-tracking: 0em;
+
+  --ss-type-body-large-family: 'Inter';
+  --ss-type-body-large-weight: 400;
+  --ss-type-body-large-size: 18px;
+  --ss-type-body-large-line-height: 28px;
+  --ss-type-body-large-tracking: 0em;
+
+  --ss-type-body-default-family: 'Inter';
+  --ss-type-body-default-weight: 400;
+  --ss-type-body-default-size: 16px;
+  --ss-type-body-default-line-height: 24px;
+  --ss-type-body-default-tracking: 0em;
+
+  --ss-type-body-small-family: 'Inter';
+  --ss-type-body-small-weight: 400;
+  --ss-type-body-small-size: 14px;
+  --ss-type-body-small-line-height: 20px;
+  --ss-type-body-small-tracking: 0em;
+
+  --ss-type-label-default-family: 'Inter';
+  --ss-type-label-default-weight: 500;
+  --ss-type-label-default-size: 14px;
+  --ss-type-label-default-line-height: 20px;
+  --ss-type-label-default-tracking: 0em;
+
+  --ss-type-label-small-family: 'Inter';
+  --ss-type-label-small-weight: 500;
+  --ss-type-label-small-size: 12px;
+  --ss-type-label-small-line-height: 16px;
+  --ss-type-label-small-tracking: 0em;
+
+  --ss-type-button-large-family: 'Inter';
+  --ss-type-button-large-weight: 600;
+  --ss-type-button-large-size: 16px;
+  --ss-type-button-large-line-height: 24px;
+  --ss-type-button-large-tracking: 0em;
+
+  --ss-type-button-default-family: 'Inter';
+  --ss-type-button-default-weight: 600;
+  --ss-type-button-default-size: 14px;
+  --ss-type-button-default-line-height: 20px;
+  --ss-type-button-default-tracking: 0em;
+
+  --ss-type-button-small-family: 'Inter';
+  --ss-type-button-small-weight: 600;
+  --ss-type-button-small-size: 12px;
+  --ss-type-button-small-line-height: 16px;
+  --ss-type-button-small-tracking: 0em;
+
+  --ss-type-caption-default-family: 'Inter';
+  --ss-type-caption-default-weight: 400;
+  --ss-type-caption-default-size: 12px;
+  --ss-type-caption-default-line-height: 16px;
+  --ss-type-caption-default-tracking: 0em;
+
+  --ss-type-overline-default-family: 'Inter';
+  --ss-type-overline-default-weight: 600;
+  --ss-type-overline-default-size: 12px;
+  --ss-type-overline-default-line-height: 16px;
+  --ss-type-overline-default-tracking: 0.05em;
+
+  --ss-type-data-metric-family: 'Inter';
+  --ss-type-data-metric-weight: 700;
+  --ss-type-data-metric-size: 32px;
+  --ss-type-data-metric-line-height: 40px;
+  --ss-type-data-metric-tracking: 0em;
+
+  --ss-type-data-table-family: 'Inter';
+  --ss-type-data-table-weight: 400;
+  --ss-type-data-table-size: 14px;
+  --ss-type-data-table-line-height: 20px;
+  --ss-type-data-table-tracking: 0em;
+
+  --ss-type-data-table-header-family: 'Inter';
+  --ss-type-data-table-header-weight: 600;
+  --ss-type-data-table-header-size: 12px;
+  --ss-type-data-table-header-line-height: 16px;
+  --ss-type-data-table-header-tracking: 0em;
+
+  --ss-type-multilingual-hindi-body-family: 'Noto Sans Devanagari';
+  --ss-type-multilingual-hindi-body-weight: 400;
+  --ss-type-multilingual-hindi-body-size: 16px;
+  --ss-type-multilingual-hindi-body-line-height: 28px;
+  --ss-type-multilingual-hindi-body-tracking: 0em;
+
+  --ss-type-multilingual-bengali-body-family: 'Noto Sans Bengali';
+  --ss-type-multilingual-bengali-body-weight: 400;
+  --ss-type-multilingual-bengali-body-size: 16px;
+  --ss-type-multilingual-bengali-body-line-height: 28px;
+  --ss-type-multilingual-bengali-body-tracking: 0em;
+}

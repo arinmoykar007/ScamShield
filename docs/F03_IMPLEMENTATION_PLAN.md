@@ -2,9 +2,9 @@
 
 ## Scope and decisions
 
-The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. The React starter still runs. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
+The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved, covering 5/18 tasks (27.8%). The temporary foundation showcase replaces the starter interface. F03.6 is next and has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
 
-Use the [design index](design-system/README.md), [JSON reference](design-system/DESIGN_TOKENS.json), [component guide](design-system/COMPONENT_DIMENSIONS.md) and [verification log](design-system/VERIFICATION.md) together. Board IDs below refer to the [original Figma design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1). This plan uses local evidence. No new Figma or browser inspection took place. Implementation approval remains false.
+Use the [design index](design-system/README.md), [JSON reference](design-system/DESIGN_TOKENS.json), [component guide](design-system/COMPONENT_DIMENSIONS.md) and [verification log](design-system/VERIFICATION.md) together. Board IDs below refer to the [original Figma design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1). This plan uses local evidence. The protected JSON flag `approvedForImplementation` remains false. See the [progress log](DEVELOPMENT_PROGRESS.md) for the approved foundation scope and browser evidence.
 
 ## Approved sequence and acceptance criteria
 
@@ -81,7 +81,7 @@ An in-memory check of the current records yielded 253 distinct property names fo
 
 ### CSS entry and ownership
 
-All paths below are relative to `frontend/src/styles/`. They are proposed files.
+All paths below are relative to `frontend/src/styles/`. The colour stylesheet and its sibling Node test cover both primitives and aliases. The foundation styles below are integrated.
 
 | File | Responsibility |
 | --- | --- |
@@ -93,9 +93,9 @@ All paths below are relative to `frontend/src/styles/`. They are proposed files.
 | `theme.css` | Top-level Tailwind v4 `@theme inline` bridge for selected semantic utilities and a separate typography recipe per style. |
 | `globals.css` | Base box sizing, body defaults, language selection, focus and reduced-motion rules. Keep feature styling local. |
 
-Keep F03.2–F03.4 outputs disconnected from the starter. Today `main.tsx` imports `index.css`, App loads `App.css`, and Vite runs React and `@tailwindcss/vite`. The entry imports Tailwind theme and utilities, deliberately skipping Preflight. The starter has unlayered heading rules, automatic dark colours, shadows, a 1126px root and sample-specific selectors. These are outside the design inventory.
+The temporary preview uses the single CSS entry in `main.tsx`. The original starter stylesheet is no longer imported.
 
-At F03.5 keep one CSS entry. Declare layer order theme, base, components, utilities. Keep imports before ordinary rules. Import Tailwind theme first, then the four token files in table order in the theme layer. Load fonts and globals in base, the bridge without an enclosing import layer, then Tailwind utilities in utilities. Put type recipes in the components layer inside the bridge. Keep Preflight off unless a reset review explicitly approves it. Scope surviving starter rules to its demo or retire them with approval so unlayered styles cannot override product styles. Compare before and after in the browser.
+The approved cascade order is theme, base, components and utilities. The theme layer loads Tailwind and all four token stylesheets. Preflight precedes fonts and globals in base. The theme bridge defines inline semantic mappings and component-layer typography recipes. Utility scanning excludes tests.
 
 Map names such as `--color-ss-brand-navy` to the corresponding semantic property through `var()` in the bridge. Use only approved roles, static class strings and typed variant maps so production scanning finds every class. Use explicit variable-backed lengths for geometry. Keep multi-property text recipes separate from text colour. No legacy Tailwind configuration or runtime JSON loading.
 
@@ -130,9 +130,9 @@ Record source node, state, role, filename, export settings, licence and accessib
 
 ## Test tooling and compatibility
 
-The installed baseline has Node 24.19.0, React and React DOM 19.3.1, TypeScript 6.0.3, Vite 8.4.4, Tailwind 4.3.5 and ESLint 10.17.0. All 27 installed direct versions matched the lockfile. The [frontend guide](../frontend/README.md) documents all six existing scripts. The app uses the starter and has no test script. The following are candidate development tools based on npm registry metadata checked on 2026-12-16. Required means required for this proposed approach. Installation and browser binaries require separate authorization.
+The installed baseline has Node 24.19.0, React and React DOM 19.3.1, TypeScript 6.0.3, Vite 8.4.4, Tailwind 4.3.5 and ESLint 10.17.0. F03.2.1 brought the direct package count from 27 to 33. The [frontend guide](../frontend/README.md) lists all eight scripts. The first five rows below cover six installed development packages. Browser tools remain proposals requiring separate approval.
 
-| Candidate | Role and proposed timing | Metadata evidence |
+| Tool and version | Role and proposed timing | Metadata evidence |
 | --- | --- | --- |
 | Vitest 5.1.2 | Required runner for token comparisons from F03.2. | Accepts Node 24 and Vite 8, installed Node types satisfy its range. |
 | React Testing Library 16.3.3 and DOM 10.4.2 | Required rendering and role queries before F03.6. | React and DOM types 19 and React 19 fit. DOM 10 satisfies the explicit peer. Both allow Node 24. |
@@ -142,13 +142,15 @@ The installed baseline has Node 24.19.0, React and React DOM 19.3.1, TypeScript 
 | @playwright/test 1.66.0 | Required browser and screenshot testing by F03.5. | Node ≥20 fits. The runner references Playwright 1.66.0 and its matching core. |
 | @axe-core/playwright 4.14.1 | Recommended optional automation with the first browser fixture. Accessibility review remains required. | Node ≥22.12 and playwright-core ≥1 fit. The integration depends on axe-core ~4.14.1. |
 
-Before any install, recheck exact manifests, lock resolution and optional peers. Metadata supports candidate selection only. TypeScript 6 declarations, ESLint 10 rules, plugin interactions, browser availability and runtime compatibility remain unverified. Require a separately approved smoke test covering a typed render, keyboard activation, browser launch, accessibility scan, build and lint. Avoid adding a test lint plugin without checking ESLint peers.
+F03.2.1 verified the six exact versions against npm metadata, installed peers and the lockfile. TypeScript 6, Vite, ESLint 10 and runtime smoke tests passed. The 14 tests include 3.7.3 characterizations of dropped measurements and conflicting spacing, radius and type recipes. Variable-backed lengths, a length-hinted width and a separate type recipe passed in isolation. Keep utility examples assembled at runtime to avoid emitting test-only CSS. F03.5 verified representative merged utilities and computed styles in Chrome.
+
+Recheck browser tool versions, peers and licences before installation. The foundation passed 44 automated tests. Technical verification covered six desktop viewports, and ChatGPT reviewed all 12 Chrome screenshots. Automated axe scans remain pending.
 
 ### Technical verification process
 
-1. Request tooling approval at the start of F03.2. Until then use read-only comparisons for tokens. If infrastructure is unavailable, record missing coverage and obtain a decision before depending on it.
-2. Propose `frontend/vitest.config.ts` sharing the existing Vite plugin setup. Use Node for mapping tests, jsdom for component tests, explicit Vitest imports and `src/test/setup.ts` for cleanup and optional Vitest-specific matchers. Separate test types from app builds and verify both TypeScript projects. Include tests in lint and exclude generated reports. Keep Playwright specs out of Vitest discovery.
-3. Propose npm scripts `test` → `vitest run`, `test:watch` → `vitest`, `test:e2e` → `playwright test` and `test:visual` → `playwright test --grep @visual`. In `frontend/playwright.config.ts` target isolated local fixtures with deterministic locale and viewport. Start with Chromium and expand engines after review. Use the same fixture contracts in the later showcase.
+1. Run `npm test` once or `npm run test:watch` during development. Add mapping checks with each approved token batch. Colocate token tests under `src/styles/tokens/` to use existing discovery and type checking.
+2. `frontend/vitest.config.ts` shares Vite plugins. Use explicit imports, Node annotations for pure tests and jsdom for React. `src/test/setup.ts` loads Vitest matchers and registers DOM cleanup. Both TypeScript projects and ESLint cover the relevant files. Keep tests outside production imports.
+3. Propose npm scripts `test:e2e` → `playwright test` and `test:visual` → `playwright test --grep @visual`. In `frontend/playwright.config.ts` target isolated local fixtures with deterministic locale and viewport. Start with Chromium and expand engines after review. Use the same fixture contracts in the later showcase.
 4. For each batch inspect the diff and run the existing build, lint and format:check scripts plus applicable approved tests. Check production CSS and asset inclusion, refs, native events, controlled updates, error recovery and accessible names. Verify that fixtures, sample data and test dependencies stay out of the production bundle. Record commands, results and limitations. Fix scoped regressions and repeat checks before requesting approval.
 
 ## Visual verification and desktop layout
@@ -177,6 +179,6 @@ Use visibly labelled simulated data only. Explain risk indicators without presen
 
 Proposed Git groups in order are F03.1 planning, F03.2–F03.5 foundation, F03.6 assets, F03.7–F03.8 controls, F03.9–F03.11 core, F03.12–F03.15 data and feedback, F03.16–F03.17 layout and showcase, and F03.18 audit. Each commit and push requires separate authorization. Keep the repository private and retain Git identity. Revisit Figma visibility, author metadata and asset rights before public release.
 
-Outstanding decisions include tooling authorization, exact font and asset licences, original variant internals, page-specific effects, table and header constraints, admin geometry, high-risk roles, contrast and screenshot acceptance. Track decisions against affected nodes with owners and evidence. No blanket component approval follows from this plan.
+Outstanding decisions include tooling authorization, future asset licences, original variant internals, page-specific effects, table and header constraints, admin geometry, high-risk roles, contrast and future component screenshot acceptance. Track decisions against affected nodes with owners and evidence. No blanket component approval follows from this plan.
 
-Start F03.2 only after ChatGPT review and explicit owner approval of scope. Recheck repository changes and the protected checksum, confirm the colour board and mode evidence, agree on names and test approach, and isolate the colour mapping from global imports. Acceptance requires 32 literal and 55 semantic matches, direct and recursively resolved alias tests and documented page-level exceptions. Leave F03.3 and later work for separate approval.
+F03.2.2–F03.2.4 cover 32 literal colours and 55 direct aliases in a shared root rule. The colocated tests check source names, values, direct targets and terminal primitives. See the [progress log](DEVELOPMENT_PROGRESS.md) for contrast risks. Verify actual adjacent colours, including red and orange high-risk contexts, against component frames before use. F03.5 integrated all 253 CSS properties representing 169 specifications. Five contrast concerns and 20 visual checks remain pending.

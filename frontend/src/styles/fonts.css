@@ -1,0 +1,40 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  src: url('../assets/fonts/notosansdevanagari-devanagari.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Bengali';
+  src: url('../assets/fonts/notosansbengali-bengali.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Set families at language boundaries without overriding nested type recipes. */
+:where([lang]:lang(en), [lang]:lang(hi), [lang]:lang(bn)) {
+  font-synthesis: none;
+}
+
+:where([lang]:lang(en)) {
+  font-family: var(--ss-type-body-default-family), sans-serif;
+}
+
+:where([lang]:lang(hi)) {
+  font-family: var(--ss-type-multilingual-hindi-body-family), sans-serif;
+}
+
+:where([lang]:lang(bn)) {
+  font-family: var(--ss-type-multilingual-bengali-body-family), sans-serif;
+}

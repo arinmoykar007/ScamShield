@@ -1,0 +1,134 @@
+/* Preserve the uppercase HEX notation of the verified palette. */
+/* prettier-ignore */
+:root {
+  /* Slate */
+  --ss-color-slate-50: #F8FAFC;
+  --ss-color-slate-100: #F1F5F9;
+  --ss-color-slate-200: #E2E8F0;
+  --ss-color-slate-300: #CBD5E1;
+  --ss-color-slate-400: #94A3B8;
+  --ss-color-slate-500: #64748B;
+  --ss-color-slate-600: #475569;
+  --ss-color-slate-700: #334155;
+  --ss-color-slate-900: #0F172A;
+
+  /* Neutral */
+  --ss-color-neutral-white: #FFFFFF;
+
+  /* Blue */
+  --ss-color-blue-50: #EFF6FF;
+  --ss-color-blue-100: #DBEAFE;
+  --ss-color-blue-400: #60A5FA;
+  --ss-color-blue-500: #3B82F6;
+  --ss-color-blue-600: #2563EB;
+  --ss-color-blue-700: #1D4ED8;
+  --ss-color-blue-800: #1E40AF;
+
+  /* Green */
+  --ss-color-green-50: #F0FDF4;
+  --ss-color-green-600: #16A34A;
+  --ss-color-green-800: #166534;
+
+  /* Amber */
+  --ss-color-amber-50: #FFFBEB;
+  --ss-color-amber-600: #D97706;
+  --ss-color-amber-800: #92400E;
+
+  /* Red */
+  --ss-color-red-50: #FEF2F2;
+  --ss-color-red-100: #FEE2E2;
+  --ss-color-red-600: #DC2626;
+  --ss-color-red-700: #B91C1C;
+  --ss-color-red-800: #991B1B;
+
+  /* Cyan */
+  --ss-color-cyan-600: #0891B2;
+
+  /* Purple */
+  --ss-color-purple-600: #7C3AED;
+
+  /* Orange */
+  --ss-color-orange-50: #FFF7ED;
+  --ss-color-orange-800: #9A3412;
+
+  /* Brand */
+  --ss-color-brand-navy: var(--ss-color-slate-900);
+  --ss-color-brand-primary: var(--ss-color-blue-600);
+  --ss-color-brand-accent: var(--ss-color-blue-500);
+  --ss-color-brand-light: var(--ss-color-blue-400);
+
+  /* Background and surfaces */
+  --ss-color-background-workspace: var(--ss-color-slate-100);
+  --ss-color-surface-default: var(--ss-color-neutral-white);
+  --ss-color-surface-subtle: var(--ss-color-slate-50);
+  --ss-color-background-sidebar: var(--ss-color-slate-900);
+
+  /* Text */
+  --ss-color-text-primary: var(--ss-color-slate-900);
+  --ss-color-text-secondary: var(--ss-color-slate-600);
+  --ss-color-text-muted: var(--ss-color-slate-500);
+  --ss-color-text-inverse: var(--ss-color-neutral-white);
+  --ss-color-text-sidebar-secondary: var(--ss-color-slate-300);
+  --ss-color-text-disabled: var(--ss-color-slate-400);
+
+  /* Borders */
+  --ss-color-border-default: var(--ss-color-slate-200);
+  --ss-color-border-strong: var(--ss-color-slate-300);
+  --ss-color-border-focus: var(--ss-color-blue-600);
+  --ss-color-border-dark: var(--ss-color-slate-700);
+
+  /* Actions */
+  --ss-color-action-primary-default: var(--ss-color-blue-600);
+  --ss-color-action-primary-hover: var(--ss-color-blue-700);
+  --ss-color-action-primary-pressed: var(--ss-color-blue-800);
+  --ss-color-action-disabled-background: var(--ss-color-slate-300);
+  --ss-color-action-selected-background: var(--ss-color-blue-100);
+  --ss-color-action-destructive-default: var(--ss-color-red-600);
+  --ss-color-action-destructive-hover: var(--ss-color-red-700);
+  --ss-color-action-destructive-pressed: var(--ss-color-red-800);
+  --ss-color-action-disabled-text: var(--ss-color-slate-500);
+  --ss-color-action-outline-border: var(--ss-color-slate-500);
+
+  /* Low risk */
+  --ss-color-risk-low-base: var(--ss-color-green-600);
+  --ss-color-risk-low-background: var(--ss-color-green-50);
+  --ss-color-risk-low-text: var(--ss-color-green-800);
+
+  /* Moderate risk */
+  --ss-color-risk-moderate-base: var(--ss-color-amber-600);
+  --ss-color-risk-moderate-background: var(--ss-color-amber-50);
+  --ss-color-risk-moderate-text: var(--ss-color-amber-800);
+
+  /* High risk */
+  --ss-color-risk-high-base: var(--ss-color-red-600);
+  --ss-color-risk-high-background: var(--ss-color-red-50);
+  --ss-color-risk-high-text: var(--ss-color-red-700);
+
+  /* Critical risk */
+  --ss-color-risk-critical-base: var(--ss-color-red-800);
+  --ss-color-risk-critical-background: var(--ss-color-red-100);
+  --ss-color-risk-critical-text: var(--ss-color-red-800);
+
+  /* Additional high-risk orange variant */
+  --ss-color-risk-high-orange-background: var(--ss-color-orange-50);
+  --ss-color-risk-high-orange-foreground: var(--ss-color-orange-800);
+
+  /* Information feedback */
+  --ss-color-feedback-information-base: var(--ss-color-blue-600);
+  --ss-color-feedback-information-background: var(--ss-color-blue-50);
+  --ss-color-feedback-information-text: var(--ss-color-blue-800);
+
+  /* Chart colours */
+  --ss-color-chart-blue: var(--ss-color-blue-600);
+  --ss-color-chart-cyan: var(--ss-color-cyan-600);
+  --ss-color-chart-green: var(--ss-color-green-600);
+  --ss-color-chart-amber: var(--ss-color-amber-600);
+  --ss-color-chart-red: var(--ss-color-red-600);
+  --ss-color-chart-purple: var(--ss-color-purple-600);
+  --ss-color-chart-slate: var(--ss-color-slate-500);
+
+  /* Navigation */
+  --ss-color-navigation-sidebar-hover: var(--ss-color-border-dark);
+  --ss-color-navigation-sidebar-heading: var(--ss-color-slate-400);
+  --ss-color-navigation-focus-on-dark: var(--ss-color-brand-light);
+}
