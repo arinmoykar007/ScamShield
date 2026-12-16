@@ -4,6 +4,7 @@ node_modules/
 /dist-ssr/
 /build/
 /coverage/
+/test-results/
 .vite/
 *.tsbuildinfo
 

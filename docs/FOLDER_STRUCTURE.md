@@ -19,14 +19,14 @@ The [design system index](design-system/README.md) links the guides in `docs/des
 
 ## Frontend
 
-- `public/` holds files served directly, including `favicon.svg` and `icons.svg`. Never put private uploads here.
+- `public/` holds files served directly, including the Lucide licence notices and unused starter SVGs. The active favicon comes from `src/assets/logos/symbol.svg`. Never put private uploads here.
 - `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` loads the temporary design-system preview. The original `App.css` is unused.
 - `package.json` lists dependencies and scripts. `package-lock.json` records resolved versions.
 - Vite, TypeScript, Prettier and ESLint configuration files live alongside `index.html` in `frontend/`.
 
 ## Where future source files belong
 
-All paths below are relative to `frontend/src/`. The existing `assets/` folder contains `hero.png`, `react.svg` and `vite.svg`. The three asset subfolders for logos, images and illustrations and 25 other scaffold directories are empty on this workstation. The styles folder now contains token files. Git does not track empty directories, so a fresh checkout may lack them. The responsibilities describe future files.
+All paths below are relative to `frontend/src/`. The existing `assets/` folder contains `hero.png`, `react.svg` and `vite.svg`. The [asset manifest](ASSET_MANIFEST.json) inventories the 88 original SVGs under logos, icons and illustrations. The styles folder now contains token files. Git does not track empty directories, so a fresh checkout may lack them. The responsibilities describe future files.
 
 | Folder | Responsibility |
 | --- | --- |
@@ -34,7 +34,7 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `components/ui/` | Reusable controls such as buttons and input fields. |
 | `components/shared/` | Composed elements used across screens, such as dialogs and empty states. |
 | `layouts/` | Shared page structure, such as a sidebar and content area. |
-| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. |
+| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
@@ -51,7 +51,7 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 
 ## F03 planning and future paths
 
-The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The remaining 28 empty local directories are preserved, including all nine page folders and the three locale folders. Under `frontend/src/`, the existing asset subfolders are `assets/logos/`, `assets/images/`, `assets/illustrations/` and `assets/fonts/`.
+The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The [brand folder](../frontend/src/components/shared/brand/) contains BrandLogo, Icon, Illustration, the artwork and icon registries and assets.test.tsx. Keep all 68 original icons in assets/icons/ for comparison. Generated F03.6 screenshots stay under ignored frontend/test-results/f03-6/.
 
 ### Existing testing infrastructure
 
@@ -63,11 +63,10 @@ The following extensions are proposals only. Create them with their first approv
 
 | Proposed paths under frontend/src/ | Purpose |
 | --- | --- |
-| `assets/icons/` | Original approved icons without verified Lucide equivalents. |
 | `components/ui/buttons/`, `components/ui/forms/`, `components/ui/cards/`, `components/ui/badges/` | Generic controls and presentation. |
 | `components/ui/navigation/`, `components/ui/tables/`, `components/ui/charts/` | Navigation and data display primitives. |
 | `components/ui/overlays/`, `components/ui/feedback/`, `components/ui/layout/` | Layered surfaces, shared states and reusable geometry. Application composition stays in `layouts/`. |
-| `components/shared/brand/`, `components/shared/risk/`, `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
+| `components/shared/risk/`, `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
 | Component folders | Colocate future component tests as `Name.test.tsx`. Add shared rendering helpers and synthetic fixtures to the existing `src/test/` when needed. |
 
 Token tests live beside their styles under `frontend/src/styles/tokens/` for existing Vitest discovery and TypeScript checking. Future browser specs and reviewed reference images are planned under `frontend/tests/browser/`. Keep generated screenshots and diffs under ignored `frontend/test-results/`. Store only approved, non-sensitive baselines in version control.

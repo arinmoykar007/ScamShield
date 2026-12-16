@@ -38,7 +38,7 @@
     flex-wrap: wrap;
   }
   .collections {
-    gap: var(--ss-space-32);
+    gap: var(--ss-space-16);
   }
   .collections button {
     padding-block: var(--ss-space-20);

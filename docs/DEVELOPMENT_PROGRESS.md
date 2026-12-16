@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete with 5/18 F03 tasks approved (27.8%). F03.6 is next and has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 is complete and approved, bringing F03 to 6/18 tasks (33.3%). F03.7 has not started.
 
 ## F01 — Project initialization
 
@@ -268,6 +268,17 @@ Complete and approved. The temporary design-system preview replaces the starter 
 - In headless Chrome on Windows at 1×, the body used Inter 16/24 with zero margin and border-box sizing. The metric stayed 32/40 at 700. Local Noto Sans Devanagari and Bengali rendered the samples at 16/28 over two lines. The merged copy action kept Inter 600 at 14/20, inverse text, 8px/16px padding, 8px radius, a 1px coloured border, distinct hover and pressed colours and a visible 2px keyboard outline. Keep one recipe per element and hint border lengths.
 - Checked all collections and both sidebar states at 1024, 1280, 1366, 1440, 1600 and 1920px by 1024px. No page overflow, clipping, overlap or uneven outer margins observed. At 1440px available width, the specimen measured 248px sidebar, 1192px workspace and 1128px content with 12 × 72px columns and 24px gutters. A 15px scrollbar reduced workspace and content to 1177px and 1113px. Screenshots are local under `frontend/test-results/f03-5/`.
 - The contrast review above still applies. This fixture uses primary or secondary text and distinct selection and focus cues. Mixed-script fallback, translated heading weights, frame comparisons and visual approval remain open. The eight protected documents, false implementation flag and 20 pending visual checks are unchanged. No Figma extraction or production shell work occurred.
+
+### F03.6 — Logos, icons and illustrations (complete and approved)
+
+The owner approved the technical implementation and visual review of all eight screenshots across six verified desktop widths.
+
+F03.6.1 supplied [88 SVGs](ASSET_MANIFEST.json). All paths, byte counts, SHA-256 digests, XML safety checks and exported dimensions passed. The five unrelated ZIPs were moved to the owner-designated backup directory with matching hashes. The unchanged manifest records the original handoff status. See the [implementation plan](F03_IMPLEMENTATION_PLAN.md#f036-asset-mapping) for mappings and rights.
+
+- The Assets collection displays seven logo variants, the separate symbol, 68 icons and 12 illustrations. The header uses the dark-background logo. The symbol supplies the compact mark and favicon. Its exact master-node identity remains unconfirmed.
+- All 50 tests passed in nine files (44 existing and six new). TypeScript, Vite, ESLint and Prettier passed. No dependency or token changes. The 169 specifications, 253 CSS properties, five contrast concerns and 20 open visual checks are unchanged.
+- Installed Chrome at 1x and 1024px height displayed all 88 assets at widths 1024, 1280, 1366, 1440, 1600 and 1920px. Reducing the collection gap to the existing 16px token kept the preview label on one line. After rebuilding, all widths passed overflow, containment, overlap and proportion checks. No console or network errors were observed. Local screenshots are in frontend/test-results/f03-6/assets-{width}.png.
+- Keyboard activation and visible focus worked at all four icon sizes. Existing English, Hindi and Bengali typography samples fit. Gallery captions are English. Inspected Figma boards 3:8, 7:70 and 11:128 and compared the logo backgrounds and artwork with the preview. The gallery uses its own responsive arrangement. Full Figma parity and accessibility compliance remain unverified.
 
 ## Approved high-level frontend roadmap
 

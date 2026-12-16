@@ -2,7 +2,7 @@
 
 ## Scope and decisions
 
-The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved, covering 5/18 tasks (27.8%). The temporary foundation showcase replaces the starter interface. F03.6 is next and has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
+The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 is complete and approved, bringing F03 to 6/18 tasks (33.3%). F03.7 has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
 
 Use the [design index](design-system/README.md), [JSON reference](design-system/DESIGN_TOKENS.json), [component guide](design-system/COMPONENT_DIMENSIONS.md) and [verification log](design-system/VERIFICATION.md) together. Board IDs below refer to the [original Figma design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1). This plan uses local evidence. The protected JSON flag `approvedForImplementation` remains false. See the [progress log](DEVELOPMENT_PROGRESS.md) for the approved foundation scope and browser evidence.
 
@@ -126,7 +126,17 @@ Prefer locally hosted, approved WOFF2 files. Before acquisition verify redistrib
 
 Set document and fragment language from the locale. Apply script-appropriate families using language selectors, preserving the verified 16/28px multilingual body metrics and 16/24px English default. Exercise mixed scripts, marks, conjuncts and long strings. Let containers grow. Keep Data/Metric at 32px Bold. Verify the separate 40px Bold request against important dashboard statistic frames before assigning a usage rule.
 
-Record source node, state, role, filename, export settings, licence and accessible treatment per asset. Obtain all seven original logo variants and the separate symbol from the design file. Preserve proportions, view boxes and light or dark context. For the 68 reported icons compare Lucide geometry, stroke, optical size and meaning individually. Export unmatched originals after review. Verify all 12 illustrations directly and use approved source exports. Prefer reviewed SVG for vectors and preserve source raster fidelity. Check SVG safety and ID collisions, provide meaningful alternatives and hide purely decorative art. No assets or fonts were acquired here.
+### F03.6 asset mapping
+
+F03.6 approval covers 88 verified SVG assets, 50 passing tests and review of eight screenshots across six desktop widths. Five contrast concerns and 20 visual checks remain open. Full Figma parity and accessibility compliance remain unverified.
+
+The [original manifest](ASSET_MANIFEST.json) records node IDs, filenames, source dimensions, exported view boxes and SHA-256 digests. Preserve its handoff evidence and the SVG bytes. The [artwork registry](../frontend/src/components/shared/brand/artwork.ts) maps each basename to the local image. Image elements isolate clip and mask IDs. Keep the exported view box even when a fractional frame was rounded or padded.
+
+- **BrandLogo** uses the seven lockups from board 7:70. Use horizontal-dark and monochrome-white on navy. Use horizontal-light, stacked, icon, monochrome-navy and with-tagline on light surfaces. The separate symbol from Concept D (6:16) supplies compact branding and the favicon. Its exact master component identity remains unverified. Use the brand name, supply a localized label or mark a redundant image decorative.
+- **Illustration** uses all 12 original 240 by 180 exports. Supply a localized alternative or an empty string beside equivalent text. Logos and illustrations are supplied project artwork. No separate redistribution licence was supplied for them.
+- **Icon** uses the [typed registry](../frontend/src/components/shared/brand/icons.ts). The Figma exports derive from lucide-static 0.468.0. Same-name lucide-react 1.92.0 candidates were rendered in Chrome at 16, 20, 24, 32 and 240px with the original navy stroke. Eleven matched exactly at every size: LayoutDashboard, PanelLeftClose, Plus, Copy, Ellipsis, Check, X, ChevronDown, ChevronLeft, ChevronRight and ArrowUpDown. The other 57 use the same-named original SVG paths, round caps and joins, and a two-unit stroke. Pixel differences can include antialiasing. Recheck before changing Lucide versions.
+- Icons inherit currentColor and default to decorative. Pass a localized label for informative use. The production preview matched all 68 exports at each supported size after setting the comparison stroke to source navy and using equal SVG viewport dimensions. Logos, illustrations and the favicon matched at export dimensions. This comparison tests rendered samples, without asserting mathematical path identity.
+- Retain the [source ISC notice](../frontend/public/lucide-0.468.0-LICENSE.txt) and [installed ISC and Feather MIT notices](../frontend/public/lucide-LICENSE.txt) with distribution.
 
 ## Test tooling and compatibility
 

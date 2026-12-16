@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Check, Copy, FlaskConical, Layers, Palette, Type, Ruler, Columns3 } from 'lucide-react';
+import { FlaskConical, Palette, Type, Ruler, Columns3 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { dimensions, layout, primitives, recipes, semantics, value } from './inventory';
 import { Measurements, Typography, GridSpecimen } from './Specimens';
+import { BrandLogo } from '../../components/shared/brand/BrandLogo';
+import { Icon } from '../../components/shared/brand/Icon';
+import { AssetGallery } from './AssetGallery';
 import './foundation.css';
 
 const sections = [
@@ -125,14 +128,14 @@ function Colours() {
             )
           }
         >
-          <Copy size={16} />
+          <Icon name="Copy" size={16} />
           Copy CSS
         </button>
       </div>
       <div className="hint ss-type-body-small text-ss-text-secondary" role="status">
         {notice ? (
           <>
-            {notice.endsWith('copied') && <Check size={16} />}
+            {notice.endsWith('copied') && <Icon name="Check" size={16} />}
             {notice}
           </>
         ) : (
@@ -182,8 +185,7 @@ export default function Foundations() {
         <div className="wrap mast">
           <Blueprint />
           <div className="flex items-center gap-[var(--ss-space-12)]">
-            <Layers className="text-ss-brand-light" />
-            <span className="ss-type-heading-h4">ScamShield</span>
+            <BrandLogo variant="horizontal-dark" height={40} />
             <span className="text-ss-text-sidebar-secondary ss-type-body-small">
               / &nbsp; Design system
             </span>
@@ -210,6 +212,15 @@ export default function Foundations() {
                 <span className="ss-type-label-small">{count}</span>
               </button>
             ))}
+            <button
+              type="button"
+              className="ss-type-button-default"
+              aria-pressed={active === 'Assets'}
+              onClick={() => setActive('Assets')}
+            >
+              <BrandLogo variant="symbol" height={20} decorative />
+              Assets <span className="ss-type-label-small">88</span>
+            </button>
           </div>
           <span className="inline-flex items-center gap-[var(--ss-space-8)] text-ss-text-secondary ss-type-label-small">
             <FlaskConical size={16} />
@@ -218,7 +229,9 @@ export default function Foundations() {
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Colours' ? (
+        {active === 'Assets' ? (
+          <AssetGallery />
+        ) : active === 'Colours' ? (
           <Colours />
         ) : active === 'Typography' ? (
           <Typography />
