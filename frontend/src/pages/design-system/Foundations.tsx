@@ -181,6 +181,9 @@ function Colours() {
   );
 }
 
+const LayoutGallery = lazy(() =>
+  import('./LayoutGallery').then((m) => ({ default: m.LayoutGallery })),
+);
 const FeedbackGallery = lazy(() =>
   import('./FeedbackGallery').then((m) => ({ default: m.FeedbackGallery })),
 );
@@ -322,11 +325,17 @@ export default function Foundations() {
         ) : active === 'Dimensions' ? (
           <Measurements />
         ) : (
-          <h2 className="ss-type-heading-h2">Desktop grid</h2>
+          <h2 className="ss-type-heading-h2">Layout & integration</h2>
         )}
       </div>
       {active === 'Layout' && (
         <>
+          <Suspense fallback={<p role="status">Loading layout examples…</p>}>
+            <LayoutGallery />
+          </Suspense>
+          <div className="wrap content">
+            <h2 className="ss-type-heading-h2">Desktop grid</h2>
+          </div>
           <GridSpecimen />
           <div className="wrap content">
             <Measurements isLayout />

@@ -2,7 +2,7 @@
 
 ## Scope and decisions
 
-The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03 progress is 15/18 tasks (83.3%). F03.16 has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
+The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04 is ready to start and has not begun. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
 
 Use the [design index](design-system/README.md), [JSON reference](design-system/DESIGN_TOKENS.json), [component guide](design-system/COMPONENT_DIMENSIONS.md) and [verification log](design-system/VERIFICATION.md) together. Board IDs below refer to the [original Figma design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1). This plan uses local evidence. The protected JSON flag `approvedForImplementation` remains false. See the [progress log](DEVELOPMENT_PROGRESS.md) for the approved foundation scope and browser evidence.
 
@@ -49,14 +49,14 @@ Read each row with the common technical, visual and accessibility checks below. 
 
 | Approved task | Objective and deliverable | Prerequisites and references | Acceptance checks and exclusions |
 | --- | --- | --- | --- |
-| F03.16 — Reusable Layout Primitives | Extract reusable stack, row, grid and container primitives from repeated patterns. | F03.5–F03.15, layout 11:127 and navigation 17:6583. | Test nested sizing, both sidebar widths, zoom, source order and localized wrapping. Confirm no page overflow. No application shell or mobile layout. |
-| F03.17 — Design System Showcase & Interaction Testing | Assemble an isolated development showcase with language, state and width controls and labelled sample data. | F03.6–F03.16, mapped reference nodes and browser harness. | Run interactions and screenshot comparisons, check accessibility and prove production exclusion. Resolve all deferred integrations. No public route or real scans. |
+| F03.16 — Reusable Layout Primitives | Approved nine primitives including containers, stacks, rows, grid, card groups, headings, sections, authentication panels and scrollable content. | F03.5–F03.15, layout 11:127 and navigation 17:6583. | Test nested sizing, both sidebar widths, zoom, source order and localized wrapping. Confirm no page overflow. No application shell or mobile layout. |
+| F03.17 — Design System Showcase & Interaction Testing | Approved development-only compositions with sample heading language, state and maximum width controls. | F03.6–F03.16, mapped reference nodes and browser harness. | Run interactions and screenshot comparisons, check accessibility and prove production exclusion. Resolve all deferred integrations. No public route or real scans. |
 
 ### Phase F — Final Verification
 
 | Approved task | Objective and deliverable | Prerequisites and references | Acceptance checks and exclusions |
 | --- | --- | --- | --- |
-| F03.18 — Final Design System Audit & Approval | Produce the final coverage matrix, discrepancy register and approval request. | F03.1–F03.17, verification guide, original frames and reviewed evidence. | Rerun technical gates and the 20 checks per applicable case. Require resolved failures or explicit scoped design decisions, no untested required cases and owner sign-off. No F04 work or automatic token approval. |
+| F03.18 — Final Design System Audit & Approval | [Final audit](F03_FINAL_AUDIT.md) approved after review of three screenshots, 11 collections, six desktop widths and 778 passing tests across runs. | F03.1–F03.17, verification guide, original frames and reviewed evidence. | Rerun technical gates and the 20 checks per applicable case. Require resolved failures or explicit scoped design decisions, no untested required cases and owner sign-off. No F04 work or automatic token approval. |
 
 ## Order and reuse
 

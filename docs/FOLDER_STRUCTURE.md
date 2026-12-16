@@ -2,6 +2,8 @@
 
 The project root contains the frontend, these guides in `docs/`, the startup guide in `README.md`, project rules in `AGENTS.md` and shared exclusions in `.gitignore`. Root `.gitattributes` defines line endings and binary handling. The planned backend has no directory or approved internal folder layout yet. Future services, data models and private upload storage belong outside the public frontend.
 
+[Final F03 audit](F03_FINAL_AUDIT.md) records implementation coverage, differences and open review items.
+
 ## Design system documentation
 
 The [design system index](design-system/README.md) links the guides in `docs/design-system/`. The directory separates source measurements from approved implementation requirements.
@@ -20,7 +22,7 @@ The [design system index](design-system/README.md) links the guides in `docs/des
 ## Frontend
 
 - `public/` holds files served directly, including the Lucide licence notices and unused starter SVGs. The active favicon comes from `src/assets/logos/symbol.svg`. Never put private uploads here.
-- `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` loads the temporary design-system preview. The original `App.css` is unused.
+- `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` loads the temporary design-system preview in development only. The original `App.css` is unused.
 - `package.json` lists dependencies and scripts. `package-lock.json` records resolved versions.
 - Vite, TypeScript, Prettier and ESLint configuration files live alongside `index.html` in `frontend/`.
 
@@ -42,7 +44,8 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | [components/ui/charts/](../frontend/src/components/ui/charts/) | Recharts plots, range controls, legend, tooltip, calculation helpers, scoped styles and tests. |
 | [components/shared/data/](../frontend/src/components/shared/data/) | DataState and shared data surfaces for tables and charts. |
 | `components/ui/feedback/` | Dialog, Notifications, useToasts, Announcement and SharedState share `feedback.css`. `Feedback.test.tsx` checks the 35 references and live interactions. |
-| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. Cards uses `CardGallery.tsx`, `CardSpecimen.tsx`, `cardInventory.ts` and `card-gallery.css`. Navigation uses `NavigationGallery.tsx`, `NavigationSpecimen.tsx`, `navigationInventory.ts` and `navigation-gallery.css`, including four temporary shell references. The Data collection uses `DataGallery.tsx`, `dataInventory.ts` and `data-gallery.css`. Feedback uses `FeedbackGallery.tsx`, `feedbackInventory.ts` and `feedback-gallery.css`. |
+| `components/ui/layout/` | `Layout.tsx` exports layout primitives. `layout.css` applies existing tokens and `Layout.test.tsx` covers composition and interactions. |
+| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. Cards uses `CardGallery.tsx`, `CardSpecimen.tsx`, `cardInventory.ts` and `card-gallery.css`. Navigation uses `NavigationGallery.tsx`, `NavigationSpecimen.tsx`, `navigationInventory.ts` and `navigation-gallery.css`, including four temporary shell references. The Data collection uses `DataGallery.tsx`, `dataInventory.ts` and `data-gallery.css`. Feedback uses `FeedbackGallery.tsx`, `feedbackInventory.ts` and `feedback-gallery.css`. `LayoutGallery.tsx` and `layout-gallery.css` compose temporary examples inside Layout. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
@@ -72,7 +75,6 @@ The following extensions are proposals only. Create them with their first approv
 | Proposed paths under frontend/src/ | Purpose |
 | --- | --- |
 | `components/ui/badges/` | Future generic badges if needed. The current status badge shares the indicator implementation. |
-| `components/ui/layout/` | Reusable geometry. Application composition stays in `layouts/`. |
 | `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
 | Component folders | Colocate future component tests as `Name.test.tsx`. Add shared rendering helpers and synthetic fixtures to the existing `src/test/` when needed. |
 

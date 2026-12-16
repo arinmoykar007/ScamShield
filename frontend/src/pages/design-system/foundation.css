@@ -150,14 +150,12 @@
     background: var(--ss-color-action-selected-background);
     border-color: var(--ss-color-brand-primary);
   }
-  .specimen,
-  .workspace {
+  .specimen {
     display: grid;
   }
   .workspace {
     padding: var(--ss-layout-dashboard-content-padding);
-    gap: var(--ss-layout-grid-gutter);
-    grid-template-columns: repeat(var(--ss-layout-grid-columns), minmax(0, 1fr));
+
     background: var(--ss-color-surface-subtle);
   }
   .workspace span {

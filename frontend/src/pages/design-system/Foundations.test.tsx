@@ -62,6 +62,8 @@ it('switches palettes and exercises all collections with the keyboard', async ()
   await user.tab();
   await user.keyboard('{Enter}');
   expect(container.querySelectorAll('.entry')).toHaveLength(22);
-  await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-  expect(screen.getByRole('button', { name: 'Expand' })).toHaveAttribute('aria-expanded', 'false');
+  // The composed workspace has its own sidebar toggle when its lazy chunk resolves.
+  const grid = within(container.querySelector<HTMLElement>('.specimen')!);
+  await user.click(grid.getByRole('button', { name: 'Collapse sidebar' }));
+  expect(grid.getByRole('button', { name: 'Expand' })).toHaveAttribute('aria-expanded', 'false');
 });

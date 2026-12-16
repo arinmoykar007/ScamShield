@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03 progress is 15/18 tasks (83.3%). F03.16 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04 is ready to start and has not begun.
 
 ## F01 — Project initialization
 
@@ -371,6 +371,14 @@ The native dialog opens on the safe action, contains focus, locks background scr
 - All 35 English specimens matched reference outer dimensions at 1440px. Narrower panels allow wrapping and natural height. Existing semantic text and border tokens approximate unbound board neutrals. IconButton uses the approved X in place of the text glyph. The backdrop is an implementation treatment. Live-region semantics were tested without a screen reader.
 - Local evidence in `frontend/test-results/f03-14-15/` includes `modals-1440.png`, `notifications-1440.png`, `shared-states-1440.png`, `shared-states-1024.png` and `live-modal-1024.png`. Final technical and visual approval covers 11 families, 35 configurations, five reviewed screenshots and six desktop widths. The 774 passing tests span two runs (741 existing and 33 new). Phase D is complete with 15/18 F03 tasks approved (83.3%). Five contrast concerns, 20 pending checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. Full parity and accessibility compliance remain unverified.
 
+## F03.16 and F03.17 — Layout and showcase · Complete and approved
+
+The [layout primitives](../frontend/src/components/ui/layout/) support public, authentication, dashboard and admin compositions. The Layout collection adds [interactive examples](../frontend/src/pages/design-system/LayoutGallery.tsx) using the existing temporary workspace, controls and local fixtures. Run `npm run dev` in `frontend/` and choose Layout. Production displays a minimal ScamShield heading until application work is authorized.
+
+## F03.18 — Final audit · Complete and approved
+
+See the [coverage matrix, verification results and discrepancy register](F03_FINAL_AUDIT.md). Final review approved all three screenshots under `frontend/test-results/f03-final/`. Evidence covers nine new layout primitives, 11 showcase collections, six verified desktop widths and 778 passing tests across runs. The 20 protected checks, five contrast concerns and previously documented limitations remain open. F04 has not started.
+
 ## Approved high-level frontend roadmap
 
 This list preserves the original phase order. Completion is recorded in the individual task entries above.
@@ -379,7 +387,7 @@ This list preserves the original phase order. Completion is recorded in the indi
 - F01 — Project Initialization.
 - F02 — Project Documentation & GitHub.
 - F03 — Design System Implementation.
-- F04 — Global Layout & Navigation.
+- F04 — Global Layout & Navigation. Ready to start.
 - F05 — Public Website.
 - F06 — Authentication.
 - F07 — User Dashboard & Scanners.

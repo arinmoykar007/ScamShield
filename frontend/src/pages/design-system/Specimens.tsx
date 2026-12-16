@@ -1,3 +1,4 @@
+import { Grid } from '../../components/ui/layout/Layout';
 import { useState } from 'react';
 import { dimensions, layout, recipes, value } from './inventory';
 
@@ -94,11 +95,13 @@ export function GridSpecimen() {
         </button>
       </div>
       <div className="workspace">
-        {Array.from({ length: Number(value('layout-grid-columns')) }, (_, i) => (
-          <span key={i} className="bg-ss-action-selected-background ss-type-label-default">
-            {i + 1}
-          </span>
-        ))}
+        <Grid>
+          {Array.from({ length: Number(value('layout-grid-columns')) }, (_, i) => (
+            <span key={i} className="bg-ss-action-selected-background ss-type-label-default">
+              {i + 1}
+            </span>
+          ))}
+        </Grid>
       </div>
     </div>
   );

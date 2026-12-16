@@ -1,0 +1,71 @@
+@layer components {
+  .lg-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-layout-section-gap);
+  }
+  .lg-controls {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(
+        min(100%, calc(2 * var(--ss-layout-dashboard-column-width) + var(--ss-layout-grid-gutter))),
+        1fr
+      )
+    );
+    gap: var(--ss-space-16);
+  }
+  .lg-stage {
+    width: 100%;
+    margin-inline: auto;
+  }
+  .lg-stage:focus-visible {
+    outline-offset: calc(-1 * var(--ss-size-border-focus));
+  }
+  .lg-stage > .sl-container {
+    padding-block: var(--ss-layout-section-gap);
+  }
+  .lg-stage > .sn-public {
+    max-width: var(--ss-layout-desktop-width);
+    margin-inline: auto;
+    padding-inline: var(--ss-layout-public-content-margin);
+  }
+  .lg-stage .sg-shell {
+    height: min(100dvh, var(--ss-layout-desktop-reference-height));
+  }
+  .lg-stage .sg-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .lg-stage .sc-plot {
+    width: 100%;
+  }
+  .lg-stage .sn-top,
+  .lg-stage .sn-tools,
+  .lg-stage .sn-public nav {
+    flex-wrap: wrap;
+  }
+  .lg-stage .sn-tools {
+    max-width: 100%;
+  }
+  .lg-stage .sn-language {
+    width: auto;
+    flex: 1;
+  }
+  .lg-stage .st-toolbar {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .lg-stage .st-toolbar > button {
+    align-self: center;
+  }
+  .lg-stage .st-history {
+    container-type: inline-size;
+  }
+  @container (width < 480px) {
+    .lg-stage .st-toolbar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

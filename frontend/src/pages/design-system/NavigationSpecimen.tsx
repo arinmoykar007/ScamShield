@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import * as S from '../../components/ui/navigation/Sidebar';
 import * as A from '../../components/ui/navigation/Account';
 import * as N from '../../components/ui/navigation/Notifications';
@@ -28,11 +28,14 @@ function useInbox(initial = 'Unread') {
   return { notices: messages, onRead: read, onReadAll: () => read() };
 }
 
+type LocaleControl = { value: string; change: (value: string) => void };
 function BarExample({
+  locale,
   page,
   panel = 'Default',
   onAction,
 }: {
+  locale?: LocaleControl;
   page: string;
   panel?: string;
   onAction: (s: string) => void;
@@ -52,8 +55,8 @@ function BarExample({
         user={user}
         items={[{ label: page, icon: 'LayoutDashboard' }]}
         {...inbox}
-        language={language}
-        onLanguage={setLanguage}
+        language={locale?.value ?? language}
+        onLanguage={locale?.change ?? setLanguage}
         onAction={onAction}
       />
       {preview !== 'Default' && (
@@ -75,12 +78,16 @@ function BarExample({
   );
 }
 
-function WorkspaceExample({
+export function WorkspaceExample({
+  locale,
+  children,
   admin,
   collapsed: initial,
   shell,
   onAction,
 }: {
+  locale?: LocaleControl;
+  children?: ReactNode;
   admin: boolean;
   collapsed: boolean;
   shell: boolean;
@@ -104,14 +111,16 @@ function WorkspaceExample({
     <div className="sg-shell">
       {side}
       <div className="sg-main">
-        <BarExample page={active} onAction={onAction} />
-        <div className="sg-placeholder">
-          <div className="ss-type-button-small text-ss-text-muted">WORKSPACE CONTENT</div>
-          <div className="ss-type-heading-h3">Neutral content placeholder</div>
-          <p className="ss-type-body-small text-ss-text-secondary">
-            Compose page content independently of the navigation.
-          </p>
-        </div>
+        <BarExample page={active} onAction={onAction} locale={locale} />
+        {children ?? (
+          <div className="sg-placeholder">
+            <div className="ss-type-button-small text-ss-text-muted">WORKSPACE CONTENT</div>
+            <div className="ss-type-heading-h3">Neutral content placeholder</div>
+            <p className="ss-type-body-small text-ss-text-secondary">
+              Compose page content independently of the navigation.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
