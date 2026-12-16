@@ -1,0 +1,149 @@
+@layer components {
+  .ss-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    text-align: center;
+    min-height: var(--control-height);
+    max-width: 100%;
+    padding: 0 var(--control-padding);
+    gap: var(--ss-space-8);
+    border-radius: var(--ss-radius-default);
+    background: var(--rest);
+    color: var(--ink);
+  }
+  .ss-button-small {
+    --control-height: var(--ss-size-control-small);
+    --control-padding: var(--ss-space-12);
+  }
+  .ss-button-default {
+    --control-height: var(--ss-size-control-default);
+    --control-padding: var(--ss-space-16);
+  }
+  .ss-button-large {
+    --control-height: var(--ss-size-control-large);
+    --control-padding: var(--ss-space-24);
+  }
+  .ss-button-square {
+    width: var(--control-height);
+    height: var(--control-height);
+    flex: none;
+    gap: 0;
+    padding: 0;
+  }
+  .ss-button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ss-button > svg {
+    flex: none;
+  }
+  .ss-button:lang(hi) {
+    font-family: var(--ss-type-multilingual-hindi-body-family), sans-serif;
+    line-height: var(--ss-type-multilingual-hindi-body-line-height);
+  }
+  .ss-button:lang(bn) {
+    font-family: var(--ss-type-multilingual-bengali-body-family), sans-serif;
+    line-height: var(--ss-type-multilingual-bengali-body-line-height);
+  }
+
+  .ss-button-primary {
+    --rest: var(--ss-color-action-primary-default);
+    --hover: var(--ss-color-action-primary-hover);
+    --press: var(--ss-color-action-primary-pressed);
+    --ink: var(--ss-color-text-inverse);
+  }
+  .ss-button-secondary {
+    --rest: var(--ss-color-feedback-information-background);
+    --hover: var(--ss-color-action-selected-background);
+    --press: var(--hover);
+    --ink: var(--ss-color-feedback-information-text);
+  }
+  .ss-button-outline,
+  .ss-button-ghost {
+    --rest: var(--ss-color-surface-default);
+    --hover: var(--ss-color-surface-subtle);
+    --press: var(--ss-color-background-workspace);
+    --ink: var(--ss-color-text-primary);
+  }
+  .ss-button-outline {
+    border: var(--ss-size-border-standard) solid var(--ss-color-action-outline-border);
+  }
+  .ss-button-ghost {
+    --rest: transparent;
+    --ink: var(--ss-color-text-secondary);
+  }
+  .ss-button-destructive {
+    --rest: var(--ss-color-action-destructive-default);
+    --hover: var(--ss-color-action-destructive-hover);
+    --press: var(--ss-color-action-destructive-pressed);
+    --ink: var(--ss-color-text-inverse);
+  }
+  .ss-button-destructiveOutline {
+    --rest: var(--ss-color-surface-default);
+    --hover: var(--ss-color-risk-high-background);
+    --press: var(--ss-color-risk-critical-background);
+    --ink: var(--ss-color-action-destructive-pressed);
+    border: var(--ss-size-border-standard) solid var(--ss-color-action-destructive-hover);
+  }
+  .ss-button-link {
+    --rest: transparent;
+    --hover: var(--ss-color-feedback-information-background);
+    --press: var(--ss-color-action-selected-background);
+    --ink: var(--ss-color-action-primary-default);
+    --hover-ink: var(--ss-color-action-primary-hover);
+    --press-ink: var(--ss-color-action-primary-pressed);
+  }
+  .ss-button-inverse {
+    --rest: var(--ss-color-surface-default);
+    --hover: var(--ss-color-background-workspace);
+    --press: var(--ss-color-border-default);
+    --ink: var(--ss-color-text-primary);
+    --ring: var(--ss-color-navigation-focus-on-dark);
+  }
+  .ss-button:enabled:hover {
+    background: var(--hover);
+    color: var(--hover-ink, var(--ink));
+  }
+  .ss-button:enabled:active {
+    background: var(--press);
+    color: var(--press-ink, var(--ink));
+  }
+  .ss-button-destructiveOutline:enabled:active {
+    border-color: currentColor;
+  }
+  /* Paint the transient border inside the box without affecting intrinsic size. */
+  .ss-button-secondary:enabled:active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    border: var(--ss-size-border-standard) solid var(--ss-color-action-primary-hover);
+  }
+  .ss-button:focus-visible {
+    outline: var(--ss-size-border-focus) solid var(--ring, var(--ss-color-border-focus));
+    outline-offset: var(--ss-size-border-focus);
+  }
+  .ss-button:disabled:not([aria-busy='true']) {
+    background: var(--ss-color-action-disabled-background);
+    color: var(--ss-color-action-disabled-text);
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+  .ss-button[aria-busy='true'] {
+    cursor: progress;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ss-button[aria-busy='true'] > svg {
+      animation: button-spin 1s linear infinite;
+    }
+  }
+  @keyframes button-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}

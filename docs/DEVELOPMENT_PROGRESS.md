@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 is complete and approved, bringing F03 to 6/18 tasks (33.3%). F03.7 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 and F03.7 are complete and approved, bringing F03 to 7/18 tasks (38.9%). F03.8 has not started.
 
 ## F01 — Project initialization
 
@@ -279,6 +279,18 @@ F03.6.1 supplied [88 SVGs](ASSET_MANIFEST.json). All paths, byte counts, SHA-256
 - All 50 tests passed in nine files (44 existing and six new). TypeScript, Vite, ESLint and Prettier passed. No dependency or token changes. The 169 specifications, 253 CSS properties, five contrast concerns and 20 open visual checks are unchanged.
 - Installed Chrome at 1x and 1024px height displayed all 88 assets at widths 1024, 1280, 1366, 1440, 1600 and 1920px. Reducing the collection gap to the existing 16px token kept the preview label on one line. After rebuilding, all widths passed overflow, containment, overlap and proportion checks. No console or network errors were observed. Local screenshots are in frontend/test-results/f03-6/assets-{width}.png.
 - Keyboard activation and visible focus worked at all four icon sizes. Existing English, Hindi and Bengali typography samples fit. Gallery captions are English. Inspected Figma boards 3:8, 7:70 and 11:128 and compared the logo backgrounds and artwork with the preview. The gallery uses its own responsive arrangement. Full Figma parity and accessibility compliance remain unverified.
+
+### F03.7 — Buttons and button variants (complete and approved)
+
+The owner approved F03.7 after technical review and visual review of all four screenshots. Verification covered 252/252 button variants across six desktop widths, with 307 passing tests across the full run and focused rerun. The review accepted the subpixel width differences and stable border geometry described below.
+
+The [button components](../frontend/src/components/ui/buttons/) use the existing typography, colour and dimension tokens and icon registry. The temporary Buttons collection separates interactive examples from inert state matrices. No product actions are connected.
+
+- Inspected Figma board 14:556 and both component sets. Matched all 144 Standard and 108 IconOnly node tuples to the supplied specifications. Loading instances 15:710 and 15:2840 reference LoaderCircle 13:8711, matching the manifest.
+- Chrome checked the 252 specimens at 1024, 1280, 1366, 1440, 1600 and 1920px. After adjusting the 1024px gallery columns, no focus overlap, clipping, horizontal overflow or uneven outer margins were detected. Native hover and press matched all 42 size and appearance combinations. Keyboard focus, Enter, Space, loading prevention, reduced motion, icon tint and English, Hindi and Bengali labels were exercised. Four local PNGs and per-width measurements are in frontend/test-results/f03-7/.
+- Chrome measured Continue widths about 0.34 to 0.80px below the rounded Figma references for Primary and Outline. Widths follow content. To avoid movement, Secondary paints its pressed border inside the button instead of growing 2px. Disabled outlined buttons retain 2px of transparent border space. The 2px focus outline sits 2px outside the rounded button. Loading may expand a text-only button to fit its indicator.
+- The full run passed all 50 prior tests and 255 new tests. Two focus assertions initially selected label spans. After targeting the native button, all 257 button tests passed in a focused rerun. Build, ESLint and formatting passed.
+- Disabled text retains the supplied low-contrast pairing (3.21:1) only for inactive controls. Local Hindi and Bengali faces provide regular weight only. Screen-reader behavior and broader visual parity remain unverified. The five contrast concerns, 20 pending visual checks and unresolved master-symbol identity remain open.
 
 ## Approved high-level frontend roadmap
 

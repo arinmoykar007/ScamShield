@@ -7,6 +7,7 @@ import { Measurements, Typography, GridSpecimen } from './Specimens';
 import { BrandLogo } from '../../components/shared/brand/BrandLogo';
 import { Icon } from '../../components/shared/brand/Icon';
 import { AssetGallery } from './AssetGallery';
+import { ButtonGallery } from './ButtonGallery';
 import './foundation.css';
 
 const sections = [
@@ -189,6 +190,10 @@ export default function Foundations() {
             <span className="text-ss-text-sidebar-secondary ss-type-body-small">
               / &nbsp; Design system
             </span>
+            <span className="inline-flex items-center gap-[var(--ss-space-8)] text-ss-text-sidebar-secondary ss-type-label-small">
+              <FlaskConical size={16} />
+              Temporary preview
+            </span>
           </div>
           <h1 className="ss-type-display-large">Design foundations</h1>
           <p className="ss-type-body-default text-ss-text-sidebar-secondary">
@@ -215,6 +220,15 @@ export default function Foundations() {
             <button
               type="button"
               className="ss-type-button-default"
+              aria-pressed={active === 'Buttons'}
+              onClick={() => setActive('Buttons')}
+            >
+              <Icon name="Plus" size={16} />
+              Buttons <span className="ss-type-label-small">252</span>
+            </button>
+            <button
+              type="button"
+              className="ss-type-button-default"
               aria-pressed={active === 'Assets'}
               onClick={() => setActive('Assets')}
             >
@@ -222,14 +236,12 @@ export default function Foundations() {
               Assets <span className="ss-type-label-small">88</span>
             </button>
           </div>
-          <span className="inline-flex items-center gap-[var(--ss-space-8)] text-ss-text-secondary ss-type-label-small">
-            <FlaskConical size={16} />
-            Temporary preview
-          </span>
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Assets' ? (
+        {active === 'Buttons' ? (
+          <ButtonGallery />
+        ) : active === 'Assets' ? (
           <AssetGallery />
         ) : active === 'Colours' ? (
           <Colours />

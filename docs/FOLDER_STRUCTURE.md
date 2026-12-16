@@ -31,10 +31,10 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | Folder | Responsibility |
 | --- | --- |
 | `assets/` | Keep existing starter assets in place. Put future brand marks in `logos/`, photos in `images/`, artwork in `illustrations/` and licensed WOFF2 files with notices in [fonts/](../frontend/src/assets/fonts/README.md). |
-| `components/ui/` | Reusable controls such as buttons and input fields. |
+| `components/ui/` | The [buttons folder](../frontend/src/components/ui/buttons/) exports Button and IconButton through index.ts. Button.tsx shares the native control, types.ts defines props, buttons.css handles states and Button.test.tsx checks variants and interactions. |
 | `components/shared/` | Composed elements used across screens, such as dialogs and empty states. |
 | `layouts/` | Shared page structure, such as a sidebar and content area. |
-| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. |
+| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
@@ -51,7 +51,7 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 
 ## F03 planning and future paths
 
-The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The [brand folder](../frontend/src/components/shared/brand/) contains BrandLogo, Icon, Illustration, the artwork and icon registries and assets.test.tsx. Keep all 68 original icons in assets/icons/ for comparison. Generated F03.6 screenshots stay under ignored frontend/test-results/f03-6/.
+The [implementation plan](F03_IMPLEMENTATION_PLAN.md) describes ownership and sequencing. The [brand folder](../frontend/src/components/shared/brand/) contains BrandLogo, Icon, Illustration, the artwork and icon registries and assets.test.tsx. Keep all 68 original icons in assets/icons/ for comparison. Generated screenshots stay under ignored frontend/test-results/f03-6/ and frontend/test-results/f03-7/.
 
 ### Existing testing infrastructure
 
@@ -63,7 +63,7 @@ The following extensions are proposals only. Create them with their first approv
 
 | Proposed paths under frontend/src/ | Purpose |
 | --- | --- |
-| `components/ui/buttons/`, `components/ui/forms/`, `components/ui/cards/`, `components/ui/badges/` | Generic controls and presentation. |
+| `components/ui/forms/`, `components/ui/cards/`, `components/ui/badges/` | Generic controls and presentation. |
 | `components/ui/navigation/`, `components/ui/tables/`, `components/ui/charts/` | Navigation and data display primitives. |
 | `components/ui/overlays/`, `components/ui/feedback/`, `components/ui/layout/` | Layered surfaces, shared states and reusable geometry. Application composition stays in `layouts/`. |
 | `components/shared/risk/`, `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
