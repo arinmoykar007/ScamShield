@@ -4,7 +4,7 @@ ScamShield aims to help people recognize potential scams, understand why somethi
 
 ## Available today
 
-The project runs a React and Vite starter page. Tailwind CSS is configured, and the project has an approved design reference and an organized frontend workspace. The application does not yet analyze any submitted content.
+The React and Vite frontend includes approved public pages, simulated authentication and role-specific navigation. The design system is available at `/design-system` in development. Workspace content is illustrative. No live scans, accounts or submissions are available.
 
 ## Planned user experience
 

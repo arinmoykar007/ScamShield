@@ -1,0 +1,70 @@
+@layer components {
+  main[tabindex='-1']:focus {
+    outline: none;
+  }
+  .skip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-120%);
+    padding: 12px;
+    background: white;
+    z-index: 20;
+  }
+  .skip:focus {
+    transform: none;
+  }
+  .site-link {
+    color: var(--ss-color-blue-700);
+    text-decoration: underline;
+  }
+  .live-workspace .sg-shell {
+    height: 100dvh;
+    display: flex;
+    background: var(--ss-color-background-workspace);
+  }
+  .live-workspace .sg-main {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .live-workspace .sn-top,
+  .live-workspace .sn-tools {
+    flex-wrap: wrap;
+  }
+  .live-workspace .sn-language {
+    width: auto;
+    flex: 1;
+  }
+  .live-workspace .sn-tools {
+    max-width: 100%;
+  }
+  .live-workspace main,
+  .stub {
+    display: grid;
+    gap: var(--ss-layout-card-gap);
+  }
+  .stub {
+    background: white;
+    border: 1px solid var(--ss-color-border-default);
+    border-radius: var(--ss-radius-md);
+    padding: var(--ss-layout-card-padding);
+  }
+  :is(.site, .live-workspace) :lang(hi),
+  .auth :lang(hi) {
+    font-family: var(--ss-type-multilingual-hindi-body-family), sans-serif;
+    font-synthesis: none;
+    line-height: 1.6;
+  }
+  :is(.site, .live-workspace) :lang(bn),
+  .auth :lang(bn) {
+    font-family: var(--ss-type-multilingual-bengali-body-family), sans-serif;
+    font-synthesis: none;
+    line-height: 1.6;
+  }
+  :is(.site, .auth, .live-workspace) :is(input, textarea)::placeholder {
+    color: var(--ss-color-text-secondary);
+  }
+}

@@ -1,6 +1,6 @@
 # ScamShield frontend
 
-This workspace runs the React and Vite starter. Tailwind CSS v4 loads its theme and utilities through the Vite plugin. Preflight is intentionally omitted to preserve the starter appearance. Product screens, routing, authentication and scanners are planned.
+This React and Vite frontend uses Tailwind CSS v4, React Router and local simulated authentication. Open `/` for the public site and `/design-system` for the development showcase. Use fictional details only. See the [F04–F06 implementation notes](../docs/F04_F06_IMPLEMENTATION.md).
 
 ## Local setup
 
@@ -24,7 +24,7 @@ Run `npm test` for one complete run or `npm run test:watch` for interactive deve
 
 - Vitest 5.1.2 and jsdom 31.3.0 provide the runner and simulated DOM.
 - `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2, `@testing-library/user-event` 14.6.15 and `@testing-library/jest-dom` 8.0.0 support interaction tests. All six test packages are exact development dependencies.
-- The smoke suite covers spies, accessible queries, typing, clicks, disabled controls, cleanup and class merging. The custom utility cases describe current library behaviour. Verify generated CSS and rendered styles separately once the theme exists.
+- The smoke suite covers spies, accessible queries, typing, clicks, disabled controls, cleanup and class merging. The custom utility cases describe current library behaviour. Verify generated CSS and rendered styles separately in Chrome.
 
 These tests cannot verify browser layout or accessibility compliance. Playwright and axe integration remain deferred.
 
@@ -32,9 +32,9 @@ These tests cannot verify browser layout or accessibility compliance. Playwright
 
 These versions come from the [lockfile](package-lock.json) and installed packages. The [manifest](package.json) lists all direct dependencies and scripts.
 
-- Starter and styling use React 19.3.1, React DOM 19.3.1, TypeScript 6.0.3, Vite 8.4.4, Tailwind CSS 4.3.5 and `@tailwindcss/vite` 4.3.5.
+- Frontend and styling use React 19.3.1, React DOM 19.3.1, TypeScript 6.0.3, Vite 8.4.4, Tailwind CSS 4.3.5 and `@tailwindcss/vite` 4.3.5.
 - ESLint 10.17.0 and Prettier 3.10.3 check code and formatting.
-- Installed for future UI work are `react-router-dom` 7.18.7, `lucide-react` 1.92.0, `recharts` 3.11.3, `clsx` 2.1.1 and `tailwind-merge` 3.7.3.
-- Form and translation libraries are `react-hook-form` 7.93.0, `@hookform/resolvers` 7.0.20, `zod` 4.6.7, `i18next` 27.2.13 and `react-i18next` 18.0.3. These features still need implementation.
+- UI libraries include `react-router-dom` 7.18.7, `lucide-react` 1.92.0, `recharts` 3.11.3, `clsx` 2.1.1 and `tailwind-merge` 3.7.3.
+- Form and translation libraries are `react-hook-form` 7.93.0, `@hookform/resolvers` 7.0.20, `zod` 4.6.7, `i18next` 27.2.13 and `react-i18next` 18.0.3. Translation coverage is partial.
 
 See the [project overview](../docs/PROJECT_OVERVIEW.md), [folder guide](../docs/FOLDER_STRUCTURE.md), [design system](../docs/design-system/README.md) and [development progress](../docs/DEVELOPMENT_PROGRESS.md).

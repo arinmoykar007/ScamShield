@@ -4,7 +4,7 @@ ScamShield is a digital safety project that aims to help people check suspicious
 
 ## Current status
 
-F00, F01 and F02 are complete and approved. F03 planning is underway. Local `main` tracks `origin/main` on the [private GitHub repository](https://github.com/arinmoykar007/ScamShield). The frontend still runs the React and Vite starter with Tailwind CSS configured and tested. The product and backend have not been implemented or deployed.
+F00 through F06 are complete and approved. F07 has not started. Local `main` tracks `origin/main` on the [private GitHub repository](https://github.com/arinmoykar007/ScamShield). The [public site, layouts and mock authentication](docs/F04_F06_IMPLEMENTATION.md) run locally. There is no live detection, backend or deployment.
 
 Before public release, confirm Figma sharing, asset licensing and attribution, and the exposure of personal Git email metadata. Repository visibility changes require explicit approval.
 
@@ -13,7 +13,7 @@ Planned features include message and email analysis, screenshot OCR, URL reputat
 ## Technology
 
 - React, TypeScript, Vite, Tailwind CSS v4, ESLint and Prettier are configured.
-- Planned interface tools include Lucide React, React Router, React Hook Form, Zod with Hook Form resolvers, clsx, tailwind-merge, Recharts and i18next with React bindings. These libraries are installed.
+- Interface tools include Lucide React, React Router, React Hook Form, Zod with Hook Form resolvers, clsx, tailwind-merge, Recharts and i18next with React bindings. These libraries are installed.
 - The planned backend uses Node.js, Express, MongoDB and Mongoose for private data, authentication and analysis services. Backend work follows the frontend roadmap. No database or external API is configured.
 
 ## Repository layout

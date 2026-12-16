@@ -1,3 +1,4 @@
+import { WorkspaceFrame } from '../../layouts/WorkspaceFrame';
 import { useState, type ReactNode } from 'react';
 import * as S from '../../components/ui/navigation/Sidebar';
 import * as A from '../../components/ui/navigation/Account';
@@ -108,21 +109,20 @@ export function WorkspaceExample({
   );
   if (!shell) return <div className="sg-sidebar">{side}</div>;
   return (
-    <div className="sg-shell">
-      {side}
-      <div className="sg-main">
-        <BarExample page={active} onAction={onAction} locale={locale} />
-        {children ?? (
-          <div className="sg-placeholder">
-            <div className="ss-type-button-small text-ss-text-muted">WORKSPACE CONTENT</div>
-            <div className="ss-type-heading-h3">Neutral content placeholder</div>
-            <p className="ss-type-body-small text-ss-text-secondary">
-              Compose page content independently of the navigation.
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+    <WorkspaceFrame
+      side={side}
+      bar={<BarExample page={active} onAction={onAction} locale={locale} />}
+    >
+      {children ?? (
+        <div className="sg-placeholder">
+          <div className="ss-type-button-small text-ss-text-muted">WORKSPACE CONTENT</div>
+          <div className="ss-type-heading-h3">Neutral content placeholder</div>
+          <p className="ss-type-body-small text-ss-text-secondary">
+            Compose page content independently of the navigation.
+          </p>
+        </div>
+      )}
+    </WorkspaceFrame>
   );
 }
 

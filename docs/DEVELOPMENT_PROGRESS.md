@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04 is ready to start and has not begun.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07 has not started.
 
 ## F01 — Project initialization
 
@@ -379,6 +379,14 @@ The [layout primitives](../frontend/src/components/ui/layout/) support public, a
 
 See the [coverage matrix, verification results and discrepancy register](F03_FINAL_AUDIT.md). Final review approved all three screenshots under `frontend/test-results/f03-final/`. Evidence covers nine new layout primitives, 11 showcase collections, six verified desktop widths and 778 passing tests across runs. The 20 protected checks, five contrast concerns and previously documented limitations remain open. F04 has not started.
 
+## F04–F06 — Complete and approved
+
+- F04 adds routing, shared public and authentication layouts, user and administrator workspaces, role guards, page titles, scroll handling and navigation. The showcase remains development-only.
+- F05 implements all eight public pages, the 12 feature examples, FAQ search and topics, quiz feedback, policy navigation and simulated contact submission.
+- F06 adds a single fictional login flow, mandatory demo admin verification, user registration, onboarding, recovery preview, expiry and confirmed logout. No backend, delivery, persistence or real authorization.
+- The full suite passed 788/788 tests including 10 new cases. Build passed. React lint findings in the session timer and submission handler and a locale formatting issue were corrected. After corrections, 10/10 affected tests passed along with lint, formatting, build and session checks. Chrome verification covered six desktop widths. All six screenshots passed final visual review without blocking issues.
+- See the [implementation notes](F04_F06_IMPLEMENTATION.md) for route behaviour, comparison results, the six local review screenshots, adaptations and remaining limitations. Existing F03 exceptions remain open. F07–F13 destinations contain placeholders only.
+
 ## Approved high-level frontend roadmap
 
 This list preserves the original phase order. Completion is recorded in the individual task entries above.
@@ -387,9 +395,9 @@ This list preserves the original phase order. Completion is recorded in the indi
 - F01 — Project Initialization.
 - F02 — Project Documentation & GitHub.
 - F03 — Design System Implementation.
-- F04 — Global Layout & Navigation. Ready to start.
-- F05 — Public Website.
-- F06 — Authentication.
+- F04 — Global Layout & Navigation. Complete and approved.
+- F05 — Public Website. Complete and approved.
+- F06 — Authentication. Complete and approved.
 - F07 — User Dashboard & Scanners.
 - F08 — Scam Analysis Results.
 - F09 — Scan History.

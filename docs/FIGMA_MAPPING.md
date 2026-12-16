@@ -1,6 +1,6 @@
 # Figma to React mapping
 
-The [original design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) and the owner’s supplied inventory identify 15 pages. F02.2 checked the mapping locally. Page IDs establish references only. Visual approval, exact frame IDs and route paths remain pending unless documented separately in the [design system](design-system/README.md).
+The [original design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) and the owner’s supplied inventory identify 15 pages. F02.2 checked the mapping locally. Page IDs establish references only. The F04–F06 route map below records the approved implementation paths. Future feature mappings remain provisional.
 
 Destinations are relative to `frontend/src/` except for root `docs/`. Supporting pages 10, 11, 12 and 14 inform the work without creating website routes.
 
@@ -23,6 +23,32 @@ Destinations are relative to `frontend/src/` except for root `docs/`. Supporting
 | 14 — Design Review | [2:6](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-6) | F16 review | `docs/` and future tests |
 
 F04 draws on shared layout and navigation references across pages. F14 also uses shared components from page 00. F15 covers languages and accessibility across applicable pages. F16 compares the browser with original frames. F17 prepares service contracts and integration boundaries using the handoff material.
+
+## F04–F06 route map
+
+The [manifest](../frontend/src/routes/manifest.ts) lists destinations. See the [implementation notes](F04_F06_IMPLEMENTATION.md) for limitations. Public components come from board `61:18217`.
+
+| Frame | Path or integration |
+| --- | --- |
+| Landing 61:18216 | `/` |
+| Features 74:18472 | `/features` |
+| How It Works 79:18513 | `/how-it-works` |
+| Awareness 81:18578 | `/scam-awareness` |
+| About 84:18619 | `/about` |
+| Contact 85:18660 | `/contact` |
+| FAQ 87:18693 | `/faq` |
+| Policy and terms 89:18726 | `/privacy` with article anchors |
+| Login 99:18216 and registration 101:18276 | `/login`, `/signup` |
+| Recovery 103:18371, 105:18402 and 109:18490 | `/forgot-password`, `/reset-confirmation`, `/reset-email` |
+| New password 107:18422 and success 111:18501 | `/reset-password`, `/reset-success` |
+| Onboarding 113:18521 | `/welcome` |
+| Validation 114:18541 | Inline validation and mock feedback across forms |
+| Session 116:18541 | Warning and confirmation dialogs, `/session-expired`, `/signed-out` |
+| Admin verification | `/verify-admin` uses the F03 OTP control by architectural requirement |
+| Workspace 120:18216 and 121:18381 | `/dashboard` and user destinations, expanded and collapsed |
+| Admin 173:18216 | `/admin` and administrator destinations |
+| Shared fallback | `/access-denied` and unmatched URLs |
+| Development only | `/design-system` |
 
 ## Translating frames into components
 

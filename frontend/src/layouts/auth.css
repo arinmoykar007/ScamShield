@@ -1,0 +1,169 @@
+@layer components {
+  .auth,
+  .email-page {
+    color: #142238;
+  }
+  .auth .sl-auth {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(38%, 38.889vw, 560px)) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+  .auth .sl-auth > div {
+    padding: clamp(32px, 4.44vw, 64px);
+    align-content: stretch;
+  }
+  .auth .sl-auth > div:first-child {
+    background: #132b50;
+  }
+  .auth .sl-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    justify-content: space-between;
+  }
+  .auth-brand {
+    display: grid;
+    gap: 40px;
+    grid-template-rows: auto 1fr auto;
+  }
+  .auth-brand > div {
+    align-self: start;
+    margin-top: clamp(32px, 9vh, 96px);
+    display: grid;
+    gap: 24px;
+  }
+  .auth-brand h2 {
+    font-size: clamp(38px, 3.5vw, 50px);
+    font-weight: 700;
+    line-height: 1.22;
+  }
+  .auth-brand p,
+  .auth-brand small {
+    color: #c6d9f2;
+  }
+  .auth-brand p {
+    font-size: 21px;
+    line-height: 1.23;
+  }
+  .auth-brand ul {
+    display: grid;
+    gap: 16px;
+  }
+  .auth-brand li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+  }
+  .auth-brand li svg {
+    flex: none;
+  }
+  .auth a:not(.ss-button),
+  .auth-body button.link,
+  .auth-body summary {
+    cursor: pointer;
+    color: var(--ss-color-blue-700);
+    font-weight: 600;
+  }
+  .auth a:hover,
+  .auth-body button.link:hover {
+    text-decoration: underline;
+  }
+  .auth-legal,
+  .auth-next {
+    text-align: center;
+    font-size: 14px;
+  }
+  .auth .auth-legal a {
+    color: var(--ss-color-text-secondary);
+    font-weight: 400;
+  }
+  .auth .auth-back {
+    align-self: start;
+  }
+  .auth-body {
+    width: min(100%, var(--ss-layout-auth-form-max-width));
+    margin-inline: auto;
+  }
+  .auth-body,
+  .auth-form,
+  .email-card {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .auth-body h1,
+  .email-card h1 {
+    font-size: clamp(32px, 3vw, 42px);
+    line-height: 1.22;
+    font-weight: 700;
+  }
+  .auth-body header p,
+  .auth-body > p,
+  .email-card p {
+    color: var(--ss-color-text-secondary);
+    margin-top: 8px;
+  }
+  .auth-body .sl-row {
+    font-size: 14px;
+  }
+  .auth-body .sl-row > .sf-choice {
+    width: auto;
+  }
+  .auth-note,
+  .demo-note {
+    font-size: 14px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--ss-color-blue-50);
+    color: var(--ss-color-slate-700);
+  }
+  .auth-note strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ss-color-text-primary);
+  }
+  .auth-body .register,
+  .auth-body:has(.register) {
+    gap: 12px;
+  }
+  .auth-body [role='alert'],
+  .contact-grid [role='alert'] {
+    color: var(--ss-color-red-700);
+    font-size: 14px;
+  }
+  .auth-body .demo-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .email-page,
+  .route-error {
+    display: grid;
+    place-items: center;
+    background: var(--ss-color-surface-subtle);
+    min-height: 100dvh;
+    padding: 32px;
+  }
+  .email-card {
+    width: min(100%, 640px);
+    background: white;
+    padding: 40px;
+    border: 1px solid var(--ss-color-border-default);
+    border-radius: 12px;
+  }
+  @media (max-width: 880px) {
+    .auth .sl-auth {
+      grid-template-columns: 1fr;
+    }
+    .auth-brand > div {
+      margin-top: 0;
+    }
+    .auth-brand {
+      gap: 16px;
+    }
+  }
+}

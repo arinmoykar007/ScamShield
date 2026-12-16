@@ -22,11 +22,11 @@ The [design system index](design-system/README.md) links the guides in `docs/des
 ## Frontend
 
 - `public/` holds files served directly, including the Lucide licence notices and unused starter SVGs. The active favicon comes from `src/assets/logos/symbol.svg`. Never put private uploads here.
-- `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` loads the temporary design-system preview in development only. The original `App.css` is unused.
+- `src/` contains application code. `main.tsx` starts React and loads `index.css`. `App.tsx` mounts the router, manages titles and scroll position, and loads `/design-system` in development only. The original `App.css` is unused.
 - `package.json` lists dependencies and scripts. `package-lock.json` records resolved versions.
 - Vite, TypeScript, Prettier and ESLint configuration files live alongside `index.html` in `frontend/`.
 
-## Where future source files belong
+## Current and planned source files
 
 All paths below are relative to `frontend/src/`. The existing `assets/` folder contains `hero.png`, `react.svg` and `vite.svg`. The [asset manifest](ASSET_MANIFEST.json) inventories the 88 original SVGs under logos, icons and illustrations. The styles folder now contains token files. Git does not track empty directories, so a fresh checkout may lack them. The responsibilities describe future files.
 
@@ -36,7 +36,7 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `components/ui/` | The [buttons folder](../frontend/src/components/ui/buttons/) exports Button and IconButton through index.ts. Button.tsx shares the native control, types.ts defines props, buttons.css handles states and Button.test.tsx checks variants and interactions. |
 | [components/ui/forms/](../frontend/src/components/ui/forms/) | Public exports in index.ts. Field.tsx, useField.ts and forms.css share layout and accessibility wiring. Inputs.tsx, Select.tsx, Choice.tsx, Files.tsx and Security.tsx implement the controls. Forms.test.tsx covers variants and interactions. |
 | `components/shared/` | Composed elements used across screens, such as dialogs and empty states. |
-| `layouts/` | Shared page structure, such as a sidebar and content area. |
+| `layouts/` | PublicLayout and AuthLayout host public and account routes. Workspace and WorkspaceFrame compose user and administrator chrome. The temporary showcase also uses WorkspaceFrame. |
 | [components/shared/risk/](../frontend/src/components/shared/risk/) | Typed score presentation in `risk.ts`, six indicator families in `Indicators.tsx` and scoped `indicators.css`. |
 | [components/ui/cards/](../frontend/src/components/ui/cards/) | `Cards.tsx`, `ScanCards.tsx` and `ContentCards.tsx` share `cards.css`. `Cards.test.tsx` covers both cards and indicators. |
 | [components/ui/navigation/](../frontend/src/components/ui/navigation/) | Sidebar, account, notification and header components in `Sidebar.tsx`, `Account.tsx`, `Notifications.tsx` and `Headers.tsx`. `Popover.tsx` handles anchored disclosures and tips. Shared styling and tests live in `navigation.css` and `Navigation.test.tsx`. |
@@ -46,18 +46,19 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `components/ui/feedback/` | Dialog, Notifications, useToasts, Announcement and SharedState share `feedback.css`. `Feedback.test.tsx` checks the 35 references and live interactions. |
 | `components/ui/layout/` | `Layout.tsx` exports layout primitives. `layout.css` applies existing tokens and `Layout.test.tsx` covers composition and interactions. |
 | `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. Cards uses `CardGallery.tsx`, `CardSpecimen.tsx`, `cardInventory.ts` and `card-gallery.css`. Navigation uses `NavigationGallery.tsx`, `NavigationSpecimen.tsx`, `navigationInventory.ts` and `navigation-gallery.css`, including four temporary shell references. The Data collection uses `DataGallery.tsx`, `dataInventory.ts` and `data-gallery.css`. Feedback uses `FeedbackGallery.tsx`, `feedbackInventory.ts` and `feedback-gallery.css`. `LayoutGallery.tsx` and `layout-gallery.css` compose temporary examples inside Layout. |
+| `pages/public/`, `pages/auth/` | PublicPage, Features, Interactive and content.ts supply public content. Credentials and AuthPage handle simulated access and recovery. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
-| `context/` | React providers for state shared across the component tree. |
-| `services/` | Future integration with APIs and other services. |
+| `context/` | SessionProvider and session.ts hold transient demo session state and expiry handling. |
+| `services/` | demo.ts defines AuthService and the local mock. No requests or persistent storage. |
 | `utils/` | General helper functions independent of React. |
 | `types/` | TypeScript types shared across features. |
 | `constants/` | Fixed values used in multiple places. |
 | `config/` | Public application settings. Keep secrets outside the frontend. |
-| `routes/` | Future navigation and URL definitions. |
+| `routes/` | manifest.ts defines public, auth and workspace paths. App.test.tsx covers routing and interactions. |
 | `styles/` | `tokens/` contains colors.css, typography.css, dimensions.css and layout.css with colocated tests. `fonts.css` defines local faces and language selectors. `globals.css` sets base rules after Preflight. `theme.css` maps semantic colours and provides typography recipes. |
-| `locales/` | English translations in `en/`, Hindi in `hi/` and Bengali in `bn/`. |
+| `locales/` | setup.ts initializes i18next with partial Hindi and Bengali resources and English fallback. |
 | `data/` | Static reference data and clearly labeled mock examples. |
 
 ## F03 planning and future paths
