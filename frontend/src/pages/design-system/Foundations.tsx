@@ -1,3 +1,4 @@
+import { CardGallery } from './CardGallery';
 import { useState } from 'react';
 import { FlaskConical, Palette, Type, Ruler, Columns3 } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -225,6 +226,15 @@ export default function Foundations() {
             <button
               type="button"
               className="ss-type-button-default"
+              aria-pressed={active === 'Cards'}
+              onClick={() => setActive('Cards')}
+            >
+              <Icon name="Shield" size={16} />
+              Cards <span className="ss-type-label-small">114</span>
+            </button>
+            <button
+              type="button"
+              className="ss-type-button-default"
               aria-pressed={active === 'Forms'}
               onClick={() => setActive('Forms')}
             >
@@ -253,7 +263,9 @@ export default function Foundations() {
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Forms' ? (
+        {active === 'Cards' ? (
+          <CardGallery />
+        ) : active === 'Forms' ? (
           <FormGallery />
         ) : active === 'Buttons' ? (
           <ButtonGallery />

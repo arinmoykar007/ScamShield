@@ -1,0 +1,45 @@
+@layer components {
+  .ss-related {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 354px), 1fr));
+    align-items: start;
+    gap: var(--ss-space-16);
+  }
+  @media (max-width: 1180px) {
+    .foundation .collections button svg {
+      display: none;
+    }
+  }
+  .ss-gallery,
+  .ss-families {
+    display: grid;
+    gap: var(--ss-space-40);
+
+    color: var(--ss-color-slate-900);
+  }
+  .ss-gallery section {
+    display: grid;
+    gap: var(--ss-space-16);
+    min-width: 0;
+  }
+  .ss-related:has([data-family='Card/SafetyPlan']) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 510px), 1fr));
+  }
+  .ss-examples {
+    display: grid;
+    gap: var(--ss-space-24) var(--ss-space-16);
+    align-items: start;
+  }
+  .ss-examples [data-specimen] {
+    display: grid;
+    min-width: 0;
+    gap: var(--ss-space-8);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ss-gallery [data-family^='Risk/'],
+  .ss-gallery [data-family^='Status/'] {
+    background: var(--ss-color-neutral-white);
+    padding: var(--ss-space-16);
+    border-radius: var(--ss-radius-md);
+  }
+}

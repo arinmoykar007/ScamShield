@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete, bringing F03 to 8/18 tasks (44.4%). F03.9 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 and F03.10 are complete and approved, bringing F03 to 10/18 tasks (55.6%). Phase C remains in progress. F03.11 has not started.
 
 ## F01 — Project initialization
 
@@ -304,6 +304,24 @@ The [form controls](../frontend/src/components/ui/forms/) cover all 18 families.
 - Reference widths apply only to specimens. Native date formatting follows the browser, and the helper now directs users to the displayed format. The impossible 31 Feb 2026 error sample uses an empty invalid field with guidance. The browser supplies the textarea resize handle and dashed upload border spacing. Counters reflect actual text length. No full visual parity or accessibility compliance is claimed.
 - Targeted visual correction at 1440px. Figma 18:6894 styles the placeholder as selected. The showcase intentionally selects Phishing instead. The controlled select test verifies that both the trigger and form value follow the parent. Figma 18:7626 shows an empty disabled radio. Mixed-state styling is now limited to checkboxes because Chrome also matches unselected radio groups with :indeterminate. All 155 form tests, build, lint and formatting passed. Only selection-1440.png and verification-and-language-1440.png were regenerated.
 - Upload checks are local convenience checks only. No file is uploaded or stored publicly. URL input never opens links. The OTP, password strength examples and status messages provide no authentication, security assessment or backend results. The five contrast concerns, 20 pending visual checks, regular-only multilingual fonts and unconfirmed master-symbol provenance remain open.
+
+## F03.9 — Cards & Content Components · Complete and approved
+
+Read-only inspection of [00.9 — Cards & Risk Indicators](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=33-13591) confirmed **18 families and 66 cards**. The requested family counts also sum to 66. The owner confirmed the revised total of **114** across both tasks. No 67th card was identified. The [gallery inventory](../frontend/src/pages/design-system/cardInventory.ts) records each source node.
+
+The [cards](../frontend/src/components/ui/cards/) reuse indicators, buttons, form controls, icons and illustrations. Selection, disclosure and checklist changes are local. Other actions give simulated feedback. Evidence renders as text. The six static skeletons are available for F03.15. The original Base illustration and ScanResult gauge are optional and hidden by default. Focus and selected borders use an inset stroke to keep geometry stable. Disabled and loading actions use disabled controls. Natural widths and line breaks vary with content. Repeated source copy was adapted for severity, availability, translations and long examples. No known reputation warning does not establish safety.
+
+## F03.10 — Risk Indicators & Status Components · Complete and approved
+
+The [six families](../frontend/src/components/shared/risk/) cover **48 configurations** and were implemented first for reuse by F03.9. Whole scores from 0 through 100 use Low 0–29, Moderate 30–59, High 60–79 and Critical 80–100 for presentation only. Missing, nonnumeric, fractional, nonfinite and out-of-range values give Unknown and N/A without a coloured score fill. High uses the board’s orange. Both original red and orange token families remain intact. Standalone source badges repeat “Low risk” across severities. Labels now match severity and grow to fit. Gauge arcs use radius 76 and rounded 10px strokes. The unavailable track uses a 4px dash and gap.
+
+### Shared verification for F03.9 and F03.10
+
+- The full suite passed all 601 tests before refinement, including the previous 462 and 139 new tests. Build, lint and formatting passed.
+- Installed Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px rendered 114 specimens at each width. No observed specimen overlap, horizontal overflow, missing artwork or console/network errors. Keyboard checks covered selection, disclosure, action feedback, language selection, task completion and reset.
+- Targeted review at 1440px replaced repeated status labels with Scheduled, In progress, On time, Due soon and Overdue. Evidence highlights now use Delivery update, Reply today, Pay to unlock, Send your PIN and Parcel reference. All ten source badges use Clock, so the examples describe timing. All five ScanResult variants preserve the intentional 40px score-to-track gap (12px card spacing, 20px reserved label row and 8px progress spacing). Only `risk-indicators-1440.png` was refreshed. The 139 affected tests, build, lint and formatting passed. Final screenshot approval covers all 24 families and 114 configurations, including the refined examples.
+- Nine review screenshots and measurements are local under `frontend/test-results/f03-9-10/`. Comparison used original nested properties and representative Figma screenshots. Full visual parity and accessibility compliance remain unverified.
+- Five contrast concerns, 20 pending visual checks, regular-only Hindi and Bengali fonts and unconfirmed master-symbol provenance remain open. Approved progress is 10/18 (55.6%).
 
 ## Approved high-level frontend roadmap
 

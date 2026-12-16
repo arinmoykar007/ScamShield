@@ -35,7 +35,9 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | [components/ui/forms/](../frontend/src/components/ui/forms/) | Public exports in index.ts. Field.tsx, useField.ts and forms.css share layout and accessibility wiring. Inputs.tsx, Select.tsx, Choice.tsx, Files.tsx and Security.tsx implement the controls. Forms.test.tsx covers variants and interactions. |
 | `components/shared/` | Composed elements used across screens, such as dialogs and empty states. |
 | `layouts/` | Shared page structure, such as a sidebar and content area. |
-| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. |
+| [components/shared/risk/](../frontend/src/components/shared/risk/) | Typed score presentation in `risk.ts`, six indicator families in `Indicators.tsx` and scoped `indicators.css`. |
+| [components/ui/cards/](../frontend/src/components/ui/cards/) | `Cards.tsx`, `ScanCards.tsx` and `ContentCards.tsx` share `cards.css`. `Cards.test.tsx` covers both cards and indicators. |
+| `pages/design-system/` | Temporary F03.5 preview in `Foundations.tsx` with `Specimens.tsx`, `inventory.ts`, `foundation.css` and `Foundations.test.tsx`. The Assets collection uses `AssetGallery.tsx` and `assets.css`. The Buttons collection uses `ButtonGallery.tsx` and `button-gallery.css`. Forms uses `FormGallery.tsx`, `FormSpecimen.tsx`, `formInventory.ts` and `form-gallery.css`. Cards uses `CardGallery.tsx`, `CardSpecimen.tsx`, `cardInventory.ts` and `card-gallery.css`. |
 | `pages/` | The [Figma mapping](FIGMA_MAPPING.md) covers `public/`, `auth/`, `dashboard/`, `analysis/`, `history/`, `community/`, `learning/`, `settings/` and `admin/`. |
 | `features/` | Behavior and components specific to one capability, such as scanning. |
 | `hooks/` | Reusable React hooks. |
@@ -64,10 +66,10 @@ The following extensions are proposals only. Create them with their first approv
 
 | Proposed paths under frontend/src/ | Purpose |
 | --- | --- |
-| `components/ui/cards/`, `components/ui/badges/` | Generic controls and presentation. |
+| `components/ui/badges/` | Future generic badges if needed. The current status badge shares the indicator implementation. |
 | `components/ui/navigation/`, `components/ui/tables/`, `components/ui/charts/` | Navigation and data display primitives. |
 | `components/ui/overlays/`, `components/ui/feedback/`, `components/ui/layout/` | Layered surfaces, shared states and reusable geometry. Application composition stays in `layouts/`. |
-| `components/shared/risk/`, `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
+| `components/shared/scan/`, `components/shared/safety/` | ScamShield-specific compositions with typed data and callbacks. |
 | Component folders | Colocate future component tests as `Name.test.tsx`. Add shared rendering helpers and synthetic fixtures to the existing `src/test/` when needed. |
 
 Token tests live beside their styles under `frontend/src/styles/tokens/` for existing Vitest discovery and TypeScript checking. Future browser specs and reviewed reference images are planned under `frontend/tests/browser/`. Keep generated screenshots and diffs under ignored `frontend/test-results/`. Store only approved, non-sensitive baselines in version control.

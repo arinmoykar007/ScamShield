@@ -2,7 +2,7 @@
 
 ## Scope and decisions
 
-The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 through F03.8 are complete and approved. Phase B is complete, bringing F03 to 8/18 tasks (44.4%). F03.9 has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
+The owner approved the sequence below. F03.1 prepares documentation only. File names, APIs, tool choices and checkpoints are proposals for separate implementation approval. Phase A (F03.1–F03.5) is complete and approved. The temporary foundation showcase replaces the starter interface. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 and F03.10 are complete and approved, bringing F03 to 10/18 tasks (55.6%). Phase C remains in progress. F03.11 has not started. F03 builds reusable presentation and interaction patterns. The application shell starts in F04 and feature pages follow later.
 
 Use the [design index](design-system/README.md), [JSON reference](design-system/DESIGN_TOKENS.json), [component guide](design-system/COMPONENT_DIMENSIONS.md) and [verification log](design-system/VERIFICATION.md) together. Board IDs below refer to the [original Figma design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1). This plan uses local evidence. The protected JSON flag `approvedForImplementation` remains false. See the [progress log](DEVELOPMENT_PROGRESS.md) for the approved foundation scope and browser evidence.
 
@@ -32,8 +32,8 @@ Read each row with the common technical, visual and accessibility checks below. 
 
 | Approved task | Objective and deliverable | Prerequisites and references | Acceptance checks and exclusions |
 | --- | --- | --- | --- |
-| F03.9 — Cards & Content Components | Compose base, category and explanation cards with action and risk slots. | F03.7–F03.8 and card references on 33:13591. | Check heading structure, action callbacks, full-width buttons and translated height. Accept the base independently, then verify risk composition in F03.10. No risk logic. |
-| F03.10 — Risk Indicators & Status Components | Deliver badges, risk and status presentations and connect the F03.9 examples. | F03.9 slots, board 33:13591, colour guide and approved state meanings. | Test unknown separately from low, readable scores, text and icon cues, contrast and slot fit. Defer unresolved red or orange usage. No thresholds or detection. |
+| F03.9 — Cards & Content Components | Implemented 18 families and 66 cards with shared indicators. Approved after final screenshot review. | F03.7–F03.8 and card references on 33:13591. | Check heading structure, action callbacks, full-width buttons and translated height. The board and listed families total 66 cards, correcting the original estimate of 67. No detection logic. |
+| F03.10 — Risk Indicators & Status Components | Implemented six families and 48 indicators first for F03.9. Approved after final screenshot review. | Shared presentation model, board 33:13591, colour guide and approved state meanings. | Test unknown separately from low, readable scores, text and icon cues, contrast and slot fit. High uses orange. Thresholds are presentation only. Invalid scores stay unavailable. |
 | F03.11 — Navigation Components | Build sidebar items, breadcrumb links, header pieces and overlay triggers. | F03.7–F03.10, board 17:6583 and supplied link destinations or callbacks. | Test active semantics, collapsed names, tab order and focus bounds. Verify controlled trigger contracts. Complete overlay behaviour in F03.14. No router tree or F04 shell. |
 
 ### Phase D — Data Display & Feedback
@@ -60,7 +60,7 @@ Read each row with the common technical, visual and accessibility checks below. 
 
 ## Order and reuse
 
-Use composition to keep later work out of earlier tasks. F03.9 accepts optional risk content and tests an inert fixture. F03.10 supplies the real presentation through that slot. Navigation supplies trigger refs, open state, IDs and change callbacks. F03.14 connects the shared surfaces and tests focus restoration. Use native selects or test field contracts until the custom popup is available. Tables and charts accept state content until F03.15. Keep incomplete examples out of production. F03.16 consolidates repeated layout patterns without forcing earlier components to import future modules.
+Use composition to keep later work out of earlier tasks. The combined F03.9 and F03.10 scope uses the real shared indicators in fictional examples. The owner confirmed 114 configurations. Reuse the static card skeletons in F03.15. Navigation supplies trigger refs, open state, IDs and change callbacks. F03.14 connects the shared surfaces and tests focus restoration. Use native selects or test field contracts until the custom popup is available. Tables and charts accept state content until F03.15. Keep incomplete examples out of production. F03.16 consolidates repeated layout patterns without forcing earlier components to import future modules.
 
 ## Token architecture
 
