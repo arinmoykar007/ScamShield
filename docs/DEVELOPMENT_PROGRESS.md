@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 and F03.13 are complete and approved, bringing F03 to 13/18 tasks (72.2%). Phase D remains in progress. F03.14 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03 is in progress. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03 progress is 15/18 tasks (83.3%). F03.16 has not started.
 
 ## F01 — Project initialization
 
@@ -353,6 +353,23 @@ The [charts](../frontend/src/components/ui/charts/) and [shared data states](../
 - All 741 tests passed in the combined run. Build and formatting passed. After lint identified a mixed component and helper export, column helpers moved to `recordColumns.tsx`. All 22 affected tests and the affected lint, build and formatting checks passed.
 - Installed Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px showed aligned columns and no detected page overflow. Checked sorting, page boundaries, combined filters, no results, range changes and keyboard tooltips. Narrow-container checks included mixed Bengali and Hindi text and local table scrolling. All five screenshots received final visual approval with no blocking issues. They remain excluded from Git under `frontend/test-results/f03-12-13/`.
 - Final technical and visual approval covers all 17 families and 32 configurations. F03 is 13/18 complete (72.2%). Phase D remains in progress. Five contrast concerns, 20 pending visual checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. Full visual parity and accessibility compliance remain unverified.
+
+## F03.14 — Modals, Dropdowns & Notifications · Complete and approved
+
+Read-only inspection of [00.11](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=52-18061) covered seven families and 22 configurations. The [Feedback collection](../frontend/src/pages/design-system/FeedbackGallery.tsx) pairs inert references with a simulated playground. Existing Select, AccountControl and NotificationControl provide the dropdowns, including the original menus and navigation items. A separate dismissible presentation preserves the board's larger read and unread notices.
+
+The native dialog opens on the safe action, contains focus, locks background scrolling and restores the opener. Escape, close and backdrop cancel. Delete and Discard use destructive buttons. Cancel scan and Sign out retain primary buttons. Only explicit confirmation invokes the callback. The owner closes on success, pending actions lock and rejection permits retry. Toasts queue until dismissed. Warning and error announcements use alert, other messages use status.
+
+## F03.15 — Shared States & Skeletons · Complete and approved
+
+[00.12](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=55-18188) supplied four families and 13 configurations. The [inventory](../frontend/src/pages/design-system/feedbackInventory.ts) maps all 35 nodes. SharedState reuses the data surface and extracted two-line skeleton. The earlier illustrated cards and card skeletons have different geometry and remain unchanged. Nine actions call local handlers. No saved items and Settings success omit actions. Processing has no numeric value. The reference half-track moves only in the live example when motion is allowed.
+
+### Combined verification and differences
+
+- Started from clean main at `40ce62b`. The combined run passed all 741 previous tests and 32 of 33 new tests. After correcting the unread accessible name, all 33 feedback tests passed separately. Build, lint and formatting passed, including checks after corrections.
+- Installed Chrome at 1024, 1280, 1366, 1440, 1600 and 1920px showed no specimen overlap or page overflow. The toolbar uses tighter gaps and hides counts at narrower widths. The dialog now reserves a gutter only when a scrollbar was present. Affected widths showed zero horizontal shift on recheck. Exercised keyboard containment, Escape, focus return, confirmation, dropdowns, dismissal, retry, reduced motion and Hindi and Bengali dialogs. No console or network errors observed.
+- All 35 English specimens matched reference outer dimensions at 1440px. Narrower panels allow wrapping and natural height. Existing semantic text and border tokens approximate unbound board neutrals. IconButton uses the approved X in place of the text glyph. The backdrop is an implementation treatment. Live-region semantics were tested without a screen reader.
+- Local evidence in `frontend/test-results/f03-14-15/` includes `modals-1440.png`, `notifications-1440.png`, `shared-states-1440.png`, `shared-states-1024.png` and `live-modal-1024.png`. Final technical and visual approval covers 11 families, 35 configurations, five reviewed screenshots and six desktop widths. The 774 passing tests span two runs (741 existing and 33 new). Phase D is complete with 15/18 F03 tasks approved (83.3%). Five contrast concerns, 20 pending checks, regular-only multilingual fonts and uncertain master-symbol provenance remain open. Full parity and accessibility compliance remain unverified.
 
 ## Approved high-level frontend roadmap
 

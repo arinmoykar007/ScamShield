@@ -181,6 +181,9 @@ function Colours() {
   );
 }
 
+const FeedbackGallery = lazy(() =>
+  import('./FeedbackGallery').then((m) => ({ default: m.FeedbackGallery })),
+);
 const DataGallery = lazy(() =>
   import('./DataGallery').then((module) => ({ default: module.DataGallery })),
 );
@@ -227,6 +230,15 @@ export default function Foundations() {
                 <span className="ss-type-label-small">{count}</span>
               </button>
             ))}
+            <button
+              type="button"
+              className="ss-type-button-default"
+              aria-pressed={active === 'Feedback'}
+              onClick={() => setActive('Feedback')}
+            >
+              <Icon name="Bell" size={16} />
+              Feedback <span className="ss-type-label-small">35</span>
+            </button>
             <button
               type="button"
               className="ss-type-button-default"
@@ -285,7 +297,11 @@ export default function Foundations() {
         </div>
       </div>
       <div className="wrap content">
-        {active === 'Data' ? (
+        {active === 'Feedback' ? (
+          <Suspense fallback={null}>
+            <FeedbackGallery />
+          </Suspense>
+        ) : active === 'Data' ? (
           <Suspense fallback={<p role="status">Loading examples...</p>}>
             <DataGallery />
           </Suspense>

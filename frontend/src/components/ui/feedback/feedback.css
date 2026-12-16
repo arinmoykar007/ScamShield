@@ -1,0 +1,183 @@
+@layer components {
+  html:has(dialog.sf-dialog[open]) {
+    overflow: hidden;
+  }
+  html:has(dialog.sf-dialog[open][data-gutter]) {
+    scrollbar-gutter: stable;
+  }
+  .sf-dialog {
+    width: 480px;
+    max-width: 100%;
+  }
+  .sf-dialog[data-size='small'] {
+    width: 360px;
+  }
+  .sf-dialog[data-size='large'] {
+    width: 640px;
+  }
+  dialog.sf-dialog {
+    margin: auto;
+    max-width: calc(100% - var(--ss-space-32));
+    max-height: calc(100dvh - var(--ss-space-32));
+    border-radius: var(--ss-radius-md);
+    padding: 0;
+    overscroll-behavior: contain;
+    overflow: auto;
+  }
+  dialog.sf-dialog::backdrop {
+    background: color-mix(in srgb, var(--ss-color-text-primary) 48%, transparent);
+  }
+  .sf-panel,
+  .sf-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-space-12);
+  }
+  .sf-header,
+  .sf-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ss-space-12);
+  }
+  .sf-header h3,
+  .sf-state .sf-copy h3 {
+    line-height: 24px;
+  }
+  .sf-panel p,
+  .sf-state .sf-copy p {
+    line-height: 17px;
+    color: var(--ss-color-text-secondary);
+  }
+  .sf-panel .sf-close {
+    --control-height: var(--ss-space-24);
+    --ink: var(--ss-color-text-secondary);
+  }
+  .sf-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .sf-actions .ss-button {
+    min-width: min(132px, 100%);
+  }
+  .sf-panel [aria-disabled='true'] {
+    cursor: wait;
+  }
+  .sf-panel [role='alert']:is(p) {
+    color: var(--ss-color-red-700);
+  }
+  .sf-note,
+  .sf-state {
+    width: 620px;
+  }
+  .sf-note {
+    position: relative;
+    color: var(--ss-color-slate-700);
+  }
+  .sf-note[data-kind='Toast'] {
+    width: 400px;
+  }
+  .sf-note[data-kind='Item'] {
+    width: 480px;
+  }
+  .sf-note .sf-close {
+    position: absolute;
+    top: var(--ss-space-20);
+    right: var(--ss-space-20);
+  }
+  .sf-note h3 {
+    line-height: 19px;
+    font-weight: var(--ss-type-heading-h3-weight);
+  }
+  .sf-note:not([data-tone='Empty']) h3 {
+    padding-inline-end: var(--ss-space-32);
+    min-height: var(--ss-space-24);
+    align-content: center;
+  }
+  .sf-note p {
+    color: inherit;
+  }
+  .sf-note[data-tone='Success'] {
+    background: var(--ss-color-green-50);
+  }
+  .sf-note[data-tone='Error'] {
+    background: var(--ss-color-red-50);
+  }
+  .sf-note[data-tone='Warning'] {
+    background: var(--ss-color-amber-50);
+  }
+  .sf-note[data-tone='Info'],
+  .sf-note[data-tone='Unread'] {
+    background: var(--ss-color-feedback-information-background);
+  }
+  .sf-note[data-tone='Info'] h3,
+  .sf-note[data-tone='Unread'] h3 {
+    color: var(--ss-color-blue-700);
+  }
+  .sf-note[data-tone='Success'] h3,
+  .sf-state[data-tone='success'] h3 {
+    color: var(--ss-color-green-800);
+  }
+  .sf-note[data-tone='Warning'] h3,
+  .sf-state[data-tone='warning'] h3 {
+    color: var(--ss-color-amber-800);
+  }
+  .sf-note[data-tone='Error'] h3,
+  .sf-state[data-tone='error'] h3 {
+    color: var(--ss-color-red-700);
+  }
+  .sf-toasts {
+    position: fixed;
+    z-index: 30;
+    bottom: var(--ss-space-24);
+    right: var(--ss-space-24);
+    max-width: calc(100% - var(--ss-space-48));
+    max-height: calc(100dvh - var(--ss-space-48));
+    overflow: auto;
+  }
+  .sf-state {
+    padding: var(--ss-space-24);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-state h3 {
+    color: var(--ss-color-brand-primary);
+    font-weight: var(--ss-type-heading-h1-weight);
+  }
+  .sf-state .ss-button {
+    width: fit-content;
+    min-width: min(160px, 100%);
+  }
+  .sf-loading.sd-state > span {
+    border-radius: var(--ss-radius-sm);
+  }
+  .sf-track {
+    width: min(540px, 100%);
+    background: var(--ss-color-border-default);
+    border-radius: var(--ss-radius-xs);
+    overflow: hidden;
+  }
+  .sf-track div {
+    width: 50%;
+    height: var(--ss-space-8);
+    border-radius: inherit;
+    background: var(--ss-color-brand-primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sf-state:not([inert]) .sf-track div {
+      animation: sf-slide 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes sf-slide {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  :is(.sf-panel, .sf-state):lang(hi) :is(h3, p) {
+    font-family: var(--ss-type-multilingual-hindi-body-family), sans-serif;
+    line-height: 1.6;
+  }
+  :is(.sf-panel, .sf-state):lang(bn) :is(h3, p) {
+    font-family: var(--ss-type-multilingual-bengali-body-family), sans-serif;
+    line-height: 1.6;
+  }
+}

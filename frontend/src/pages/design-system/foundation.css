@@ -38,9 +38,10 @@
     flex-wrap: wrap;
   }
   .collections {
-    gap: var(--ss-space-16);
+    gap: var(--ss-space-8);
   }
   .collections button {
+    gap: var(--ss-space-4);
     padding-block: var(--ss-space-20);
     color: var(--ss-color-text-secondary);
     border-bottom: var(--ss-size-border-focus) solid transparent;
@@ -53,9 +54,15 @@
     color: var(--ss-color-brand-primary);
     border-color: currentColor;
   }
+
+  @media (max-width: 1379px) {
+    .foundation .collections button span {
+      display: none;
+    }
+  }
   .collections span {
     background: var(--ss-color-background-workspace);
-    padding-inline: var(--ss-space-8);
+    padding-inline: var(--ss-space-4);
     border-radius: var(--ss-radius-full);
   }
   .collections [aria-pressed='true'] span {

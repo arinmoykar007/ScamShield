@@ -6,6 +6,14 @@ const messages = {
   Error: ['Unable to load data', 'Try again. Existing data may be unavailable.'],
 };
 export type DataStatus = keyof typeof messages;
+export function SkeletonLines() {
+  return (
+    <>
+      <span aria-hidden />
+      <span aria-hidden />
+    </>
+  );
+}
 export function DataState({
   state,
   title,
@@ -24,12 +32,7 @@ export function DataState({
     >
       <h3 className="ss-type-heading-h4">{title ?? heading}</h3>
       <p className="ss-type-body-small text-ss-text-secondary">{description ?? body}</p>
-      {state === 'Loading' && (
-        <>
-          <span aria-hidden />
-          <span aria-hidden />
-        </>
-      )}
+      {state === 'Loading' && <SkeletonLines />}
     </div>
   );
 }
