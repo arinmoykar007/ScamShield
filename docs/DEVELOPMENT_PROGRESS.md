@@ -4,6 +4,10 @@
 
 F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07, F08 and F09 are implemented and visually approved. F10, F11 and F12 are implemented and visually approved. F13–F16 are complete and visually approved within the documented demo scope. F17 backend integration preparation received external architectural approval. The F00–F17 frontend roadmap and frontend demo are complete.
 
+## Backend B00–B09 — Complete and externally approved
+
+The [backend handoff](B00_B09_IMPLEMENTATION.md) covers the API, data model, authentication, authorization, preferences, dashboard and local rule engine. External review approved the implementation and targeted connectivity and security verification for one Git checkpoint. Backend tests passed 32/32. The unchanged frontend passed 849/850 in the consolidated run and the affected route file passed 10/10 in isolation. The earlier TLS alert 80 is resolved. Atlas authentication, ping and read-only access to `scamshield` passed. The local security key was rotated after dependency checks. The post-rotation smoke test and four targeted tests passed. Production email, live frontend integration, AI, OCR and deployment remain unavailable. B10–B24 are unstarted.
+
 ## F01 — Project initialization
 
 | Milestone | Status | Evidence |
@@ -411,7 +415,7 @@ See the [coverage matrix, verification results and discrepancy register](F03_FIN
 
 - [Implementation and backend handoff](F17_IMPLEMENTATION.md) records the approved F16 baseline, mock selection, proposed service contracts, disconnected HTTP client, backend responsibilities and limitations. All workflows remain local simulations.
 - Service tests passed 18/18 and the full suite passed 850/850. Build, TypeScript, lint, formatting and focused Chrome checks passed. Main JavaScript grew by 0.41 kB (0.24 kB gzip). The owner authorized the final frontend checkpoint after external architectural review.
-- Backend development, real AI and OCR integration, and production deployment have not started. Full-stack completion and production readiness remain open.
+- At the F17 checkpoint, backend development, real AI and OCR integration, and production deployment had not started. Full-stack completion and production readiness remain open.
 
 ## Approved high-level frontend roadmap
 

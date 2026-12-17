@@ -1,0 +1,49 @@
+{
+  "name": "scamshield-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24.19"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/backend/src/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "format": "prettier --write src test *.json *.mjs",
+    "format:check": "prettier --check src test *.json *.mjs",
+    "test": "vitest run --no-file-parallelism",
+    "atlas": "node --env-file=.env --import tsx src/cli.ts ping",
+    "seed": "node --env-file=.env --import tsx src/cli.ts seed",
+    "provision": "node --env-file=.env --import tsx src/cli.ts provision"
+  },
+  "dependencies": {
+    "argon2": "^0.45.3",
+    "cookie": "^1.1.1",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.6",
+    "otpauth": "^9.6.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^10.17.0",
+    "mongodb-memory-server-core": "^11.5.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

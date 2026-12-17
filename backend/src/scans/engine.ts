@@ -1,0 +1,96 @@
+import { z } from 'zod';
+import {
+  analyse,
+  original,
+  validate,
+  type Input,
+} from '../../../frontend/src/features/scans/analysis';
+import { requireThat } from '../core';
+export const release = 'f17-v1';
+export const language = z.enum(['en', 'hi', 'bn']);
+const text = z
+  .string()
+  .max(5000)
+  .refine((s) => s.trim().length > 0);
+export const scanBody = z.strictObject({
+  language,
+  input: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('Message'), text }),
+    z.strictObject({
+      kind: z.literal('Email'),
+      text,
+      sender: z.string().max(254),
+      subject: z.string().max(200),
+    }),
+    z.strictObject({ kind: z.literal('URL'), text }),
+    z.strictObject({
+      kind: z.literal('Screenshot'),
+      text,
+      reviewed: z.literal(true),
+      attachmentId: z.string().max(128).optional(),
+    }),
+  ]),
+});
+export interface OcrProcessor {
+  extract(
+    attachmentId: string,
+    ownerId: string,
+  ): Promise<
+    { status: 'complete' | 'partial'; text: string } | { status: 'unavailable' | 'failed' }
+  >;
+}
+const warnings = {
+  en: 'Rule-based estimate only. A low score does not prove safety.',
+  hi: 'यह नियमों पर आधारित अनुमान है। कम स्कोर सुरक्षा का प्रमाण नहीं है।',
+  bn: 'এটি নিয়মভিত্তিক অনুমান। কম স্কোর নিরাপত্তার প্রমাণ নয়।',
+};
+const advice = {
+  en: 'Verify independently through an official channel before acting.',
+  hi: 'कार्रवाई से पहले आधिकारिक माध्यम से स्वतंत्र रूप से पुष्टि करें।',
+  bn: 'পদক্ষেপ নেওয়ার আগে সরকারি বা প্রতিষ্ঠানের নিজস্ব মাধ্যমে যাচাই করুন।',
+};
+function structures(input: Input) {
+  if (input.kind !== 'URL') return [];
+  const url = new URL(input.text);
+  const indicators: string[] = [];
+  if (url.protocol === 'http:') indicators.push('unencrypted_http');
+  if (url.hostname.split('.').some((s) => s.startsWith('xn--')))
+    indicators.push('internationalized_host');
+  if (/^\d+(?:\.\d+){3}$/.test(url.hostname)) indicators.push('numeric_host');
+  if (url.hostname.split('.').length > 4) indicators.push('deep_subdomains');
+  if (/login|verify|password|account/i.test(url.pathname)) indicators.push('credential_path');
+  return indicators;
+}
+export function evaluate({ input, language }: z.infer<typeof scanBody>, id: string, date: number) {
+  requireThat(!validate(input), 422, 'validation');
+  requireThat(input.kind !== 'Screenshot' || !input.attachmentId, 501, 'ocr_unavailable');
+  const raw = original(input);
+  const { score, severity, status, evidence, bookmarked } = analyse(input, id, date);
+  const highlights = evidence.map(({ match }, evidenceIndex) => {
+    const start = raw.indexOf(match);
+    requireThat(
+      start >= 0 && raw.slice(start, start + match.length) === match,
+      500,
+      'evidence_mismatch',
+    );
+    return { start, end: start + match.length, evidenceIndex };
+  });
+  return {
+    id,
+    date,
+    score,
+    severity,
+    status,
+    evidence,
+    bookmarked,
+    highlights,
+    language,
+    kind: input.kind,
+    ruleVersion: release,
+    method: 'rules',
+    ocrPerformed: false,
+    structuralIndicators: structures(input),
+    explanation: warnings[language],
+    recommendations: [advice[language]],
+  };
+}

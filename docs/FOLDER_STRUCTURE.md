@@ -1,8 +1,12 @@
 # Folder structure
 
-The project root contains the frontend, these guides in `docs/`, the startup guide in `README.md`, project rules in `AGENTS.md` and shared exclusions in `.gitignore`. Root `.gitattributes` defines line endings and binary handling. The planned backend has no directory or approved internal folder layout yet. Future services, data models and private upload storage belong outside the public frontend.
+The project root contains the frontend and backend, these guides in `docs/`, the startup guide in `README.md`, project rules in `AGENTS.md` and shared exclusions in `.gitignore`. Root `.gitattributes` defines line endings and binary handling. The backend is separate from the public frontend. Private data and service credentials stay outside frontend source and assets.
 
 [Final F03 audit](F03_FINAL_AUDIT.md) records implementation coverage, differences and open review items.
+
+## Backend
+
+See the [B00–B09 handoff](B00_B09_IMPLEMENTATION.md) for setup and API details. `backend/src/` contains the Express entry points, configuration, request handling, database models and operator CLI. `auth/` covers authentication, security and administrative policy, `member/` covers profile and preferences, and `scans/` covers evaluation, summaries and dashboard queries. Integration and unit tests live in `backend/test/`. Keep `backend/.env`, `backend/secrets/`, generated output and dependencies out of Git.
 
 ## Design system documentation
 
