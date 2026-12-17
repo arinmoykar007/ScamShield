@@ -1,3 +1,4 @@
+import { ui, numberText } from '../../../locales/ui';
 import { Icon, type IconSize } from '../../shared/brand/Icon';
 import type { IconName } from '../../shared/brand/icons';
 import { Button, IconButton } from '../buttons';
@@ -29,7 +30,14 @@ export function NotificationTrigger({
         ref={ref}
         aria-expanded={open}
         aria-controls={controls}
-        aria-label={'Notifications' + (count ? ', ' + count + ' unread' : unread ? ', unread' : '')}
+        aria-label={
+          ui('Notifications') +
+          (count
+            ? ', ' + ui('{{total}} unread', { total: numberText(count) })
+            : unread
+              ? ', ' + ui('unread')
+              : '')
+        }
         onClick={onClick}
       />
       {count ? (
@@ -61,14 +69,16 @@ export function NotificationItem({
         <Icon name={icon} size={iconSize} />
       </span>
       <span className="sn-copy sn-grow">
-        <span className={unread ? 'ss-type-button-default' : 'ss-type-label-default'}>{title}</span>
+        <span className={unread ? 'ss-type-button-default' : 'ss-type-label-default'}>
+          {ui(title)}
+        </span>
         {description && (
-          <span className="ss-type-body-small text-ss-text-secondary">{description}</span>
+          <span className="ss-type-body-small text-ss-text-secondary">{ui(description)}</span>
         )}
         {(time || unread) && (
           <span className="sn-time ss-type-caption-default text-ss-text-secondary">
             {time}
-            {unread && <span className="ss-type-button-small">Unread</span>}
+            {unread && <span className="ss-type-button-small">{ui('Unread')}</span>}
           </span>
         )}
       </span>
@@ -85,7 +95,7 @@ export function NotificationMenu({ notices, onRead, onReadAll }: Inbox) {
   return (
     <div className="sn-panel sn-inbox">
       <div className="sn-inbox-heading">
-        <h3 className="ss-type-heading-h4">Notifications</h3>
+        <h3 className="ss-type-heading-h4">{ui('Notifications')}</h3>
         {notices.length > 0 && (
           <Button appearance="link" disabled={!notices.some((n) => n.unread)} onClick={onReadAll}>
             Mark all as read
@@ -98,9 +108,9 @@ export function NotificationMenu({ notices, onRead, onReadAll }: Inbox) {
       ) : (
         <div className="sn-caught-up">
           <Icon name="Bell" size={24} />
-          <span className="ss-type-button-default">You're all caught up</span>
+          <span className="ss-type-button-default">{ui("You're all caught up")}</span>
           <span className="ss-type-body-small text-ss-text-secondary">
-            New notifications will appear here.
+            {ui('New notifications will appear here.')}
           </span>
         </div>
       )}

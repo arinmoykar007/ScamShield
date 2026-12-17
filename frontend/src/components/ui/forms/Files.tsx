@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId, useRef, useState, type ComponentPropsWithRef } from 'react';
 import { Button, IconButton } from '../buttons';
 import { Icon } from '../../shared/brand/Icon';
@@ -96,7 +97,7 @@ export function FileUpload({
     >
       <Icon name="Upload" size={24} />
       <label htmlFor={key} className="ss-type-label-default">
-        {label}
+        {ui(label)}
       </label>
       <input
         {...native}
@@ -114,13 +115,21 @@ export function FileUpload({
         ]
           .filter(Boolean)
           .join(' ')}
-        aria-invalid={state === 'error' || undefined}
+        aria-invalid={state === 'error' || native['aria-invalid']}
         onChange={(e) => {
           processFiles(Array.from(e.currentTarget.files ?? []), e.currentTarget);
           onChange?.(e);
         }}
       />
       <Button
+        aria-describedby={[
+          native['aria-describedby'],
+          key + '-rules',
+          key + '-hint',
+          state && key + '-status',
+        ]
+          .filter(Boolean)
+          .join(' ')}
         disabled={blocked}
         appearance="outline"
         size="small"
@@ -129,10 +138,10 @@ export function FileUpload({
         {browseLabel}
       </Button>
       <p id={key + '-rules'} className="ss-type-caption-default">
-        {formats}
+        {ui(formats)}
       </p>
       <p id={key + '-hint'} className="ss-type-caption-default">
-        {guidance}
+        {ui(guidance)}
       </p>
       {state && (
         <div role="status" id={key + '-status'}>
@@ -187,7 +196,7 @@ export function FileItem({
               appearance="ghost"
               size="small"
               icon="RefreshCw"
-              aria-label={'Retry ' + filename}
+              aria-label={ui('Retry') + ' ' + filename}
               onClick={onRetry}
             />
           )}
@@ -196,7 +205,7 @@ export function FileItem({
               appearance="ghost"
               size="small"
               icon="X"
-              aria-label={'Remove ' + filename}
+              aria-label={ui('Remove') + ' ' + filename}
               onClick={onRemove}
             />
           )}
@@ -216,7 +225,7 @@ export function FileItem({
       {status === 'uploading' && (
         <div
           role="progressbar"
-          aria-label={'Upload progress for ' + filename}
+          aria-label={ui('Upload progress for') + ' ' + filename}
           aria-valuenow={percent}
           className="sf-bands"
         >

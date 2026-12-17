@@ -126,6 +126,10 @@
   .sf-state[data-tone='error'] h3 {
     color: var(--ss-color-red-700);
   }
+  .live-workspace .sf-toasts:has(> *) {
+    position: static;
+    max-width: 100%;
+  }
   .sf-toasts {
     position: fixed;
     z-index: 30;

@@ -260,8 +260,31 @@ it('tracks simulated requests without retaining the contact address in the summa
   enter(/Subject/, 'Demo issue');
   enter(/^Description/, 'Example request');
   click('Submit request');
+  expect(screen.queryByText(/SUP-105/)).toBeNull();
+  click('Keep editing');
+  expect(screen.getByDisplayValue('Demo issue')).toBeVisible();
+  click('Submit request');
+  click('Confirm request');
   expect(screen.getByText(/SUP-105 · Demo issue/)).toBeVisible();
   expect(screen.getByText(/Nothing was sent/)).toBeVisible();
+});
+it('keeps export behind confirmation and can dismiss it', () => {
+  visit('/settings/privacy');
+  click('Download personal data');
+  expect(screen.getByRole('dialog')).toHaveTextContent(
+    'Private content and attachments are excluded',
+  );
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+it('confirms community flags separately from helpful reactions', () => {
+  visit('/community/feed');
+  fireEvent.click(screen.getAllByText('Flag report')[0]);
+  click('Cancel');
+  expect(screen.queryByText('Flagged locally')).toBeNull();
+  fireEvent.click(screen.getAllByText('Flag report')[0]);
+  click('Submit flag');
+  expect(screen.getByText('Flagged locally')).toBeVisible();
 });
 it('does not change the active email before simulated verification', () => {
   visit('/settings/edit');

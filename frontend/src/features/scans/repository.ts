@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from 'react';
 import type { Notice } from '../../components/ui/navigation/Notifications';
+import { seedAdmin } from '../../pages/admin/model';
 import { memberState } from '../../pages/member/model';
 import { fixtures, type Scan, type Input } from './analysis';
 
@@ -26,6 +27,7 @@ export function createRepository(seed = false) {
   return {
     rows,
     member: memberState(seed),
+    admin: undefined as ReturnType<typeof seedAdmin> | undefined,
     notices,
     next: 1049,
     current: undefined as Scan | undefined,
@@ -38,8 +40,8 @@ export function createRepository(seed = false) {
 export function useRepository() {
   const [data, set] = useState(() => createRepository());
   const { rows, notices, current } = data;
-  function reset(seed: boolean) {
-    set(createRepository(seed));
+  function reset(seed: boolean, admin = false) {
+    set({ ...createRepository(seed), admin: admin ? seedAdmin() : undefined });
   }
   function patch(changes: Partial<typeof data>) {
     set((old) => ({ ...old, ...changes }));

@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useContext } from 'react';
 import { ScanContext } from './repository';
 import { useState } from 'react';
@@ -38,12 +39,14 @@ export function ExportPanel({
   return (
     <Panel title="Export preferences">
       <p>
-        {rows.length} selected · Summary includes scan ID, date, type, status, risk and score. Files
-        never include images. Keep downloads private.
+        {ui('{{total}} selected', { total: rows.length })} ·{' '}
+        {ui(
+          'Summary includes scan ID, date, type, status, risk and score. Files never include images. Keep downloads private.',
+        )}
       </p>
       <label>
-        <input type="checkbox" checked={details} onChange={() => toggle(!details)} /> Warning
-        indicators and points
+        <input type="checkbox" checked={details} onChange={() => toggle(!details)} />{' '}
+        {ui('Warning indicators and points')}
       </label>
       <label>
         <input
@@ -51,7 +54,7 @@ export function ExportPanel({
           checked={include}
           onChange={() => (include ? set(false) : ask(true))}
         />{' '}
-        Include original text (sensitive)
+        {ui('Include original text (sensitive)')}
       </label>
       {review && (
         <Dialog
@@ -86,7 +89,7 @@ export function ExportPanel({
       </Row>
       {share && (
         <>
-          <strong>Share summary only</strong>
+          <strong>{ui('Share summary only')}</strong>
           <p>{summary(rows[0])}</p>
           <Row>
             <Button
@@ -106,7 +109,7 @@ export function ExportPanel({
           </Row>
         </>
       )}
-      <p role="status">{message}</p>
+      <p role="status">{ui(message)}</p>
     </Panel>
   );
 }

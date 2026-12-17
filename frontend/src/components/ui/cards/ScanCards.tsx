@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import {
   RiskBadge,
   RiskGauge,
@@ -233,7 +234,7 @@ export function SafetyPlanCard({
     <Card>
       <CardHeader title={title} meta={meta} icon="ListChecks" />
       <p role="status" className="ss-type-label-default text-[var(--ss-color-green-800)]">
-        {count} of {items.length} actions completed
+        {count} {ui('of')} {items.length} actions completed
       </p>
       <div className="ss-track text-[var(--ss-color-green-800)]" aria-hidden>
         <div style={{ width: items.length ? (count / items.length) * 100 + '%' : 0 }} />

@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useState } from 'react';
 import { Icon } from '../../shared/brand/Icon';
 import type { IconName } from '../../shared/brand/icons';
@@ -45,7 +46,7 @@ export function Breadcrumb({
   const [expanded, setExpanded] = useState(false);
   const collapse = overflow && items.length >= 5;
   return (
-    <nav aria-label="Breadcrumb" className="sn-crumbs">
+    <nav aria-label={ui('Breadcrumb')} className="sn-crumbs">
       {items.map((item, i) => {
         if (collapse && !expanded && i > 1 && i < items.length - 3) return null;
         const last = i === items.length - 1;
@@ -56,7 +57,7 @@ export function Breadcrumb({
                 <button
                   className="sn-control ss-type-label-default"
                   type="button"
-                  aria-label={expanded ? 'Hide intermediate pages' : 'Show intermediate pages'}
+                  aria-label={ui(expanded ? 'Hide intermediate pages' : 'Show intermediate pages')}
                   aria-expanded={expanded}
                   onClick={() => setExpanded(!expanded)}
                 >
@@ -110,7 +111,7 @@ export function PublicHeader({ links, active, user, onAction }: PublicProps) {
   return (
     <header className="sn-public">
       <BrandLogo variant="horizontal-light" height={37} />
-      <nav aria-label="Public pages">
+      <nav aria-label={ui('Public pages')}>
         {links.map((label) => (
           <PublicLink
             key={label}

@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId, type ReactNode } from 'react';
 import { Icon } from '../../shared/brand/Icon';
 import type { IconName } from '../../shared/brand/icons';
@@ -38,7 +39,7 @@ export function FieldLabel({
   return (
     <div className="sf-label ss-type-label-default" data-disabled={disabled}>
       <label htmlFor={htmlFor}>
-        {label}
+        {ui(label)}
         {required && (
           <span aria-hidden="true" className="text-ss-risk-high-text">
             {' '}
@@ -47,15 +48,15 @@ export function FieldLabel({
         )}
       </label>
       {!required && optional && (
-        <span className="ss-type-caption-default text-ss-text-secondary">{optional}</span>
+        <span className="ss-type-caption-default text-ss-text-secondary">{ui(optional)}</span>
       )}
       {help && (
         <details>
-          <summary aria-label={'Help for ' + label} aria-controls={hint}>
+          <summary aria-label={ui('Help') + ' · ' + ui(label)} aria-controls={hint}>
             <Icon name="CircleHelp" size={16} />
           </summary>
           <span id={hint} className="ss-type-caption-default">
-            {help}
+            {ui(help)}
           </span>
         </details>
       )}
@@ -76,7 +77,7 @@ export function HelperText({
   return (
     <div id={id} className="sf-helper ss-type-caption-default" data-tone={tone}>
       {icon && <Icon name={icon} size={16} />}
-      <span>{children}</span>
+      <span>{typeof children === 'string' ? ui(children) : children}</span>
     </div>
   );
 }
@@ -109,18 +110,18 @@ export function Field({
             {message &&
               (compact ? (
                 <HelperText tone={tone} icon={tone === 'neutral' ? false : undefined}>
-                  {message}
+                  {ui(message)}
                 </HelperText>
               ) : (
                 <span className="sf-message ss-type-body-small">
                   {tone !== 'neutral' && <Icon name={symbols[tone]} size={16} />}
-                  {message}
+                  {ui(message)}
                 </span>
               ))}
             {counter && <span className="ss-type-label-small sf-counter">{counter}</span>}
           </div>
           {keepGuidance && tone !== 'neutral' && description && (
-            <p className="ss-type-body-small">{description}</p>
+            <p className="ss-type-body-small">{ui(description)}</p>
           )}
         </div>
       )}

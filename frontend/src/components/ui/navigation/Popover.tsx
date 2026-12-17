@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 
 export type TriggerProps = {
@@ -89,7 +90,7 @@ export function Popover({ label, trigger, children }: Props) {
         onClick: () => setState(open ? 'closed' : 'open'),
       })}
       {open && (
-        <div className="sn-popup" id={id} ref={panel} role="group" aria-label={label}>
+        <div className="sn-popup" id={id} ref={panel} role="group" aria-label={ui(label)}>
           {children(dismiss)}
         </div>
       )}

@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Pagination } from '../../components/ui/tables/Controls';
@@ -307,9 +308,11 @@ export function Learning({ view, id }: { view: string; id: string }) {
             ))}
           </Panel>
           <Panel title={special ? 'What is a suspicious link?' : current.name}>
-            {special
-              ? 'A suspicious link may lead to a fake website that requests personal information or payment details.'
-              : current.reading}
+            {ui(
+              special
+                ? 'A suspicious link may lead to a fake website that requests personal information or payment details.'
+                : current.reading,
+            )}
             <Note tone="error" title="Suspicious example">
               {m.example}
             </Note>
@@ -426,9 +429,9 @@ export function Learning({ view, id }: { view: string; id: string }) {
         <>
           <Stats items={{ ...stats, Achievements: Object.values(awards).filter(Boolean).length }} />
           <Panel title="Continue learning">
-            <strong>{next.name}</strong>
+            <strong>{ui(next.name)}</strong>
             <p>
-              Lesson {next.index + 1} of {m.lessons.length} · {m.title}
+              Lesson {next.index + 1} {ui('of')} {m.lessons.length} · {ui(m.title)}
             </p>
             <Meter label="Module completion" value={pct} />
             <Row>
@@ -482,7 +485,9 @@ export function Learning({ view, id }: { view: string; id: string }) {
         </Row>
       </Panel>
       <Note title="Daily safety tip" tone="good">
-        {preferences.recommend ? m.tip : 'Verify unexpected requests through an official channel.'}
+        {ui(
+          preferences.recommend ? m.tip : 'Verify unexpected requests through an official channel.',
+        )}
       </Note>
       <ToastViewport toasts={toasts} />
     </>

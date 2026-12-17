@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId, type ReactNode } from 'react';
 import './layout.css';
 
@@ -33,19 +34,21 @@ export function PageHeader({
   description,
   actions,
   lang,
+  heading: Heading = 'h2',
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
   lang?: string;
+  heading?: 'h1' | 'h2';
 }) {
   return (
     <header>
       <Row spread>
         <div lang={lang} className="sl-heading">
-          <h2 className="ss-type-heading-h2">{title}</h2>
+          <Heading className="ss-type-heading-h2">{ui(title)}</Heading>
           {description && (
-            <p className="ss-type-body-small text-ss-text-secondary">{description}</p>
+            <p className="ss-type-body-small text-ss-text-secondary">{ui(description)}</p>
           )}
         </div>
         {actions}

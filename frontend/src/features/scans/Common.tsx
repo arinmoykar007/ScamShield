@@ -1,3 +1,4 @@
+import { ui, numberText } from '../../locales/ui';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/shared/brand/Icon';
 import { Button } from '../../components/ui/buttons';
@@ -26,7 +27,7 @@ const options = {
 export function Panel({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section className="sd-surface scan-panel">
-      {title && <h3 className="ss-type-heading-h3">{title}</h3>}
+      {title && <h2 className="ss-type-heading-h3">{ui(title)}</h2>}
       {children}
     </section>
   );
@@ -36,8 +37,8 @@ export function Hint({ title, children }: { title: string; children: ReactNode }
     <aside className="sd-surface scan-hint">
       <Icon name="ShieldCheck" size={24} />
       <div>
-        <strong className="ss-type-label-default">{title}</strong>
-        <p>{children}</p>
+        <strong className="ss-type-label-default">{ui(title)}</strong>
+        <p>{typeof children === 'string' ? ui(children) : children}</p>
       </div>
     </aside>
   );
@@ -76,8 +77,8 @@ export function Choices({ quick = false }: { quick?: boolean }) {
             <span className="scan-icon">
               <Icon name={icon} size={24} />
             </span>
-            <strong className="ss-type-heading-h3">{kind}</strong>
-            <span>{quick ? short : detail}</span>
+            <strong className="ss-type-heading-h3">{ui(kind)}</strong>
+            <span>{ui(quick ? short : detail)}</span>
             <span className="scan-arrow">
               <Icon name="ChevronRight" />
             </span>
@@ -106,8 +107,8 @@ export function Metrics({ rows, history = false }: { rows: Scan[]; history?: boo
     <div className="scan-four">
       {Object.entries(metrics).map(([name, value]) => (
         <div key={name} className="sd-surface scan-metric">
-          {name}
-          <strong className="ss-type-display-small">{value}</strong>
+          {ui(name)}
+          <strong className="ss-type-display-small">{numberText(value)}</strong>
         </div>
       ))}
     </div>
@@ -118,7 +119,7 @@ export function Rating({ record: r }: { record: Scan }) {
     <RiskBadge
       severity={r.severity}
       size="Compact"
-      label={r.severity + ' · ' + (r.score ?? 'N/A')}
+      label={ui(r.severity) + ' · ' + (r.score ?? 'N/A')}
     />
   );
 }
@@ -129,7 +130,7 @@ export function View({ record }: { record: Scan }) {
     <Button
       size="small"
       appearance="link"
-      aria-label={'View ' + record.id}
+      aria-label={ui('View') + ' ' + record.id}
       onClick={() => {
         patch({ current: record });
         navigate('/results');

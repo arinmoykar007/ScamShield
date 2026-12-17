@@ -1,6 +1,11 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { messages } from './messages';
+const translated = (index: 0 | 1) =>
+  Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[index]]));
 const en = {
+  'Remove {{total}} scans and their bookmarks from this session? This cannot be undone._one':
+    'Remove {{total}} scan and its bookmark from this session? This cannot be undone.',
   Home: 'Home',
   Features: 'Features',
   'How it works': 'How it works',
@@ -17,6 +22,7 @@ const en = {
   placeholder: 'This page is planned. No live data or actions are available.',
 };
 const hi = {
+  ...translated(0),
   'Community reports': 'समुदाय की रिपोर्टें',
   'Reporting & community': 'रिपोर्टिंग और समुदाय',
   'Report a scam': 'धोखाधड़ी की रिपोर्ट करें',
@@ -52,6 +58,7 @@ const hi = {
   placeholder: 'यह पृष्ठ अभी तैयार नहीं है। कोई लाइव डेटा उपलब्ध नहीं है।',
 };
 const bn = {
+  ...translated(1),
   'Community reports': 'কমিউনিটির রিপোর্ট',
   'Reporting & community': 'রিপোর্ট ও কমিউনিটি',
   'Report a scam': 'প্রতারণার রিপোর্ট করুন',

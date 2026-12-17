@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import {
   useState,
   useId,
@@ -69,7 +70,7 @@ export type SelectProps = FieldProps &
   };
 export function Select(props: SelectProps) {
   const {
-    options,
+    options: sourceOptions,
     placeholder = 'Select',
     leadingIcon,
     defaultValue = '',
@@ -88,6 +89,7 @@ export function Select(props: SelectProps) {
     className,
     ...native
   } = props;
+  const options = sourceOptions.map((o) => (o.lang ? o : { ...o, label: ui(o.label) }));
   const field = { ...native, label, help, description, success, error, optional };
   const binding = useField(field);
   const list = useId(),
@@ -242,7 +244,7 @@ export function Select(props: SelectProps) {
         {selected ? (
           <OptionText {...selected} />
         ) : (
-          <span className="ss-type-body-small">{placeholder}</span>
+          <span className="ss-type-body-small">{ui(placeholder)}</span>
         )}
         <Icon name="ChevronDown" />
       </button>
@@ -267,7 +269,7 @@ export function Select(props: SelectProps) {
           onValueChange?.(next);
         }}
       >
-        <option value="">{placeholder}</option>
+        <option value="">{ui(placeholder)}</option>
         {options.map((o) => (
           <option key={o.value} value={o.value} disabled={o.disabled}>
             {o.label}
@@ -280,7 +282,7 @@ export function Select(props: SelectProps) {
             id={list}
             ref={menu}
             role="listbox"
-            aria-label={label}
+            aria-label={ui(label)}
             className="sf-menu sf-popup"
             style={position}
           >

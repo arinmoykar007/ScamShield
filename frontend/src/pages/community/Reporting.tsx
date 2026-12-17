@@ -398,6 +398,7 @@ export function Tracking() {
           <DataTable
             label="Report history"
             rows={reports}
+            noun="reports"
             pageSize={4}
             columns={[
               { key: 'id', header: 'Report', cell: (r) => r.id },

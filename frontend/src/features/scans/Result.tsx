@@ -1,9 +1,11 @@
+import { ui } from '../../locales/ui';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageHeader, Row } from '../../components/ui/layout/Layout';
 import { Button } from '../../components/ui/buttons';
 import { Checkbox, LanguageSelect, Radio, TextArea } from '../../components/ui/forms';
+import { Dialog } from '../../components/ui/feedback/Dialog';
 import { SharedState } from '../../components/ui/feedback/SharedState';
 import {
   RiskScore,
@@ -65,14 +67,14 @@ function Plan({ r }: { r: Scan }) {
         {steps.map(([label, text], i) => (
           <div className="scan-line" key={label}>
             <Checkbox
-              label={'0' + (i + 1) + '  ' + label}
+              label={'0' + (i + 1) + '  ' + ui(label)}
               checked={items.includes(label)}
               onChange={(e) => {
                 done(false);
                 set(e.target.checked ? [...items, label] : items.filter((v) => v !== label));
               }}
             />
-            <p>{text}</p>
+            <p>{ui(text)}</p>
           </div>
         ))}
         <Row>
@@ -85,14 +87,16 @@ function Plan({ r }: { r: Scan }) {
             Save safety plan
           </Button>
           <span role="status">
-            {saved
-              ? 'Checklist saved for this session.'
-              : 'Save the result to revisit it from history.'}
+            {ui(
+              saved
+                ? 'Checklist saved for this session.'
+                : 'Save the result to revisit it from history.',
+            )}
           </span>
         </Row>
       </Panel>
       <Hint title="Recommendations">
-        {[...new Set(r.evidence.map((e) => e.reason))].join(' ') ||
+        {[...new Set(r.evidence.map((e) => ui(e.reason)))].join(' ') ||
           'Review the context before acting.'}
       </Hint>
     </>
@@ -100,6 +104,7 @@ function Plan({ r }: { r: Scan }) {
 }
 function Feedback({ r }: { r: Scan }) {
   const { feedback, patch } = useScans();
+  const [confirm, ask] = useState(false);
   const [choice, set] = useState('');
   const [note, edit] = useState('');
   return (
@@ -130,15 +135,33 @@ function Feedback({ r }: { r: Scan }) {
       />
       <Row>
         <Button
-          disabled={!choice}
-          onClick={() => patch({ feedback: { ...feedback, [r.id]: choice + ' ' + note } })}
+          disabled={!choice || feedback[r.id] === choice + ' ' + note}
+          onClick={() => ask(true)}
         >
           Submit feedback
         </Button>
+        {confirm && (
+          <Dialog
+            copy={{
+              title: 'Submit feedback?',
+              description:
+                'Review your note for personal information. This replaces any earlier feedback for this demo result.',
+              confirm: 'Confirm feedback',
+              cancel: 'Keep editing',
+            }}
+            onCancel={() => ask(false)}
+            onConfirm={() => {
+              patch({ feedback: { ...feedback, [r.id]: choice + ' ' + note } });
+              ask(false);
+            }}
+          />
+        )}
         <span role="status">
-          {feedback[r.id]
-            ? 'Feedback recorded locally. Nothing was sent.'
-            : 'Demo feedback stays in this session.'}
+          {ui(
+            feedback[r.id]
+              ? 'Feedback recorded locally. Nothing was sent.'
+              : 'Demo feedback stays in this session.',
+          )}
         </span>
       </Row>
     </Panel>
@@ -183,8 +206,9 @@ export function Result() {
   return (
     <>
       <PageHeader
+        heading="h1"
         title={title}
-        description={[r.id, day(r.date), 'Illustrative result', r.status].join(' · ')}
+        description={[r.id, day(r.date), ui('Illustrative result'), ui(r.status)].join(' · ')}
         actions={<NewScan />}
       />
       {!overview && (
@@ -205,11 +229,13 @@ export function Result() {
           <Panel title="Risk assessment">
             <Row>
               <RiskScore score={r.score} inline size="Large" />
-              <RiskBadge severity={r.severity} />
+              <RiskBadge severity={r.severity} label={ui(r.severity + ' risk')} />
               <span>
-                {r.score === null
-                  ? 'No reliable score available.'
-                  : 'Illustrative points, not a probability of fraud.'}
+                {ui(
+                  r.score === null
+                    ? 'No reliable score available.'
+                    : 'Illustrative points, not a probability of fraud.',
+                )}
               </span>
             </Row>
             <RiskProgressBar embedded score={r.score} />
@@ -233,10 +259,10 @@ export function Result() {
               <div dir="auto" className="scan-original">
                 {submittedContent(r)}
               </div>
-              {r.input.kind === 'Screenshot' && <p>Manual or sample text only · No OCR</p>}
-              {r.input.kind === 'Email' && <p>Sender identity has not been verified.</p>}
+              {r.input.kind === 'Screenshot' && <p>{ui('Manual or sample text only · No OCR')}</p>}
+              {r.input.kind === 'Email' && <p>{ui('Sender identity has not been verified.')}</p>}
               {(r.input.kind === 'URL' || /https?:\/\//i.test(original(r.input))) && (
-                <p>URL reputation unavailable. No link was opened.</p>
+                <p>{ui('URL reputation unavailable. No link was opened.')}</p>
               )}
             </Panel>
             <Panel
@@ -245,7 +271,7 @@ export function Result() {
               {r.evidence.map((e) => (
                 <div className="scan-line" key={e.label}>
                   <Row spread>
-                    <strong>{e.label}</strong>
+                    <strong>{ui(e.label)}</strong>
                     <EvidenceHighlight
                       treatment={
                         r.severity === 'Low' || r.severity === 'Unknown' ? 'Neutral' : r.severity
@@ -254,20 +280,25 @@ export function Result() {
                     />
                     {detail && <strong>+{e.points}</strong>}
                   </Row>
-                  <p>{e.reason}</p>
+                  <p>{ui(e.reason)}</p>
                 </div>
               ))}
               {!r.evidence.length && (
                 <p>
-                  {failed
-                    ? 'Analysis could not finish. Retry the scan.'
-                    : r.score === null
-                      ? 'Insufficient context. Retry with more information.'
-                      : 'No matching warning patterns. Other risks may exist.'}
+                  {ui(
+                    failed
+                      ? 'Analysis could not finish. Retry the scan.'
+                      : r.score === null
+                        ? 'Insufficient context. Retry with more information.'
+                        : 'No matching warning patterns. Other risks may exist.',
+                  )}
                 </p>
               )}
               {detail && (
-                <p>Total: {r.score ?? 'N/A'} · Each pattern counts once, capped at 100 points.</p>
+                <p>
+                  {ui('Total')}: {r.score ?? 'N/A'} ·{' '}
+                  {ui('Each pattern counts once, capped at 100 points.')}
+                </p>
               )}
             </Panel>
           </div>
@@ -315,7 +346,7 @@ export function Result() {
           View history
         </Button>
         <span role="status">
-          {saved ? 'Saved in this session' : 'Demo only · No live detection'}
+          {ui(saved ? 'Saved in this session' : 'Demo only · No live detection')}
         </span>
       </Row>
     </>

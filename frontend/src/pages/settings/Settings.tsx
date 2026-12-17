@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TextField } from '../../components/ui/forms';
@@ -58,7 +59,7 @@ export function Settings({ root, view, id }: { root: string; view: string; id: s
               <strong>Add profile picture</strong>Optional
             </Row>
             <Row spread>
-              <strong>Personal information</strong>Review your display name
+              <strong>{ui('Personal information')}</strong>Review your display name
             </Row>
             <Row spread>
               <Go to="/settings/language">Language preference</Go>Choose your preferred language

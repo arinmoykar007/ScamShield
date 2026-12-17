@@ -4,5 +4,21 @@ import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Cache the word list and its runtime separately from frequently changed UI code.
+  // Both remain static imports so switching languages never requires a later fetch.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'localization',
+              test: /[\\/](?:src[\\/]locales[\\/]messages\.ts$|node_modules[\\/]i18next[\\/])/,
+            },
+          ],
+        },
+      },
+    },
+  },
   plugins: [react(), tailwindcss()],
 });

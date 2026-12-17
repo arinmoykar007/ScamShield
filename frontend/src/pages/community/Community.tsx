@@ -1,4 +1,6 @@
+import { ui } from '../../locales/ui';
 import { useState } from 'react';
+import { Dialog } from '../../components/ui/feedback/Dialog';
 import { Pagination } from '../../components/ui/tables/Controls';
 import { SharedState } from '../../components/ui/feedback/SharedState';
 import {
@@ -21,7 +23,9 @@ import { feed, filter, initial, types, ranges } from './feed';
 import { Reporting, Tracking } from './Reporting';
 
 function Card({ item: r, detail = false }: { item: (typeof feed)[number]; detail?: boolean }) {
-  const { reactions, update } = useMember();
+  const { reactions, flags, update } = useMember();
+  const [flag, ask] = useState(false),
+    [reason, setReason] = useState('Personal information');
   function action(label: string, n?: number) {
     const key = r.id + label,
       active = reactions.includes(key);
@@ -30,7 +34,18 @@ function Card({ item: r, detail = false }: { item: (typeof feed)[number]; detail
         appearance={active ? 'outline' : 'secondary'}
         aria-pressed={active}
         onClick={() =>
-          update({ reactions: active ? reactions.filter((k) => k !== key) : [...reactions, key] })
+          n === undefined && !active
+            ? ask(true)
+            : update({
+                reactions: active ? reactions.filter((k) => k !== key) : [...reactions, key],
+                ...(active && n === undefined
+                  ? {
+                      flags: Object.fromEntries(
+                        Object.entries(flags).filter(([id]) => id !== r.id),
+                      ),
+                    }
+                  : {}),
+              })
         }
       >
         {n === undefined ? (active ? 'Flagged locally' : label) : label + ' · ' + n}
@@ -45,7 +60,7 @@ function Card({ item: r, detail = false }: { item: (typeof feed)[number]; detail
           ' · Published in demo feed ' +
             (r.age ? r.age + (r.age === 1 ? ' day ago' : ' days ago') : 'today')}
       </p>
-      {detail && <strong>Incident description</strong>}
+      {detail && <strong>{ui('Incident description')}</strong>}
       {r.description}
       <Note tone="warning" title={r.category === 'Delivery' ? 'Reported pattern' : 'High concern'}>
         Community-reported information. No independent verification.
@@ -53,7 +68,7 @@ function Card({ item: r, detail = false }: { item: (typeof feed)[number]; detail
       {detail && (
         <>
           <Note title="Redacted evidence preview">Sender [redacted] · {r.title}</Note>
-          <strong>Warning indicators</strong>
+          <strong>{ui('Warning indicators')}</strong>
           {r.indicators}
           <Note title="Protective actions" tone="good">
             Do not share codes or send money. Verify the request through a known official channel.
@@ -69,6 +84,32 @@ function Card({ item: r, detail = false }: { item: (typeof feed)[number]; detail
         {action('Helpful', r.helpful)}
         {action('Encountered this too', r.seen)}
         {action('Flag report')}
+        {flag && (
+          <Dialog
+            copy={{
+              title: 'Flag content',
+              description: 'Select a reason for this local demo flag. No report will be sent.',
+              detail: (
+                <Pick
+                  label="Reason"
+                  options={['Personal information', 'Misleading content', 'Harassment', 'Spam']}
+                  value={reason}
+                  set={setReason}
+                />
+              ),
+              confirm: 'Submit flag',
+              cancel: 'Cancel',
+            }}
+            onCancel={() => ask(false)}
+            onConfirm={() => {
+              update({
+                reactions: [...reactions, r.id + 'Flag report'],
+                flags: { ...flags, [r.id]: reason },
+              });
+              ask(false);
+            }}
+          />
+        )}
       </Row>
     </Panel>
   );
@@ -339,7 +380,9 @@ export function Community({ root, view, id }: { root: string; view: string; id: 
         }}
       />
       <Note title="Encountered something suspicious?">
-        Practice reporting a fictional incident. Nothing is published or sent to authorities.
+        {ui(
+          'Practice reporting a fictional incident. Nothing is published or sent to authorities.',
+        )}
       </Note>
       <Row>
         <Go primary to="/report">
@@ -360,7 +403,7 @@ export function Community({ root, view, id }: { root: string; view: string; id: 
         ))}
       </section>
       <Note tone="good" title="Your privacy matters">
-        Private submissions and evidence stay separate from this fictional feed.
+        {ui('Private submissions and evidence stay separate from this fictional feed.')}
       </Note>
     </>
   );

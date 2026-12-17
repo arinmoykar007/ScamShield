@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -29,28 +30,31 @@ function Landing() {
     <section className="landing">
       <Container>
         <div className="pitch">
-          <small>SMARTER SCAM AWARENESS</small>
+          <small>{ui('SMARTER SCAM AWARENESS')}</small>
           <h1 lang={i18n.language}>{t('title')}</h1>
           <p>
-            Identify suspicious messages, emails, screenshots and links. Understand warning signs
-            and know what to do next.
+            {ui(
+              'Identify suspicious messages, emails, screenshots and links. Understand warning signs and know what to do next.',
+            )}
           </p>
-          <ActionLink to="/scan">Start a scan</ActionLink>
-          <p className="caption">Risk indicators are guidance, not a guarantee of safety.</p>
+          <ActionLink to="/scan">{ui('Start a scan')}</ActionLink>
+          <p className="caption">
+            {ui('Risk indicators are guidance, not a guarantee of safety.')}
+          </p>
         </div>
         <article className="public-card analysis">
-          <small>ILLUSTRATIVE ANALYSIS</small>
-          <h3>Your account will be blocked. Verify your details immediately.</h3>
-          <strong>76 / 100 · High risk indicators</strong>
+          <small>{ui('ILLUSTRATIVE ANALYSIS')}</small>
+          <h3 lang="en">Your account will be blocked. Verify your details immediately.</h3>
+          <strong>76 / 100 · {ui('High risk indicators')}</strong>
           <div className="risk-line" aria-hidden />
           <div>
-            Warning indicators
+            {ui('Warning indicators')}
             <ul>
-              <li>Urgency and pressure</li>
-              <li>Request for sensitive details</li>
+              <li>{ui('Urgency and pressure')}</li>
+              <li>{ui('Request for sensitive details')}</li>
             </ul>
           </div>
-          <b>Verify the sender independently before responding.</b>
+          <b>{ui('Verify the sender independently before responding.')}</b>
         </article>
       </Container>
     </section>
@@ -64,7 +68,7 @@ function Policy() {
         <Container>
           <div className="policy">
             <nav aria-label="On this page">
-              <h2>{contents[0]}</h2>
+              <h2>{ui(contents[0])}</h2>
               {contents.slice(1).map((c, i) => (
                 <Link key={c} to={'#policy-' + i}>
                   {c}
@@ -75,8 +79,8 @@ function Policy() {
               {articles.map(([tag, title, body], i) => (
                 <article key={tag} tabIndex={-1} id={'policy-' + i}>
                   <small>{tag}</small>
-                  <h2>{title}</h2>
-                  <p>{body}</p>
+                  <h2>{ui(title)}</h2>
+                  <p>{ui(body)}</p>
                   {i === 6 && (
                     <Link className="site-link" to="/contact">
                       Contact &amp; Support
@@ -92,8 +96,12 @@ function Policy() {
         <Container>
           <BrandLogo variant="symbol" height={64} decorative />
           <div>
-            <h2>Protect your information before you submit.</h2>
-            <p>Remove sensitive details and use official channels for suspected financial fraud.</p>
+            <h2>{ui('Protect your information before you submit.')}</h2>
+            <p>
+              {ui(
+                'Remove sensitive details and use official channels for suspected financial fraud.',
+              )}
+            </p>
           </div>
         </Container>
       </aside>
@@ -115,8 +123,8 @@ function Cards({ band, id, index }: { band: Band; id: PublicId; index: number })
               </div>
             )}
             {tag && <small>{tag}</small>}
-            <h3>{title}</h3>
-            <p>{desc}</p>
+            <h3>{ui(title)}</h3>
+            <p>{ui(desc)}</p>
           </>
         );
         if (id === 'help' && !index)
@@ -128,7 +136,9 @@ function Cards({ band, id, index }: { band: Band; id: PublicId; index: number })
         return (
           <article key={title} className="public-card">
             {body}
-            {id === 'help' && j === 0 && <ActionLink to="/contact">Contact support</ActionLink>}
+            {id === 'help' && j === 0 && (
+              <ActionLink to="/contact">{ui('Contact support')}</ActionLink>
+            )}
           </article>
         );
       })}
@@ -157,8 +167,8 @@ export default function PublicPage({ id }: { id: PublicId }) {
           >
             <Container>
               <small>{b.k}</small>
-              {hero ? <h1>{b.title}</h1> : <h2>{b.title}</h2>}
-              <p>{b.desc}</p>
+              {hero ? <h1>{ui(b.title)}</h1> : <h2>{ui(b.title)}</h2>}
+              <p>{ui(b.desc)}</p>
               {id === 'help' && hero && (
                 <>
                   <SearchField
@@ -199,7 +209,7 @@ export default function PublicPage({ id }: { id: PublicId }) {
                     open={!!q || id === 'home' || id === 'process'}
                   />
                 ) : (
-                  <p>No matching questions in this topic.</p>
+                  <p>{ui('No matching questions in this topic.')}</p>
                 ))}
               {id === 'awareness' && i === 5 && <Quiz />}
               {id === 'contact' && i === 1 && <Contact />}

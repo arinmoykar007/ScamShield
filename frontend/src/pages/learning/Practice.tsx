@@ -1,3 +1,4 @@
+import { ui, numberText } from '../../locales/ui';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Radio, Checkbox } from '../../components/ui/forms';
@@ -101,13 +102,19 @@ export function Practice({
       <>
         <Heading code="07.5" title={title} />
         <Panel title="Ready to test your knowledge?">
-          10 questions · About 5 minutes · {topic.difficulty}
-          <strong>Instructions</strong>
+          {ui('10 questions · About 5 minutes')} · {ui(topic.difficulty)}
+          <strong>{ui('Instructions')}</strong>
           <p>
-            Choose one answer per question. Review flagged questions before submitting. No time
-            limit. Includes general safety questions.
+            {ui(
+              'Choose one answer per question. Review flagged questions before submitting. No time limit. Includes general safety questions.',
+            )}
           </p>
-          <strong>Previous best · {previous ? previous.score + '%' : 'No attempts yet'}</strong>
+          <strong>
+            {ui('Previous best')} ·{' '}
+            {previous?.score !== undefined
+              ? numberText(previous.score) + '%'
+              : ui('No attempts yet')}
+          </strong>
         </Panel>
         <Row>
           <Button onClick={reset}>Start quiz</Button>
@@ -155,9 +162,9 @@ export function Practice({
               <Note
                 key={i}
                 title={
-                  (answers[i] === v ? 'Correct' : 'Needs improvement') +
+                  ui(answers[i] === v ? 'Correct' : 'Needs improvement') +
                   ' · ' +
-                  (simulation ? s[0] + ' — ' + s[3] : 'Question ' + (i + 1))
+                  (simulation ? s[0] + ' — ' + ui(s[3]) : ui('Question') + ' ' + numberText(i + 1))
                 }
                 tone={answers[i] === v ? 'good' : 'warning'}
               >
@@ -165,21 +172,23 @@ export function Practice({
                   <>
                     {s[2]}
                     <br />
-                    Your decision · {decisions[answers[i]]}
+                    {ui('Your decision')} · {ui(decisions[answers[i]])}
                     <br />
-                    Warning signs · {s[5].map((k) => s[4][k]).join(', ') || 'None evident'}
+                    {ui('Warning signs')} ·{' '}
+                    {s[5].map((k) => ui(s[4][k])).join(', ') || ui('None evident')}
                     <br />
-                    Your selections · {signals[i]?.map((k) => s[4][k]).join(', ') || 'None'}
+                    {ui('Your selections')} ·{' '}
+                    {signals[i]?.map((k) => ui(s[4][k])).join(', ') || ui('None')}
                     <br />
-                    {s[6]}
+                    {ui(s[6])}
                   </>
                 ) : (
                   <>
-                    {q[0]}
+                    {ui(q[0])}
                     <br />
-                    Your answer · {q[1].split('|')[answers[i]]}
+                    {ui('Your answer')} · {ui(q[1].split('|')[answers[i]])}
                     <br />
-                    Correct answer · {q[1].split('|')[v]}. {q[3]}
+                    {ui('Correct answer')} · {ui(q[1].split('|')[v])}. {ui(q[3])}
                   </>
                 )}
               </Note>
@@ -202,10 +211,11 @@ export function Practice({
       <Heading code={simulation ? '07.8' : '07.6'} title={title} />
       <Panel
         title={
-          (simulation ? 'Scenario ' : 'Question ') +
-          (index + 1) +
-          ' of ' +
-          count +
+          ui(simulation ? 'Scenario' : 'Question') +
+          ' ' +
+          numberText(index + 1) +
+          (ui('Question') === 'Question' ? ' of ' : ' / ') +
+          numberText(count) +
           (simulation ? ' · ' + s[0] : '')
         }
       >
@@ -213,9 +223,13 @@ export function Practice({
           label={simulation ? 'Scenario progress' : 'Quiz progress'}
           value={(100 * (index + 1)) / count}
         />
-        {simulation && <Note title={s[1]}>{s[2]}</Note>}
+        {simulation && (
+          <Note title={s[1]}>
+            <span lang="en">{s[2]}</span>
+          </Note>
+        )}
         <strong className="member-question" aria-live="polite">
-          {simulation ? 'What do you think about this message?' : q[0]}
+          {ui(simulation ? 'What do you think about this message?' : q[0])}
         </strong>
         {(simulation ? decisions : q[1].split('|')).map((label, i) => (
           <div className="member-option" key={label}>
@@ -234,7 +248,7 @@ export function Practice({
         ))}
         {simulation ? (
           <>
-            <strong>Select warning signs</strong>
+            <strong>{ui('Select warning signs')}</strong>
             <Row>
               {s[4].map((label, i) => (
                 <Checkbox
@@ -250,7 +264,9 @@ export function Practice({
                 />
               ))}
             </Row>
-            {hint && <p>Consider the sender, urgency and any request for action.</p>}
+            {hint && (
+              <p role="status">{ui('Consider the sender, urgency and any request for action.')}</p>
+            )}
           </>
         ) : (
           <div className="member-numbers">
@@ -259,19 +275,24 @@ export function Practice({
                 key={i}
                 size="small"
                 aria-current={index === i ? 'step' : undefined}
-                aria-label={'Question ' + (i + 1) + (flags.includes(i) ? ' flagged' : '')}
+                aria-label={
+                  ui('Question') +
+                  ' ' +
+                  numberText(i + 1) +
+                  (flags.includes(i) ? ' ' + ui('flagged') : '')
+                }
                 appearance={
                   index === i ? 'primary' : answers[i] !== undefined ? 'secondary' : 'outline'
                 }
                 leadingIcon={flags.includes(i) ? 'Flag' : undefined}
                 onClick={() => jump(i)}
               >
-                {i + 1}
+                {numberText(i + 1)}
               </Button>
             ))}
           </div>
         )}
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{ui(error)}</p>}
         <Row>
           <Button
             disabled={answers[index] === undefined}
@@ -310,12 +331,12 @@ export function Practice({
           </Button>
         </Row>
         {!simulation && !last && (
-          <p className="ss-type-caption-default">Submit quiz available on final question</p>
+          <p className="ss-type-caption-default">{ui('Submit quiz available on final question')}</p>
         )}
       </Panel>
       {simulation && (
         <Note title="Training only">
-          Fictional scenarios. A low-risk appearance is no proof of authenticity.
+          {ui('Fictional scenarios. A low-risk appearance is no proof of authenticity.')}
         </Note>
       )}
       {exit && (

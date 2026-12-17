@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useState } from 'react';
 import { Icon, type IconSize } from '../../shared/brand/Icon';
 import type { IconName } from '../../shared/brand/icons';
@@ -78,7 +79,7 @@ export function AccountTrigger({
       className="sn-control sn-account"
       aria-expanded={open}
       aria-controls={controls}
-      aria-label={'Account, ' + user.name + (user.secondary ? ', ' + user.secondary : '')}
+      aria-label={ui('Account') + ', ' + user.name + (user.secondary ? ', ' + user.secondary : '')}
       onClick={onClick}
     >
       <Avatar {...user} decorative />
@@ -127,7 +128,7 @@ export function MenuItem({
     >
       {icon && <Icon name={icon} size={iconSize} />}
       <span className="sn-copy sn-grow">
-        <span>{label}</span>
+        <span>{ui(label)}</span>
         {description && (
           <span className="ss-type-caption-default text-ss-text-secondary">{description}</span>
         )}

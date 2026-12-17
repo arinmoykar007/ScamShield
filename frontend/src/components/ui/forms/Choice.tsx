@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId, useLayoutEffect, useRef, type ComponentPropsWithRef } from 'react';
 import { Icon } from '../../shared/brand/Icon';
 import './forms.css';
@@ -36,7 +37,7 @@ function Choice({
         className={'sr-only ' + (native.className ?? '')}
       />
       <span aria-hidden="true">{kind === 'checkbox' && <Icon name="Check" size={16} />}</span>
-      <span>{label}</span>
+      <span>{ui(label)}</span>
     </label>
   );
 }

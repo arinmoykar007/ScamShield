@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { Button, IconButton } from '../buttons';
 import '../../shared/data/data.css';
@@ -12,6 +13,7 @@ export type DialogCopy = {
   destructive?: boolean;
   closeLabel?: string;
   lang?: string;
+  detail?: React.ReactNode;
 };
 type Actions = {
   onCancel: () => void;
@@ -50,10 +52,10 @@ function Panel({ copy, id, actions }: { copy: DialogCopy; id: string; actions?: 
     <div lang={lang} className="sd-surface sf-panel">
       <div className="sf-header">
         <h3 id={id} className="ss-type-heading-h3">
-          {title}
+          {ui(title)}
         </h3>
         <IconButton
-          aria-label={closeLabel}
+          aria-label={ui(closeLabel)}
           icon="X"
           appearance="ghost"
           className="sf-close"
@@ -64,10 +66,11 @@ function Panel({ copy, id, actions }: { copy: DialogCopy; id: string; actions?: 
         />
       </div>
       <p className="ss-type-body-small" id={id + '-body'}>
-        {description}
+        {ui(description)}
       </p>
+      {copy.detail}
       {failed && (
-        <p role="alert">{actions?.failureMessage ?? 'Action failed. Please try again.'}</p>
+        <p role="alert">{ui(actions?.failureMessage ?? 'Action failed. Please try again.')}</p>
       )}
       <div className="sf-actions" aria-busy={pending}>
         <Button
@@ -101,6 +104,17 @@ export function DialogSpecimen({ copy }: { copy: DialogCopy }) {
   );
 }
 
+// A session warning temporarily suspends the current dialog without losing its draft.
+const dialogs: HTMLDialogElement[] = [];
+function activate(dialog: HTMLDialogElement) {
+  if (dialog.showModal) dialog.showModal();
+  else dialog.open = true;
+  dialog.querySelector<HTMLButtonElement>('[data-cancel]')?.focus();
+}
+function hide(dialog: HTMLDialogElement) {
+  if (dialog.close) dialog.close();
+  else dialog.open = false;
+}
 export function Dialog({ copy, ...actions }: { copy: DialogCopy } & Actions) {
   const id = useId();
   const ref = useRef<HTMLDialogElement>(null);
@@ -108,12 +122,22 @@ export function Dialog({ copy, ...actions }: { copy: DialogCopy } & Actions) {
     const dialog = ref.current!;
     const trigger = document.activeElement;
     dialog.toggleAttribute('data-gutter', document.documentElement.clientWidth < window.innerWidth);
-    if (dialog.showModal) dialog.showModal();
-    else dialog.open = true;
-    dialog.querySelector<HTMLButtonElement>('[data-cancel]')?.focus();
+    const previous = dialogs.at(-1);
+    if (previous) hide(previous);
+    dialogs.push(dialog);
+    activate(dialog);
     return () => {
-      dialog.close?.();
-      if (trigger instanceof HTMLElement && trigger.isConnected)
+      const top = dialogs.at(-1) === dialog;
+      dialogs.splice(dialogs.indexOf(dialog), 1);
+      hide(dialog);
+      if (!top) return;
+      const resume = dialogs.at(-1);
+      if (resume?.isConnected) activate(resume);
+      if (
+        trigger instanceof HTMLElement &&
+        trigger.isConnected &&
+        (!resume || resume.contains(trigger))
+      )
         trigger.focus({ preventScroll: true });
     };
   }, []);
@@ -141,7 +165,9 @@ export function Dialog({ copy, ...actions }: { copy: DialogCopy } & Actions) {
           cancel();
         }
         if (e.key !== 'Tab') return;
-        const buttons = e.currentTarget.querySelectorAll('button');
+        const buttons = e.currentTarget.querySelectorAll<HTMLElement>(
+          'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]',
+        );
         const first = buttons[0],
           last = buttons[buttons.length - 1];
         if (e.shiftKey ? e.target === first : e.target === last) {

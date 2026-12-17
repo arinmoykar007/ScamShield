@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Switch, Checkbox, LanguageSelect, TextField } from '../../components/ui/forms';
@@ -23,7 +24,8 @@ export function Preferences({ view }: { view: string }) {
   const [p, set] = useState(preferences),
     [locale, choose] = useState<string>(),
     [message, say] = useState(''),
-    [clear, ask] = useState(false);
+    [clear, ask] = useState(false),
+    [exporting, review] = useState(false);
   const [now] = useState(() => new Date());
   function field(key: keyof typeof defaults, label: string, options: readonly string[]) {
     return (
@@ -268,13 +270,13 @@ export function Preferences({ view }: { view: string }) {
           Restore defaults
         </Button>
       </Row>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{ui(message)}</p>}
       {view === 'privacy' && (
         <Panel title="Manage your data">
           <strong>Community report visibility</strong>
           <p>Consent is separate for every report. Nothing is published.</p>
           <Row>
-            <Button onClick={download}>Download personal data</Button>
+            <Button onClick={() => review(true)}>Download personal data</Button>
             <Button
               appearance="destructiveOutline"
               disabled={!rows.length}
@@ -289,6 +291,22 @@ export function Preferences({ view }: { view: string }) {
           </Note>
           <Go to="/settings/account">Account deletion</Go>
         </Panel>
+      )}
+      {exporting && (
+        <Dialog
+          copy={{
+            title: 'Export personal data?',
+            description:
+              'Download scan IDs, scores, report statuses and learning activity. Private content and attachments are excluded.',
+            cancel: 'Cancel',
+            confirm: 'Download summary',
+          }}
+          onCancel={() => review(false)}
+          onConfirm={() => {
+            download();
+            review(false);
+          }}
+        />
       )}
       {clear && (
         <Dialog

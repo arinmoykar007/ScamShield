@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useState, type ComponentPropsWithRef } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { clsx } from 'clsx';
@@ -71,6 +72,7 @@ function Input(props: Props) {
         {leadingIcon && <Icon name={leadingIcon} size={20} />}
         <input
           {...native}
+          placeholder={native.placeholder ? ui(native.placeholder) : undefined}
           {...binding}
           type={password && visible ? 'text' : type}
           aria-invalid={binding['aria-invalid'] ?? native['aria-invalid']}
@@ -182,6 +184,7 @@ export function TextArea(props: TextAreaProps) {
       <div className="sf-control sf-area" data-size={size}>
         <textarea
           {...native}
+          placeholder={native.placeholder ? ui(native.placeholder) : undefined}
           {...binding}
           aria-invalid={binding['aria-invalid'] ?? native['aria-invalid']}
           className={twMerge('ss-type-body-small', className)}

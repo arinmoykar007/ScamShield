@@ -1,3 +1,4 @@
+import { ui } from '../locales/ui';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { BrandLogo } from '../components/shared/brand/BrandLogo';
 import { Icon } from '../components/shared/brand/Icon';
@@ -21,8 +22,8 @@ export function AuthLayout() {
         <BrandLogo variant="horizontal-dark" height={56} />
       </Link>
       <div>
-        <h2>Think before you trust.</h2>
-        <p>Understand suspicious content and make informed decisions.</p>
+        <h2>{ui('Think before you trust.')}</h2>
+        <p>{ui('Understand suspicious content and make informed decisions.')}</p>
         {pathname === '/login' && (
           <ul>
             {[
@@ -32,27 +33,30 @@ export function AuthLayout() {
             ].map((x) => (
               <li key={x}>
                 <Icon name="ShieldCheck" size={24} />
-                {x}
+                {ui(x)}
               </li>
             ))}
           </ul>
         )}
       </div>
-      <small>Clarity. Privacy. Awareness.</small>
+      <small>{ui('Clarity. Privacy. Awareness.')}</small>
     </div>
   );
   return (
     <main className="auth">
+      <a href="#auth-main" className="skip">
+        {ui('Skip to content')}
+      </a>
       <AuthPanels brand={brand}>
         <Link className="auth-back" to={home ? '/' : '/login'}>
-          ← Back to {home ? 'home' : 'log in'}
+          ← {ui(home ? 'Back to home' : 'Back to log in')}
         </Link>
-        <div className="auth-body">
+        <div className="auth-body" id="auth-main" tabIndex={-1}>
           <Outlet />
         </div>
         <div className="auth-legal">
-          <Link to="/privacy">Privacy Policy</Link> ·{' '}
-          <Link to="/privacy#policy-4">Terms of Use</Link>
+          <Link to="/privacy">{ui('Privacy Policy')}</Link> ·{' '}
+          <Link to="/privacy#policy-4">{ui('Terms of Use')}</Link>
         </div>
       </AuthPanels>
     </main>

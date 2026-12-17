@@ -1,0 +1,75 @@
+@layer components {
+  .admin-page dl {
+    display: grid;
+    gap: var(--ss-space-8);
+  }
+  .admin-page dl > div,
+  .admin-risk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    background: var(--ss-color-surface-subtle);
+    border-radius: var(--ss-radius-default);
+    padding: var(--ss-space-12);
+    gap: var(--ss-space-12);
+    align-items: center;
+  }
+  .admin-page dt {
+    font-weight: 600;
+  }
+  .admin-page .admin-risk {
+    grid-template-columns: 1fr 5fr auto;
+  }
+  .admin-page .admin-risk progress {
+    margin: 0;
+    height: var(--ss-space-24);
+  }
+  .admin-page .member-stat strong {
+    color: var(--ss-color-brand-primary);
+  }
+  .admin-page .member-stat h3 {
+    font-size: var(--ss-type-body-default-size);
+    font-weight: 400;
+  }
+  .admin-page [data-status='Active'],
+  .admin-page [data-status='Published'],
+  .admin-page [data-status='Resolved'] {
+    color: var(--ss-color-risk-low-text);
+  }
+  .admin-page [data-status='Suspended'],
+  .admin-page [data-status='Failed'] {
+    color: var(--ss-color-risk-high-text);
+  }
+  .admin-page [data-status='Pending'],
+  .admin-page [data-status='Unverified'] {
+    color: var(--ss-color-risk-moderate-text);
+  }
+  .admin-page .member-bar b {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .admin-page .member-bar span {
+    max-width: 72px;
+  }
+  .admin-page .member-bar {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--ss-type-body-small-size);
+  }
+  .admin-page .member-chart {
+    margin-bottom: var(--ss-space-16);
+    padding-inline-start: var(--ss-space-64);
+  }
+  .admin-page .st-table {
+    min-width: 0;
+  }
+  .admin-page .member-bar strong {
+    white-space: nowrap;
+  }
+  .admin-page .member-stat {
+    min-width: 0;
+  }
+}

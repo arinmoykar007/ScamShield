@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { Icon } from '../../shared/brand/Icon';
@@ -32,6 +33,7 @@ function Control({
   return (
     <button
       {...native}
+      aria-label={native['aria-label'] ? ui(native['aria-label']) : undefined}
       type={type}
       disabled={blocked}
       aria-busy={loading || undefined}
@@ -49,7 +51,7 @@ function Control({
       )}
     >
       {first && <Icon name={first} size={metric.icon} />}
-      {!icon && <span>{children}</span>}
+      {!icon && <span>{typeof children === 'string' ? ui(children) : children}</span>}
       {!loading && trailingIcon && <Icon name={trailingIcon} size={metric.icon} />}
     </button>
   );

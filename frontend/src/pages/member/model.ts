@@ -132,6 +132,7 @@ export function memberState(seed: boolean) {
     nextReport: 1049,
     selectedReport: '',
     reactions: [] as string[],
+    flags: {} as Record<string, string>,
     activity,
     saved: seed ? ['0-2', '3-0', '2-0'] : ([] as string[]),
     recent: seed ? ['0-2'] : ([] as string[]),

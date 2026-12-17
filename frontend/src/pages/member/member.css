@@ -195,7 +195,8 @@
     font-size: 36px;
     line-height: normal;
   }
-  .member-page :is(.member-stat, .scan-panel) h3 {
+  .member-page .member-stat h3,
+  .member-page .scan-panel h2 {
     font-size: 22px;
   }
   .member-recent {

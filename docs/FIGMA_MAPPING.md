@@ -19,8 +19,8 @@ Destinations are relative to `frontend/src/` except for root `docs/`. Supporting
 | 10 — Interactive Prototype | [2:2](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-2) | Interaction reference | `routes/` and component interactions |
 | 11 — Developer Handoff | [2:3](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-3) | F17 handoff | `docs/` |
 | 12 — UX Research | [2:4](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-4) | Research reference | `docs/` |
-| 13 — Shared States & Modals | [2:5](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-5) | F14 | `components/shared/` |
-| 14 — Design Review | [2:6](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-6) | F16 review | `docs/` and future tests |
+| 13 — Shared States & Modals | [2:5](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-5) | F14 | `components/ui/`, `components/shared/` and feature flows |
+| 14 — Design Review | [2:6](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=2-6) | F16 review | `docs/`, frontend tests and local browser evidence |
 
 F04 draws on shared layout and navigation references across pages. F14 also uses shared components from page 00. F15 covers languages and accessibility across applicable pages. F16 compares the browser with original frames. F17 prepares service contracts and integration boundaries using the handoff material.
 
@@ -102,3 +102,15 @@ All 42 source frames below were inspected read-only. See [implementation and ver
 | 08.12 | 160:20333 | Contact Support & Report an Issue | /settings/support |
 | 08.13 | 160:20506 | Account Deactivation & Deletion | /settings/account |
 | 08.14 | 160:20655 | Profile & Settings Error and Interaction States | Inline feedback in Settings, Preferences, Security and MemberPages |
+
+## F13–F16 reference coverage
+
+Original screenshots and design context were read without modifying Figma. The [combined record](F13_F16_IMPLEMENTATION.md) is the detailed node, route and verification index.
+
+| Source | Application mapping |
+| --- | --- |
+| 09.1–09.22 · 1:10 | [22 admin references](F13_F16_IMPLEMENTATION.md#checkpoint-1--f13-administrator-panel) under /admin including inline interaction states |
+| 13.1–13.36 · 2:5 | [36 shared references](F13_F16_IMPLEMENTATION.md#checkpoint-2--f14-shared-states--modals) mapped to reusable components and feature interactions |
+| 10.6, 10.24–26 · 2:2 | Interaction cross-references for login, management, actions and recovery. Duplicate copies excluded |
+| 11.5–7, 9–10, 16, 20, 24–27, 29 · 2:3 | [Handoff specifications](F13_F16_IMPLEMENTATION.md#supporting-references) for frontend scope only |
+| 14.2–10, 19–25, 27 · 2:6 | [Design comparison](F13_F16_IMPLEMENTATION.md#original-visual-comparisons), access and readiness checks. External visual approval received for F13–F16 |

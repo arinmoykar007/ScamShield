@@ -9,6 +9,20 @@ import { Notification, ToastViewport } from './Notifications';
 import { useToasts } from './useToasts';
 import { SharedState } from './SharedState';
 
+it('temporarily suspends and restores the previous dialog', () => {
+  const first = <Dialog copy={dialogs[4]} onConfirm={vi.fn()} onCancel={vi.fn()} />;
+  const { rerender } = render(<>{first}</>);
+  rerender(
+    <>
+      {first}
+      <Dialog copy={dialogs[0]} onConfirm={vi.fn()} onCancel={vi.fn()} />
+    </>,
+  );
+  expect(document.querySelectorAll('dialog[open]')).toHaveLength(1);
+  rerender(<>{first}</>);
+  expect(screen.getByRole('dialog', { name: 'Delete scan?' })).toBeVisible();
+});
+
 it('keeps 35 unique inert references out of live announcements', () => {
   const { container } = render(<FeedbackGallery />);
   const specimens = Array.from(container.querySelectorAll('[data-feedback]'));

@@ -1,3 +1,4 @@
+import { ui, numberText } from '../../locales/ui';
 import { useState } from 'react';
 import { PageHeader, Row } from '../../components/ui/layout/Layout';
 import { Button, IconButton } from '../../components/ui/buttons';
@@ -30,6 +31,7 @@ function Comparison({
   return (
     <>
       <PageHeader
+        heading="h1"
         title="Compare scan results"
         description="Review common indicators across two previous scans."
         actions={
@@ -44,7 +46,7 @@ function Comparison({
             <p className="scan-excerpt">{preview(r)}</p>
             <Row>
               <Rating record={r} />
-              {r.input.kind} · {day(r.date)}
+              {ui(r.input.kind)} · {day(r.date)}
               <View record={r} />
             </Row>
           </Panel>
@@ -141,7 +143,7 @@ export function History() {
     toasts.enqueue({
       tone: 'Success',
       title: value ? 'Bookmark saved' : 'Bookmark removed',
-      description: keys.length + ' updated in this session.',
+      description: ui('{{total}} updated in this session.', { total: numberText(keys.length) }),
     });
   }
   function top() {
@@ -156,6 +158,7 @@ export function History() {
     return (
       <>
         <PageHeader
+          heading="h1"
           title="Export scan history"
           description="Review your selection before downloading."
         />
@@ -170,6 +173,7 @@ export function History() {
   return (
     <>
       <PageHeader
+        heading="h1"
         title="Scan history"
         description="View and manage your previous security analyses. Illustrative data lasts only for this session."
         actions={<NewScan />}
@@ -211,7 +215,9 @@ export function History() {
               >
                 Compare scans
               </Button>
-              <span role="status">{ids.length} selected · Select 2 to compare</span>
+              <span role="status">
+                {ui('{{total}} selected · Select 2 to compare', { total: numberText(ids.length) })}
+              </span>
             </Row>
             <Button appearance="link" onClick={() => apply(defaults)}>
               Reset filters
@@ -258,7 +264,7 @@ export function History() {
                       <label>
                         <input
                           type="checkbox"
-                          aria-label={'Select ' + r.id}
+                          aria-label={ui('Select') + ' ' + r.id}
                           checked={ids.includes(r.id)}
                           onChange={(e) =>
                             select(
@@ -270,7 +276,7 @@ export function History() {
                       </label>
                     ),
                   },
-                  { key: 'kind', header: 'Type', cell: (r) => r.input.kind },
+                  { key: 'kind', header: 'Type', cell: (r) => ui(r.input.kind) },
                   {
                     key: 'content',
                     header: 'Content preview',
@@ -292,7 +298,9 @@ export function History() {
                           size="small"
                           appearance={r.bookmarked ? 'secondary' : 'ghost'}
                           icon="Flag"
-                          aria-label={(r.bookmarked ? 'Remove bookmark ' : 'Bookmark ') + r.id}
+                          aria-label={
+                            ui(r.bookmarked ? 'Remove bookmark' : 'Bookmark') + ' ' + r.id
+                          }
                           aria-pressed={r.bookmarked}
                           onClick={() => star([r.id], !r.bookmarked)}
                         />
@@ -331,10 +339,13 @@ export function History() {
         <Dialog
           copy={{
             title: clear ? 'Clear entire history?' : 'Delete selected scans?',
-            description:
-              'Remove ' +
-              (clear ? rows.length : ids.length) +
-              ' scans and their bookmarks from this session? This cannot be undone.',
+            description: ui(
+              'Remove {{total}} scans and their bookmarks from this session? This cannot be undone.',
+              {
+                count: clear ? rows.length : ids.length,
+                total: numberText(clear ? rows.length : ids.length),
+              },
+            ),
             destructive: true,
             cancel: 'Cancel',
             confirm: clear ? 'Clear all scans' : 'Delete scans',

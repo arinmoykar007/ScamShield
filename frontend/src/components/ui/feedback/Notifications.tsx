@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { Announcement } from './Announcement';
 import type { useToasts } from './useToasts';
 import { IconButton } from '../buttons';
@@ -18,10 +19,12 @@ type Props = (
   ({ preview: true; onDismiss?: never } | { preview?: false; onDismiss: () => void });
 
 export function Notification({ kind, message, preview, onDismiss }: Props) {
-  const { tone, title, description, lang, dismissLabel = 'Dismiss' } = message;
+  const { tone, lang, dismissLabel = 'Dismiss' } = message;
+  const title = ui(message.title),
+    description = ui(message.description);
   const urgent = tone === 'Error' || tone === 'Warning';
   const accessibleTitle =
-    tone === 'Unread' ? (message.unreadLabel ?? 'Unread') + ' ' + title : title;
+    tone === 'Unread' ? ui(message.unreadLabel ?? 'Unread') + ' ' + title : title;
   return (
     <div
       className="sd-surface sf-panel sf-note"
@@ -46,7 +49,7 @@ export function Notification({ kind, message, preview, onDismiss }: Props) {
           className="sf-close"
           icon="X"
           appearance="ghost"
-          aria-label={dismissLabel + ' ' + title}
+          aria-label={ui(dismissLabel) + ' ' + title}
           onClick={onDismiss}
         />
       )}

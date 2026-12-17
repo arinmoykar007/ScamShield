@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -133,8 +134,8 @@ export function Credentials({ id }: { id: Kind }) {
   return (
     <>
       <header>
-        <h1 lang={login ? i18n.language : 'en'}>{login ? t('welcome') : heading}</h1>
-        <p>{description}</p>
+        <h1 lang={i18n.language}>{login ? t('welcome') : ui(heading)}</h1>
+        <p>{ui(description)}</p>
       </header>
       <form
         className={'auth-form ' + id}
@@ -143,14 +144,16 @@ export function Credentials({ id }: { id: Kind }) {
         autoComplete="off"
       >
         <div className="demo-note">
-          {login
-            ? 'Demo only. Use fictional details.'
-            : id === 'forgot'
-              ? 'Demo only. No email will be sent.'
-              : 'Demo only. Use fictional details and a made-up password.'}
+          {ui(
+            login
+              ? 'Demo only. Use fictional details.'
+              : id === 'forgot'
+                ? 'Demo only. No email will be sent.'
+                : 'Demo only. Use fictional details and a made-up password.',
+          )}
           {login && (
             <>
-              <p>Choose a demo account, then enter any pretend password.</p>
+              <p>{ui('Choose a demo account, then enter any pretend password.')}</p>
               <div className="demo-buttons">
                 {(['user', 'admin'] as const).map((role) => (
                   <Button
@@ -171,7 +174,7 @@ export function Credentials({ id }: { id: Kind }) {
         </div>
         {Object.keys(errors).length > 0 && (
           <div role="alert">
-            {errors.root?.message ?? 'Check the highlighted fields and try again.'}
+            {ui(errors.root?.message ?? 'Check the highlighted fields and try again.')}
             {reset && errors.root && <Link to="/forgot-password"> Request a new reset link</Link>}
           </div>
         )}
@@ -232,10 +235,12 @@ export function Credentials({ id }: { id: Kind }) {
             <Checkbox
               {...register('remember')}
               label="Remember me"
-              title="Extend this tab’s demo session to one hour"
-              aria-description="Extends this tab’s demo session to one hour. Reloading ends the session."
+              title={ui('Extend this tab’s demo session to one hour')}
+              aria-description={ui(
+                'Extends this tab’s demo session to one hour. Reloading ends the session.',
+              )}
             />
-            <Link to="/forgot-password">Forgot password?</Link>
+            <Link to="/forgot-password">{ui('Forgot password?')}</Link>
           </Row>
         )}
         {signup && (
@@ -248,7 +253,7 @@ export function Credentials({ id }: { id: Kind }) {
             />
             {errors.terms && (
               <p id="consent-error" role="alert">
-                {errors.terms.message}
+                {ui(errors.terms.message ?? '')}
               </p>
             )}
           </div>
@@ -258,24 +263,28 @@ export function Credentials({ id }: { id: Kind }) {
         </Button>
       </form>
       <div className="auth-next">
-        {login
-          ? "Don't have an account?"
-          : signup
-            ? 'Already have an account?'
-            : reset
-              ? 'Changed your mind?'
-              : 'Remember your password?'}{' '}
+        {ui(
+          login
+            ? "Don't have an account?"
+            : signup
+              ? 'Already have an account?'
+              : reset
+                ? 'Changed your mind?'
+                : 'Remember your password?',
+        )}{' '}
         <Link to={login ? '/signup' : '/login'}>
-          {login ? 'Sign up' : signup ? 'Log in' : 'Back to log in'}
+          {ui(login ? 'Sign up' : signup ? 'Log in' : 'Back to log in')}
         </Link>
       </div>
       <aside className="auth-note">
-        <strong>{signup ? 'Your privacy matters' : 'Keep your account secure'}</strong>
-        {id === 'forgot'
-          ? 'Never share your reset link or verification code with anyone.'
-          : reset
-            ? 'Use a unique password and never share it with anyone.'
-            : 'Never share your password or verification code with anyone.'}
+        <strong>{ui(signup ? 'Your privacy matters' : 'Keep your account secure')}</strong>
+        {ui(
+          id === 'forgot'
+            ? 'Never share your reset link or verification code with anyone.'
+            : reset
+              ? 'Use a unique password and never share it with anyone.'
+              : 'Never share your password or verification code with anyone.',
+        )}
       </aside>
     </>
   );

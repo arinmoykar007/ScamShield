@@ -1,3 +1,4 @@
+import { ui } from '../locales/ui';
 import { useEffectEvent, startTransition, useState, useEffect, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dialog } from '../components/ui/feedback/Dialog';
@@ -11,7 +12,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const scans = useRepository();
   function update(next: Session, newAccount = false) {
     startTransition(() => {
-      scans.reset(next.stage === 'active' && next.role === 'user' && !newAccount);
+      scans.reset(
+        next.stage === 'active' && next.role === 'user' && !newAccount,
+        next.stage === 'active' && next.role === 'admin',
+      );
       setLeft(undefined);
       setSession(next);
     });
@@ -45,12 +49,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         <Dialog
           copy={{
             title: 'Your session is about to expire',
-            description:
-              'Your demo session ends in ' +
-              String(Math.floor(left / 60)).padStart(2, '0') +
-              ':' +
-              String(left % 60).padStart(2, '0') +
-              '.',
+            description: ui('Your demo session ends in {{time}}.', {
+              time:
+                String(Math.floor(left / 60)).padStart(2, '0') +
+                ':' +
+                String(left % 60).padStart(2, '0'),
+            }),
             cancel: 'Stay signed in',
             confirm: 'Log out',
             closeLabel: 'Stay signed in',

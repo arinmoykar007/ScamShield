@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +11,7 @@ import {
   FileUpload,
 } from '../../components/ui/forms';
 import { Button } from '../../components/ui/buttons';
+import { Dialog } from '../../components/ui/feedback/Dialog';
 import { SharedState } from '../../components/ui/feedback/SharedState';
 import { analyse, kinds, original, validate, maxBytes, type Input } from './analysis';
 import { Choices, Hint, Panel } from './Common';
@@ -75,11 +77,12 @@ export function Scanner() {
     return (
       <>
         <PageHeader
+          heading="h1"
           title="New scan"
           description="Choose the type of suspicious content you want to analyse."
         />
         <Privacy />
-        <h3 className="ss-type-heading-h3">Choose a scanner</h3>
+        <h3 className="ss-type-heading-h3">{ui('Choose a scanner')}</h3>
         <Choices />
         <Next />
       </>
@@ -89,8 +92,9 @@ export function Scanner() {
 function Privacy() {
   return (
     <Hint title="Protect your information">
-      Remove passwords, OTPs and unnecessary personal details before continuing. Use fictional
-      examples only.
+      {ui(
+        'Remove passwords, OTPs and unnecessary personal details before continuing. Use fictional examples only.',
+      )}
     </Hint>
   );
 }
@@ -112,12 +116,27 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
   const [stage, show] = useState<'input' | 'review' | 'confirm' | 'processing'>(
     initial.kind === 'Screenshot' && initial.text ? 'review' : 'input',
   );
+  const [discard, ask] = useState(false);
   const [failure, fail] = useState(false);
   const lang = language || i18n.language;
-  const review = stage === 'review',
-    confirm = stage === 'confirm';
   const { kind, text } = input;
   const upload = kind === 'Screenshot' && stage === 'input';
+  const invalidField = !error
+    ? undefined
+    : upload
+      ? 'file'
+      : error === 'Enter a valid sender address.'
+        ? 'sender'
+        : error === 'Enter a subject of up to 200 characters.'
+          ? 'subject'
+          : 'text';
+  function errorBinding(name: string) {
+    return invalidField === name
+      ? { 'aria-describedby': 'scan-input-error', 'aria-invalid': true }
+      : {};
+  }
+  const review = stage === 'review',
+    confirm = stage === 'confirm';
   const heading = useRef<HTMLDivElement>(null);
   useEffect(() => {
     heading.current?.closest('.sl-area')?.scrollTo?.(0, 0);
@@ -133,7 +152,8 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
   }
   function finish() {
     const current = analyse(input, 'SS-' + next, Date.now(), failure ? 'failure' : 'normal');
-    finishScan(current, lang);
+    // Keep an implicit website preference distinct from an explicit explanation choice.
+    finishScan(current, language);
     navigate('/results');
   }
   if (stage === 'processing') return <Processing finish={finish} cancel={() => show('confirm')} />;
@@ -141,6 +161,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
     <>
       <div ref={heading} tabIndex={-1}>
         <PageHeader
+          heading="h1"
           title={
             confirm ? 'Review your scan' : review ? 'Review extracted text' : kind + ' scanner'
           }
@@ -182,7 +203,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
               />
               <label>
                 <input type="checkbox" checked={failure} onChange={(e) => fail(e.target.checked)} />{' '}
-                Simulate an analysis failure for this run
+                {ui('Simulate an analysis failure for this run')}
               </label>
             </>
           ) : (
@@ -190,6 +211,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
               {kind === 'Email' && (
                 <>
                   <TextField
+                    {...errorBinding('sender')}
                     label="Sender address"
                     type="email"
                     placeholder="sender@example.invalid"
@@ -199,6 +221,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
                     onChange={(e) => change({ sender: e.target.value })}
                   />
                   <TextField
+                    {...errorBinding('subject')}
                     label="Subject"
                     required
                     placeholder="Enter email subject"
@@ -210,6 +233,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
               )}
               {upload ? (
                 <FileUpload
+                  {...errorBinding('file')}
                   label="Drop your screenshot here"
                   accept="image/png,image/jpeg"
                   maxBytes={maxBytes}
@@ -237,7 +261,8 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
               {review && (
                 <Row spread>
                   <strong>
-                    {file ? 'Manual transcription' : 'Previously reviewed text'} · No OCR
+                    {ui(file ? 'Manual transcription' : 'Previously reviewed text')} ·{' '}
+                    {ui('No OCR')}
                   </strong>
                   <Button
                     appearance="outline"
@@ -255,6 +280,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
               {!upload &&
                 (kind === 'URL' ? (
                   <URLField
+                    {...errorBinding('text')}
                     label="Website address"
                     placeholder="https://example.invalid"
                     description="The address will never be opened. Live reputation is unavailable."
@@ -265,6 +291,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
                   />
                 ) : (
                   <TextArea
+                    {...errorBinding('text')}
                     label={
                       review
                         ? 'Extracted text · editable'
@@ -287,8 +314,8 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
             </>
           )}
           {error && (
-            <p className="scan-error" role="alert">
-              {error}
+            <p id="scan-input-error" className="scan-error" role="alert">
+              {ui(error)}
             </p>
           )}
           <Row spread>
@@ -299,6 +326,8 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
                 warn('');
                 if (confirm) show(kind === 'Screenshot' ? 'review' : 'input');
                 else if (review) show('input');
+                else if (file || Object.entries(input).some(([k, v]) => k !== 'kind' && !!v))
+                  ask(true);
                 else close();
               }}
             >
@@ -316,6 +345,19 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
           </Row>
         </Panel>
       </form>
+      {discard && (
+        <Dialog
+          copy={{
+            title: 'Discard scan input?',
+            description: 'Changing scanner clears these local inputs and the selected file.',
+            cancel: 'Keep editing',
+            confirm: 'Discard input',
+            destructive: true,
+          }}
+          onCancel={() => ask(false)}
+          onConfirm={close}
+        />
+      )}
       <Next />
     </>
   );

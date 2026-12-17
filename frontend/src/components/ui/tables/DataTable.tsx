@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useState, type ReactNode } from 'react';
 import { DataState, type DataStatus } from '../../shared/data/DataState';
 import { Pagination, Sort, type Direction } from './Controls';
@@ -30,12 +31,12 @@ export function TableHeader<T>({
               {c.value && onSort ? (
                 <Sort
                   header
-                  label={c.header}
+                  label={ui(c.header)}
                   direction={selected}
                   onSort={(direction) => onSort({ key: c.key, direction })}
                 />
               ) : (
-                c.header
+                ui(c.header)
               )}
             </th>
           );
@@ -77,6 +78,7 @@ type Props<T extends Identified> = {
   rows: readonly T[];
   columns: readonly Column<T>[];
   pageSize?: number;
+  noun?: string;
   selected?: string;
   state?: DataStatus;
 };
@@ -85,6 +87,7 @@ export function DataTable<T extends Identified>({
   rows,
   columns,
   pageSize,
+  noun,
   selected,
   state,
 }: Props<T>) {
@@ -108,8 +111,13 @@ export function DataTable<T extends Identified>({
   if (state || !rows.length) return <DataState state={state ?? 'Empty'} />;
   return (
     <div className="sd-surface st-table">
-      <div className="st-scroll" role="region" aria-label={label + ' table'} tabIndex={0}>
-        <table aria-label={label} className="ss-type-body-small">
+      <div
+        className="st-scroll"
+        role="region"
+        aria-label={ui(label) + ' ' + ui('table')}
+        tabIndex={0}
+      >
+        <table aria-label={ui(label)} className="ss-type-body-small">
           <TableHeader
             columns={columns}
             order={order}
@@ -126,7 +134,13 @@ export function DataTable<T extends Identified>({
         </table>
       </div>
       {pageSize && (
-        <Pagination page={current} pageSize={pageSize} total={rows.length} onPage={setPage} />
+        <Pagination
+          noun={noun}
+          page={current}
+          pageSize={pageSize}
+          total={rows.length}
+          onPage={setPage}
+        />
       )}
     </div>
   );

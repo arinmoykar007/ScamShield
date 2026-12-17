@@ -1,3 +1,4 @@
+import { Dialog } from '../../components/ui/feedback/Dialog';
 import { useState } from 'react';
 import { TextArea, TextField } from '../../components/ui/forms';
 import { useMember } from '../member/useMember';
@@ -31,6 +32,7 @@ export function Help({ support }: { support: boolean }) {
     file: undefined as File | undefined,
   };
   const [draft, edit] = useState(empty);
+  const [confirm, ask] = useState(false);
   function submit() {
     if (
       !draft.description.trim() ||
@@ -44,6 +46,11 @@ export function Help({ support }: { support: boolean }) {
     if (sensitive(draft.subject + ' ' + draft.description))
       return say('Remove sensitive information and use fictional examples.');
     if (!navigator.onLine) return say('Offline. Your form is retained. Reconnect and retry.');
+    ask(true);
+  }
+  function send() {
+    if (!navigator.onLine) throw Error('Offline');
+    ask(false);
     const id = 'SUP-' + (105 + tickets.length);
     update({
       tickets: [
@@ -135,6 +142,19 @@ export function Help({ support }: { support: boolean }) {
           <Go to="/settings/help">Cancel</Go>
         </Row>
       </Panel>
+      {confirm && (
+        <Dialog
+          copy={{
+            title: 'Submit support request?',
+            description:
+              'Check that the details and attachment contain only fictional information. This request stays in this session.',
+            cancel: 'Keep editing',
+            confirm: 'Confirm request',
+          }}
+          onCancel={() => ask(false)}
+          onConfirm={send}
+        />
+      )}
       <Panel title="My support requests">
         {tickets.slice(0, more ? tickets.length : 2).map((t) => (
           <details key={t.id}>

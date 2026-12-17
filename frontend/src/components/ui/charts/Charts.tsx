@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { useId } from 'react';
 import {
   Area,
@@ -174,7 +175,7 @@ export function TrendChart({
         </ResponsiveContainer>
       </div>
       <figcaption className="sc-caption">
-        Daily scan count · 0–{max} scans
+        Daily scan count · 0–{max} {ui('scans')}
         <span className="sr-only">{data.map((p) => p.label + ': ' + p.value).join(', ')}</span>
       </figcaption>
     </figure>
@@ -245,7 +246,9 @@ export function DistributionChart({
           ))}
         </ul>
       </div>
-      <figcaption className="sc-caption">Total: {total} scans</figcaption>
+      <figcaption className="sc-caption">
+        Total: {total} {ui('scans')}
+      </figcaption>
     </figure>
   );
 }

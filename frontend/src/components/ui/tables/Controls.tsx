@@ -1,3 +1,4 @@
+import { ui, numberText } from '../../../locales/ui';
 import { Button } from '../buttons';
 import { SearchField, Select } from '../forms';
 import { Icon } from '../../shared/brand/Icon';
@@ -21,7 +22,7 @@ export function Sort({
     <button
       type="button"
       className={header ? 'st-heading' : 'sd-control st-sort ss-type-body-small'}
-      aria-label={label + ', sort ' + next}
+      aria-label={label + ', ' + ui(next === 'ascending' ? 'sort ascending' : 'sort descending')}
       onClick={() => onSort(next)}
     >
       {label}
@@ -98,12 +99,12 @@ export function PageControl({
       type="button"
       className="sd-control ss-type-body-small"
       aria-current={current ? 'page' : undefined}
-      aria-label={'Page ' + page}
+      aria-label={ui('Page') + ' ' + numberText(page)}
       data-preview={preview}
       disabled={disabled}
       onClick={() => onPage(page)}
     >
-      {page}
+      {numberText(page)}
     </button>
   );
 }
@@ -134,14 +135,18 @@ export function Pagination({
     ]),
   ).sort((a, b) => a - b);
   return (
-    <nav aria-label="Pagination" className="st-pagination sd-surface ss-type-body-small">
+    <nav aria-label={ui('Pagination')} className="st-pagination sd-surface ss-type-body-small">
       <span role="status">
-        Showing {total ? (current - 1) * pageSize + 1 : 0}–{Math.min(total, current * pageSize)} of{' '}
-        {total} {noun}
+        {ui('Showing {{start}}–{{end}} of {{total}} {{noun}}', {
+          start: numberText(total ? (current - 1) * pageSize + 1 : 0),
+          end: numberText(Math.min(total, current * pageSize)),
+          total: numberText(total),
+          noun: ui(total === 1 ? noun.replace(/s$/, '') : noun),
+        })}
       </span>
       <div>
         <button type="button" disabled={current <= 1} onClick={() => onPage(current - 1)}>
-          Previous
+          {ui('Previous')}
         </button>
         {pages.map((n, i) => (
           <span key={n}>
@@ -150,7 +155,7 @@ export function Pagination({
           </span>
         ))}
         <button type="button" disabled={current >= last} onClick={() => onPage(current + 1)}>
-          Next
+          {ui('Next')}
         </button>
       </div>
     </nav>

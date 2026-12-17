@@ -1,3 +1,4 @@
+import { ui, numberText } from '../../locales/ui';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -23,14 +24,16 @@ export function Heading({
   return (
     <header className="member-heading">
       <strong className="ss-type-button-default">
-        {learn ? 'LEARNING CENTRE' : settings ? 'PROFILE & SETTINGS' : 'COMMUNITY'} / {code}
+        {ui(learn ? 'LEARNING CENTRE' : settings ? 'PROFILE & SETTINGS' : 'COMMUNITY')} / {code}
       </strong>
       <h1 className="ss-type-display-small">{t(title)}</h1>
       <p>
-        {description ??
-          (learn
-            ? 'Build practical skills for safer online decisions.'
-            : 'Manage your ScamShield account and preferences.')}
+        {ui(
+          description ??
+            (learn
+              ? 'Build practical skills for safer online decisions.'
+              : 'Manage your ScamShield account and preferences.'),
+        )}
       </p>
     </header>
   );
@@ -67,8 +70,8 @@ export function Note({
 }) {
   return (
     <aside className="member-note" data-kind={tone}>
-      <strong>{title}</strong>
-      <div>{children}</div>
+      <strong>{ui(title)}</strong>
+      <div>{typeof children === 'string' ? ui(children) : children}</div>
     </aside>
   );
 }
@@ -89,8 +92,10 @@ export function Stats({ items }: { items: Record<string, string | number> }) {
     <div className="scan-four">
       {Object.entries(items).map(([key, value]) => (
         <div className="sd-surface member-stat" key={key}>
-          <h3 className="ss-type-heading-h3">{key}</h3>
-          <strong className="ss-type-display-small">{value}</strong>
+          <h3 className="ss-type-heading-h3">{ui(key)}</h3>
+          <strong className="ss-type-display-small">
+            {typeof value === 'number' ? numberText(value) : value}
+          </strong>
         </div>
       ))}
     </div>
@@ -100,9 +105,9 @@ export function Meter({ label, value }: { label: string; value: number }) {
   return (
     <div>
       <strong>
-        {label} · {value}%
+        {ui(label)} · {numberText(value)}%
       </strong>
-      <progress aria-label={label} value={value} max={100} />
+      <progress aria-label={ui(label)} value={value} max={100} />
     </div>
   );
 }

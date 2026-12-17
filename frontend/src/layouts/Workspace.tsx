@@ -1,9 +1,11 @@
+import { ui } from '../locales/ui';
 import { useState } from 'react';
-import { Navigate, Outlet, useLocation, useNavigate, Link } from 'react-router-dom';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AdminSidebar, UserSidebar } from '../components/ui/navigation/Sidebar';
 import { Topbar } from '../components/ui/navigation/Headers';
-import { ContentArea, PageHeader } from '../components/ui/layout/Layout';
+import { ContentArea } from '../components/ui/layout/Layout';
+import { ConnectionNotice } from '../components/ui/feedback/Recovery';
 import { Dialog } from '../components/ui/feedback/Dialog';
 import { SharedState } from '../components/ui/feedback/SharedState';
 import { useSession } from '../context/session';
@@ -77,7 +79,9 @@ function ActiveWorkspace({ role }: { role: Role }) {
         r.path ===
         (['/settings/help', '/settings/support'].includes(pathname)
           ? '/faq'
-          : (destination(pathname)?.path ?? pathname)),
+          : admin
+            ? pathname.split('/').slice(0, 3).join('/')
+            : (destination(pathname)?.path ?? pathname)),
     ) ?? items[0];
   const root = t(admin ? 'admin' : 'workspace');
   function select(label: string) {
@@ -90,14 +94,14 @@ function ActiveWorkspace({ role }: { role: Role }) {
       return;
     }
     if (pathname === '/settings/edit' && scans.member.profileDraft) {
-      if (!window.confirm('Discard unsaved profile changes?')) return;
+      if (!window.confirm(ui('Discard unsaved profile changes?'))) return;
       scans.patch({ member: { ...scans.member, profileDraft: undefined } });
     }
     const match = items.find(
       (r, i) =>
         r.label === label ||
         routes[i].label === label ||
-        (admin && label === 'Settings' && r.label === 'Admin settings'),
+        (admin && label === 'Settings' && routes[i].label === 'Admin settings'),
     );
     if (match?.path === '/scan') scans.patch({ draft: undefined });
     navigate(match?.path === '/faq' ? '/settings/help' : (match?.path ?? overview(role)));
@@ -109,7 +113,12 @@ function ActiveWorkspace({ role }: { role: Role }) {
     onSelect: select,
   };
   const side = admin ? (
-    <AdminSidebar groups={[{ heading: 'ADMIN WORKSPACE', items }]} {...controls} />
+    <AdminSidebar
+      groups={[
+        { heading: 'ADMIN WORKSPACE', items: items.filter((i) => i.path !== '/admin/profile') },
+      ]}
+      {...controls}
+    />
   ) : (
     <UserSidebar
       groups={[{ heading: 'WORKSPACE', items: items.slice(0, 8) }]}
@@ -122,7 +131,7 @@ function ActiveWorkspace({ role }: { role: Role }) {
       items={[{ label: root }, { label: current.label }]}
       user={
         admin
-          ? { name: 'Admin account', email: demos[role] }
+          ? { name: t('Admin account'), email: demos[role] }
           : { name: profile.name, email: profile.email, image }
       }
       language={i18n.language}
@@ -156,24 +165,24 @@ function ActiveWorkspace({ role }: { role: Role }) {
       data-text={p.size}
       lang={i18n.language}
     >
+      <a href="#workspace-main" className="skip">
+        {t('Skip to content')}
+      </a>
       <WorkspaceFrame side={side} bar={bar}>
         <ContentArea key={pathname} label={root}>
-          <main className={core ? 'scan-page' : member ? 'scan-page member-page' : undefined}>
-            {core || member ? (
-              <Outlet />
-            ) : (
-              <>
-                <PageHeader
-                  title={current.label}
-                  lang={i18n.language}
-                  description={t('placeholder')}
-                />
-                <Outlet />
-                <Link className="site-link" to="/">
-                  Back to home
-                </Link>
-              </>
-            )}
+          <main
+            id="workspace-main"
+            tabIndex={-1}
+            className={
+              core
+                ? 'scan-page'
+                : member
+                  ? 'scan-page member-page'
+                  : 'scan-page member-page admin-page'
+            }
+          >
+            <ConnectionNotice />
+            <Outlet />
           </main>
         </ContentArea>
       </WorkspaceFrame>

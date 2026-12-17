@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { Icon, type IconSize } from '../../shared/brand/Icon';
 import type { IconName } from '../../shared/brand/icons';
 import { BrandLogo } from '../../shared/brand/BrandLogo';
@@ -32,7 +33,8 @@ export function SidebarItem({
   onSelect,
 }: Destination & Selection) {
   const current = active === label;
-  const name = label + (count !== undefined ? ', ' + count : '') + (unread ? ', unread' : '');
+  const name =
+    label + (count !== undefined ? ', ' + count : '') + (unread ? ', ' + ui('unread') : '');
   const render = (id?: string) => (
     <button
       type="button"
@@ -67,7 +69,7 @@ export function SidebarToggle({ collapsed, onToggle }: Toggle) {
     <IconButton
       className="sn-toggle"
       appearance="inverse"
-      aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+      aria-label={ui(collapsed ? 'Expand sidebar' : 'Collapse sidebar')}
       aria-expanded={!collapsed}
       icon={collapsed ? 'ChevronRight' : 'PanelLeftClose'}
       onClick={onToggle}
@@ -78,16 +80,16 @@ export function SidebarHeader({ collapsed, identity }: Mode & { identity?: strin
   return (
     <div className="sn-brand ss-type-label-small" data-small={collapsed}>
       <BrandLogo variant={collapsed ? 'icon' : 'horizontal-dark'} height={collapsed ? 32 : 36} />
-      {identity && <span>{identity}</span>}
+      {identity && <span>{ui(identity)}</span>}
     </div>
   );
 }
 export type Group = { heading?: string; separator?: boolean; items: readonly Destination[] };
 export function SidebarGroup({ items, heading, separator, ...selection }: Group & Selection) {
   return (
-    <div className="sn-group" role="group" aria-label={heading}>
+    <div className="sn-group" role="group" aria-label={heading ? ui(heading) : undefined}>
       {heading && !selection.collapsed && (
-        <span className="sn-heading ss-type-button-small">{heading}</span>
+        <span className="sn-heading ss-type-button-small">{ui(heading)}</span>
       )}
       {separator && <hr />}
       {items.map((item) => (
@@ -121,7 +123,11 @@ function Sidebar({
   ...selection
 }: Workspace & { account?: Group }) {
   return (
-    <nav className="sn-sidebar" aria-label={label} data-small={selection.collapsed}>
+    <nav
+      className="sn-sidebar"
+      aria-label={label ? ui(label) : undefined}
+      data-small={selection.collapsed}
+    >
       <div className="sn-stack">
         <SidebarHeader collapsed={selection.collapsed} identity={identity} />
         {groups.map((group, index) => (

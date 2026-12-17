@@ -2,6 +2,90 @@
   main[tabindex='-1']:focus {
     outline: none;
   }
+  :is(.site, .auth, .live-workspace, .sf-dialog) :focus-visible {
+    scroll-margin-block: var(--ss-space-16);
+  }
+  .live-workspace .sn-sidebar :focus-visible {
+    outline-color: var(--ss-color-navigation-focus-on-dark);
+    outline-offset: -2px;
+  }
+  :is(.site, .auth, .live-workspace, .sf-dialog)
+    .sf-field:not([data-tone='error'], [data-tone='success'], [data-disabled='true'])
+    .sf-control:not(:focus-within) {
+    border-color: var(--ss-color-slate-500);
+  }
+  :where(.site, .auth, .live-workspace, .sf-dialog) :where(button:enabled) {
+    min-height: var(--ss-space-24);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.site, .auth, .live-workspace, .sf-dialog, .route-error) *,
+    :is(.site, .auth, .live-workspace, .sf-dialog, .route-error) *::before,
+    :is(.site, .auth, .live-workspace, .sf-dialog, .route-error) *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media (max-width: 800px) {
+    .live-workspace .sg-shell {
+      flex-direction: column;
+    }
+    .live-workspace .sn-sidebar {
+      width: 100%;
+      max-height: 24dvh;
+    }
+    .live-workspace .sn-top .sn-identity {
+      max-width: 160px;
+    }
+    .live-workspace .sg-main {
+      min-height: 0;
+    }
+    .live-workspace :is(.sn-top, .sl-area) {
+      padding: var(--ss-space-12);
+    }
+    .live-workspace
+      :is(
+        .scan-four,
+        .scan-pair,
+        .scan-filters,
+        .scan-language,
+        .scan-charts,
+        .scan-recent,
+        .member-three,
+        .member-reader,
+        .member-theme,
+        .admin-risk
+      ) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .live-workspace
+      :is(
+        .sn-trail,
+        .sl-heading,
+        .sl-row,
+        .scan-panel,
+        .sf-field,
+        .ss-button,
+        .sn-tools,
+        .sl-stack
+      ) {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .live-workspace .scan-bars {
+      overflow-x: auto;
+    }
+    .live-workspace .scan-bars > div {
+      min-width: 3ch;
+    }
+    .auth .sl-auth {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .site .footer-links .sf-field:has(.sf-trigger) .sf-label {
+    color: var(--ss-color-text-inverse);
+  }
   .skip {
     position: absolute;
     top: 0;

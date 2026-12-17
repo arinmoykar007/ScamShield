@@ -1,3 +1,5 @@
+import i18n from 'i18next';
+import { ui, numberText } from '../../locales/ui';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PageHeader, Row, Stack } from '../../components/ui/layout/Layout';
@@ -17,7 +19,7 @@ function Activity() {
   const activity = Array.from({ length: 7 }, (_, i) => {
     const date = daysAgo(today, 6 - i);
     return {
-      label: new Date(date).toLocaleDateString('en', { weekday: 'short' }),
+      label: new Date(date).toLocaleDateString(i18n.language, { weekday: 'short' }),
       value: rows.filter((r) => day(r.date) === day(date)).length,
     };
   });
@@ -27,7 +29,7 @@ function Activity() {
     .map((label, i) => {
       const value = rows.filter((r) => r.severity === label).length;
       return {
-        label: label + ' · ' + value,
+        label: ui(label) + ' · ' + numberText(value),
         value,
         fill:
           'var(--ss-color-' +
@@ -44,35 +46,35 @@ function Activity() {
   return (
     <div className="scan-charts">
       <Panel title="Scan activity">
-        <p>Saved scans · Last 7 days</p>
+        <p>{ui('Saved scans · Last 7 days')}</p>
         {rows.length ? (
           <div className="scan-bars">
             {activity.map((p) => (
-              <div key={p.label}>
-                <strong>{p.value}</strong>
+              <div key={ui(p.label)}>
+                <strong>{numberText(p.value)}</strong>
                 <span style={{ height: (p.value / max) * 72 + '%' }} />
                 {p.label}
               </div>
             ))}
           </div>
         ) : (
-          <p>No activity yet</p>
+          <p>{ui('No activity yet')}</p>
         )}
       </Panel>
       <Panel title="Risk distribution">
-        <p>All saved scans · All time</p>
+        <p>{ui('All saved scans · All time')}</p>
         {rows.length ? (
           <div className="scan-distribution">
             <div
               className="scan-ring"
               style={{ background: 'conic-gradient(' + stops.join(',') + ')' }}
             >
-              <strong className="ss-type-data-metric">{rows.length}</strong>
+              <strong className="ss-type-data-metric">{numberText(rows.length)}</strong>
             </div>
             <ChartLegend items={items} />
           </div>
         ) : (
-          <p>No risk data yet</p>
+          <p>{ui('No risk data yet')}</p>
         )}
       </Panel>
     </div>
@@ -84,18 +86,19 @@ export function Dashboard() {
   return (
     <>
       <PageHeader
+        heading="h1"
         title={rows.length ? 'Welcome back!' : 'Welcome to ScamShield!'}
         description="Understand suspicious content before you act."
         actions={<NewScan />}
       />
       <Stack gap="tight">
-        <h3 className="ss-type-heading-h3">Quick scan</h3>
+        <h2 className="ss-type-heading-h3">{ui('Quick scan')}</h2>
         <Choices quick />
       </Stack>
       <Stack gap="tight">
         <Row spread>
-          <h3 className="ss-type-heading-h3">Your scan overview</h3>
-          <span>All time · Illustrative data</span>
+          <h2 className="ss-type-heading-h3">{ui('Your scan overview')}</h2>
+          <span>{ui('All time · Illustrative data')}</span>
         </Row>
         <Metrics rows={rows} />
       </Stack>
@@ -103,7 +106,7 @@ export function Dashboard() {
       <div className="scan-recent">
         <Panel>
           <Row spread>
-            <h3 className="ss-type-heading-h3">Recent scans</h3>
+            <h2 className="ss-type-heading-h3">{ui('Recent scans')}</h2>
             <Button appearance="link" onClick={() => navigate('/history')}>
               View history
             </Button>
@@ -114,20 +117,24 @@ export function Dashboard() {
               rows={rows.slice(0, 5)}
               columns={[
                 { key: 'id', header: 'Scan ID', cell: (r) => r.id },
-                { key: 'kind', header: 'Type', cell: (r) => r.input.kind },
+                { key: 'kind', header: 'Type', cell: (r) => ui(r.input.kind) },
                 { key: 'risk', header: 'Risk / score', cell: (r) => <Rating record={r} /> },
-                { key: 'status', header: 'Status', cell: (r) => r.status },
+                { key: 'status', header: 'Status', cell: (r) => ui(r.status) },
                 { key: 'view', header: 'Details', cell: (r) => <View record={r} /> },
               ]}
             />
           ) : (
-            <p>No scans yet. Save your first result to see it here.</p>
+            <p>{ui('No scans yet. Save your first result to see it here.')}</p>
           )}
         </Panel>
         <Panel title="Safety tip">
-          <strong>Verify independently</strong>
-          <p>Never share passwords or OTPs. Contact the organisation using an official channel.</p>
-          <p>Risk scores are warning indicators, not probabilities of fraud.</p>
+          <strong>{ui('Verify independently')}</strong>
+          <p>
+            {ui(
+              'Never share passwords or OTPs. Contact the organisation using an official channel.',
+            )}
+          </p>
+          <p>{ui('Risk scores are warning indicators, not probabilities of fraud.')}</p>
           <Button appearance="outline" onClick={() => navigate('/notifications')}>
             Notifications
           </Button>
@@ -142,6 +149,7 @@ export function Notifications() {
   return (
     <>
       <PageHeader
+        heading="h1"
         title="Notifications"
         description="Review updates about your scans and example reports."
         actions={

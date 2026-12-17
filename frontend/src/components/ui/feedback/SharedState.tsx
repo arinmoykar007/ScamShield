@@ -1,3 +1,4 @@
+import { ui } from '../../../locales/ui';
 import { Announcement } from './Announcement';
 import { SkeletonLines } from '../../shared/data/DataState';
 import { Button } from '../buttons';
@@ -22,7 +23,9 @@ export function SharedState({
   onAction?: () => void;
   preview?: boolean;
 }) {
-  const { kind, title, description, tone, action, lang } = state;
+  const { kind, tone, action, lang } = state;
+  const title = ui(state.title),
+    description = ui(state.description);
   const busy = kind === 'Processing' || kind === 'Loading';
   if (action && !preview && !onAction)
     throw new Error('An interactive state action needs a handler');

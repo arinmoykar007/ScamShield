@@ -1,3 +1,4 @@
+import { ui } from '../../locales/ui';
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SharedState } from '../../components/ui/feedback/SharedState';
@@ -74,11 +75,13 @@ export default function MemberPages() {
         <Community {...route} />
       )}
       <footer className="ss-type-caption-default">
-        {learn
-          ? 'Illustrative learning progress · Fictional training only'
-          : settings
-            ? 'Session-only demo · No real account or security changes'
-            : 'Fictional reports · No independent verification or external submission'}
+        {ui(
+          learn
+            ? 'Illustrative learning progress · Fictional training only'
+            : settings
+              ? 'Session-only demo · No real account or security changes'
+              : 'Fictional reports · No independent verification or external submission',
+        )}
       </footer>
     </>
   );
