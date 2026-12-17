@@ -1,3 +1,4 @@
+import { notify } from '../member/inbox';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import { Audit, Session, User, Token, type Account } from '../database';
@@ -198,6 +199,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
       user._id,
       record.hash,
     );
+    await notify(user, 'security', delivery);
     res.sendStatus(204);
   });
   add(
@@ -211,6 +213,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
       const input = parseInput(change, req.body);
       await proof(user, c.key, input.currentPassword, input.code);
       await invalidate(user, { passwordHash: await hash(input.newPassword) }, 'password.changed');
+      await notify(user, 'security', delivery);
       res.set('Set-Cookie', cookie(c, '', 0)).sendStatus(204);
     },
   );
@@ -255,6 +258,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
         { totp: session.pending, lastStep, recovery: codes.map(digest) },
         'totp.enabled',
       );
+      await notify(user, 'security', delivery);
       res.set('Set-Cookie', cookie(c, '', 0)).json({ recoveryCodes: codes });
     },
   );
@@ -270,6 +274,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
       const input = parseInput(confirm, req.body);
       await proof(user, c.key, input.password, input.code);
       await invalidate(user, { totp: null, lastStep: -1, recovery: [] }, 'totp.disabled');
+      await notify(user, 'security', delivery);
       res.set('Set-Cookie', cookie(c, '', 0)).sendStatus(204);
     },
   );

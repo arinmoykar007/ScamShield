@@ -1,3 +1,4 @@
+import { domainToUnicode } from 'node:url';
 import { z } from 'zod';
 import {
   analyse,
@@ -14,6 +15,7 @@ const text = z
   .refine((s) => s.trim().length > 0);
 export const scanBody = z.strictObject({
   language,
+  aiConsent: z.literal(true).optional(),
   input: z.discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('Message'), text }),
     z.strictObject({
@@ -31,14 +33,6 @@ export const scanBody = z.strictObject({
     }),
   ]),
 });
-export interface OcrProcessor {
-  extract(
-    attachmentId: string,
-    ownerId: string,
-  ): Promise<
-    { status: 'complete' | 'partial'; text: string } | { status: 'unavailable' | 'failed' }
-  >;
-}
 const warnings = {
   en: 'Rule-based estimate only. A low score does not prove safety.',
   hi: 'यह नियमों पर आधारित अनुमान है। कम स्कोर सुरक्षा का प्रमाण नहीं है।',
@@ -49,7 +43,7 @@ const advice = {
   hi: 'कार्रवाई से पहले आधिकारिक माध्यम से स्वतंत्र रूप से पुष्टि करें।',
   bn: 'পদক্ষেপ নেওয়ার আগে সরকারি বা প্রতিষ্ঠানের নিজস্ব মাধ্যমে যাচাই করুন।',
 };
-function structures(input: Input) {
+export function structures(input: Input) {
   if (input.kind !== 'URL') return [];
   const url = new URL(input.text);
   const indicators: string[] = [];
@@ -59,6 +53,30 @@ function structures(input: Input) {
   if (/^\d+(?:\.\d+){3}$/.test(url.hostname)) indicators.push('numeric_host');
   if (url.hostname.split('.').length > 4) indicators.push('deep_subdomains');
   if (/login|verify|password|account/i.test(url.pathname)) indicators.push('credential_path');
+  const host = url.hostname;
+  requireThat(
+    host.length <= 253 &&
+      host.split('.').every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)),
+    422,
+    'invalid_host',
+  );
+  if (/(^|\.)(bit\.ly|t\.co|tinyurl\.com|is\.gd|shorturl\.at)$/.test(host))
+    indicators.push('shortened_link');
+  if (/(?:pay|wallet|invoice|transfer|refund)/i.test(url.pathname)) indicators.push('payment_path');
+  if (/(?:xn--|(?:paypa1|g[o0]{2}g[l1]e-|micr[o0]s[o0]ft-|amaz0n))/.test(host))
+    indicators.push('possible_lookalike');
+  if (/https?%3a|https?:\/\/|%40/i.test(url.pathname + url.search))
+    indicators.push('embedded_address');
+  if (url.port) indicators.push('nonstandard_port');
+  const unicode = domainToUnicode(host);
+  if (
+    unicode
+      .split('.')
+      .some((part) => /[a-z]/i.test(part) && /[\p{Script=Cyrillic}\p{Script=Greek}]/u.test(part))
+  )
+    indicators.push('mixed_script');
+  if (/(^|\.)(login|security|account|verify|bank|payment)\.[^.]+\.[^.]+$/i.test(host))
+    indicators.push('sensitive_subdomain');
   return indicators;
 }
 export function evaluate({ input, language }: z.infer<typeof scanBody>, id: string, date: number) {

@@ -1,0 +1,292 @@
+import { z } from 'zod';
+import { rules } from '../../../frontend/src/features/scans/analysis';
+import type { Config } from '../config';
+import type { evaluate } from './engine';
+import { isIP } from 'node:net';
+import { domainToUnicode } from 'node:url';
+import ipaddr from 'ipaddr.js';
+
+type Result = ReturnType<typeof evaluate>;
+type Context = { kind: Result['kind']; language: Result['language']; indicators: string[] };
+export interface AiProvider {
+  analyze(context: Context, signal: AbortSignal): Promise<unknown>;
+}
+// Reputation adapters may query a fixed registry by host. Never dereference the host.
+export interface Reputation {
+  lookup(host: string, signal: AbortSignal): Promise<'unknown' | 'listed'>;
+}
+export const structuralReasons: Record<string, string> = {
+  unencrypted_http: 'HTTP does not protect the connection with TLS.',
+  numeric_host: 'A numeric address can obscure the site identity.',
+  internationalized_host: 'Check the internationalized hostname carefully.',
+  deep_subdomains: 'Several subdomains can distract from the actual registered domain.',
+  credential_path: 'The path suggests sensitive account or sign-in activity.',
+  payment_path: 'The path suggests payments or transfers.',
+  shortened_link: 'A short link can conceal its destination.',
+  possible_lookalike: 'Compare the spelling with the official address.',
+  mixed_script: 'A label contains characters from multiple writing systems.',
+  embedded_address: 'The address embeds another address or an encoded separator.',
+  nonstandard_port: 'This link specifies a non-default port.',
+  sensitive_subdomain: 'This subdomain uses a security or payment term.',
+};
+export function publicHost(value: string) {
+  let u: URL;
+  try {
+    u = new URL(value);
+  } catch {
+    return;
+  }
+  const h = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (
+    !['https:', 'http:'].includes(u.protocol) ||
+    u.username ||
+    u.password ||
+    u.port ||
+    !h.includes('.') ||
+    h.includes(':') ||
+    /(^|\.)(localhost|local|internal|invalid|test|example|home|lan|arpa|onion|nip\.io|sslip\.io)$/.test(
+      h,
+    ) ||
+    h.startsWith('metadata.') ||
+    !domainToUnicode(h)
+  )
+    return;
+  if (isIP(h) && ipaddr.parse(h).range() !== 'unicast') return;
+  if (!h.split('.').every((p) => /^[a-z0-9-]{1,63}$/.test(p))) return;
+  return h;
+}
+const response = z.strictObject({
+  priority: z.string().max(50),
+  category: z.enum(['pressure', 'identity', 'payment', 'credentials', 'link', 'offer']),
+});
+const contexts = ['pressure', 'credentials', 'identity', 'payment', 'offer', 'link'] as const;
+const instructions = {
+  pressure: [
+    'Pause before acting on a deadline.',
+    'समय के दबाव में कार्रवाई न करें।',
+    'সময়ের চাপে কাজ করবেন না।',
+  ],
+  credentials: [
+    'Never share a password or one-time code.',
+    'पासवर्ड या ओटीपी साझा न करें।',
+    'পাসওয়ার্ড বা ওটিপি শেয়ার করবেন না।',
+  ],
+  identity: [
+    'Confirm the claimed identity independently.',
+    'पहचान की अलग से पुष्टि करें।',
+    'পরিচয় আলাদাভাবে যাচাই করুন।',
+  ],
+  payment: [
+    'Stop payment and contact your bank if money was sent.',
+    'भुगतान रोकें। पैसे भेजे हैं तो बैंक से संपर्क करें।',
+    'অর্থ পাঠালে ব্যাংকে যোগাযোগ করুন।',
+  ],
+  offer: [
+    'Verify the offer without paying a fee.',
+    'शुल्क दिए बिना प्रस्ताव की पुष्टि करें।',
+    'ফি না দিয়ে অফার যাচাই করুন।',
+  ],
+  link: [
+    'Avoid the link and use the official app.',
+    'लिंक से बचें और आधिकारिक ऐप खोलें।',
+    'লিংক এড়িয়ে অফিসিয়াল অ্যাপ ব্যবহার করুন।',
+  ],
+};
+export function gemini(config: NonNullable<Config['gemini']>): AiProvider {
+  let day = 0,
+    used = 0;
+  return {
+    async analyze(context, signal) {
+      const today = Math.floor(Date.now() / 86400000);
+      if (day !== today) {
+        day = today;
+        used = 0;
+      }
+      if (++used > config.daily) throw Error();
+      const r = await fetch(
+        'https://generativelanguage.googleapis.com/v1beta/models/' +
+          config.model +
+          ':generateContent',
+        {
+          method: 'POST',
+          signal,
+          redirect: 'error',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': config.apiKey },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  {
+                    text:
+                      'Prioritize the most actionable supplied fraud indicator in this combination. Return its exact label as priority and corresponding category. Mapping: ' +
+                      JSON.stringify(
+                        Object.fromEntries(rules.map(([name], i) => [name, contexts[i]])),
+                      ) +
+                      ' Context: ' +
+                      JSON.stringify(context),
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 512,
+              responseMimeType: 'application/json',
+              responseJsonSchema: {
+                type: 'object',
+                properties: {
+                  priority: { type: 'string' },
+                  category: { type: 'string', enum: contexts },
+                },
+                required: ['priority', 'category'],
+              },
+            },
+          }),
+        },
+      );
+      if (!r.ok || !r.body) {
+        await r.body?.cancel();
+        throw Error();
+      }
+      const reader = r.body.getReader();
+      let bytes = 0;
+      const chunks: Uint8Array[] = [];
+      for (;;) {
+        const part = await reader.read();
+        if (part.done) break;
+        bytes += part.value.length;
+        if (bytes > 16384) {
+          await reader.cancel();
+          return null;
+        }
+        chunks.push(part.value);
+      }
+      try {
+        const c = JSON.parse(Buffer.concat(chunks).toString()).candidates[0];
+        return c.finishReason === 'STOP' ? JSON.parse(c.content.parts[0].text) : null;
+      } catch {
+        return null;
+      }
+    },
+  };
+}
+async function bounded<T>(signal: AbortSignal, run: () => Promise<T>) {
+  signal.throwIfAborted();
+  let cancel: () => void = () => {};
+  const aborted = new Promise<never>((_, reject) => {
+    cancel = () => reject(Error());
+    signal.addEventListener('abort', cancel, { once: true });
+  });
+  try {
+    return await Promise.race([run(), aborted]);
+  } finally {
+    signal.removeEventListener('abort', cancel);
+  }
+}
+let inflight = 0;
+export async function assist(
+  result: Result,
+  consent: boolean,
+  provider?: AiProvider,
+  signal = AbortSignal.timeout(6000),
+  reputation?: Reputation,
+  url?: string,
+) {
+  const labels = result.evidence.map((e) => e.label);
+  const indicators = labels.map((label) => contexts[rules.findIndex(([name]) => name === label)]);
+  let status = 'not_requested',
+    priority = -1;
+  const timed = AbortSignal.any([signal, AbortSignal.timeout(6000)]);
+  if (consent && labels.length) {
+    status = 'unavailable';
+    if (provider && inflight < 2 && !timed.aborted) {
+      inflight++;
+      try {
+        const raw = await bounded(timed, () =>
+          provider.analyze(
+            { kind: result.kind, language: result.language, indicators: [...labels] },
+            timed,
+          ),
+        );
+        timed.throwIfAborted();
+        const choice = response.safeParse(raw);
+        status = 'invalid_response';
+        if (choice.success) {
+          const idx = labels.findIndex((label) => label === choice.data.priority);
+          if (idx >= 0 && indicators[idx] === choice.data.category) {
+            priority = idx;
+            status = 'assisted';
+          }
+        }
+      } catch {
+        status = 'unavailable';
+      } finally {
+        inflight--;
+      }
+    }
+  } else if (consent) status = 'no_evidence';
+  const lang = ['en', 'hi', 'bn'].indexOf(result.language);
+  const rationale = [
+    [
+      'Time pressure can rush a decision.',
+      'जल्दबाज़ी में निर्णय हो सकता है।',
+      'সময়ের চাপ সিদ্ধান্তকে প্রভাবিত করতে পারে।',
+    ],
+    [
+      'A request for secrets can expose an account.',
+      'गुप्त जानकारी देने से खाता ख़तरे में पड़ सकता है।',
+      'গোপন তথ্য দিলে অ্যাকাউন্ট ঝুঁকিতে পড়তে পারে।',
+    ],
+    [
+      'A claimed identity is unverified.',
+      'बताई गई पहचान सत्यापित नहीं है।',
+      'দাবি করা পরিচয় যাচাই করা হয়নি।',
+    ],
+    [
+      'Payment may be difficult to reverse.',
+      'भुगतान वापस लेना कठिन हो सकता है।',
+      'টাকা ফেরত পাওয়া কঠিন হতে পারে।',
+    ],
+    [
+      'An unexpected prize can be bait.',
+      'अनपेक्षित इनाम एक जाल हो सकता है।',
+      'অপ্রত্যাশিত পুরস্কার ফাঁদ হতে পারে।',
+    ],
+    [
+      'The link destination has not been verified.',
+      'लिंक का गंतव्य सत्यापित नहीं है।',
+      'লিংকের গন্তব্য যাচাই করা হয়নি।',
+    ],
+  ];
+  const focus = indicators[Math.max(0, priority)];
+  const explanation = focus
+    ? rationale[contexts.indexOf(focus)][lang] + ' ' + result.explanation
+    : result.explanation;
+  const actions = indicators.map(
+    (k) => instructions[k][['en', 'hi', 'bn'].indexOf(result.language)],
+  );
+  if (priority >= 0) actions.unshift(...actions.splice(priority, 1));
+  let reputationStatus = 'unknown';
+  const host = url && publicHost(url);
+  if (host && reputation && !timed.aborted)
+    try {
+      if ((await bounded(timed, () => reputation.lookup(host, timed))) === 'listed')
+        reputationStatus = 'listed';
+    } catch {
+      /* Unknown stays unknown. */
+    }
+  return {
+    ...result,
+    explanation,
+    structure: result.structuralIndicators.map((code) => ({
+      code,
+      reason: structuralReasons[code],
+    })),
+    method: priority >= 0 ? 'ai-assisted' : 'rules',
+    ai: { status, priorityEvidence: priority >= 0 ? priority : null },
+    reputation: reputationStatus,
+    undetected: rules.map(([name]) => name).filter((name) => !labels.includes(name)),
+    confidence: result.status === 'Unavailable' ? 'insufficient' : 'limited',
+    plan: [...new Set([...actions, ...result.recommendations])],
+  };
+}

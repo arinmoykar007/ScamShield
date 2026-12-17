@@ -6,7 +6,7 @@ The project root contains the frontend and backend, these guides in `docs/`, the
 
 ## Backend
 
-See the [B00–B09 handoff](B00_B09_IMPLEMENTATION.md) for setup and API details. `backend/src/` contains the Express entry points, configuration, request handling, database models and operator CLI. `auth/` covers authentication, security and administrative policy, `member/` covers profile and preferences, and `scans/` covers evaluation, summaries and dashboard queries. Integration and unit tests live in `backend/test/`. Keep `backend/.env`, `backend/secrets/`, generated output and dependencies out of Git.
+See the [B00–B09 handoff](B00_B09_IMPLEMENTATION.md) for setup and [B10–B20 services](B10_B20_IMPLEMENTATION.md) for current API, privacy and provider details. `backend/src/` contains the Express entry points, configuration, request handling, database models and operator CLI. `auth/` covers authentication, security and administrative policy, `member/` covers profile, preferences, reporting, learning, notifications and support. `scans/` handles scoring, optional AI, the isolated local OCR worker, history and dashboard queries. `admin/` holds administrative workflows, governance, analytics and operational settings. `frontend.d.ts` resolves transitive frontend asset types during compilation. Integration and unit tests live in `backend/test/`. Keep `backend/.env`, `backend/secrets/`, generated output and dependencies out of Git.
 
 ## Design system documentation
 

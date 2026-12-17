@@ -1,3 +1,4 @@
+import { seedLessons } from './member/learning';
 import { provision } from './auth/admin';
 import mongoose from 'mongoose';
 import { configuration } from './config';
@@ -49,7 +50,8 @@ async function run() {
       { $setOnInsert: { indicators, digest: digest(JSON.stringify(indicators)) } },
       { upsert: true, runValidators: true },
     );
-    console.log('Local rule fixture ready');
+    await seedLessons();
+    console.log('Local rule and learning fixtures ready');
     return;
   }
   throw Error();

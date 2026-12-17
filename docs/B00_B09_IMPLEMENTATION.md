@@ -81,7 +81,7 @@ Run `npm test` for Vitest and Supertest. Tests create disposable loopback MongoD
 | B04–B06 | Authentication, account security and authorization. Implemented with development email delivery. |
 | B07–B09 | Profile, preferences and dashboard, scan processing and rule engine. Implemented within the limits above. |
 
-The following ordering is proposed for planning only. B10–B24 are unstarted and require separate authorization. No hosting, AI or OCR provider has been selected.
+The following table records the original proposal at the B09 checkpoint. The [B10–B20 implementation record](B10_B20_IMPLEMENTATION.md) supersedes this proposed numbering and describes the current services and provider limitations. B21–B24 remain unstarted.
 
 | Phase | Proposed area |
 | --- | --- |

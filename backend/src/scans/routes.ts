@@ -1,3 +1,6 @@
+import { Policy, singleton, supplemental } from '../admin/governance';
+import { original } from '../../../frontend/src/features/scans/analysis';
+import { notify } from '../member/inbox';
 import mongoose, { Types } from 'mongoose';
 import { Scan, User } from '../database';
 import {
@@ -10,8 +13,12 @@ import {
   type Routes,
 } from '../core';
 import { lifetime, settings } from '../member/profile';
+import { assist, gemini } from './assist';
+import { ocrRoutes, reviewed, cancellation } from './ocr';
 import { evaluate, scanBody } from './engine';
-function summary(row: InstanceType<typeof Scan>) {
+import { z } from 'zod';
+const rating = z.strictObject({ choice: z.enum(['helpful', 'inaccurate', 'unclear']) });
+export function summary(row: InstanceType<typeof Scan>) {
   return {
     id: row.id,
     date: row.createdAt.getTime(),
@@ -19,11 +26,14 @@ function summary(row: InstanceType<typeof Scan>) {
     status: row.status,
     severity: row.severity,
     score: row.score,
-    bookmarked: false,
+    bookmarked: row.bookmarked,
     ruleVersion: row.ruleVersion,
   };
 }
-export function scanRoutes({ add }: Routes) {
+export function scanRoutes(api: Routes) {
+  const { add, c } = api;
+  ocrRoutes(api);
+  const ai = c.gemini ? gemini(c.gemini) : undefined;
   add(
     'post',
     '/scans',
@@ -36,7 +46,32 @@ export function scanRoutes({ add }: Routes) {
       const data = parseInput(scanBody, req.body);
       const id = new Types.ObjectId();
       const date = Date.now();
-      const result = evaluate(data, id.toHexString(), date);
+      let extracted = false;
+      if (data.input.kind === 'Screenshot' && data.input.attachmentId) {
+        requireThat(
+          reviewed(c.key, user.id, data.input.text, data.input.attachmentId),
+          501,
+          'ocr_unavailable',
+        );
+        delete data.input.attachmentId;
+        extracted = true;
+      }
+      const base = evaluate(data, id.toHexString(), date);
+      base.ocrPerformed = extracted;
+      const policy = await Policy.findOne(singleton);
+      const supplementalSignals = await supplemental(policy?.active, original(data.input));
+      if (supplementalSignals) base.ruleVersion += '+' + supplementalSignals.release;
+      const result = {
+        ...(await assist(
+          base,
+          !!data.aiConsent,
+          policy?.aiEnabled === false ? undefined : ai,
+          cancellation(res),
+          undefined,
+          data.input.kind === 'URL' ? data.input.text : undefined,
+        )),
+        supplemental: supplementalSignals,
+      };
       const ttl = lifetime(settings(user));
       if (ttl)
         await mongoose.connection.transaction(async (session) => {
@@ -56,11 +91,38 @@ export function scanRoutes({ add }: Routes) {
             ruleVersion,
             score,
             severity,
-            signals: result.evidence.map((e) => e.label),
+            plan: result.plan,
+            signals: [
+              ...new Set([
+                ...result.evidence.map((e) => e.label),
+                ...(supplementalSignals?.hits.map((h) => h.label) ?? []),
+              ]),
+            ],
             expiresAt: new Date(date + ttl),
           }).save({ session });
         });
+      if (result.severity === 'High' || result.severity === 'Critical') await notify(user, 'risk');
       res.json({ ...result, persisted: !!ttl });
+    },
+  );
+  add(
+    'post',
+    '/scans/:id/feedback',
+    'Rate own retained analysis',
+    rating,
+    authenticated,
+    async (req, res) => {
+      const { choice } = parseInput(rating, req.body);
+      const saved = await Scan.updateOne(
+        {
+          _id: parseInput(objectId, req.params.id),
+          owner: state(req).user._id,
+          expiresAt: { $gt: new Date() },
+        },
+        { $set: { feedback: choice, feedbackReviewed: false } },
+      );
+      requireThat(saved.matchedCount, 404, 'not_found');
+      res.sendStatus(204);
     },
   );
   add('get', '/scans/:id', 'Own retained summary', undefined, authenticated, async (req, res) => {
@@ -70,7 +132,7 @@ export function scanRoutes({ add }: Routes) {
       expiresAt: { $gt: new Date() },
     });
     requireThat(row, 404, 'not_found');
-    res.json({ ...summary(row), signals: row.signals });
+    res.json({ ...summary(row), signals: row.signals, plan: row.plan });
   });
   add(
     'get',

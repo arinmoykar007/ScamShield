@@ -41,9 +41,10 @@ export const cookie = (c: Config, value: string, age: number) =>
     path: '/',
     maxAge: age,
   });
-export const limit = (max: number, windowMs = 60000) =>
+export const limit = (max: number, windowMs = 60000, keyGenerator?: (req: Request) => string) =>
   rateLimit({
     windowMs,
+    ...(keyGenerator ? { keyGenerator } : {}),
     limit: max,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
@@ -124,8 +125,19 @@ export function routes(router: Router, c: Config) {
             requestBody: {
               required: true,
               content: {
-                'application/json': {
-                  schema: z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }),
+                [path === '/scans/ocr' ? 'multipart/form-data' : 'application/json']: {
+                  schema:
+                    path === '/scans/ocr'
+                      ? {
+                          type: 'object',
+                          required: ['file', 'consent', 'language'],
+                          properties: {
+                            file: { type: 'string', format: 'binary' },
+                            consent: { const: 'true' },
+                            language: { enum: ['en', 'hi', 'bn'] },
+                          },
+                        }
+                      : z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' }),
                 },
               },
             },

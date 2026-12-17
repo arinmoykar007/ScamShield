@@ -2,12 +2,26 @@ import mongoose, { Schema, model } from 'mongoose';
 mongoose.set('bufferCommands', false);
 mongoose.set('autoIndex', false);
 mongoose.set('autoCreate', false);
-const options = { timestamps: true, strict: 'throw', versionKey: 'schemaRevision' } as const;
-const owner = { type: Schema.Types.ObjectId, ref: 'User', required: true } as const;
+export const options = { timestamps: true, strict: 'throw', versionKey: 'schemaRevision' } as const;
+export const owner = { type: Schema.Types.ObjectId, ref: 'User', required: true } as const;
 const expiry = { type: Date, required: true, expires: 0 } as const;
-const required = { type: String, required: true } as const;
-const revision = { type: Number, default: 1 } as const;
-export const grants = { user: [], admin: ['users.status', 'audit.read'] } as const;
+export const required = { type: String, required: true } as const;
+export const revision = { type: Number, default: 1 } as const;
+export const grants = {
+  user: [],
+  admin: [
+    'users.status',
+    'audit.read',
+    'users.read',
+    'reports.manage',
+    'lessons.manage',
+    'tickets.manage',
+    'rules.manage',
+    'feedback.manage',
+    'operations.read',
+    'settings.manage',
+  ],
+} as const;
 const user = new Schema(
   {
     version: revision,
@@ -73,11 +87,17 @@ const scan = new Schema(
     score: { type: Number, min: 0, max: 100, default: null },
     severity: { ...required, enum: ['Low', 'Moderate', 'High', 'Critical', 'Unknown'] },
     signals: [String],
+    feedback: { type: String, enum: ['helpful', 'inaccurate', 'unclear'] },
+    feedbackReviewed: { type: Boolean, default: false },
+    plan: [String],
+    bookmarked: { type: Boolean, default: false },
     expiresAt: expiry,
   },
   options,
 );
 scan.index({ owner: 1, createdAt: -1, _id: -1 });
+scan.index({ owner: 1, bookmarked: 1, createdAt: -1 });
+scan.index({ createdAt: -1, severity: 1 });
 export const Scan = model('Scan', scan);
 const rule = new Schema(
   {
@@ -92,9 +112,13 @@ const rule = new Schema(
       },
     ],
     digest: required,
+    author: Schema.Types.ObjectId,
+    reviewer: Schema.Types.ObjectId,
+    phase: { type: String, enum: ['draft', 'approved', 'rejected', 'published'] },
   },
   options,
 );
+rule.index({ phase: 1, createdAt: -1 });
 export const RuleSet = model('RuleSet', rule);
 const audit = new Schema(
   {

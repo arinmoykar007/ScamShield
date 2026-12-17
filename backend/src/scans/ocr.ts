@@ -1,0 +1,149 @@
+import multer from 'multer';
+import sharp from 'sharp';
+import { fork } from 'node:child_process';
+import { join } from 'node:path';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import { z } from 'zod';
+import {
+  authenticated,
+  limit,
+  parseInput,
+  Problem,
+  requireThat,
+  state,
+  type Routes,
+} from '../core';
+import { language } from './engine';
+import type { RequestHandler, Response } from 'express';
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { files: 1, fileSize: 5 * 1024 * 1024, fields: 2, fieldSize: 32, parts: 4 },
+}).single('file');
+const body = z.strictObject({ language, consent: z.literal('true') });
+const extracted = z.strictObject({
+  text: z.string().max(5000),
+  confidence: z.number().min(0).max(100),
+  partial: z.boolean(),
+});
+let busy = false;
+const slot: RequestHandler = (req, res, next) => {
+  requireThat(!busy, 429, 'ocr_busy');
+  busy = true;
+  const timer = setTimeout(() => req.destroy(), 30000);
+  res.once('close', () => {
+    busy = false;
+    clearTimeout(timer);
+  });
+  upload(req, res, (err) => {
+    clearTimeout(timer);
+    if (err) next(new Problem(err.code === 'LIMIT_FILE_SIZE' ? 413 : 422, 'invalid_upload'));
+    else next();
+  });
+};
+export function cancellation(res: Response) {
+  const controller = new AbortController();
+  res.once('close', () => controller.abort());
+  if (res.destroyed) controller.abort();
+  return controller.signal;
+}
+export function recognize(image: Buffer, language: string, signal: AbortSignal) {
+  return new Promise<z.infer<typeof extracted>>((resolve, reject) => {
+    const child = fork(join(__dirname, 'ocr-worker.cjs'), [], {
+      serialization: 'advanced',
+      silent: true,
+      execArgv: ['--max-old-space-size=256'],
+      env: {
+        SystemRoot: process.env.SystemRoot,
+        TEMP: process.env.TEMP,
+        TMP: process.env.TMP,
+        PATH: process.env.PATH,
+      },
+    });
+    const done = (output?: unknown) => {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+      child.kill();
+      const result = extracted.safeParse(output);
+      if (result.success) resolve(result.data);
+      else reject(new Problem(503, 'ocr_failed'));
+    };
+    const abort = () => done();
+    const timer = setTimeout(abort, 20000);
+    signal.addEventListener('abort', abort, { once: true });
+    child.stdout?.resume();
+    child.stderr?.resume();
+    child.once('error', abort);
+    child.once('exit', () => {
+      if (!child.killed) abort();
+    });
+    child.once('message', done);
+    if (signal.aborted) abort();
+    else
+      child.send({ image, language }, (err) => {
+        if (err) abort();
+      });
+  });
+}
+function signature(key: string, owner: string, text: string, expiry: string) {
+  return createHmac('sha256', key)
+    .update(JSON.stringify(['ocr', owner, text, expiry]))
+    .digest('hex');
+}
+export function reviewed(key: string, owner: string, text: string, id: string) {
+  const [expiry, mac] = id.split('.');
+  return (
+    /^\d{13}\.[0-9a-f]{64}$/.test(id) &&
+    Number(expiry) > Date.now() &&
+    timingSafeEqual(Buffer.from(mac), Buffer.from(signature(key, owner, text, expiry)))
+  );
+}
+export function ocrRoutes({ add, c }: Routes) {
+  add(
+    'post',
+    '/scans/ocr',
+    'Extract text locally and review before scanning',
+    body,
+    authenticated,
+    limit(5),
+    slot,
+    async (req, res) => {
+      const { user } = state(req);
+      const { language } = parseInput(body, req.body);
+      const file = req.file;
+      requireThat(file, 422, 'file_required');
+      const image = file.buffer;
+      const png = image.subarray(0, 8).toString('hex') === '89504e470d0a1a0a';
+      const jpeg = image.subarray(0, 3).toString('hex') === 'ffd8ff';
+      requireThat(
+        (png && file.mimetype === 'image/png') || (jpeg && file.mimetype === 'image/jpeg'),
+        415,
+        'unsupported_image',
+      );
+      const info = await sharp(image, { limitInputPixels: 8000000, failOn: 'warning' })
+        .metadata()
+        .catch(() => null);
+      requireThat(
+        info &&
+          info.format === (png ? 'png' : 'jpeg') &&
+          info.width <= 5000 &&
+          info.height <= 5000 &&
+          info.width * info.height <= 8000000 &&
+          (info.pages ?? 1) === 1,
+        422,
+        'invalid_image',
+      );
+      const output = await recognize(image, language, cancellation(res));
+      if (!output.text) {
+        res.json({ status: 'unavailable' });
+        return;
+      }
+      const expiry = String(Date.now() + 600000);
+      res.json({
+        status: output.partial || output.confidence < 70 ? 'partial' : 'complete',
+        text: output.text,
+        confidence: output.confidence,
+        attachmentId: expiry + '.' + signature(c.key, user.id, output.text, expiry),
+      });
+    },
+  );
+}

@@ -10,7 +10,7 @@ const decision = z.strictObject({
   password,
   code: z.string().regex(/^\d{6}$/),
 });
-function permit(permission: (typeof grants.admin)[number]): RequestHandler {
+export function permit(permission: (typeof grants.admin)[number]): RequestHandler {
   return (req, _res, next) => {
     const { user } = state(req);
     requireThat(

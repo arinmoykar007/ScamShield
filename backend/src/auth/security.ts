@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import argon2 from 'argon2';
 import { TOTP, Secret } from 'otpauth';
 import { z } from 'zod';
+import type { Config } from '../config';
 import { User, Token, type Account } from '../database';
 import { digest, random, requireThat } from '../core';
 
@@ -72,10 +73,47 @@ export async function proof(user: Account, key: string, pass: string, value?: st
 }
 
 type Letter = { to: string; purpose: 'verify' | 'reset'; token: string; expiresAt: Date };
+export type UpdateMail = { to: string; kind: 'support' | 'security' };
 export interface Mailer {
+  update?(message: UpdateMail): Promise<void>;
   send(letter: Letter): Promise<void>;
 }
-export function mailer(production: boolean): Mailer | undefined {
+export function mailer(production: boolean, resend?: Config['resend']): Mailer | undefined {
+  if (resend) {
+    const send = async (to: string, subject: string, text: string) => {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.timeout(6000),
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + resend.apiKey },
+        body: JSON.stringify({ from: resend.from, to: [to], subject, text }),
+      });
+      await r.body?.cancel();
+      if (!r.ok) throw Error('delivery_failed');
+    };
+    return {
+      send: (letter) =>
+        send(
+          letter.to,
+          letter.purpose === 'verify'
+            ? 'Verify your ScamShield email'
+            : 'ScamShield password recovery',
+          'Your single-use code is ' +
+            letter.token +
+            ' . Expires ' +
+            letter.expiresAt.toISOString() +
+            '. Ignore if not requested.',
+        ),
+      update: (m) =>
+        send(
+          m.to,
+          'ScamShield account update',
+          m.kind === 'security'
+            ? 'Your account security settings changed. Review your account if unexpected.'
+            : 'There is an update to your support ticket. Sign in to review it.',
+        ),
+    };
+  }
   if (production) return undefined;
   return {
     async send(letter) {
