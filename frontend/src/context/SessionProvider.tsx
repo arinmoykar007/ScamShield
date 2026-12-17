@@ -2,14 +2,15 @@ import { ui } from '../locales/ui';
 import { useEffectEvent, startTransition, useState, useEffect, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dialog } from '../components/ui/feedback/Dialog';
-import { createDemoService, guest, type Session } from '../services/demo';
+import { createServices } from '../services/local';
+import { guest, type Session } from '../services/demo';
 import { ScanContext, useRepository } from '../features/scans/repository';
 import { SessionContext } from './session';
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [service] = useState(createDemoService);
+  const [{ auth: service, operations }] = useState(createServices);
   const [session, setSession] = useState<Session>(guest);
   // Match React Router transitions so guards observe the destination and new session together.
-  const scans = useRepository();
+  const scans = useRepository(operations);
   function update(next: Session, newAccount = false) {
     startTransition(() => {
       scans.reset(

@@ -51,7 +51,7 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `features/scans/` | ScanPages hosts Dashboard, Scanner, Result and History. Common and scans.css provide shared presentation. SessionProvider owns the in-memory repository. analysis.ts, explanation.ts, report.ts and ExportPanel handle illustrative rules, languages and local export. scans.test.tsx covers the flows. See [F07–F09](F07_F09_IMPLEMENTATION.md). |
 | `hooks/` | Reusable React hooks. |
 | `context/` | SessionProvider and session.ts hold transient demo session state and expiry handling. |
-| `services/` | demo.ts defines AuthService and the local mock. No requests or persistent storage. |
+| `services/` | demo.ts and local.ts provide session-scoped mock services. contracts.ts and http.ts prepare future integration. No live transport or persistent storage. |
 | `utils/` | General helper functions independent of React. |
 | `types/` | TypeScript types shared across features. |
 | `constants/` | Fixed values used in multiple places. |

@@ -13,7 +13,7 @@ import {
 import { Button } from '../../components/ui/buttons';
 import { Dialog } from '../../components/ui/feedback/Dialog';
 import { SharedState } from '../../components/ui/feedback/SharedState';
-import { analyse, kinds, original, validate, maxBytes, type Input } from './analysis';
+import { kinds, original, validate, maxBytes, type Input } from './analysis';
 import { Choices, Hint, Panel } from './Common';
 import { useScans } from './repository';
 
@@ -107,7 +107,7 @@ function Next() {
   );
 }
 function Editor({ initial, close }: { initial: Input; close: () => void }) {
-  const { patch, next, language, finishScan } = useScans();
+  const { patch, next, language, finishScan, analyse } = useScans();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const [input, set] = useState(initial);

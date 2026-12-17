@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07, F08 and F09 are implemented and visually approved. F10, F11 and F12 are implemented and visually approved. F13–F16 are complete and visually approved within the documented demo scope. F17 remains unstarted.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07, F08 and F09 are implemented and visually approved. F10, F11 and F12 are implemented and visually approved. F13–F16 are complete and visually approved within the documented demo scope. F17 backend integration preparation received external architectural approval. The F00–F17 frontend roadmap and frontend demo are complete.
 
 ## F01 — Project initialization
 
@@ -405,7 +405,13 @@ See the [coverage matrix, verification results and discrepancy register](F03_FIN
 - F15 Multilingual & Accessibility is approved with documented coverage limits. The 969 paired Hindi and Bengali entries extend existing resources. English fallbacks remain. Keyboard, contrast, font and reflow checks are sampled.
 - F16 Frontend Testing & Design Comparison recorded six desktop widths, narrow reflow, retained F08–F12 decisions and [25 review images](F13_F16_IMPLEMENTATION.md#screenshot-index). The initial full run passed 829/830. The timed-out deep-link case passed in a 10/10 route rerun. Follow-up checks passed 58/58 and 35/35. Build including TypeScript, lint and formatting passed. The initial main bundle triggered a size warning.
 - Targeted refinement kept rule actions on one line at 1024px and reflowed them at 320px. Improved validation focus, associated errors, translations and announcements. Chrome checked all three languages and an offline production switch. Updated four review PNGs, added Bengali rule validation and preserved the other 20. The two-worker full run passed 832/832, including the deep link. Build with TypeScript, lint and formatting passed. The separate localization chunk brought main JS from 612.64 to 283.66 kB. Preloaded JS plus main now totals 647.90 kB before route chunks. The original warning threshold is unchanged and no chunk exceeded it.
-- [Combined record](F13_F16_IMPLEMENTATION.md) includes scope, comparisons and retained limitations. All five updated screenshots passed external review. The owner approved F13–F16 for one combined Git checkpoint. F17 remains unstarted.
+- [Combined record](F13_F16_IMPLEMENTATION.md) includes scope, comparisons and retained limitations. All five updated screenshots passed external review. The owner approved F13–F16 for one combined Git checkpoint. F17 was unstarted at that checkpoint.
+
+## F17 — Backend Integration Preparation · Complete and externally approved
+
+- [Implementation and backend handoff](F17_IMPLEMENTATION.md) records the approved F16 baseline, mock selection, proposed service contracts, disconnected HTTP client, backend responsibilities and limitations. All workflows remain local simulations.
+- Service tests passed 18/18 and the full suite passed 850/850. Build, TypeScript, lint, formatting and focused Chrome checks passed. Main JavaScript grew by 0.41 kB (0.24 kB gzip). The owner authorized the final frontend checkpoint after external architectural review.
+- Backend development, real AI and OCR integration, and production deployment have not started. Full-stack completion and production readiness remain open.
 
 ## Approved high-level frontend roadmap
 

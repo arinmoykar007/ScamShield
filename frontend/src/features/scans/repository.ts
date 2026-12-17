@@ -1,11 +1,11 @@
 import { createContext, useContext, useState } from 'react';
 import type { Notice } from '../../components/ui/navigation/Notifications';
-import { seedAdmin } from '../../pages/admin/model';
-import { memberState } from '../../pages/member/model';
-import { fixtures, type Scan, type Input } from './analysis';
+import { localOperations } from '../../services/local';
+import type { Admin } from '../../pages/admin/model';
+import type { Scan, Input } from './analysis';
 
-export function createRepository(seed = false) {
-  const rows = seed ? fixtures(Date.now()) : [];
+export function createRepository(seed = false, operations = localOperations) {
+  const rows = seed ? operations.fixtures(Date.now()) : [];
   const notices: Notice[] = seed
     ? [
         {
@@ -26,8 +26,8 @@ export function createRepository(seed = false) {
     : [];
   return {
     rows,
-    member: memberState(seed),
-    admin: undefined as ReturnType<typeof seedAdmin> | undefined,
+    member: operations.memberState(seed),
+    admin: undefined as Admin | undefined,
     notices,
     next: 1049,
     current: undefined as Scan | undefined,
@@ -37,11 +37,14 @@ export function createRepository(seed = false) {
     feedback: {} as Record<string, string>,
   };
 }
-export function useRepository() {
-  const [data, set] = useState(() => createRepository());
+export function useRepository(operations = localOperations) {
+  const [data, set] = useState(() => createRepository(false, operations));
   const { rows, notices, current } = data;
   function reset(seed: boolean, admin = false) {
-    set({ ...createRepository(seed), admin: admin ? seedAdmin() : undefined });
+    set({
+      ...createRepository(seed, operations),
+      admin: admin ? operations.seedAdmin() : undefined,
+    });
   }
   function patch(changes: Partial<typeof data>) {
     set((old) => ({ ...old, ...changes }));
@@ -94,7 +97,18 @@ export function useRepository() {
   function bookmark(ids: string[], value: boolean) {
     patch({ rows: rows.map((r) => (ids.includes(r.id) ? { ...r, bookmarked: value } : r)) });
   }
-  return { ...data, patch, reset, finishScan, save: () => save(current), remove, bookmark, read };
+  return {
+    ...data,
+    analyse: operations.analyse,
+    applyAction: operations.applyAction,
+    patch,
+    reset,
+    finishScan,
+    save: () => save(current),
+    remove,
+    bookmark,
+    read,
+  };
 }
 export const ScanContext = createContext<ReturnType<typeof useRepository> | null>(null);
 export function useScans() {
