@@ -9,7 +9,7 @@ import { Button } from '../../components/ui/buttons';
 import { Row } from '../../components/ui/layout/Layout';
 import { active, demos } from '../../services/demo';
 import { useSession } from '../../context/session';
-import { workspaces } from '../../routes/manifest';
+import { destination } from '../../routes/manifest';
 
 const copy = {
   login: ['Welcome back', 'Log in to your ScamShield account.', 'Log in'],
@@ -116,8 +116,12 @@ export function Credentials({ id }: { id: Kind }) {
         return;
       }
       update(active('user', values.remember), signup);
-      const dest = workspaces.user.find((r) => r.path === location.state?.from);
-      navigate(signup ? '/welcome' : (dest?.path ?? '/dashboard'), { replace: true });
+      const path = location.state?.from;
+      const dest =
+        typeof path === 'string' && /^\/[a-z0-9/-]+$/.test(path) && destination(path)
+          ? path
+          : undefined;
+      navigate(signup ? '/welcome' : (dest ?? '/dashboard'), { replace: true });
     } catch (e) {
       setError('root', {
         message: e instanceof Error ? e.message : 'Something went wrong. Try again later.',

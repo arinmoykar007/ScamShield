@@ -11,7 +11,7 @@ import {
 } from '../../components/ui/forms';
 import { Button } from '../../components/ui/buttons';
 import { SharedState } from '../../components/ui/feedback/SharedState';
-import { analyse, original, validate, maxBytes, type Input } from './analysis';
+import { analyse, kinds, original, validate, maxBytes, type Input } from './analysis';
 import { Choices, Hint, Panel } from './Common';
 import { useScans } from './repository';
 
@@ -64,7 +64,13 @@ function Processing({ finish, cancel }: { finish: () => void; cancel: () => void
   );
 }
 export function Scanner() {
-  const { draft, patch } = useScans();
+  const { draft, patch, member } = useScans();
+  const [selection, choose] = useState(false);
+  const { scanner } = member.preferences;
+  if (!draft && !selection && kinds.some((k) => k === scanner))
+    return (
+      <Editor initial={{ kind: scanner as Input['kind'], text: '' }} close={() => choose(true)} />
+    );
   if (!draft)
     return (
       <>
@@ -97,7 +103,7 @@ function Next() {
   );
 }
 function Editor({ initial, close }: { initial: Input; close: () => void }) {
-  const { patch, next, language } = useScans();
+  const { patch, next, language, finishScan } = useScans();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const [input, set] = useState(initial);
@@ -127,7 +133,7 @@ function Editor({ initial, close }: { initial: Input; close: () => void }) {
   }
   function finish() {
     const current = analyse(input, 'SS-' + next, Date.now(), failure ? 'failure' : 'normal');
-    patch({ current, language: lang, next: next + 1, draft: undefined });
+    finishScan(current, lang);
     navigate('/results');
   }
   if (stage === 'processing') return <Processing finish={finish} cancel={() => show('confirm')} />;

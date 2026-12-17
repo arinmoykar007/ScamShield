@@ -12,6 +12,8 @@ import './layouts/site.css';
 import { SessionProvider } from './context/SessionProvider';
 import {
   scanPaths,
+  memberPaths,
+  destination,
   publicPages,
   authPages,
   workspaceRoles,
@@ -23,6 +25,7 @@ import { PublicLayout } from './layouts/PublicLayout';
 import { Workspace, Fallback } from './layouts/Workspace';
 import { AuthLayout } from './layouts/AuthLayout';
 
+const MemberPages = lazy(() => import('./pages/member/MemberPages'));
 const ScanPages = lazy(() => import('./features/scans/ScanPages'));
 const PublicPage = lazy(() => import('./pages/public/PublicPage'));
 const AuthPage = lazy(() => import('./pages/auth/AuthPage'));
@@ -37,9 +40,9 @@ function NavigationEffects() {
     const page = [...Object.values(publicPages), ...Object.values(authPages)].find(
       ([path]) => path === pathname,
     );
-    const dest = workspaceRoles
-      .flatMap((role) => workspaces[role])
-      .find((r) => r.path === pathname);
+    const dest =
+      destination(pathname) ??
+      workspaceRoles.flatMap((role) => workspaces[role]).find((r) => r.path === pathname);
     document.title =
       (page?.[1] ??
         dest?.label ??
@@ -91,9 +94,11 @@ export function AppRoutes() {
                 .map((r) => (
                   <Route
                     key={r.path}
-                    path={r.path}
+                    path={memberPaths.includes(r.path) ? r.path + '/*' : r.path}
                     element={
-                      role === 'user' && scanPaths.includes(r.path) ? (
+                      memberPaths.includes(r.path) ? (
+                        <MemberPages />
+                      ) : role === 'user' && scanPaths.includes(r.path) ? (
                         <ScanPages />
                       ) : (
                         <div className="stub">

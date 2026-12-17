@@ -57,6 +57,12 @@ export const workspaces: Record<Role, Destination[]> = {
     { path: '/admin/profile', label: 'Profile', icon: 'UserRound' },
   ],
 };
+export const memberPaths = ['/community', '/report', '/learning', '/profile', '/settings'];
+export function destination(path: string) {
+  return workspaces.user.find(
+    (r) => r.path === path || (memberPaths.includes(r.path) && path.startsWith(r.path + '/')),
+  );
+}
 export const scanPaths = ['/dashboard', '/scan', '/results', '/history', '/notifications'];
 export const overview = (role: Role) => workspaces[role][0].path;
 export const workspaceRoles: Role[] = ['user', 'admin'];

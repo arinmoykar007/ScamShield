@@ -2,7 +2,7 @@
 
 ## Current status
 
-F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07, F08 and F09 are implemented and visually approved. F10 has not started.
+F00 — Development Environment Setup, F01 — Project Initialization and F02 — Project Documentation & GitHub are complete and approved. F03.1–F03.5 are complete and approved. Phase A is complete. F03.6 through F03.8 are complete and approved. Phase B is complete. F03.9 through F03.11 are complete and approved. Phase C is complete. F03.12 through F03.15 are complete and approved. Phase D is complete. F03.16–F03.18 received final approval. F03 is complete with 18/18 tasks (100%) and all six phases A–F approved. The [final audit](F03_FINAL_AUDIT.md) assigns open checks to production phases. F04, F05 and F06 are complete and approved. F07, F08 and F09 are implemented and visually approved. F10, F11 and F12 are implemented and visually approved. F13 remains unstarted.
 
 ## F01 — Project initialization
 
@@ -393,6 +393,12 @@ See the [coverage matrix, verification results and discrepancy register](F03_FIN
 - All 799 tests passed in the full run, including 11 new cases. Build, lint and formatting passed. After fixture, comparison and draft-reset adjustments, 21 affected tests passed along with TypeScript, targeted lint and formatting.
 - Chrome checks covered 1024, 1280, 1366, 1440, 1600 and 1920px. All nine screenshots passed visual review, including the updated inline evidence highlights and comparison indicators. The images remain in the ignored `frontend/test-results/f07-09/` directory. See [coverage, adaptations and limitations](F07_F09_IMPLEMENTATION.md). All earlier exceptions remain open.
 
+## F10–F12 — Implemented and visually approved
+
+- Reporting & Community adds private draft, consent, tracking, fictional feed and insights. Learning Centre adds lessons, quizzes, practice, saved resources and session progress. Profile & Settings adds local editing, preferences, help and simulated security and account actions.
+- The full suite passed 819/819 before the final visual refinements. After timing corrections, 19/19 affected tests, build, lint and formatting passed. Chrome sampled six widths and all three languages.
+- See the [42 reference mappings](FIGMA_MAPPING.md#f10f12-workspace-routes) and [combined implementation record](F10_F12_IMPLEMENTATION.md) for shared integrations, verification, 15 review images and open limitations. The owner approved all 15 sampled screens, including both final refinements. Community Overview now uses workspace scrolling to prevent clipping, an approved deviation from the nested Figma viewport. The Account Security back link fits one line at 1024px. Chrome checks at 1024 and 1440px, 10/10 targeted tests, build, lint and formatting passed. The other 13 approved screenshots were preserved. F13 remains unstarted.
+
 ## Approved high-level frontend roadmap
 
 This list preserves the original phase order. Completion is recorded in the individual task entries above.
@@ -407,9 +413,9 @@ This list preserves the original phase order. Completion is recorded in the indi
 - F07 — User Dashboard & Scanners.
 - F08 — Scam Analysis Results.
 - F09 — Scan History.
-- F10 — Reporting & Community.
-- F11 — Learning Centre.
-- F12 — Profile & Settings.
+- F10 — Reporting & Community. Implemented and visually approved.
+- F11 — Learning Centre. Implemented and visually approved.
+- F12 — Profile & Settings. Implemented and visually approved.
 - F13 — Administrator Panel.
 - F14 — Shared States & Modals.
 - F15 — Multilingual & Accessibility.

@@ -53,3 +53,52 @@ The [manifest](../frontend/src/routes/manifest.ts) lists destinations. See the [
 ## Translating frames into components
 
 Group frames by user task. Use a page for a distinct destination and reuse shared layouts and controls. For example, a scanner could display loading, empty, error and result states within one page. A dialog used in several flows can live in `components/shared/` and receive its content through props. A separate page or component for every frame is unnecessary.
+
+## F10–F12 workspace routes
+
+All 42 source frames below were inspected read-only. See [implementation and verification](F10_F12_IMPLEMENTATION.md) for evidence and limitations. Each interaction board maps to states in its feature.
+
+| Frame | Node | Design | Application route or state |
+| --- | --- | --- | --- |
+| 06.1 | 148:18216 | Reporting & Community Overview | /community |
+| 06.2 | 148:18468 | Report Type Selection | /report and /report/scan |
+| 06.3 | 148:18701 | Scam Report Form & Evidence Upload | /report/form |
+| 06.4 | 148:18938 | Report Review & Privacy Confirmation | /report/review |
+| 06.5 | 148:19157 | Report Submission Success | /report/success |
+| 06.6 | 148:19364 | Community Scam Feed | /community/feed |
+| 06.7 | 148:19633 | Community Scam Report Details | /community/details/:id |
+| 06.8 | 148:19856 | Trending Scams & Community Insights | /community/trends |
+| 06.9 | 148:20080 | My Reports & Report Tracking | /community/mine |
+| 06.9A | 148:20327 | Empty My Reports | /community/mine when empty |
+| 06.10 | 148:20529 | Community Search, Filter & Sort | /community/feed advanced controls |
+| 06.11 | 148:20768 | Community Guidelines & Reporting Safety | /community/guidelines |
+| 06.12 | 148:20979 | Reporting & Community Error States | Inline recovery in Community, Reporting and MemberPages |
+| 07.1 | 155:18216 | Learning Centre Overview | /learning |
+| 07.1A | 155:18391 | First-Time Learning Centre | /learning before activity |
+| 07.2 | 155:18540 | Explore Learning Topics | /learning/topics |
+| 07.3 | 155:18735 | Learning Module Details | /learning/module/:id |
+| 07.4 | 155:18906 | Interactive Lesson & Article Reader | /learning/lesson/:id |
+| 07.5 | 155:19068 | Scam Awareness Quiz Introduction | /learning/quiz/:id introduction |
+| 07.6 | 155:19208 | Interactive Quiz / Question Screen | /learning/quiz/:id attempt |
+| 07.7 | 155:19381 | Quiz Results & Answer Explanations | /learning/quiz/:id results |
+| 07.8 | 155:19539 | Real-World Scam Identification Simulator | /learning/simulator |
+| 07.9 | 155:19695 | Simulation Results & Detailed Feedback | /learning/simulator feedback |
+| 07.10 | 155:19853 | My Learning Progress & Achievements | /learning/progress |
+| 07.11 | 155:20045 | Saved Learning Resources | /learning/saved and /learning/recent |
+| 07.12 | 155:20211 | Learning Search, Filter & Sort | /learning/topics advanced controls |
+| 07.13 | 155:20397 | Learning Centre Error & Interaction States | Inline recovery in Learning, Practice and MemberPages |
+| 08.1 | 160:18216 | Profile & Settings Overview | /settings and /profile |
+| 08.1A | 160:18403 | New User / Profile Setup | /settings during setup |
+| 08.2 | 160:18558 | Personal Information & Edit Profile | /settings/edit |
+| 08.3 | 160:18733 | Account Security & Password Management | /settings/security |
+| 08.4 | 160:18897 | Two-Factor Authentication Setup | /settings/two |
+| 08.5 | 160:19056 | Active Sessions & Login Activity | /settings/sessions |
+| 08.6 | 160:19218 | Privacy & Data Management | /settings/privacy |
+| 08.7 | 160:19403 | Notification Preferences | /settings/notifications |
+| 08.8 | 160:19592 | Language & Regional Preferences | /settings/language |
+| 08.9 | 160:19754 | Appearance & Accessibility Settings | /settings/appearance |
+| 08.10 | 160:19965 | Scan & Analysis Preferences | /settings/scans |
+| 08.11 | 160:20154 | Help Centre & Support | /settings/help |
+| 08.12 | 160:20333 | Contact Support & Report an Issue | /settings/support |
+| 08.13 | 160:20506 | Account Deactivation & Deletion | /settings/account |
+| 08.14 | 160:20655 | Profile & Settings Error and Interaction States | Inline feedback in Settings, Preferences, Security and MemberPages |

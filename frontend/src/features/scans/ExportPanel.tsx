@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { ScanContext } from './repository';
 import { useState } from 'react';
 import { Row } from '../../components/ui/layout/Layout';
 import { Button } from '../../components/ui/buttons';
@@ -14,6 +16,8 @@ export function ExportPanel({
   share?: boolean;
   close: () => void;
 }) {
+  const printFirst =
+    useContext(ScanContext)?.member.preferences.formatExport === 'Print / Save as PDF';
   const [include, set] = useState(false);
   const [details, toggle] = useState(true);
   const [review, ask] = useState(false);
@@ -66,10 +70,14 @@ export function ExportPanel({
         />
       )}
       <Row>
-        <Button leadingIcon="Download" onClick={() => send(false)}>
+        <Button
+          appearance={printFirst ? 'outline' : 'primary'}
+          leadingIcon="Download"
+          onClick={() => send(false)}
+        >
           Download CSV
         </Button>
-        <Button appearance="outline" onClick={() => send(true)}>
+        <Button appearance={printFirst ? 'primary' : 'outline'} onClick={() => send(true)}>
           Print / Save as PDF
         </Button>
         <Button appearance="ghost" onClick={close}>

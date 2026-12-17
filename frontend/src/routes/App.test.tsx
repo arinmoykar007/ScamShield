@@ -95,7 +95,7 @@ it('guards a private deep link and supports confirmed logout', async () => {
   await heading('Scan history');
   await user.click(button('Collapse sidebar'));
   expect(button('Expand sidebar')).toHaveAttribute('aria-expanded', 'false');
-  await user.click(screen.getByRole('button', { name: /Account, My account/i }));
+  await user.click(screen.getByRole('button', { name: /Account, Alex Morgan/i }));
   await user.click(button('Sign out'));
   await user.click(within(screen.getByRole('dialog')).getByText('Log out'));
   await waitFor(() => expect(document.title).toContain('Signed out'));

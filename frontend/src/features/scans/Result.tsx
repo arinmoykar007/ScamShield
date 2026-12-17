@@ -12,6 +12,7 @@ import {
   EvidenceHighlight,
 } from '../../components/shared/risk/Indicators';
 import { day, original, rules, type Scan } from './analysis';
+import { Official } from '../../pages/member/Shared';
 import { explanation } from './explanation';
 import { Panel, NewScan, Hint } from './Common';
 import { ExportPanel } from './ExportPanel';
@@ -148,7 +149,8 @@ export function Result() {
   const navigate = useNavigate();
   const { i18n } = useTranslation();
   const lang = language || i18n.language;
-  const [view, set] = useState('Overview');
+  const { member } = useScans();
+  const [view, set] = useState(member.preferences.detail);
   function show(value: string) {
     set(value);
     document.querySelector('.sl-area')?.scrollTo?.(0, 0);
@@ -269,6 +271,10 @@ export function Result() {
               )}
             </Panel>
           </div>
+          {member.preferences.regional && <Official />}
+          {member.preferences.actions && overview && r.evidence.length > 0 && (
+            <Hint title="Recommended action">{r.evidence[0].reason}</Hint>
+          )}
           <Row>
             {overview && (
               <Button onClick={() => show('Detailed analysis')}>Detailed analysis</Button>

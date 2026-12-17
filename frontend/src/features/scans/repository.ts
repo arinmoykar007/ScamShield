@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from 'react';
 import type { Notice } from '../../components/ui/navigation/Notifications';
+import { memberState } from '../../pages/member/model';
 import { fixtures, type Scan, type Input } from './analysis';
 
 export function createRepository(seed = false) {
@@ -24,6 +25,7 @@ export function createRepository(seed = false) {
     : [];
   return {
     rows,
+    member: memberState(seed),
     notices,
     next: 1049,
     current: undefined as Scan | undefined,
@@ -45,21 +47,33 @@ export function useRepository() {
   function read(id?: string) {
     patch({ notices: notices.map((n) => (!id || id === n.id ? { ...n, unread: false } : n)) });
   }
-  function save() {
+  function save(current: Scan | undefined) {
     if (!current || rows.some((r) => r.id === current.id) || current.status === 'Failed') return;
     patch({
       rows: [current, ...rows],
-      notices: [
-        {
-          id: current.id,
-          title: 'Scan saved',
-          description: current.id + ' · ' + current.input.kind + ' added to this session.',
-          icon: 'History',
-          unread: true,
-        },
-        ...notices,
-      ],
+      notices: !data.member.preferences.web[
+        current.severity === 'High' || current.severity === 'Critical' ? 1 : 0
+      ]
+        ? notices
+        : [
+            {
+              id: current.id,
+              title: 'Scan saved',
+              description: current.id + ' · ' + current.input.kind + ' added to this session.',
+              icon: 'History',
+              unread: true,
+            },
+            ...notices,
+          ],
     });
+  }
+  function finishScan(result: Scan, language: string) {
+    patch({ current: result, language, next: data.next + 1, draft: undefined });
+    if (
+      data.member.preferences.history &&
+      (result.status === 'Completed' || result.status === 'Partial')
+    )
+      save(result);
   }
   function remove(ids: string[]) {
     const plans = { ...data.plans };
@@ -78,7 +92,7 @@ export function useRepository() {
   function bookmark(ids: string[], value: boolean) {
     patch({ rows: rows.map((r) => (ids.includes(r.id) ? { ...r, bookmarked: value } : r)) });
   }
-  return { ...data, patch, reset, save, remove, bookmark, read };
+  return { ...data, patch, reset, finishScan, save: () => save(current), remove, bookmark, read };
 }
 export const ScanContext = createContext<ReturnType<typeof useRepository> | null>(null);
 export function useScans() {

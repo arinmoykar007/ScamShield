@@ -9,7 +9,15 @@ import { SharedState } from '../components/ui/feedback/SharedState';
 import { useSession } from '../context/session';
 import { guest, demos } from '../services/demo';
 import { useScans } from '../features/scans/repository';
-import { scanPaths, overview, workspaces, type Role } from '../routes/manifest';
+import { usePreview } from '../pages/member/useMember';
+import {
+  destination,
+  memberPaths,
+  scanPaths,
+  overview,
+  workspaces,
+  type Role,
+} from '../routes/manifest';
 import { WorkspaceFrame } from './WorkspaceFrame';
 
 export function Fallback({ denied = false }: { denied?: boolean }) {
@@ -48,7 +56,11 @@ function ActiveWorkspace({ role }: { role: Role }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const core = role === 'user' && scanPaths.includes(pathname);
-  const [collapsed, toggle] = useState(false);
+  const { preferences: p, profile } = scans.member;
+  const image = usePreview(profile.photo);
+  const member = role === 'user' && memberPaths.includes(destination(pathname)?.path ?? '');
+  const [sideOverride, toggle] = useState<{ value: boolean; pref: boolean }>();
+  const collapsed = sideOverride?.pref === p.compact ? sideOverride.value : p.compact;
   const [logout, setLogout] = useState(false);
   const [unread, setUnread] = useState(true);
   const { t, i18n } = useTranslation();
@@ -59,12 +71,27 @@ function ActiveWorkspace({ role }: { role: Role }) {
     label: t(r.label),
     iconSize: i === 0 ? (24 as const) : (20 as const),
   }));
-  const current = items.find((r) => r.path === pathname) ?? items[0];
+  const current =
+    items.find(
+      (r) =>
+        r.path ===
+        (['/settings/help', '/settings/support'].includes(pathname)
+          ? '/faq'
+          : (destination(pathname)?.path ?? pathname)),
+    ) ?? items[0];
   const root = t(admin ? 'admin' : 'workspace');
   function select(label: string) {
+    if (scans.member.locked && label !== 'Sign out') {
+      navigate('/settings');
+      return;
+    }
     if (label === 'Sign out') {
       setLogout(true);
       return;
+    }
+    if (pathname === '/settings/edit' && scans.member.profileDraft) {
+      if (!window.confirm('Discard unsaved profile changes?')) return;
+      scans.patch({ member: { ...scans.member, profileDraft: undefined } });
     }
     const match = items.find(
       (r, i) =>
@@ -73,11 +100,11 @@ function ActiveWorkspace({ role }: { role: Role }) {
         (admin && label === 'Settings' && r.label === 'Admin settings'),
     );
     if (match?.path === '/scan') scans.patch({ draft: undefined });
-    navigate(match?.path ?? overview(role));
+    navigate(match?.path === '/faq' ? '/settings/help' : (match?.path ?? overview(role)));
   }
   const controls = {
     collapsed,
-    onToggle: () => toggle(!collapsed),
+    onToggle: () => toggle({ value: !collapsed, pref: p.compact }),
     active: current.label,
     onSelect: select,
   };
@@ -93,7 +120,11 @@ function ActiveWorkspace({ role }: { role: Role }) {
   const bar = (
     <Topbar
       items={[{ label: root }, { label: current.label }]}
-      user={{ name: admin ? 'Admin account' : 'My account', email: demos[role] }}
+      user={
+        admin
+          ? { name: 'Admin account', email: demos[role] }
+          : { name: profile.name, email: profile.email, image }
+      }
       language={i18n.language}
       onLanguage={(l) => void i18n.changeLanguage(l)}
       onAction={select}
@@ -115,12 +146,20 @@ function ActiveWorkspace({ role }: { role: Role }) {
       onReadAll={admin ? () => setUnread(false) : () => scans.read()}
     />
   );
+  if (scans.member.locked && pathname !== '/settings') return <Navigate replace to="/settings" />;
   return (
-    <div className="live-workspace" lang={i18n.language}>
+    <div
+      className="live-workspace"
+      data-focus={p.focus}
+      data-motion={p.motion}
+      data-contrast={p.contrast}
+      data-text={p.size}
+      lang={i18n.language}
+    >
       <WorkspaceFrame side={side} bar={bar}>
         <ContentArea key={pathname} label={root}>
-          <main className={core ? 'scan-page' : undefined}>
-            {core ? (
+          <main className={core ? 'scan-page' : member ? 'scan-page member-page' : undefined}>
+            {core || member ? (
               <Outlet />
             ) : (
               <>
