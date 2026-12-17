@@ -4,7 +4,7 @@ ScamShield aims to help people recognize potential scams, understand why somethi
 
 ## Available today
 
-The React and Vite frontend includes approved public pages, simulated authentication and role-specific navigation. The design system is available at `/design-system` in development. Workspace content is illustrative. No live scans, accounts or submissions are available.
+The React and Vite frontend defaults to the approved session-only demo. Explicit live mode connects the member and administrator workspaces to the Express API through a same-origin proxy. The design system is available at `/design-system` in development. [B21–B23](B21_B23_IMPLEMENTATION.md) covers startup, verification, functional differences and outstanding review. No production deployment has started.
 
 ## Planned user experience
 
@@ -29,9 +29,9 @@ Scores indicate risk and have no established statistical interpretation as fraud
 
 The frontend comes first. The [frontend guide](../frontend/README.md) documents installed tooling. F17 prepares service contracts and integration boundaries. Backend implementation falls outside F00–F17.
 
-- The planned Node.js and Express backend would use MongoDB with Mongoose and provide authorized access to scan history and private uploads.
-- Planned analysis combines rule-based detection, a suitable LLM API for assisted explanations, OCR (potentially Tesseract.js) and URL reputation integrations.
-- Vitest and Playwright are candidate testing tools. Vercel, Render and MongoDB Atlas are deployment or hosting options. No backend server, database, API integration or deployment is configured.
+- Node.js and Express use MongoDB with Mongoose. HttpOnly session cookies, origin validation, CSRF, ownership and server permissions protect private records. Scan history is opt-in and excludes originals. OCR uploads are transient.
+- The shared deterministic rules assign scores. Local Tesseract OCR accepts reviewed transcripts. Optional Gemini prioritization uses predefined labels, language and input type only. External reputation remains unconfigured.
+- Vitest and headless Chrome exercise the local app with isolated MongoDB replicas. Prior Atlas verification was limited to authorized connectivity and reads. The live development server uses the operator's configured database.
 
 ## Planned authentication and privacy
 

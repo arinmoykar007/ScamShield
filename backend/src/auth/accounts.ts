@@ -87,6 +87,9 @@ export async function invalidate(
   });
 }
 export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
+  add('get', '/auth/delivery', 'Email availability', undefined, (_req, res) => {
+    res.json({ mode: !delivery ? 'unavailable' : c.resend ? 'configured' : 'development' });
+  });
   const throttle = limit(12, 900000);
   add(
     'post',

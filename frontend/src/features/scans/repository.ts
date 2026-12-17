@@ -30,6 +30,7 @@ export function createRepository(seed = false, operations = localOperations) {
     admin: undefined as Admin | undefined,
     notices,
     next: 1049,
+    liveResult: undefined as import('../../services/analysis').Result | undefined,
     current: undefined as Scan | undefined,
     draft: undefined as Input | undefined,
     language: '',

@@ -59,6 +59,14 @@ export function download(rows: Scan[], include: boolean, details: boolean) {
   }
 }
 export function printReport(rows: Scan[], include: boolean, details: boolean) {
+  const [head, ...data] = report(rows, include, details);
+  printText(
+    'ScamShield demo',
+    'ScamShield · Illustrative only. Verify independently.\n\n' +
+      data.map((row) => row.map((cell, i) => head[i] + ': ' + cell).join('\n')).join('\n\n'),
+  );
+}
+export function printText(title: string, text: string) {
   const frame = document.createElement('iframe');
   frame.title = 'Print report';
   frame.className = 'sr-only';
@@ -66,13 +74,10 @@ export function printReport(rows: Scan[], include: boolean, details: boolean) {
   try {
     const target = frame.contentWindow;
     if (!target?.print) throw Error();
-    const [head, ...data] = report(rows, include, details);
     const doc = target.document;
-    doc.title = 'ScamShield demo';
+    doc.title = title;
     doc.body.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere';
-    doc.body.textContent =
-      'ScamShield · Illustrative only. Verify independently.\n\n' +
-      data.map((row) => row.map((cell, i) => head[i] + ': ' + cell).join('\n')).join('\n\n');
+    doc.body.textContent = text;
     target.print();
   } finally {
     frame.remove();

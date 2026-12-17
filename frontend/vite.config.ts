@@ -20,5 +20,25 @@ export default defineConfig({
       },
     },
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'live-integration',
+      apply: (_, env) => env.mode === 'live',
+      config() {
+        return { server: { strictPort: true, proxy: { '/api/v1': 'http://127.0.0.1:4000' } } };
+      },
+      // Production preloads component styles before the entry stylesheet.
+      transformIndexHtml() {
+        return [
+          {
+            tag: 'style',
+            children: '@layer theme, base, components, utilities;',
+            injectTo: 'head-prepend' as const,
+          },
+        ];
+      },
+    },
+  ],
 });

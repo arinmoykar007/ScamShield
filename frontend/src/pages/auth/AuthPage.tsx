@@ -33,7 +33,7 @@ function Verify() {
           e.preventDefault();
           if (busy) return;
           setBusy(true);
-          const ok = await service.verify(String(new FormData(e.currentTarget).get('code')));
+          const ok = await service!.verify(String(new FormData(e.currentTarget).get('code')));
           if (!form.current) return;
           if (ok) {
             update(active('admin'));
@@ -99,7 +99,7 @@ function Sent() {
           disabled={!!cooldown}
           onClick={async () => {
             setCooldown(30);
-            await service.recover();
+            await service!.recover();
             setResent(true);
           }}
         >

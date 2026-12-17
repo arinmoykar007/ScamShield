@@ -6,7 +6,7 @@ The project root contains the frontend and backend, these guides in `docs/`, the
 
 ## Backend
 
-See the [B00–B09 handoff](B00_B09_IMPLEMENTATION.md) for setup and [B10–B20 services](B10_B20_IMPLEMENTATION.md) for current API, privacy and provider details. `backend/src/` contains the Express entry points, configuration, request handling, database models and operator CLI. `auth/` covers authentication, security and administrative policy, `member/` covers profile, preferences, reporting, learning, notifications and support. `scans/` handles scoring, optional AI, the isolated local OCR worker, history and dashboard queries. `admin/` holds administrative workflows, governance, analytics and operational settings. `frontend.d.ts` resolves transitive frontend asset types during compilation. Integration and unit tests live in `backend/test/`. Keep `backend/.env`, `backend/secrets/`, generated output and dependencies out of Git.
+See the [B00–B09 handoff](B00_B09_IMPLEMENTATION.md) for setup and [B10–B20 services](B10_B20_IMPLEMENTATION.md) for current API, privacy and provider details. `backend/src/` contains the Express entry points, configuration, request handling, database models and operator CLI. `auth/` covers authentication, security and administrative policy, `member/` covers profile, preferences, reporting, learning, notifications and support. `scans/` handles scoring, optional AI, the isolated local OCR worker, history and dashboard queries. `admin/` holds administrative workflows, governance, analytics and operational settings. `frontend.d.ts` resolves transitive frontend asset types during compilation. Integration, evaluation and unit tests live in `backend/test/`. `backend/verification/browser.cjs` runs isolated browser scenarios. Keep `backend/.env`, `backend/secrets/`, generated output and dependencies out of Git.
 
 ## Design system documentation
 
@@ -55,7 +55,8 @@ All paths below are relative to `frontend/src/`. The existing `assets/` folder c
 | `features/scans/` | ScanPages hosts Dashboard, Scanner, Result and History. Common and scans.css provide shared presentation. SessionProvider owns the in-memory repository. analysis.ts, explanation.ts, report.ts and ExportPanel handle illustrative rules, languages and local export. scans.test.tsx covers the flows. See [F07–F09](F07_F09_IMPLEMENTATION.md). |
 | `hooks/` | Reusable React hooks. |
 | `context/` | SessionProvider and session.ts hold transient demo session state and expiry handling. |
-| `services/` | demo.ts and local.ts provide session-scoped mock services. contracts.ts and http.ts prepare future integration. No live transport or persistent storage. |
+| `services/` | demo.ts and local.ts provide session-scoped mock services. contracts.ts and http.ts support the live adapters in live.ts and analysis.ts. |
+| `live/` | Lazy session, auth, scanner, member, settings and administrator routes for explicit live mode. See [B21–B23](B21_B23_IMPLEMENTATION.md). |
 | `utils/` | General helper functions independent of React. |
 | `types/` | TypeScript types shared across features. |
 | `constants/` | Fixed values used in multiple places. |

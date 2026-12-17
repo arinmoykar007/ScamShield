@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { z } from 'zod';
 import { useForm, Controller } from 'react-hook-form';
@@ -76,6 +77,16 @@ export function Contact() {
     defaultValues: { topic: '' },
   });
   const [done, setDone] = useState(false);
+  if (import.meta.env.MODE === 'live')
+    return (
+      <div className="public-card">
+        <h3>Help & support</h3>
+        <p>Public email delivery is unavailable. Sign in to submit a private support ticket.</p>
+        <Link className="site-link" to="/settings/support">
+          Open member support
+        </Link>
+      </div>
+    );
   return (
     <div className="contact-grid">
       <form

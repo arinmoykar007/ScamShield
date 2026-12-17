@@ -96,20 +96,20 @@ export function Credentials({ id }: { id: Kind }) {
   const send = async (values: z.infer<ReturnType<typeof schema>>) => {
     try {
       if (id === 'forgot') {
-        await service.recover();
+        await service!.recover();
         if (mounted.current) navigate('/reset-confirmation');
         return;
       }
       if (reset) {
-        const ok = await service.reset(values.password!);
+        const ok = await service!.reset(values.password!);
         if (!mounted.current) return;
         if (ok) navigate('/reset-success', { replace: true });
         else setError('root', { message: 'This reset link is no longer valid.' });
         return;
       }
       const result = login
-        ? await service.login(values.email!, values.password!)
-        : await service.register();
+        ? await service!.login(values.email!, values.password!)
+        : await service!.register();
       if (!mounted.current) return;
       if (result === 'challenge') {
         update({ stage: 'challenge' });

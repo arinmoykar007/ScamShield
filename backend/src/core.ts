@@ -92,6 +92,7 @@ export function routes(router: Router, c: Config) {
       '/ready',
       '/auth/login',
       '/auth/current',
+      '/auth/delivery',
       '/auth/register',
       '/auth/recover',
       '/auth/resend',

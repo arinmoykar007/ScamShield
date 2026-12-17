@@ -5,6 +5,7 @@ type Options<T> = {
   query?: Record<string, string | number | boolean>;
   signal?: AbortSignal;
   timeoutMs?: number;
+  text?: boolean;
   decode: (value: unknown) => T;
 } & (
   | { method?: 'GET'; body?: never }
@@ -143,7 +144,9 @@ export function createHttpClient(baseUrl: string, send: Transport) {
       if (!response.ok) throw await Promise.race([aborted, failure(response)]);
       try {
         const value: unknown =
-          response.status === 204 ? undefined : await Promise.race([aborted, response.json()]);
+          response.status === 204
+            ? undefined
+            : await Promise.race([aborted, options.text ? response.text() : response.json()]);
         return decode(value);
       } catch {
         throw new ApiError('invalidResponse', response.status);

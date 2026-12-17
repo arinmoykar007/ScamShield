@@ -71,6 +71,19 @@ it('restricts privileged services and projects limited user details', async () =
   await a.post('admin/settings', { change: { reportsEnabled: false } }).expect(422);
   await a.change('settings', { aiEnabled: true, reportsEnabled: true, role: 'admin' }, 422);
 });
+it('filters and pages the authorized user directory without expanding email visibility', async () => {
+  const filter = 'admin/users?status=active&role=user&order=oldest&pageSize=1';
+  const response = await a.get(filter + '&query=' + m.id).expect(200);
+  expect(response.body.total).toBe(1);
+  expect(response.body.counts).toEqual({ active: 3, suspended: 0, unverified: 0 });
+  expect(response.body.items[0].id).toBe(m.id);
+  expect(response.body.items[0]).not.toHaveProperty('email');
+  expect((await a.get(filter + '&query=test').expect(200)).body.total).toBeGreaterThan(0);
+  expect((await a.get(filter + '&query=.*').expect(200)).body.total).toBe(0);
+  expect((await a.get(filter + '&page=2').expect(200)).body.items).toHaveLength(0);
+  await a.get('admin/users?status=unknown').expect(422);
+  await m.get(filter).expect(403);
+});
 it('publishes only reviewed enum projections, protects private reports and supports removal', async () => {
   const r = (await m.post('reports', { ...report, publish: true }).expect(201)).body;
   const path = 'reports/' + r.id;

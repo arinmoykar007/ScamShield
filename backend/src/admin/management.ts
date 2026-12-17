@@ -10,22 +10,60 @@ import { lessons } from '../../../frontend/src/pages/learning/content';
 
 export function management(api: Routes, delivery?: Mailer) {
   read(api, 'users', 'users.read', async (req, res) => {
-    const { page, pageSize, query } = parseInput(
-      paging.extend({ query: z.string().trim().max(100).optional() }),
+    const { page, pageSize, query, role, status, order } = parseInput(
+      paging.extend({
+        query: z.string().trim().max(254).optional(),
+        role: z.enum(['user', 'admin']).optional(),
+        status: z.enum(['active', 'suspended', 'unverified']).optional(),
+        order: z.enum(['oldest', 'newest']).default('newest'),
+      }),
       req.query,
     );
-    const match = query ? { email: query.toLowerCase() } : {};
-    const rows = await User.find(match, 'name role verified suspended')
-      .sort('-_id')
+    const match = {
+      ...(role ? { role } : {}),
+      ...(status
+        ? {
+            suspended: status === 'suspended',
+            ...(status !== 'suspended' ? { verified: status === 'active' } : {}),
+          }
+        : {}),
+      ...(query
+        ? query.includes('@')
+          ? { email: query.toLowerCase() }
+          : /^[a-f0-9]{24}$/i.test(query)
+            ? { _id: query }
+            : { name: new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }
+        : {}),
+    };
+    const rows = await User.find(match, 'name role verified suspended createdAt')
+      .sort(order === 'oldest' ? 'createdAt _id' : '-createdAt -_id')
+      .maxTimeMS(3000)
       .skip((page - 1) * pageSize)
       .limit(pageSize);
+    const groups = await User.aggregate<{
+      _id: 'active' | 'suspended' | 'unverified';
+      count: number;
+    }>([
+      {
+        $group: {
+          _id: {
+            $cond: ['$suspended', 'suspended', { $cond: ['$verified', 'active', 'unverified'] }],
+          },
+          count: { $sum: 1 },
+        },
+      },
+    ]).option({ maxTimeMS: 3000 });
+    const counts = { active: 0, suspended: 0, unverified: 0 };
+    for (const row of groups) counts[row._id] = row.count;
     res.json({
+      counts,
       page,
       pageSize,
-      total: await User.countDocuments(match),
+      total: await User.countDocuments(match).maxTimeMS(3000),
       items: rows.map((u) => ({
         id: u.id,
         name: u.name,
+        createdAt: u.createdAt,
         role: u.role,
         verified: u.verified,
         suspended: u.suspended,

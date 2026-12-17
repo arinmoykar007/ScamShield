@@ -78,7 +78,15 @@ export function Choices({ quick = false }: { quick?: boolean }) {
               <Icon name={icon} size={24} />
             </span>
             <strong className="ss-type-heading-h3">{ui(kind)}</strong>
-            <span>{ui(quick ? short : detail)}</span>
+            <span>
+              {ui(
+                quick
+                  ? short
+                  : kind === 'Screenshot' && import.meta.env.MODE === 'live'
+                    ? 'Extract and review text or enter it manually.'
+                    : detail,
+              )}
+            </span>
             <span className="scan-arrow">
               <Icon name="ChevronRight" />
             </span>
@@ -88,21 +96,31 @@ export function Choices({ quick = false }: { quick?: boolean }) {
     </div>
   );
 }
-export function Metrics({ rows, history = false }: { rows: Scan[]; history?: boolean }) {
+export function Metrics({
+  rows,
+  history = false,
+  totals,
+}: {
+  rows: Scan[];
+  history?: boolean;
+  totals?: Record<string, number>;
+}) {
   const count = (...labels: string[]) => rows.filter((r) => labels.includes(r.severity)).length;
-  const metrics = history
-    ? {
-        'Total scans': rows.length,
-        'Low-risk scans': count('Low'),
-        'Suspicious scans': count('Moderate', 'High', 'Critical'),
-        'Bookmarked scans': rows.filter((r) => r.bookmarked).length,
-      }
-    : {
-        'Total scans': rows.length,
-        'Low risk': count('Low'),
-        'Moderate risk': count('Moderate'),
-        'High / critical': count('High', 'Critical'),
-      };
+  const metrics =
+    totals ??
+    (history
+      ? {
+          'Total scans': rows.length,
+          'Low-risk scans': count('Low'),
+          'Suspicious scans': count('Moderate', 'High', 'Critical'),
+          'Bookmarked scans': rows.filter((r) => r.bookmarked).length,
+        }
+      : {
+          'Total scans': rows.length,
+          'Low risk': count('Low'),
+          'Moderate risk': count('Moderate'),
+          'High / critical': count('High', 'Critical'),
+        });
   return (
     <div className="scan-four">
       {Object.entries(metrics).map(([name, value]) => (
@@ -114,7 +132,7 @@ export function Metrics({ rows, history = false }: { rows: Scan[]; history?: boo
     </div>
   );
 }
-export function Rating({ record: r }: { record: Scan }) {
+export function Rating({ record: r }: { record: Pick<Scan, 'severity' | 'score'> }) {
   return (
     <RiskBadge
       severity={r.severity}

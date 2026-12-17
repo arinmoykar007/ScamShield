@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import mongoose from 'mongoose';
-import { Scan, User, type Account } from '../database';
+import { proof, code } from '../auth/security';
+import { cookie, limit } from '../core';
+import { Progress } from './learning';
+import { Report, Post, Notice, Ticket, live } from './records';
+import { Token, Session, Scan, User, type Account } from '../database';
 import { authenticated, parseInput, requireThat, state, type Routes } from '../core';
 
 const profile = z
@@ -85,7 +89,74 @@ export function settings(user: Account) {
 export function lifetime(p: z.infer<typeof preferences>) {
   return p.history && p.retention !== 'Session only' ? parseInt(p.retention) * 86400000 : 0;
 }
-export function profileRoutes({ add }: Routes) {
+const confirm = z.strictObject({ password: z.string().min(1).max(128), code: code.optional() });
+export function profileRoutes({ add, c }: Routes) {
+  add(
+    'post',
+    '/account/export',
+    'Export own active member data',
+    confirm,
+    authenticated,
+    limit(3),
+    async (req, res) => {
+      const { user } = state(req);
+      const input = parseInput(confirm, req.body);
+      await proof(user, c.key, input.password, input.code);
+      const owner = user._id,
+        match = { owner, ...live() };
+      const [scans, reports, learning, support, notifications] = await Promise.all([
+        Scan.find(
+          match,
+          'kind status severity score signals plan feedback bookmarked ruleVersion createdAt',
+        ),
+        Report.find(
+          match,
+          'title description category platform evidenceId consentAt publish status',
+        ),
+        Progress.find({ owner }, 'item saved done score'),
+        Ticket.find(match, 'subject category messages status createdAt'),
+        Notice.find(match, 'kind title unread createdAt'),
+      ]);
+      res.json({
+        profile: publicProfile(user),
+        preferences: settings(user),
+        scans,
+        reports,
+        learning,
+        support,
+        notifications,
+      });
+    },
+  );
+  add(
+    'delete',
+    '/account',
+    'Delete own member account',
+    confirm.extend({ confirm: z.literal('DELETE') }),
+    authenticated,
+    limit(3),
+    async (req, res) => {
+      const { user } = state(req);
+      requireThat(user.role === 'user', 403, 'forbidden');
+      const input = parseInput(confirm.extend({ confirm: z.literal('DELETE') }), req.body);
+      await proof(user, c.key, input.password, input.code);
+      await mongoose.connection.transaction(async (session) => {
+        const owner = user._id;
+        requireThat(
+          (await User.deleteOne({ _id: owner, epoch: user.epoch, role: 'user' }, { session }))
+            .deletedCount,
+          401,
+          'unauthorized',
+        );
+        const reports = await Report.find({ owner }, '_id').session(session);
+        await Post.deleteMany({ source: { $in: reports.map((r) => r.id) } }, { session });
+        for (const collection of [Session, Token, Scan, Report, Ticket, Notice, Progress]) {
+          await collection.collection.deleteMany({ owner }, { session });
+        }
+      });
+      res.set('Set-Cookie', cookie(c, '', 0)).sendStatus(204);
+    },
+  );
   add('get', '/account/profile', 'Own profile', undefined, authenticated, (req, res) => {
     res.json(publicProfile(state(req).user));
   });

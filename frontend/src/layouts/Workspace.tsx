@@ -1,5 +1,6 @@
 import { ui } from '../locales/ui';
-import { useState } from 'react';
+import { useState, useRef, useSyncExternalStore } from 'react';
+import { IconButton } from '../components/ui/buttons';
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AdminSidebar, UserSidebar } from '../components/ui/navigation/Sidebar';
@@ -22,6 +23,13 @@ import {
 } from '../routes/manifest';
 import { WorkspaceFrame } from './WorkspaceFrame';
 
+const mobile =
+  import.meta.env.MODE === 'live' ? window.matchMedia('(max-width: 800px)') : undefined;
+function observeWidth(listener: () => void) {
+  mobile?.addEventListener('change', listener);
+  return () => mobile?.removeEventListener('change', listener);
+}
+const smallScreen = () => mobile?.matches ?? false;
 export function Fallback({ denied = false }: { denied?: boolean }) {
   const { session } = useSession();
   const navigate = useNavigate();
@@ -53,8 +61,11 @@ export function Workspace({ role }: { role: Role }) {
   return <ActiveWorkspace role={role} />;
 }
 function ActiveWorkspace({ role }: { role: Role }) {
+  const small = useSyncExternalStore(observeWidth, smallScreen);
+  const drawer = useRef<HTMLDialogElement>(null);
+
   const scans = useScans();
-  const { update } = useSession();
+  const { update, server } = useSession();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const core = role === 'user' && scanPaths.includes(pathname);
@@ -85,6 +96,7 @@ function ActiveWorkspace({ role }: { role: Role }) {
     ) ?? items[0];
   const root = t(admin ? 'admin' : 'workspace');
   function select(label: string) {
+    drawer.current?.close();
     if (scans.member.locked && label !== 'Sign out') {
       navigate('/settings');
       return;
@@ -107,7 +119,7 @@ function ActiveWorkspace({ role }: { role: Role }) {
     navigate(match?.path === '/faq' ? '/settings/help' : (match?.path ?? overview(role)));
   }
   const controls = {
-    collapsed,
+    collapsed: small ? false : collapsed,
     onToggle: () => toggle({ value: !collapsed, pref: p.compact }),
     active: current.label,
     onSelect: select,
@@ -130,15 +142,15 @@ function ActiveWorkspace({ role }: { role: Role }) {
     <Topbar
       items={[{ label: root }, { label: current.label }]}
       user={
-        admin
+        admin && !server
           ? { name: t('Admin account'), email: demos[role] }
           : { name: profile.name, email: profile.email, image }
       }
       language={i18n.language}
-      onLanguage={(l) => void i18n.changeLanguage(l)}
+      onLanguage={server?.language ?? ((l) => void i18n.changeLanguage(l))}
       onAction={select}
       notices={
-        admin
+        admin && !server
           ? [
               {
                 id: 'sample',
@@ -151,8 +163,10 @@ function ActiveWorkspace({ role }: { role: Role }) {
             ]
           : scans.notices
       }
-      onRead={admin ? () => setUnread(false) : (id) => scans.read(id)}
-      onReadAll={admin ? () => setUnread(false) : () => scans.read()}
+      onRead={
+        server ? (id) => server.read(id) : admin ? () => setUnread(false) : (id) => scans.read(id)
+      }
+      onReadAll={server ? () => server.read() : admin ? () => setUnread(false) : () => scans.read()}
     />
   );
   if (scans.member.locked && pathname !== '/settings') return <Navigate replace to="/settings" />;
@@ -168,7 +182,52 @@ function ActiveWorkspace({ role }: { role: Role }) {
       <a href="#workspace-main" className="skip">
         {t('Skip to content')}
       </a>
-      <WorkspaceFrame side={side} bar={bar}>
+      <WorkspaceFrame
+        side={
+          small ? (
+            <dialog
+              ref={drawer}
+              id="workspace-navigation"
+              aria-label={root}
+              className="workspace-drawer"
+
+              onClick={(e) => {
+                if (e.target === e.currentTarget) drawer.current?.close();
+              }}
+            >
+              <IconButton
+                icon="X"
+                appearance="inverse"
+                aria-label={ui('Close menu')}
+                onClick={() => drawer.current?.close()}
+              />
+              {side}
+            </dialog>
+          ) : (
+            side
+          )
+        }
+        bar={
+          small ? (
+            <div className="workspace-compact">
+              <IconButton
+                icon="Menu"
+                appearance="ghost"
+
+                aria-haspopup="dialog"
+                aria-controls="workspace-navigation"
+                aria-label={ui('Open menu')}
+                onClick={() => {
+                  drawer.current?.showModal();
+                }}
+              />
+              {bar}
+            </div>
+          ) : (
+            bar
+          )
+        }
+      >
         <ContentArea key={pathname} label={root}>
           <main
             id="workspace-main"
@@ -196,6 +255,11 @@ function ActiveWorkspace({ role }: { role: Role }) {
           }}
           onCancel={() => setLogout(false)}
           onConfirm={() => {
+            if (server) {
+              setLogout(false);
+              server.logout();
+              return;
+            }
             update(guest);
             navigate('/signed-out', { replace: true });
           }}
