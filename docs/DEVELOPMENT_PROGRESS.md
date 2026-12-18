@@ -2,6 +2,14 @@
 
 ## Current status
 
+### B28 Vercel API proxy prepared locally
+
+The owner confirmed Render startup and liveness on the isolated production setup. The previous rewrite expected a different environment key. A single [Node function](../frontend/api/proxy.ts) now uses the Vercel Production `BACKEND_URL` and `ORIGIN_SECRET` with a pinned Render origin, platform visitor IP, session and CSRF forwarding, separate Set-Cookie fields, no storage or redirects and a bounded cold wake. Local Vite, backend and providers are unchanged.
+
+13 proxy and production tests plus 20 frontend HTTP and live service tests passed. Backend typecheck and build, live frontend TypeScript and build, lint and formatting passed. A sandbox cache permission error required retrying the frontend build. All 35 freshly built browser files passed the synthetic credential and endpoint scan. Tests used mock upstream calls and disposable MongoDB. Routing order and SPA fallback were checked in configuration only.
+
+Pending review before Git checkpoint and Vercel deployment. Follow [hosted checks](B24_DEPLOYMENT.md#manual-probes-from-an-allowed-network) for original path and query routing, protected guest access, spoof resistance, IP throttling across networks, secure cookie round trips, SPA deep links and cold wake. Keep access restricted and providers off. No hosted changes during this task.
+
 ### B28 first Render startup investigation
 
 The owner reported a successful build of `a24b4b2` followed by configuration failure before MongoDB connection. Six synthetic invalid settings reproduced the same unknown diagnostic. Local diagnostics now identify the rejected setting or category without values. Backend build and four targeted tests passed after correcting the Render test fixture. The deployed variable is still unknown. Next, compare Render environment entries against the deployment guide. No hosted changes or redeployment during diagnosis.

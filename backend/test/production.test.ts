@@ -77,19 +77,19 @@ it('reports only safe configuration labels for rejected Render settings', () => 
     throw Error('Expected configuration rejection');
   }
 });
-it('keeps API transforms before static files and SPA fallback with no secret values', () => {
+it('keeps the API function before static files and SPA fallback with no secret values', () => {
   const v = JSON.parse(readFileSync(resolve('../frontend/vercel.json'), 'utf8'));
   expect(v.buildCommand).toContain('--mode live');
   const [apiRoute, headers, assets, spa] = v.routes;
-  expect(apiRoute.dest).toBe('${RENDER_API_ORIGIN}/api/v1/$1');
-  expect('/api/v1/auth/current').toMatch(new RegExp('^' + apiRoute.src + '$'));
-  expect(apiRoute.transforms[0]).toEqual({
-    type: 'request.headers',
-    op: 'set',
-    target: { key: 'x-origin-secret' },
-    args: '$ORIGIN_SECRET',
-    env: ['ORIGIN_SECRET'],
-  });
+  expect(apiRoute.dest).toBe('/api/proxy');
+  const route = new RegExp('^' + apiRoute.src + '$');
+  expect('/api/v1/auth/current').toMatch(route);
+  expect('/api/v1').toMatch(route);
+  expect('/api/v12').not.toMatch(route);
+  expect('/login').not.toMatch(route);
+  expect('/member/history').not.toMatch(route);
+  expect(JSON.stringify(v)).not.toMatch(/ORIGIN_SECRET|BACKEND_URL|onrender/);
+  expect(v.functions['api/proxy.ts'].maxDuration).toBe(90);
   expect(headers.headers['Content-Security-Policy']).toContain("frame-ancestors 'none'");
   expect(assets.handle).toBe('filesystem');
   expect(spa.dest).toBe('/index.html');
