@@ -1,3 +1,4 @@
+import { ConfigurationError } from './startup';
 import { z } from 'zod';
 import pino from 'pino';
 
@@ -67,20 +68,24 @@ function unsafeMongoOptions(uri: string) {
   }
   return false;
 }
-function unsafeProduction(c: Config) {
+function validateProduction(c: Config) {
   const origin = new URL(c.origins[0]);
-  return (
-    !c.originSecret ||
-    c.originSecret.toLowerCase() === c.key.toLowerCase() ||
+  if (!c.originSecret || c.originSecret.toLowerCase() === c.key.toLowerCase())
+    throw new ConfigurationError('ORIGIN_SECRET');
+  if (
     c.origins.length !== 1 ||
     origin.protocol !== 'https:' ||
     origin.hostname.includes('*') ||
-    /(^|\.)localhost$|^127\.|^\[::1\]$/i.test(origin.hostname) ||
+    /(^|\.)localhost$|^127\.|^\[::1\]$/i.test(origin.hostname)
+  )
+    throw new ConfigurationError('ORIGINS');
+  if (
     !/^mongodb\+srv:\/\/[^/?#@\s]+:[^/?#@\s]+@(?:[a-z0-9-]+\.)+mongodb\.net\/scamshield_production(?:\?|$)/i.test(
       c.uri,
-    ) ||
-    !!c.resend?.from.toLowerCase().endsWith('@resend.dev')
-  );
+    )
+  )
+    throw new ConfigurationError('MONGODB_URI');
+  if (c.resend?.from.toLowerCase().endsWith('@resend.dev')) throw new ConfigurationError('resend');
 }
 export function configuration(env: NodeJS.ProcessEnv) {
   const result = config.safeParse({
@@ -106,18 +111,41 @@ export function configuration(env: NodeJS.ProcessEnv) {
     key: env.SECURITY_KEY,
   });
   if (
-    !result.success ||
-    [env.GEMINI_ENABLED, env.RESEND_ENABLED, env.OCR_ENABLED].some(
-      (x) => x !== undefined && !['true', 'false'].includes(x),
-    ) ||
+    !['development', 'production'].includes(env.NODE_ENV ?? '') ||
+    (env.RENDER === 'true' && env.NODE_ENV !== 'production')
+  )
+    throw new ConfigurationError('NODE_ENV');
+  if (env.NODE_TLS_REJECT_UNAUTHORIZED === '0')
+    throw new ConfigurationError('NODE_TLS_REJECT_UNAUTHORIZED');
+  for (const name of ['GEMINI_ENABLED', 'RESEND_ENABLED', 'OCR_ENABLED'] as const) {
+    const value = env[name];
+    if (value !== undefined && !['true', 'false'].includes(value))
+      throw new ConfigurationError(name);
+  }
+  if (!result.success) {
+    // Only use schema field names. Never retain Zod errors or input values.
+    const fields = {
+      key: 'SECURITY_KEY',
+      originSecret: 'ORIGIN_SECRET',
+      origins: 'ORIGINS',
+      uri: 'MONGODB_URI',
+      port: 'PORT',
+      gemini: 'gemini',
+      resend: 'resend',
+    } as const;
+    const field = result.error.issues[0]?.path[0];
+    throw new ConfigurationError(
+      typeof field === 'string' && Object.hasOwn(fields, field)
+        ? fields[field as keyof typeof fields]
+        : 'invalid',
+    );
+  }
+  if (
     /[<>]/.test(result.data.uri) ||
     (!result.data.production && result.data.uri.split('?')[0].endsWith('/scamshield_production')) ||
-    unsafeMongoOptions(result.data.uri) ||
-    !['development', 'production'].includes(env.NODE_ENV ?? '') ||
-    (env.RENDER === 'true' && !result.data.production) ||
-    env.NODE_TLS_REJECT_UNAUTHORIZED === '0' ||
-    (result.data.production && unsafeProduction(result.data))
+    unsafeMongoOptions(result.data.uri)
   )
-    throw Error('Invalid backend configuration');
+    throw new ConfigurationError('MONGODB_URI');
+  if (result.data.production) validateProduction(result.data);
   return result.data;
 }

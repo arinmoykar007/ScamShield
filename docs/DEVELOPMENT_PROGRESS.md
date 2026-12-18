@@ -2,6 +2,10 @@
 
 ## Current status
 
+### B28 first Render startup investigation
+
+The owner reported a successful build of `a24b4b2` followed by configuration failure before MongoDB connection. Six synthetic invalid settings reproduced the same unknown diagnostic. Local diagnostics now identify the rejected setting or category without values. Backend build and four targeted tests passed after correcting the Render test fixture. The deployed variable is still unknown. Next, compare Render environment entries against the deployment guide. No hosted changes or redeployment during diagnosis.
+
 ### B26 production readiness and B27 final testing — local work approved
 
 The owner approved B26 and B27 after manually verifying new registration, login and website functionality without additional issues. Checkpoint `86ec581` was pushed and verified on main. The follow-up removed hardcoded database overrides in the server and CLI. Production requires `scamshield_production` and development retains `scamshield`. All 15 focused core and production tests passed with disposable MongoDB and the backend build passed. Next, reserve the protected Vercel hostname and obtain the Render service hostname and outbound ranges for manual B28 verification. No hosted checks have run.

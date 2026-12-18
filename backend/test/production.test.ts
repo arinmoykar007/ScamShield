@@ -1,3 +1,4 @@
+import { startupDiagnostic } from '../src/startup';
 import request from 'supertest';
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -51,6 +52,30 @@ it('rejects incomplete ingress, TLS and sender settings without disclosing confi
     ].map((option) => ({ MONGODB_URI: env.MONGODB_URI + '&' + option })),
   ])
     expect(() => configuration({ ...env, ...patch })).toThrow('Invalid backend configuration');
+});
+it('reports only safe configuration labels for rejected Render settings', () => {
+  for (const patch of [
+    { NODE_ENV: 'development' },
+    { PORT: '65536' },
+    { SECURITY_KEY: 'private-value' },
+    { ORIGIN_SECRET: env.SECURITY_KEY },
+    { ORIGIN_SECRET: undefined },
+    { ORIGINS: origin + '/' },
+    { MONGODB_URI: env.MONGODB_URI.replace('_production', '') },
+    { MONGODB_URI: env.MONGODB_URI + '&tls=false' },
+    { OCR_ENABLED: 'yes' },
+    { NODE_TLS_REJECT_UNAUTHORIZED: '0' },
+  ]) {
+    try {
+      configuration({ ...env, RENDER: 'true', ...patch });
+    } catch (error) {
+      const reason = startupDiagnostic(error);
+      expect(reason).toContain(Object.keys(patch)[0]);
+      expect(reason).not.toMatch(/private-value|fixture|mongodb.net|[a-f0-9]{64}/i);
+      continue;
+    }
+    throw Error('Expected configuration rejection');
+  }
 });
 it('keeps API transforms before static files and SPA fallback with no secret values', () => {
   const v = JSON.parse(readFileSync(resolve('../frontend/vercel.json'), 'utf8'));

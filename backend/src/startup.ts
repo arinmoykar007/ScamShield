@@ -1,4 +1,28 @@
 // Never log driver messages, hostnames, stacks, URI values or arbitrary error codes.
+const configurationReasons = {
+  NODE_ENV: 'NODE_ENV must be production on Render',
+  PORT: 'PORT must be an integer from 1 to 65535',
+  SECURITY_KEY: 'SECURITY_KEY must be 64 hexadecimal characters',
+  ORIGIN_SECRET: 'ORIGIN_SECRET must be 64 hexadecimal characters and distinct from SECURITY_KEY',
+  ORIGINS:
+    'ORIGINS must be a canonical origin (one HTTPS origin without trailing slash in production)',
+  MONGODB_URI:
+    'MONGODB_URI invalid. Check credentials format, Atlas SRV host, TLS and database path',
+  NODE_TLS_REJECT_UNAUTHORIZED: 'NODE_TLS_REJECT_UNAUTHORIZED disables TLS verification',
+  GEMINI_ENABLED: 'GEMINI_ENABLED must be true or false',
+  RESEND_ENABLED: 'RESEND_ENABLED must be true or false',
+  OCR_ENABLED: 'OCR_ENABLED must be true or false',
+  gemini: 'Check GEMINI_API_KEY, GEMINI_MODEL and GEMINI_DAILY_LIMIT',
+  resend: 'Check RESEND_API_KEY and RESEND_FROM. Production requires a non-test sender',
+  invalid: 'Invalid backend configuration',
+} as const;
+
+export class ConfigurationError extends Error {
+  constructor(readonly field: keyof typeof configurationReasons) {
+    super('Invalid backend configuration');
+  }
+}
+
 const reasons = new Map<unknown, string>([
   [
     'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR',
@@ -24,6 +48,7 @@ const reasons = new Map<unknown, string>([
 
 export function startupDiagnostic(error: unknown, depth = 0): string {
   if (!error || typeof error !== 'object' || depth > 5) return 'unknown';
+  if (error instanceof ConfigurationError) return configurationReasons[error.field];
   const e = error as {
     code?: unknown;
     cause?: unknown;
