@@ -4,7 +4,7 @@ ScamShield is a digital safety project that aims to help people check suspicious
 
 ## Current status
 
-F00–F17 and B00–B23 are complete for local development. All four B21–B23 review screens are approved. See the [integration handoff](docs/B21_B23_IMPLEMENTATION.md) for verified workflows, test results and remaining limitations. B24 deployment has not started.
+F00–F17 and B00–B23 are complete for local development. All four B21–B23 review screens are approved. See the [integration handoff](docs/B21_B23_IMPLEMENTATION.md) for verified workflows, test results and remaining limitations. [B24 deployment preparation](docs/B24_DEPLOYMENT.md) is in progress. No hosted deployment has occurred.
 
 Before public release, confirm Figma sharing, asset licensing and attribution, and the exposure of personal Git email metadata. Repository visibility changes require explicit approval.
 
@@ -29,6 +29,27 @@ Use Node.js 24.19 or a compatible newer release with npm. On a fresh checkout ru
 Double-click [Start-ScamShield.bat](Start-ScamShield.bat) in the repository root. Keep both terminal windows open. The launcher reuses recognized services and starts missing ones. It checks the API on port 4000, MongoDB readiness and the live proxy before opening [ScamShield](http://localhost:5173). It does not install packages, change credentials or update Atlas network rules. To check running services without starting anything or opening a browser, run `.\Start-ScamShield.bat --check` from the root in PowerShell.
 
 **Shutdown** — Press Ctrl+C in each development terminal you started. Confirm termination if prompted, then close the windows. Closing the browser leaves both servers running.
+
+### Live member access
+
+Launch the live app and [create a member account](http://localhost:5173/signup) using a full name, email, password and matching confirmation. Accept the terms. New passwords require 15–128 characters without composition rules. Registration signs you in and opens the dashboard. Use [Log in](http://localhost:5173/login) for an existing account. Verification is optional for member access. A session lasts 15 minutes by default or one hour when requested at login. Enrolled MFA remains mandatory.
+
+Email is an account identifier until ownership is verified. Use an address you control. With email delivery disabled, Forgot password explains that email recovery is unavailable. No public route uses a development outbox. Old codes are invalid. With genuine delivery configured, request a fresh reset code and use it within 15 minutes with a new password. Only the latest proof works. Sessions are revoked after reset. Optional verification is available under Account security when delivery is enabled.
+
+### Owner-only local recovery
+
+This is a privileged database operation for the project owner, never an ordinary support flow. Obtain separate approval for the exact account first. Independently confirm the owner's identity, the intended development database and the matching member document in Atlas. Privately note the 24-character hexadecimal portion of its MongoDB `_id`. An email or ID alone is not proof of identity. Never send these details, secrets or passwords through chat.
+
+1. Stop your own local app terminals. On a trusted operator workstation use the private development configuration with authorized database access. Do not copy production secrets or change production mode to run the tool.
+2. From the repository root in PowerShell run the following only after approval.
+
+   ```powershell
+   Set-Location backend
+   node --env-file=.env --import tsx owner-recovery.ts --confirm
+   ```
+
+3. At the hidden prompts enter the approved member ID, registered email, new password and confirmation. No input is echoed. Cancel with Ctrl+C if any details are uncertain.
+4. After success restart `Start-ScamShield.bat` and log in with the original email and new password. The command replaces the Argon2id hash, revokes sessions and proofs and records an audit event. Account ID, verification status, preferences, reports and history are retained. It refuses production mode, verified users, suspended users, administrators and MFA accounts. No server route or npm startup command invokes it.
 
 ### Manual startup and mock mode
 

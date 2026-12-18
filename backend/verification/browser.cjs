@@ -13,7 +13,16 @@ const { newSecret, seal, hash, authenticator } = require('../dist/backend/src/au
 const { random } = require('../dist/backend/src/core');
 require('../dist/backend/src/config').log.level = 'silent';
 const root = path.resolve(__dirname, '../../frontend'),
-  out = path.join(root, 'test-results/b23');
+  out = path.join(
+    root,
+    process.argv.includes('--restoration')
+      ? 'test-results/b25-restoration'
+      : process.argv[2] === 'b25'
+        ? 'test-results/b25'
+        : process.argv[2] === 'auth'
+          ? 'test-results/b24'
+          : 'test-results/b23',
+  );
 fs.mkdirSync(out, { recursive: true });
 const origin = 'http://127.0.0.1:4313',
   key = random(),
@@ -69,7 +78,7 @@ async function field(name, value) {
       if (x.type === 'checkbox') {
         if (x.checked !== v) x.click();
       } else {
-        x.value = v;
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(x), 'value').set.call(x, v);
         x.dispatchEvent(new Event('input', { bubbles: true }));
         x.dispatchEvent(new Event('change', { bubbles: true }));
       }
@@ -242,23 +251,604 @@ async function signOut() {
   await click('Log out');
   await has('Signed out');
 }
-async function member() {
+async function authLayout(page) {
+  await run(() => document.fonts.ready.then(() => true));
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await size(width);
+    check(
+      await run(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth + 1 &&
+          !!document.querySelector('form button[type=submit]'),
+      ),
+      page + ' fits ' + width,
+    );
+  }
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440,
+    height: Math.max(1000, await run(() => document.documentElement.scrollHeight)),
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await delay(250);
+  await shot(page + '-1440');
+  await size(1440);
+  await run(() =>
+    document.querySelector('input[name=password]').parentElement.querySelector('button').click(),
+  );
+  await wait(() => document.querySelector('input[name=password]').type === 'text');
+  await run(() =>
+    document.querySelector('input[name=password]').parentElement.querySelector('button').click(),
+  );
+  await wait(() => document.querySelector('input[name=password]').type === 'password');
+}
+async function signup() {
   await go('/signup');
-  await has('Development only');
+  await has('Confirm password');
+  if (mode === 'auth') await authLayout('registration');
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', windowsVirtualKeyCode: 9 });
   check(await run(() => document.activeElement !== document.body), 'keyboard focus');
   await click('Create account');
-  check(await run(() => !!document.activeElement.matches(':invalid')), 'required validation');
-  await run(() => document.querySelector('input[type=checkbox]').click());
-  await submit('Create account', { name: 'Mira Sen', email, password });
-  await has('Verification code');
-  check(letters.length === 1, 'registration and restricted delivery');
-  await submit('Verify email', { code: letters[0].token, password });
-  await has('Stay signed in');
-  await submit('Log in', { email, password: random() });
-  await has('Check your credentials');
-  await submit('Log in', { email, password });
+  await wait(() => !!document.querySelector('[role=alert]'));
+  await submit('Create account', {
+    name: 'Mira Sen',
+    email,
+    password,
+    confirm: random(),
+    terms: true,
+  });
+  await has('Passwords must match');
+  await submit('Create account', { confirm: password });
   await has('No activity yet');
+  check(
+    letters.length === 0 &&
+      (await run(
+        async () =>
+          location.pathname === '/dashboard' &&
+          (await (await fetch('/api/v1/auth/current')).json()).verified === false,
+      )),
+    'immediate unverified member access without mail',
+  );
+}
+async function authentication() {
+  await signup();
+  await go('/dashboard');
+  await has('No activity yet');
+  await signOut();
+  await go('/login');
+  await has('Stay signed in');
+  await authLayout('login');
+  await click('Forgot password?');
+  await has('No email has been sent');
+  check(await run(() => !document.querySelector('form')), 'email recovery unavailable');
+  await go('/login');
+  await submit('Log in', { email, password: random() });
+  await has('Check your email and password');
+  await submit('Log in', { email, password, remember: true });
+  await has('No activity yet');
+  check(
+    await run(
+      async () => (await (await fetch('/api/v1/auth/current')).json()).duration === 3600000,
+    ),
+    'returning member and remembered session',
+  );
+  await signOut();
+  const m = await fixture('Verified member');
+  await signIn(m.address);
+  await has('No activity yet');
+  await signOut();
+  console.log('PASS verified member login and logout');
+  for (const lang of ['hi', 'bn']) {
+    await go('/');
+    await wait(() => !!document.querySelector('footer [role=combobox]'));
+    await run(() =>
+      document
+        .querySelector('footer [role=combobox]')
+        .scrollIntoView({ block: 'center', behavior: 'instant' }),
+    );
+    await run(() => document.querySelector('footer [role=combobox]').click());
+    await wait(() => document.querySelectorAll('[role=option]').length === 3);
+    await run((i) => document.querySelectorAll('[role=option]')[i].click(), lang === 'hi' ? 1 : 2);
+    await wait((l) => document.documentElement.lang === l, lang);
+    await size(390);
+    for (const path of ['/signup', '/login', '/forgot-password']) {
+      await route(path);
+      await wait(
+        (l) =>
+          document.documentElement.lang === l &&
+          (l === 'hi' ? /[अ-ह]/ : /[অ-হ]/).test(document.querySelector('#auth-main').innerText),
+        lang,
+      );
+      check(
+        await run(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        lang + ' ' + path + ' at 390',
+      );
+    }
+    await size(1440);
+  }
+}
+async function practice(sim, right, capture = false) {
+  const { questions, scenarios } = require('../dist/frontend/src/pages/learning/content');
+  const choices = sim
+    ? scenarios.map((row) => ['Likely genuine', 'Suspicious', 'Not sure'].indexOf(row[3]))
+    : questions.map((q) => q[2]);
+  await route(sim ? '/learning/simulator' : '/learning/quiz/0');
+  await has('Previous best');
+  const label = sim ? 'simulator' : 'quiz';
+  if (capture) {
+    await layouts(label + ' intro');
+    await shot('after-' + label + '-intro');
+  }
+  await click(sim ? 'Start practice' : 'Start quiz');
+  for (let i = 0; i < choices.length; i++) {
+    const answer = i < right ? choices[i] : (choices[i] + 1) % (sim ? 3 : 4);
+    await wait((n) => !!document.querySelector('input[name="answer-' + n + '"]'), i);
+    if (i === 0 && capture) {
+      check(
+        await run(() =>
+          [...document.querySelectorAll('main button')].some(
+            (b) => b.disabled && /Next question|Submit decision/.test(b.innerText),
+          ),
+        ),
+        'answer required',
+      );
+      await run(() => document.querySelector('.member-option input').focus());
+      await send('Input.dispatchKeyEvent', {
+        type: 'keyDown',
+        key: ' ',
+        code: 'Space',
+        windowsVirtualKeyCode: 32,
+      });
+      await send('Input.dispatchKeyEvent', {
+        type: 'keyUp',
+        key: ' ',
+        code: 'Space',
+        windowsVirtualKeyCode: 32,
+      });
+      await wait(() => document.querySelector('.member-option input').checked);
+      check(
+        await run(
+          () => getComputedStyle(document.activeElement.closest('label')).outlineStyle !== 'none',
+        ),
+        'visible choice focus',
+      );
+    }
+    await run(
+      (n) =>
+        document.querySelectorAll('.member-option input[type=radio]')[n].closest('label').click(),
+      answer,
+    );
+    if (sim)
+      await run(
+        (signs) =>
+          signs.forEach((n) =>
+            document
+              .querySelectorAll('.member-option input[type=checkbox]')
+              [n].closest('label')
+              .click(),
+          ),
+        scenarios[i][5],
+      );
+    if (capture && i === 0) {
+      if (!sim) await click('Flag for review');
+      await layouts(label);
+      check(
+        await run(() => {
+          const el = document.querySelector('.member-option input:checked').closest('label');
+          const style = getComputedStyle(el);
+          function light(rgb) {
+            const [r, g, b] = rgb
+              .match(/\d+/g)
+              .map((x) => Number(x) / 255)
+              .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          }
+          return (
+            (light(style.backgroundColor) + 0.05) / (light(style.color) + 0.05) >= 4.5 &&
+            [...document.querySelectorAll('.member-option input')].every((i) =>
+              i.labels[0]?.innerText.trim(),
+            )
+          );
+        }),
+        'selected choice contrast and labels',
+      );
+      await shot('after-' + label);
+      await click(sim ? 'Submit decision' : 'Next question');
+      await wait(() => !!document.querySelector('[name=answer-1]'));
+      check(
+        await run(() => !document.querySelector('.practice-options input:checked')),
+        'independent questions and indicators',
+      );
+      await click('Previous');
+      await wait(
+        (n) => document.querySelector('[name=answer-0]:checked')?.value === String(n),
+        answer,
+      );
+      if (sim)
+        check(
+          await run(
+            () =>
+              document.querySelectorAll('.member-option input[type=checkbox]:checked').length === 2,
+          ),
+          'retained indicators',
+        );
+      else await has('Remove flag');
+    }
+    const retry = mode === 'updates' && right === 0 && i === choices.length - 1;
+    if (retry)
+      await send('Network.setBlockedURLs', {
+        urls: ['*/api/v1/learning/' + (sim ? 'simulation' : 'quiz')],
+      });
+    await click(
+      sim ? 'Submit decision' : i === choices.length - 1 ? 'Submit quiz' : 'Next question',
+    );
+    if (retry) {
+      await has('Answers retained');
+      check(
+        await run(() => !!document.querySelector('.member-option input:checked')),
+        label + ' retains selection after transport failure',
+      );
+      await shot('after-' + label + '-retry');
+      await send('Network.setBlockedURLs', { urls: [] });
+      await click('Retry submission');
+    }
+  }
+  await has(sim ? 'Simulation results' : 'Quiz results');
+  const percent = Math.round((100 * right) / choices.length);
+  check(
+    await run(
+      (n) => document.querySelector('.practice-results strong')?.textContent === n + '%',
+      percent,
+    ),
+    label + ' ' + percent + '%',
+  );
+  if (sim)
+    check(
+      await run(
+        () => document.querySelectorAll('.practice-results strong')[2]?.textContent === '7',
+      ),
+      'seven independently identified signs',
+    );
+  if (capture) {
+    await layouts(label + ' results');
+    await shot('after-' + label + '-results');
+    await click(sim ? 'Practice again' : 'Retake quiz');
+    await wait(
+      () =>
+        !!document.querySelector('.member-option input') &&
+        !document.querySelector('.member-option input:checked'),
+    );
+    await click(sim ? 'Exit practice' : 'Exit quiz');
+    await click('Resume attempt');
+  }
+}
+async function audit() {
+  if (mode !== 'updates')
+    for (const page of [
+      '',
+      'features',
+      'how-it-works',
+      'scam-awareness',
+      'about',
+      'contact',
+      'faq',
+      'privacy',
+      'login',
+      'forgot-password',
+      'session-expired',
+    ]) {
+      await go('/' + page);
+      await wait(() => !!document.querySelector('h1'));
+      for (const width of widths) {
+        await size(width);
+        check(
+          await run(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          (page || 'home') + ' ' + width,
+        );
+      }
+      await shot('after-' + (page || 'home'));
+    }
+  await signup();
+  for (const page of [
+    'dashboard',
+    'scan',
+    'history',
+    'notifications',
+    'community',
+    'report',
+    'profile',
+    'settings',
+    'community/feed',
+    'community/mine',
+    'community/trends',
+    'community/guidelines',
+    'settings/two',
+    'settings/sessions',
+    'settings/account',
+    'settings/edit',
+    'settings/language',
+    'settings/privacy',
+    'settings/scans',
+    'settings/notifications',
+    'settings/appearance',
+    'settings/help',
+    'settings/support',
+    'settings/security',
+    'learning/recent',
+    'results',
+  ]) {
+    if (mode === 'updates' && !/^(community|report|settings)/.test(page)) continue;
+    await route('/' + page);
+    await wait(() => !!document.querySelector('main h1'));
+    if (mode === 'updates')
+      check(await run(() => !document.querySelector('main [role=alert]')), page + ' loaded');
+    if (page === 'community/trends') {
+      await click('Last 30 days');
+      await has('Most reported categories');
+      check(
+        await run(() => !!document.querySelector('main button[aria-pressed=true]')),
+        'community time filter',
+      );
+    }
+    await layouts(page);
+    await shot('after-' + page.replace('/', '-'));
+  }
+}
+async function evidence() {
+  const { Post } = require('../dist/backend/src/member/records');
+  await Post.insertMany(
+    ['Shopping', 'Shopping', 'Investment'].map((category) => ({
+      source: random(),
+      category,
+      platform: 'SMS',
+    })),
+  );
+  await signup();
+  await route('/community/trends');
+  await wait(() => document.querySelectorAll('.member-volume').length === 2);
+  check(
+    await run(
+      () =>
+        [...document.querySelectorAll('.member-volume')].map((e) => e.value).join(',') === '2,1',
+    ),
+    'ranked server counts',
+  );
+  await layouts('populated trends');
+  await shot('after-populated-trends');
+  await route('/community/feed');
+  await has('User-submitted concern');
+  await layouts('populated feed');
+  await shot('after-populated-feed');
+  await route('/learning/quiz/0');
+  await click('Start quiz');
+  await click('10');
+  await wait(() => !!document.querySelector('[name=answer-9]'));
+  await run(() => document.querySelector('[name=answer-9]').closest('label').click());
+  await click('Submit quiz');
+  await has('Choose an answer for each question');
+  check(
+    await run(() => !!document.querySelector('[name=answer-0]')),
+    'incomplete attempt returns to first unanswered question',
+  );
+  await shot('after-quiz-validation');
+  await route('/learning/lesson/0-0');
+  await click('Mark complete & continue');
+  await has('Previous lesson');
+  await practice(false, 10);
+  await practice(true, 5);
+  await go('/learning/progress');
+  await wait(() => !!document.querySelector('.learning-awards'));
+  check(
+    await run(() => document.querySelectorAll('.learning-awards [data-kind=good]').length === 4),
+    'four persisted awards after lesson and perfect attempts',
+  );
+  await run(() =>
+    document
+      .querySelector('.learning-awards')
+      .scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  await shot('after-achievements');
+}
+async function restoration() {
+  await signup();
+  for (const [path, label, name] of [
+    ['/learning', 'Start learning', 'learning'],
+    ['/learning/topics', 'Explore topic', 'topics'],
+    ['/learning/module/0', 'Take module quiz', 'module'],
+    ['/learning/lesson/0-0', 'Bookmark lesson', 'lesson'],
+  ]) {
+    await route(path);
+    await has(label);
+    await layouts(name);
+    await shot('after-' + name);
+  }
+  await click('Bookmark lesson');
+  await has('Remove bookmark');
+  await click('Mark complete & continue');
+  await has('Previous lesson');
+  await route('/learning/topics');
+  await click('Advanced filters');
+  await layouts('learning filters');
+  await shot('after-filters');
+  await route('/learning/saved');
+  await has('Remove bookmark');
+  await layouts('saved resources');
+  await shot('after-saved');
+  await practice(false, 4, true);
+  await practice(true, 2, true);
+  await go('/learning/progress');
+  await has('Achievements');
+  await wait(() => document.querySelector('main').innerText.includes('40%'));
+  await layouts('learning progress');
+  await shot('after-progress');
+  await signOut();
+  await signIn();
+  await wait(() => location.pathname === '/dashboard');
+  await route('/learning');
+  await has('Continue learning');
+  await wait(() => document.querySelector('main').innerText.includes('40%'));
+  await shot('after-returning');
+  await route('/learning/saved');
+  await has('Remove bookmark');
+  console.log('PASS persisted lessons, score and bookmark after sign in');
+  await route('/settings');
+  for (const lang of ['hi', 'bn']) {
+    await field('siteLanguage', lang);
+    await run(() => document.querySelector('[name=siteLanguage]').form.requestSubmit());
+    await wait((l) => document.documentElement.lang === l, lang);
+    await route('/learning/quiz/0');
+    await wait(() => !!document.querySelector('.practice-intro'));
+    await run(() => document.querySelector('.practice-intro + div button').click());
+    await wait(() => !!document.querySelector('.member-option'));
+    await layouts('quiz ' + lang);
+    await size(390);
+    await shot('after-quiz-' + lang);
+    await size(1440);
+    await route('/settings');
+  }
+}
+async function contextual() {
+  await signup();
+  await route('/settings');
+  await wait(() => !!document.querySelector('[name=siteLanguage]'));
+  await layouts('preferences');
+  const focus = async (name) =>
+    run((n) => {
+      const el = document.querySelector('select[name=' + n + ']');
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      el.focus();
+      return [...el.options].map((o) => o.text).join(',');
+    }, name);
+  check((await focus('siteLanguage')) === 'English,Hindi,Bengali', 'website names');
+  await send('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'ArrowDown',
+    windowsVirtualKeyCode: 40,
+  });
+  await send('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'ArrowDown',
+    windowsVirtualKeyCode: 40,
+  });
+  await wait(() => document.activeElement.value === 'hi');
+  await shot('website-language');
+  check(
+    (await focus('language')) === 'Use language preference,English,Hindi,Bengali',
+    'analysis names',
+  );
+  await field('language', 'Bengali');
+  await shot('analysis-language');
+  await size(390);
+  await focus('siteLanguage');
+  await shot('preferences-mobile');
+  await click('Save preferences');
+  await wait(() => document.documentElement.lang === 'hi');
+  await go('/settings');
+  const saved = () =>
+    wait(
+      () =>
+        document.documentElement.lang === 'hi' &&
+        document.querySelector('[name=siteLanguage]')?.value === 'hi' &&
+        document.querySelector('[name=language]')?.value === 'Bengali',
+    );
+  await saved();
+  await size(1024);
+  await focus('siteLanguage');
+  await shot('preferences-hi-1024');
+  await route('/settings/security');
+  await click('लॉग आउट करें');
+  await has('Signed out');
+  await signIn();
+  await wait(() => location.pathname === '/dashboard');
+  await route('/settings');
+  await saved();
+  console.log('PASS refresh and login preferences');
+  await field('siteLanguage', 'en');
+  await run(() => document.querySelector('[name=siteLanguage]').form.requestSubmit());
+  await wait(() => document.documentElement.lang === 'en');
+  await size(1440);
+  for (const [kind, name, subject, text, language, score] of [
+    [
+      'Email',
+      'internship',
+      'Summer internship',
+      'Register today for the 8-week internship. Interviews tomorrow in Hall A. Monthly stipend included. https://forms.example/register',
+      'en',
+      0,
+    ],
+    [
+      'Email',
+      'phishing',
+      'Account alert',
+      'Your account will be suspended. Send your password immediately.',
+      'en',
+      93,
+    ],
+    ['URL', 'url', '', 'https://bank-login.example/verify', 'en', 68],
+    [
+      'Message',
+      'verification-threat',
+      '',
+      'Final warning: verify your account at https://bank-login.example/verify',
+      'en',
+      77,
+    ],
+    ['Message', 'bengali', '', 'এখনই পিন পাঠান।', 'bn', 93],
+  ]) {
+    await route('/scan');
+    await wait((k) => {
+      const el = [...document.querySelectorAll('.scan-option')].find((x) =>
+        x.innerText.includes(k),
+      );
+      el?.click();
+      return !!el;
+    }, kind);
+    await has('Review content');
+    if (kind === 'Email') {
+      await field('sender', 'office@team.example');
+      await field('subject', subject);
+    }
+    await field('text', text);
+    check(
+      (await focus('language')) === 'English,Hindi,Bengali' &&
+        (await run(() => document.activeElement.value === 'bn')),
+      'scanner preference',
+    );
+    if (language !== 'bn') await field('language', language);
+    if (name === 'internship') await shot('scanner-language');
+    await click('Analyze');
+    await has('Safety plan');
+    check(
+      await run(
+        ([n, l]) =>
+          document.querySelector('[role=meter]')?.getAttribute('aria-valuenow') === String(n) &&
+          !!document.querySelector('main p[lang=' + l + ']'),
+        [score, language],
+      ),
+      name + ' score and language',
+    );
+    await run(() =>
+      document
+        .querySelector('[role=meter]')
+        .closest('.scan-panel')
+        .scrollIntoView({ block: 'start', behavior: 'instant' }),
+    );
+    if (name === 'verification-threat') {
+      await has('The host looks deceptive');
+      check(
+        await run(() =>
+          ['+9', '+68'].every((value) =>
+            [...document.querySelectorAll('main strong')].some((el) => el.textContent === value),
+          ),
+        ),
+        'displayed pressure and link contributions',
+      );
+    }
+    await shot(name);
+  }
+}
+async function member() {
+  await signup();
   await go('/dashboard');
   await has('No activity yet');
   check(
@@ -286,6 +876,10 @@ async function member() {
       return !!el;
     }, kind);
     await has('Review content');
+    if (process.argv.includes('--restoration')) {
+      await layouts(kind);
+      await shot('after-editor-' + kind);
+    }
     if (kind === 'Screenshot') {
       const upload = async (good) =>
         run(async (good) => {
@@ -297,7 +891,7 @@ async function member() {
           ctx.fillRect(0, 0, 900, 200);
           ctx.fillStyle = 'black';
           ctx.font = '48px Arial';
-          ctx.fillText('Urgent payment today', 32, 100);
+          ctx.fillText('Urgent send OTP', 32, 100);
           const dt = new DataTransfer();
           dt.items.add(
             new File(
@@ -326,7 +920,7 @@ async function member() {
         'text',
         kind === 'URL'
           ? 'https://bank.example/urgent/password'
-          : 'Urgent payment today. Send OTP. <b id="unsafe">test</b>',
+          : 'Urgent send OTP and pay now. <b id="unsafe">test</b>',
       );
     if (kind === 'Email') {
       await field('sender', 'sender@example.invalid');
@@ -337,6 +931,10 @@ async function member() {
     if (kind === 'URL') await field('language', 'bn');
     await click('Analyze');
     await has('Safety plan');
+    if (process.argv.includes('--restoration')) {
+      await layouts(kind + ' results');
+      await shot('after-result-' + kind);
+    }
     check(
       await run(() => !!document.querySelector('mark') && !document.querySelector('#unsafe')),
       'escaped highlights ' + kind,
@@ -348,7 +946,7 @@ async function member() {
       check(
         await run(
           () =>
-            document.querySelector('[role=meter]')?.getAttribute('aria-valuenow') === '94' &&
+            document.querySelector('[role=meter]')?.getAttribute('aria-valuenow') === '100' &&
             document.querySelectorAll('.scan-original .ss-highlight').length === 3,
         ),
         'authoritative score and three evidence spans',
@@ -369,8 +967,14 @@ async function member() {
   await has('Bookmark');
   await click('Bookmark');
   await has('Remove bookmark');
+  if (process.argv.includes('--restoration')) {
+    await layouts('saved history');
+    await shot('after-saved-history');
+  }
   await run(() =>
-    [...document.querySelectorAll('.scan-line input')].slice(0, 2).forEach((x) => x.click()),
+    [...document.querySelectorAll('main table input[type=checkbox]')]
+      .slice(0, 2)
+      .forEach((x) => x.click()),
   );
   await click('Compare');
   await wait(() => !!document.querySelector('.scan-pair .scan-panel'));
@@ -412,25 +1016,12 @@ async function member() {
   await has('pending');
   await route('/community');
   await has('Community insights');
-  await route('/learning');
-  await wait(() => {
-    const l = document.querySelector('.scan-pair button');
-    l?.click();
-    return !!l;
-  });
-  await click('Bookmark');
+  await route('/learning/lesson/0-0');
+  await click('Bookmark lesson');
   await has('Remove bookmark');
-  await click('Complete lesson');
-  await has('Completed');
-  await route('/learning');
-  await has('1 completed');
-  await click('Start quiz');
-  await has('Submit answers');
-  await run(() =>
-    document.querySelectorAll('input[type=radio][value="0"]').forEach((b) => b.click()),
-  );
-  await click('Submit answers');
-  await wait(() => /\d+%/.test(document.querySelector('main').innerText));
+  await click('Mark complete & continue');
+  await has('Previous lesson');
+  await practice(false, 10);
   console.log('PASS reports community lessons quiz');
   await route('/profile');
   await submit('Save profile', { name: 'Mira Patel' });
@@ -545,6 +1136,36 @@ async function admin() {
     check(!(await run(() => !!document.querySelector('[role=alert]'))), label);
   }
   await login(a);
+  if (process.argv.includes('--restoration')) {
+    for (const page of [
+      '',
+      'reports',
+      'analysis',
+      'rules',
+      'feedback',
+      'learning',
+      'support',
+      'analytics',
+      'health',
+      'audit',
+      'roles',
+      'settings',
+      'profile',
+    ]) {
+      await route('/admin' + (page ? '/' + page : ''));
+      if (page === 'learning') await has('Manage content');
+      await layouts('admin ' + page);
+      await shot('after-admin-' + (page || 'overview'));
+    }
+  }
+  if (mode === 'admin-layout') {
+    await route('/admin/learning');
+    await click('Manage content');
+    await has('Replacement reading');
+    await layouts('admin lesson editor');
+    await shot('after-admin-editor');
+    return;
+  }
   await route('/admin/rules');
   await act('rule draft', { pattern: 'synthetic phrase' });
   await has('literal-');
@@ -722,6 +1343,8 @@ async function security() {
   await go('/forgot-password');
   await submit('Request reset', { email: m.address });
   await wait(() => !!document.querySelector('[name=proof]'));
+  // Recovery acknowledges before account lookup and delivery.
+  for (let i = 0; i < 100 && !letters.length; i++) await delay(50);
   check(letters.length === 1, 'private reset outbox');
   await submit('Reset password', { proof: letters[0].token, password: second });
   await has('Password updated');
@@ -741,13 +1364,7 @@ async function security() {
   await click('Synthetic help');
   await submit('Reply', { text: 'Synthetic reply' });
   await has('Synthetic reply');
-  await route('/learning?quiz=sim');
-  await has('Submit answers');
-  await run(() =>
-    document.querySelectorAll('input[type=radio][value="0"]').forEach((b) => b.click()),
-  );
-  await click('Submit answers');
-  await has('Indicators identified');
+  await practice(true, 5);
   await route('/settings/security');
   await submit('Set up authenticator', { password });
   await has('Enable two-factor');
@@ -772,7 +1389,16 @@ async function main() {
   if (!uri.startsWith('mongodb://127.0.0.1:')) throw Error('not local');
   await connect(uri);
   const app = createApp(
-    { production: false, key, port: 0, origins: [origin], uri },
+    {
+      production: false,
+      key,
+      port: 0,
+      origins: [origin],
+      uri,
+      ...(mode === 'security'
+        ? { resend: { apiKey: random(), from: 'test@example.invalid' } }
+        : {}),
+    },
     {
       async send(letter) {
         letters.push(letter);
@@ -793,6 +1419,12 @@ async function main() {
       proxy: { '/api/v1': 'http://127.0.0.1:' + api.address().port },
     },
   });
+  for (const base of [origin, 'http://127.0.0.1:' + api.address().port])
+    for (const endpoint of ['health', 'ready'])
+      check(
+        (await fetch(base + '/api/v1/' + endpoint)).ok,
+        endpoint + ' ' + (base === origin ? 'proxy' : 'direct'),
+      );
   profile = fs.mkdtempSync(path.join(os.tmpdir(), 'scamshield-check-'));
   chrome = cp.spawn(
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -831,8 +1463,19 @@ async function main() {
   await send('Network.enable');
   await send('Runtime.enable');
   await size(1440);
-  if (mode === 'member') await member();
-  else if (mode === 'admin') await admin();
+  if (mode === 'evidence') await evidence();
+  else if (mode === 'updates') {
+    await audit();
+    await practice(false, 0);
+    await practice(true, 0);
+    await practice(false, 4);
+    await practice(true, 2);
+  } else if (mode === 'audit') await audit();
+  else if (mode === 'restoration') await restoration();
+  else if (mode === 'b25') await contextual();
+  else if (mode === 'auth') await authentication();
+  else if (mode === 'member') await member();
+  else if (mode === 'admin' || mode === 'admin-layout') await admin();
   else if (mode === 'security') await security();
   else if (mode === 'failure') await failure(uri);
   else throw Error('unsupported');
@@ -851,6 +1494,11 @@ main()
       console.log(
         await run(() => [
           location.pathname,
+          navigator.onLine,
+          performance
+            .getEntriesByType('resource')
+            .filter((r) => r.name.endsWith('/learning/quiz'))
+            .map((r) => r.responseStatus),
           document.querySelector('h1')?.innerText,
           [...document.querySelectorAll('button[type=submit]')].map((b) => b.innerText).slice(0, 8),
           document.querySelector('[role=alert]')?.innerText.slice(0, 80),

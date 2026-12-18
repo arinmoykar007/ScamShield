@@ -50,6 +50,12 @@ export const limit = (max: number, windowMs = 60000, keyGenerator?: (req: Reques
     legacyHeaders: false,
     handler: (_req, _res, next) => next(new Problem(429, 'rate_limit')),
   });
+export function loginEligible(user: Account) {
+  return (
+    !user.suspended &&
+    (user.role === 'user' || (user.role === 'admin' && user.verified && !!user.totp))
+  );
+}
 export type State = { user: Account; session: Login; raw: string };
 export function state(req: Request): State {
   const s = req.res?.locals.state as State | undefined;
@@ -234,7 +240,7 @@ export function base(c: Config) {
           epoch: session.epoch,
           suspended: false,
         });
-        if (user) {
+        if (user && loginEligible(user)) {
           if (mutation) {
             const token = req.get('X-CSRF-Token') ?? '';
             requireThat(

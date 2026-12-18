@@ -25,6 +25,15 @@ it('sends only closed-vocabulary context and validates priorities without changi
   await assist(base, false, { analyze });
   expect(analyze).not.toHaveBeenCalled();
   const result = await assist(base, true, { analyze });
+  expect(analyze).toHaveBeenCalledWith(
+    {
+      kind: 'Message',
+      language: 'en',
+      indicators: ['Urgent language', 'Sensitive information'],
+      strengths: ['weak', 'moderate'],
+    },
+    expect.any(AbortSignal),
+  );
   expect(JSON.stringify(analyze.mock.calls)).not.toMatch(/ignore|example.invalid/i);
   expect(result).toMatchObject({
     method: 'ai-assisted',

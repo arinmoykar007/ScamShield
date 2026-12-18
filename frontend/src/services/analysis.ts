@@ -2,7 +2,7 @@ import { presentation } from '../components/shared/risk/risk';
 import { z } from 'zod';
 import { id, str, num, bool, change } from './live';
 import { ApiError } from './http';
-import { kinds, rules, original, validate } from '../features/scans/analysis';
+import { kinds, rules, linkSignals, original, validate } from '../features/scans/analysis';
 import type { Language, ScanRequest, AnalysisResult } from './contracts';
 export const summary = z.object({
   id,
@@ -33,7 +33,10 @@ const response = summary.extend({
     z.object({
       label: z.enum(rules.map((r) => r[0])),
       points: num,
-      reason: z.enum(rules.map((r) => r[3])),
+      reason: z.enum([
+        ...rules.map((r) => r[3]),
+        ...Object.values(linkSignals).map(([, reason]) => reason),
+      ]),
       match: str,
     }),
   ),

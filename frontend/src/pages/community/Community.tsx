@@ -1,3 +1,5 @@
+import { CategoryBars } from './CategoryBars';
+import { Guidelines } from './Guidelines';
 import { ui } from '../../locales/ui';
 import { useState } from 'react';
 import { Dialog } from '../../components/ui/feedback/Dialog';
@@ -15,7 +17,6 @@ import {
   Pick,
   Copy,
   Unavailable,
-  Official,
 } from '../member/Shared';
 import { useMember } from '../member/useMember';
 import { platforms } from '../member/model';
@@ -162,21 +163,7 @@ function Feed({ trends = false }: { trends?: boolean }) {
           <p>
             {items.length} example reports · {f.range}
           </p>
-          {points.length
-            ? points.map((p) => (
-                <div key={p.label}>
-                  <strong>
-                    {p.label} · {p.value}
-                  </strong>
-                  <progress
-                    className="member-volume"
-                    aria-label={p.label}
-                    value={p.value}
-                    max={points[0].value}
-                  />
-                </div>
-              ))
-            : 'No reports for these filters.'}
+          <CategoryBars points={points} />
         </Panel>
         <Panel title="Emerging patterns and platforms">
           {[...new Set(items.map((r) => r.platform))].join(' · ')}
@@ -334,35 +321,7 @@ export function Community({ root, view, id }: { root: string; view: string; id: 
   if (id) return missing;
   if (view === 'mine') return <Tracking />;
   if (view === 'feed' || view === 'trends') return <Feed trends={view === 'trends'} />;
-  if (view === 'guidelines')
-    return (
-      <>
-        <Heading
-          code="06.11"
-          title="Community guidelines"
-          description="Report responsibly and protect personal information."
-        />
-        <Panel title="Report responsibly">
-          Describe your own experience accurately. Avoid unsupported accusations.
-        </Panel>
-        <Panel title="Protect personal information">
-          Remove names, phone numbers, addresses, passwords, OTPs and financial credentials.
-        </Panel>
-        <Panel title="Prohibited content">
-          No harassment, doxxing, threats, spam or malicious links.
-        </Panel>
-        <Panel title="Moderation">
-          Real moderation would require a service. Approval would not establish fraud.
-        </Panel>
-        <Official />
-        <Row>
-          <Go to="/report" primary>
-            Report a scam
-          </Go>
-          <Go to="/community">Back to community</Go>
-        </Row>
-      </>
-    );
+  if (view === 'guidelines') return <Guidelines />;
   if (view) return missing;
   return (
     <>

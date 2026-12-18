@@ -6,24 +6,7 @@ import { RiskBadge } from '../../components/shared/risk/Indicators';
 import { kinds, type Scan } from './analysis';
 import { useScans } from './repository';
 import type { ReactNode } from 'react';
-const options = {
-  Message: [
-    'MessageSquare',
-    'Review SMS or chat text',
-    'Paste a suspicious SMS, chat or social media message.',
-  ],
-  Email: ['Mail', 'Check sender and content', 'Review sender details and email content.'],
-  Screenshot: [
-    'Image',
-    'Review text from an image',
-    'Choose a screenshot and enter text manually or try the simulated sample.',
-  ],
-  URL: [
-    'Link',
-    'Review address patterns',
-    'Paste a suspicious address without opening it. No live reputation lookup.',
-  ],
-} as const;
+import { options } from './scanOptions';
 export function Panel({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section className="sd-surface scan-panel">
@@ -68,6 +51,7 @@ export function Choices({ quick = false }: { quick?: boolean }) {
         return (
           <button
             className="sd-surface scan-option"
+            data-kind={kind}
             key={kind}
             onClick={() => {
               patch({ draft: { kind, text: '' } });
@@ -87,6 +71,11 @@ export function Choices({ quick = false }: { quick?: boolean }) {
                     : detail,
               )}
             </span>
+            {!quick && (
+              <span className="ss-type-button-default scan-action">
+                {ui('Scan')} · {ui(kind)}
+              </span>
+            )}
             <span className="scan-arrow">
               <Icon name="ChevronRight" />
             </span>

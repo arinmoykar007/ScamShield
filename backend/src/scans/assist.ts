@@ -7,7 +7,12 @@ import { domainToUnicode } from 'node:url';
 import ipaddr from 'ipaddr.js';
 
 type Result = ReturnType<typeof evaluate>;
-type Context = { kind: Result['kind']; language: Result['language']; indicators: string[] };
+type Context = {
+  kind: Result['kind'];
+  language: Result['language'];
+  indicators: string[];
+  strengths: ('weak' | 'moderate' | 'strong')[];
+};
 export interface AiProvider {
   analyze(context: Context, signal: AbortSignal): Promise<unknown>;
 }
@@ -118,7 +123,7 @@ export function gemini(config: NonNullable<Config['gemini']>): AiProvider {
                 parts: [
                   {
                     text:
-                      'Prioritize the most actionable supplied fraud indicator in this combination. Return its exact label as priority and corresponding category. Mapping: ' +
+                      'Only contextual rule matches are supplied. Prioritize strong credential or payment requests over supporting urgency, identity and link signals. Strengths correspond to indicators in order. Do not infer sender authenticity, intent beyond the labels or safety. Return its exact label as priority and corresponding category. Mapping: ' +
                       JSON.stringify(
                         Object.fromEntries(rules.map(([name], i) => [name, contexts[i]])),
                       ) +
@@ -192,6 +197,7 @@ export async function assist(
   reputation?: Reputation,
   url?: string,
 ) {
+  const { weights, ...assessment } = result;
   const labels = result.evidence.map((e) => e.label);
   const indicators = labels.map((label) => contexts[rules.findIndex(([name]) => name === label)]);
   let status = 'not_requested',
@@ -204,7 +210,14 @@ export async function assist(
       try {
         const raw = await bounded(timed, () =>
           provider.analyze(
-            { kind: result.kind, language: result.language, indicators: [...labels] },
+            {
+              kind: result.kind,
+              language: result.language,
+              indicators: [...labels],
+              strengths: weights.map((weight) =>
+                weight >= 60 ? 'strong' : weight >= 30 ? 'moderate' : 'weak',
+              ),
+            },
             timed,
           ),
         );
@@ -258,14 +271,16 @@ export async function assist(
       'লিংকের গন্তব্য যাচাই করা হয়নি।',
     ],
   ];
-  const focus = indicators[Math.max(0, priority)];
+  const leading = weights.reduce((best, w, i) => (w > weights[best] ? i : best), 0);
+  const focus = indicators[priority >= 0 ? priority : leading];
   const explanation = focus
     ? rationale[contexts.indexOf(focus)][lang] + ' ' + result.explanation
     : result.explanation;
   const actions = indicators.map(
     (k) => instructions[k][['en', 'hi', 'bn'].indexOf(result.language)],
   );
-  if (priority >= 0) actions.unshift(...actions.splice(priority, 1));
+  const first = priority >= 0 ? priority : leading;
+  if (actions.length) actions.unshift(...actions.splice(first, 1));
   let reputationStatus = 'unknown';
   const host = url && publicHost(url);
   if (host && reputation && !timed.aborted)
@@ -276,7 +291,7 @@ export async function assist(
       /* Unknown stays unknown. */
     }
   return {
-    ...result,
+    ...assessment,
     explanation,
     structure: result.structuralIndicators.map((code) => ({
       code,
@@ -287,6 +302,8 @@ export async function assist(
     reputation: reputationStatus,
     undetected: rules.map(([name]) => name).filter((name) => !labels.includes(name)),
     confidence: result.status === 'Unavailable' ? 'insufficient' : 'limited',
-    plan: [...new Set([...actions, ...result.recommendations])],
+    plan: [
+      ...new Set([...actions, ...(indicators.includes('identity') ? [] : result.recommendations)]),
+    ],
   };
 }

@@ -7,6 +7,7 @@ import {
   csrf,
   digest,
   limit,
+  loginEligible,
   objectId,
   parseInput,
   random,
@@ -39,7 +40,7 @@ function describe(c: Config, s?: State) {
     twoFactorEnabled: !!user.totp,
   };
 }
-async function rotate(
+export async function rotate(
   c: Config,
   req: Request,
   res: Response,
@@ -84,11 +85,7 @@ export function sessionRoutes({ add, c }: Routes) {
       const input = parseInput(signIn, req.body);
       const user = await User.findOne({ email: input.email });
       const correct = await verify(input.password, user?.passwordHash ?? (await dummy));
-      requireThat(
-        user && correct && !user.suspended && user.verified && (user.role !== 'admin' || user.totp),
-        401,
-        'invalid_credentials',
-      );
+      requireThat(user && correct && loginEligible(user), 401, 'invalid_credentials');
       await rotate(c, req, res, user, (input.remember ? 60 : 15) * 60000, !!user.totp);
     },
   );

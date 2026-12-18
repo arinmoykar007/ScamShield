@@ -1,4 +1,253 @@
 export const messages: Record<string, readonly [string, string]> = {
+  'No external complaint is filed.': [
+    'कोई बाहरी शिकायत दर्ज नहीं होती।',
+    'বাইরে কোনো অভিযোগ দায়ের করা হয় না।',
+  ],
+  'Account data': ['खाते का डेटा', 'অ্যাকাউন্টের তথ্য'],
+  'Counts reflect moderated reports only. They do not measure fraud prevalence.': [
+    'ये आँकड़े केवल समीक्षा की गई रिपोर्ट दिखाते हैं। इनसे धोखाधड़ी की व्यापकता नहीं मापी जा सकती।',
+    'শুধু পর্যালোচিত রিপোর্ট গণনা করা হয়েছে। এ থেকে প্রতারণার ব্যাপকতা বোঝা যায় না।',
+  ],
+  'Choose what to scan': ['जाँच के लिए सामग्री चुनें', 'কী স্ক্যান করবেন বেছে নিন'],
+  'Open topic': ['विषय खोलें', 'বিষয় খুলুন'],
+  'Active days': ['सक्रिय दिन', 'সক্রিয় দিন'],
+  'No notifications': ['कोई सूचना नहीं', 'কোনো বিজ্ঞপ্তি নেই'],
+  'Choose a decision and select any warning signs. Only decisions count toward accuracy.': [
+    'अपना निर्णय और चेतावनी के संकेत चुनें। सटीकता केवल निर्णयों से तय होती है।',
+    'সিদ্ধান্ত ও সতর্কতার লক্ষণ বেছে নিন। নির্ভুলতা শুধু সিদ্ধান্ত দিয়ে মাপা হয়।',
+  ],
+  'Signs identified': ['पहचाने गए संकेत', 'চিহ্নিত লক্ষণ'],
+  'Start practice': ['अभ्यास शुरू करें', 'অনুশীলন শুরু করুন'],
+  'Scam simulator': ['धोखाधड़ी का अभ्यास', 'প্রতারণা শনাক্তের অনুশীলন'],
+  'Processing…': ['प्रक्रिया जारी है…', 'প্রক্রিয়া চলছে…'],
+  'All categories': ['सभी श्रेणियाँ', 'সব বিভাগ'],
+  'All levels': ['सभी स्तर', 'সব স্তর'],
+  Alphabetical: ['वर्णक्रम में', 'বর্ণানুক্রমে'],
+  'Any duration': ['कोई भी अवधि', 'যেকোনো সময়কাল'],
+  'Any progress': ['कोई भी प्रगति', 'যেকোনো অগ্রগতি'],
+  'Apply protective habits': ['सुरक्षित आदतें अपनाएँ', 'নিরাপদ অভ্যাস গড়ুন'],
+  'Average score': ['औसत अंक', 'গড় স্কোর'],
+  'Bookmark module': ['मॉड्यूल सहेजें', 'মডিউল সংরক্ষণ করুন'],
+  'Complete your first lesson to unlock milestones.': [
+    'उपलब्धियों के लिए पहला पाठ पूरा करें।',
+    'অর্জনের জন্য প্রথম পাঠ শেষ করুন।',
+  ],
+  'Completed activities · Last seven days': [
+    'पूरी गतिविधियाँ · पिछले सात दिन',
+    'সম্পন্ন কার্যক্রম · গত সাত দিন',
+  ],
+  'Content type': ['सामग्री का प्रकार', 'বিষয়বস্তুর ধরন'],
+  'Continue learning': ['सीखना जारी रखें', 'শেখা চালিয়ে যান'],
+  'Could not save changes. Try again.': [
+    'बदलाव नहीं सहेजे गए। फिर प्रयास करें।',
+    'পরিবর্তন সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।',
+  ],
+  Earned: ['प्राप्त', 'অর্জিত'],
+  'Explore practical lessons': ['व्यावहारिक पाठ देखें', 'ব্যবহারিক পাঠ দেখুন'],
+  'Learn to recognize warning signs, practice fictional examples and make safer decisions.': [
+    'चेतावनी के संकेत पहचानें, काल्पनिक उदाहरणों से अभ्यास करें और सुरक्षित निर्णय लें।',
+    'সতর্কতার লক্ষণ চিনুন, কাল্পনিক উদাহরণে অনুশীলন করুন এবং নিরাপদ সিদ্ধান্ত নিন।',
+  ],
+  'Learning milestones only. No professional certification.': [
+    'केवल सीखने की उपलब्धियाँ। व्यावसायिक प्रमाणपत्र नहीं।',
+    'শুধু শেখার অর্জন। পেশাগত সনদ নয়।',
+  ],
+  'Learning resources': ['अध्ययन सामग्री', 'শিক্ষা উপকরণ'],
+  'Lesson complete': ['पाठ पूरा हुआ', 'পাঠ সম্পূর্ণ'],
+  'Lesson completed': ['पाठ पूरा हुआ', 'পাঠ শেষ হয়েছে'],
+  'Lessons & quizzes': ['पाठ और प्रश्नोत्तरी', 'পাঠ ও কুইজ'],
+  'Most relevant': ['सबसे प्रासंगिक', 'সবচেয়ে প্রাসঙ্গিক'],
+  'No matching resources': ['मेल खाती सामग्री नहीं मिली', 'মিল আছে এমন উপকরণ নেই'],
+  'No resources yet': ['अभी कोई सामग्री नहीं', 'এখনও কোনো উপকরণ নেই'],
+  'Not started': ['शुरू नहीं किया', 'শুরু হয়নি'],
+  'Over 20 min': ['20 मिनट से अधिक', '২০ মিনিটের বেশি'],
+  'Progress saved.': ['प्रगति सहेजी गई।', 'অগ্রগতি সংরক্ষিত হয়েছে।'],
+  'Retry progress update': ['प्रगति फिर सहेजें', 'আবার অগ্রগতি সংরক্ষণ করুন'],
+  'Saved learning resources': ['सहेजी गई अध्ययन सामग्री', 'সংরক্ষিত শিক্ষা উপকরণ'],
+  'Shortest first': ['कम अवधि पहले', 'কম সময় আগে'],
+  'Take quiz': ['प्रश्नोत्तरी दें', 'কুইজ দিন'],
+  'Try fictional scenarios': ['काल्पनिक स्थितियों में अभ्यास करें', 'কাল্পনিক পরিস্থিতিতে অনুশীলন করুন'],
+  'Up to 20 min': ['20 मिनट तक', '২০ মিনিট পর্যন্ত'],
+  'Verify unexpected requests through an official channel.': [
+    'अप्रत्याशित अनुरोध की पुष्टि आधिकारिक माध्यम से करें।',
+    'অপ্রত্যাশিত অনুরোধ সরকারি বা প্রতিষ্ঠানের নিজস্ব মাধ্যমে যাচাই করুন।',
+  ],
+  'Welcome to the Learning Centre': ['शिक्षा केंद्र में आपका स्वागत है', 'শিক্ষাকেন্দ্রে স্বাগতম'],
+  'A deceptive address contains a password or one-time code path.': [
+    'भ्रामक पते में पासवर्ड या एकबारगी कोड का पथ है।',
+    'বিভ্রান্তিকর ঠিকানার পাথে পাসওয়ার্ড বা একবার ব্যবহারযোগ্য কোড আছে।',
+  ],
+  'The host looks deceptive and the path suggests sign-in, verification or payment.': [
+    'होस्ट भ्रामक लगता है और पथ में साइन-इन, सत्यापन या भुगतान का संकेत है।',
+    'হোস্টটি বিভ্রান্তিকর মনে হচ্ছে এবং পাথে সাইন-ইন, যাচাই বা পেমেন্টের ইঙ্গিত আছে।',
+  ],
+  'The address combines an account or payment path with pressure or a brand in a subdomain.': [
+    'खाते या भुगतान के पते में दबाव के शब्द या सबडोमेन में ब्रांड का नाम है।',
+    'অ্যাকাউন্ট বা পেমেন্টের ঠিকানায় চাপের ভাষা বা সাবডোমেনে ব্র্যান্ডের নাম আছে।',
+  ],
+  'A sensitive path appears on a numeric or encoded host.': [
+    'संख्यात्मक या एन्कोड किए गए होस्ट पर संवेदनशील पथ है।',
+    'সংখ্যাভিত্তিক বা এনকোড করা হোস্টে সংবেদনশীল পাথ আছে।',
+  ],
+  'The address could disguise the actual host or imitate a trusted name.': [
+    'पता असली होस्ट छिपा सकता है या किसी परिचित नाम की नकल कर सकता है।',
+    'ঠিকানাটি আসল হোস্ট লুকাতে বা পরিচিত নাম নকল করতে পারে।',
+  ],
+  'A sensitive path uses HTTP or an account-related subdomain.': [
+    'संवेदनशील पते में HTTP या खाते से जुड़ा सबडोमेन है।',
+    'সংবেদনশীল ঠিকানায় HTTP বা অ্যাকাউন্ট সংক্রান্ত সাবডোমেন আছে।',
+  ],
+  'A short, numeric or encoded address makes the destination harder to identify.': [
+    'छोटे, संख्यात्मक या एन्कोड किए गए पते का गंतव्य पहचानना कठिन है।',
+    'ছোট, সংখ্যাভিত্তিক বা এনকোড করা ঠিকানার গন্তব্য বোঝা কঠিন।',
+  ],
+  'The message directs you to a link for verification or under threat.': [
+    'संदेश में सत्यापन या धमकी के साथ लिंक खोलने को कहा गया है।',
+    'বার্তাটি যাচাইয়ের জন্য বা হুমকি দিয়ে লিংক খুলতে বলেছে।',
+  ],
+  'This subdomain uses a security or payment term.': [
+    'सबडोमेन में सुरक्षा या भुगतान संबंधी शब्द है।',
+    'সাবডোমেনে নিরাপত্তা বা অর্থপ্রদান সংক্রান্ত শব্দ আছে।',
+  ],
+  'A label contains characters from multiple writing systems.': [
+    'नाम में कई लिपियों के अक्षर हैं।',
+    'নামে একাধিক লিপির অক্ষর আছে।',
+  ],
+  'This link specifies a non-default port.': [
+    'इस लिंक में अलग पोर्ट दिया गया है।',
+    'এই লিংকে ভিন্ন পোর্ট দেওয়া হয়েছে।',
+  ],
+  'The address embeds another address or an encoded separator.': [
+    'पते में दूसरा पता या एन्कोड किया हुआ विभाजक है।',
+    'ঠিকানায় অন্য ঠিকানা বা এনকোড করা বিভাজক রয়েছে।',
+  ],
+  'The path suggests payments or transfers.': [
+    'पते में भुगतान या धन हस्तांतरण का संकेत है।',
+    'ঠিকানায় অর্থপ্রদান বা স্থানান্তরের ইঙ্গিত আছে।',
+  ],
+  'Several subdomains can distract from the actual registered domain.': [
+    'कई सबडोमेन असली डोमेन से ध्यान हटा सकते हैं।',
+    'একাধিক সাবডোমেন আসল ডোমেন থেকে নজর সরাতে পারে।',
+  ],
+  'Check the internationalized hostname carefully.': [
+    'अंतरराष्ट्रीय डोमेन नाम ध्यान से जाँचें।',
+    'আন্তর্জাতিক ডোমেন নাম ভালো করে দেখুন।',
+  ],
+  'Community report updates': ['समुदाय रिपोर्ट अपडेट', 'কমিউনিটি রিপোর্টের আপডেট'],
+  'High-risk scam alerts': ['उच्च जोखिम वाले घोटालों की चेतावनियाँ', 'উচ্চ ঝুঁকির প্রতারণার সতর্কতা'],
+  'Allow support email when configured': [
+    'सेवा उपलब्ध होने पर सहायता ईमेल की अनुमति दें',
+    'পরিষেবা থাকলে সহায়তা ইমেলের অনুমতি দিন',
+  ],
+  'Save preferences': ['प्राथमिकताएँ सहेजें', 'পছন্দ সংরক্ষণ করুন'],
+  Bangladesh: ['बांग्लादेश', 'বাংলাদেশ'],
+  India: ['भारत', 'ভারত'],
+  '90 days': ['90 दिन', '৯০ দিন'],
+  '30 days': ['30 दिन', '৩০ দিন'],
+  'Session only': ['केवल सत्र', 'শুধু সেশন'],
+  'Reduce motion': ['गतिविधि कम करें', 'অ্যানিমেশন কমান'],
+  'Enhanced focus': ['स्पष्ट फ़ोकस', 'আরও স্পষ্ট ফোকাস'],
+  Default: ['डिफ़ॉल्ट', 'ডিফল্ট'],
+  'Show selection': ['विकल्प दिखाएँ', 'বিকল্প দেখান'],
+  'Default scanner': ['डिफ़ॉल्ट स्कैनर', 'ডিফল্ট স্ক্যানার'],
+  'Security and support notices stay on. Scheduled digests and general email delivery are unavailable.':
+    [
+      'सुरक्षा और सहायता सूचनाएँ चालू रहेंगी। निर्धारित सारांश और सामान्य ईमेल उपलब्ध नहीं हैं।',
+      'নিরাপত্তা ও সহায়তার বিজ্ঞপ্তি চালু থাকবে। নির্ধারিত সারাংশ ও সাধারণ ইমেল পাঠানো উপলব্ধ নেই।',
+    ],
+  'Shortening retention permanently removes affected summaries. Continue?': [
+    'अवधि घटाने से पुराने सारांश हमेशा के लिए हट जाएँगे। आगे बढ़ें?',
+    'সময় কমালে পুরোনো সারাংশ স্থায়ীভাবে মুছে যাবে। এগিয়ে যাবেন?',
+  ],
+  'Only summaries are retained. Shortening retention deletes older summaries. Session only removes all saved scans. Email preferences require configured delivery.':
+    [
+      'केवल सारांश रखे जाते हैं। अवधि घटाने पर पुराने सारांश हट जाते हैं। केवल सत्र चुनने पर सभी सहेजी गई जाँचें हट जाती हैं। ईमेल के लिए वितरण सेवा ज़रूरी है।',
+      'শুধু সারাংশ রাখা হয়। সময় কমালে পুরোনো সারাংশ মুছে যায়। শুধু সেশন বেছে নিলে সমস্ত সংরক্ষিত স্ক্যান মুছে যায়। ইমেলের জন্য সরবরাহ পরিষেবা প্রয়োজন।',
+    ],
+  Privacy: ['गोपनीयता', 'গোপনীয়তা'],
+  Preferences: ['प्राथमिकताएँ', 'পছন্দ'],
+  'Profile & Settings': ['प्रोफ़ाइल और सेटिंग्स', 'প্রোফাইল ও সেটিংস'],
+  'A short link can conceal its destination.': [
+    'छोटा लिंक असली पता छिपा सकता है।',
+    'ছোট লিংক গন্তব্য লুকাতে পারে।',
+  ],
+  'Compare the spelling with the official address.': [
+    'वर्तनी का आधिकारिक पते से मिलान करें।',
+    'আসল ঠিকানার সঙ্গে বানান মিলিয়ে দেখুন।',
+  ],
+  'The path suggests sensitive account or sign-in activity.': [
+    'पते में खाते या साइन-इन का संकेत है।',
+    'ঠিকানায় অ্যাকাউন্ট বা সাইন-ইনের ইঙ্গিত আছে।',
+  ],
+  'A numeric address can obscure the site identity.': [
+    'संख्यात्मक पता साइट की पहचान छिपा सकता है।',
+    'সংখ্যার ঠিকানা সাইটের পরিচয় লুকাতে পারে।',
+  ],
+  'HTTP does not protect the connection with TLS.': [
+    'HTTP कनेक्शन को TLS सुरक्षा नहीं मिलती।',
+    'HTTP সংযোগে TLS সুরক্ষা নেই।',
+  ],
+  'AI assistance was unavailable. Your score and guidance come from the detection rules.': [
+    'एआई उपलब्ध नहीं था। स्कोर और सलाह जाँच नियमों पर आधारित हैं।',
+    'এআই উপলব্ধ ছিল না। স্কোর এবং পরামর্শ যাচাইয়ের নিয়মের উপর ভিত্তি করে দেওয়া হয়েছে।',
+  ],
+  'This assessment uses detection rules only. AI assistance was not requested.': [
+    'यह आकलन केवल नियमों पर आधारित है। एआई की मदद नहीं माँगी गई।',
+    'এই বিশ্লেষণ কেবল নিয়মের উপর ভিত্তি করে হয়েছে। এআই সহায়তা চাওয়া হয়নি।',
+  ],
+  'Allow Gemini to prioritize indicator labels and strengths using scan type and language. Original content stays private. Scores are unchanged.':
+    [
+      'Gemini को स्कैन के प्रकार, भाषा और संकेतों के नाम व ताकत से प्राथमिकता तय करने दें। मूल सामग्री निजी रहती है। स्कोर नहीं बदलता।',
+      'স্ক্যানের ধরন, ভাষা এবং সংকেতের নাম ও গুরুত্ব দিয়ে Gemini-কে অগ্রাধিকার ঠিক করতে দিন। মূল বিষয়বস্তু গোপন থাকে। স্কোর বদলায় না।',
+    ],
+  'Review content': ['सामग्री की समीक्षा करें', 'বিষয়বস্তু পর্যালোচনা করুন'],
+  'Safety plan': ['सुरक्षा योजना', 'সুরক্ষা পরিকল্পনা'],
+  'Summary retention': ['सारांश रखने की अवधि', 'সারাংশ সংরক্ষণের সময়'],
+  'AI suggested reviewing this first': [
+    'एआई ने पहले इसकी जाँच करने का सुझाव दिया',
+    'এআই প্রথমে এটি যাচাই করার পরামর্শ দিয়েছে',
+  ],
+  'Partial analysis. URL reputation unknown. No link was opened.': [
+    'आंशिक विश्लेषण। URL की विश्वसनीयता अज्ञात है। कोई लिंक नहीं खोला गया।',
+    'আংশিক বিশ্লেষণ। URL কতটা বিশ্বাসযোগ্য তা অজানা। কোনো লিংক খোলা হয়নি।',
+  ],
+  'Use language preference': ['पसंदीदा भाषा का उपयोग करें', 'পছন্দের ভাষা ব্যবহার করুন'],
+  'Image language': ['चित्र की भाषा', 'ছবির ভাষা'],
+  'Analysis language': ['विश्लेषण की भाषा', 'বিশ্লেষণের ভাষা'],
+  'Email unverified': ['ईमेल असत्यापित', 'ইমেল যাচাই হয়নি'],
+  'Email password recovery is currently unavailable. No email has been sent.': [
+    'ईमेल से पासवर्ड बदलने की सुविधा अभी उपलब्ध नहीं है। कोई ईमेल नहीं भेजा गया।',
+    'ইমেলের মাধ্যমে পাসওয়ার্ড পুনরুদ্ধার এখন উপলভ্য নয়। কোনো ইমেল পাঠানো হয়নি।',
+  ],
+  'Email verification is currently unavailable.': [
+    'ईमेल सत्यापन अभी उपलब्ध नहीं है।',
+    'ইমেল যাচাই এখন উপলভ্য নয়।',
+  ],
+  'Stay signed in for one hour': ['एक घंटे तक लॉग इन रहें', 'এক ঘণ্টা লগইন থাকুন'],
+  'Never share your password.': ['अपना पासवर्ड कभी साझा न करें।', 'কাউকে পাসওয়ার্ড জানাবেন না।'],
+  'Use 15 to 128 characters.': ['15 से 128 अक्षर इस्तेमाल करें।', '১৫ থেকে ১২৮টি অক্ষর ব্যবহার করুন।'],
+  'Use at most 128 characters.': ['अधिकतम 128 अक्षर इस्तेमाल करें।', 'সর্বোচ্চ ১২৮টি অক্ষর ব্যবহার করুন।'],
+  'Check your email and password.': ['अपना ईमेल और पासवर्ड जाँचें।', 'ইমেল এবং পাসওয়ার্ড পরীক্ষা করুন।'],
+  'Unable to create this account. Try logging in or use a different email.': [
+    'खाता नहीं बन सका। लॉग इन करें या दूसरा ईमेल इस्तेमाल करें।',
+    'অ্যাকাউন্ট তৈরি করা যায়নি। লগইন করুন অথবা অন্য ইমেল ব্যবহার করুন।',
+  ],
+  'Unable to start a session. Please log in.': [
+    'सत्र शुरू नहीं हुआ। कृपया लॉग इन करें।',
+    'সেশন শুরু হয়নি। লগইন করুন।',
+  ],
+  'If eligible, use the latest reset code sent to your email within 15 minutes.': [
+    'यदि पात्र हैं, तो ईमेल में मिला नवीनतम रीसेट कोड 15 मिनट के भीतर इस्तेमाल करें।',
+    'প্রযোজ্য হলে ইমেলে আসা সর্বশেষ রিসেট কোড ১৫ মিনিটের মধ্যে ব্যবহার করুন।',
+  ],
+  'Verify your email before setting up two-factor authentication.': [
+    'दो-चरणीय प्रमाणीकरण से पहले अपना ईमेल सत्यापित करें।',
+    'দুই ধাপে প্রমাণীকরণ চালুর আগে ইমেল যাচাই করুন।',
+  ],
+  'Check your email and password or authentication code.': [
+    'अपना ईमेल और पासवर्ड या प्रमाणीकरण कोड जाँचें।',
+    'ইমেল এবং পাসওয়ার্ড অথবা প্রমাণীকরণ কোড পরীক্ষা করুন।',
+  ],
   'Sign up': ['खाता बनाएँ', 'নিবন্ধন করুন'],
   'Risk assessment': ['जोखिम का आकलन', 'ঝুঁকি মূল্যায়ন'],
   'Saved in this session': ['इस सत्र में सहेजा गया', 'এই সেশনে সংরক্ষিত'],

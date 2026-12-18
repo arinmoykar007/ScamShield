@@ -1,3 +1,4 @@
+import { languageLabel } from '../locales/languages';
 import { useState, useEffect, useRef, type ReactNode, type InputHTMLAttributes } from 'react';
 import type { z } from 'zod';
 import { ui } from '../locales/ui';
@@ -32,7 +33,7 @@ export function Field({
         >
           {options.map((v) => (
             <option key={v} value={v}>
-              {ui(v)}
+              {ui(name === 'siteLanguage' || name === 'language' ? languageLabel(v) : v)}
             </option>
           ))}
         </select>

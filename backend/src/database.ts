@@ -68,7 +68,7 @@ const token = new Schema(
   {
     version: revision,
     owner,
-    purpose: { ...required, enum: ['verify', 'reset'] },
+    purpose: { ...required, enum: ['verify', 'reset', 'account'] },
     epoch: { type: Number, required: true },
     hash: { ...required, unique: true },
     expiresAt: expiry,
@@ -133,8 +133,10 @@ const audit = new Schema(
 audit.index({ createdAt: -1, _id: -1 });
 audit.index({ actor: 1, createdAt: -1 });
 export const Audit = model('Audit', audit);
-export async function connect(uri: string) {
+export async function connect(uri: string, localDevelopment = false) {
   await mongoose.connect(uri, {
+    // The local IPv6 route reaches Atlas TCP but fails before TLS authentication.
+    ...(localDevelopment && uri.startsWith('mongodb+srv://') ? { family: 4 } : {}),
     dbName: 'scamshield',
     serverSelectionTimeoutMS: 8000,
     maxPoolSize: 10,

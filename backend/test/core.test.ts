@@ -1,3 +1,4 @@
+import { startupDiagnostic } from '../src/startup';
 import mongoose from 'mongoose';
 import { expect, it, vi } from 'vitest';
 import request from 'supertest';
@@ -92,4 +93,16 @@ it('limits repeated requests', async () => {
   finish(a);
   await request(a).get('/').expect(200);
   await request(a).get('/').expect(429);
+});
+
+it('reports only allowlisted startup causes through MongoDB selection errors', () => {
+  const cause = { code: 'ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR', message: 'private' };
+  const error = { reason: { servers: new Map([['private', { error: { cause } }]]) } };
+  expect(startupDiagnostic(error)).toContain('ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR');
+  expect(startupDiagnostic(error)).not.toContain('private');
+  expect(startupDiagnostic({ code: 'private', message: 'private' })).toBe('unknown');
+  expect(startupDiagnostic({ code: 18 })).toContain('authentication');
+  expect(startupDiagnostic({ code: 13 })).toContain('authorization');
+  expect(startupDiagnostic({ code: 85 })).toContain('Index');
+  expect(startupDiagnostic({ code: 'EADDRINUSE' })).toContain('Port');
 });

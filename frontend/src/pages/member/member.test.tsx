@@ -122,6 +122,21 @@ it('calculates quiz scores and retains answers on offline retry', async () => {
   click('Retake quiz');
   expect(screen.getAllByRole('radio')[0]).not.toBeChecked();
 });
+it('keeps card selections scoped to their scenario when navigating back', () => {
+  visit('/learning/simulator');
+  const first = () => screen.getAllByRole('radio')[0];
+  const sign = () => screen.getAllByRole('checkbox')[0];
+  expect(first()).toHaveAttribute('name', 'answer-0');
+  fireEvent.click(first().closest('label')!);
+  fireEvent.click(sign().closest('label')!);
+  click('Submit decision');
+  expect(first()).toHaveAttribute('name', 'answer-1');
+  expect(first()).not.toBeChecked();
+  expect(sign()).not.toBeChecked();
+  click('Previous');
+  expect(first()).toBeChecked();
+  expect(sign()).toBeChecked();
+});
 it('explains decisions after five fictional scenarios', () => {
   visit('/learning/simulator');
   for (const s of scenarios) {

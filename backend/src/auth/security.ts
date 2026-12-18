@@ -1,5 +1,4 @@
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
 import argon2 from 'argon2';
 import { TOTP, Secret } from 'otpauth';
 import { z } from 'zod';
@@ -78,7 +77,7 @@ export interface Mailer {
   update?(message: UpdateMail): Promise<void>;
   send(letter: Letter): Promise<void>;
 }
-export function mailer(production: boolean, resend?: Config['resend']): Mailer | undefined {
+export function mailer(_production: boolean, resend?: Config['resend']): Mailer | undefined {
   if (resend) {
     const send = async (to: string, subject: string, text: string) => {
       const r = await fetch('https://api.resend.com/emails', {
@@ -114,23 +113,32 @@ export function mailer(production: boolean, resend?: Config['resend']): Mailer |
         ),
     };
   }
-  if (production) return undefined;
-  return {
-    async send(letter) {
-      await mkdir('secrets/outbox', { recursive: true, mode: 0o700 });
-      await writeFile('secrets/outbox/' + random() + '.json', JSON.stringify(letter), {
-        flag: 'wx',
-        mode: 0o600,
-      });
-    },
-  };
+  return undefined;
 }
-export async function issue(user: Account, purpose: Letter['purpose'], delivery: Mailer) {
+// One indexed slot per account. Bind each fresh proof to its purpose and delivery environment.
+// Pre-migration bare token digests cannot authorize either operation.
+export function proofHash(c: Config, purpose: Letter['purpose'], token: string) {
+  return digest(
+    [
+      'account-v3',
+      c.production ? 'production' : 'development',
+      c.resend ? 'email' : 'outbox',
+      purpose,
+      token,
+    ].join(':'),
+  );
+}
+export async function issue(
+  c: Config,
+  user: Account,
+  purpose: Letter['purpose'],
+  delivery: Mailer,
+) {
   const token = random();
   const expiresAt = new Date(Date.now() + (purpose === 'verify' ? 86400000 : 900000));
   await Token.findOneAndUpdate(
-    { owner: user._id, purpose },
-    { $set: { hash: digest(token), expiresAt, epoch: user.epoch } },
+    { owner: user._id, purpose: 'account' },
+    { $set: { hash: proofHash(c, purpose, token), expiresAt, epoch: user.epoch } },
     { upsert: true, runValidators: true },
   );
   await delivery.send({ to: user.email, purpose, token, expiresAt });

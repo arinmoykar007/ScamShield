@@ -8,17 +8,32 @@ isolated();
 afterEach(() => vi.unstubAllGlobals());
 const message = {
   language: 'en',
-  input: { kind: 'Message', text: 'Urgent urgent OTP for account transfer' },
+  input: { kind: 'Message', text: 'Urgent urgent send OTP for account transfer' },
 };
 it.each([
   ['hello friend', 0, 'Low'],
-  ['urgent', 28, 'Low'],
-  ['OTP', 34, 'Moderate'],
+  ['Urgent OTP expires in 5 minutes', 0, 'Low'],
+  ['Do not delay sending money. Send your OTP now', 93, 'Critical'],
+  ['Security awareness: scammers may ask you to send OTP', 0, 'Low'],
+  ['Your account will be blocked https://office.example', 60, 'High'],
+  ['A registration fee is required for this job', 65, 'High'],
+  ['urgent', 0, 'Low'],
+  ['OTP', 0, 'Low'],
   ['urgent OTP', 62, 'High'],
   ['urgent OTP prize', 80, 'Critical'],
-  ['urgent OTP account pay prize', 100, 'Critical'],
+  ['urgent send OTP and pay by gift card', 100, 'Critical'],
   ['तुरंत पिन', 62, 'High'],
-  ['এখনই টাকা', 60, 'High'],
+  ['এখনই টাকা পাঠান', 60, 'High'],
+  ['Never share your OTP', 0, 'Low'],
+  ['पिन न भेजें', 0, 'Low'],
+  ['পিন দেবেন না', 0, 'Low'],
+  ['खाता चालू रखने के लिए तुरंत पिन भेजें।', 93, 'Critical'],
+  ['Never share OTP but send OTP to me', 65, 'High'],
+  ['Urgent meeting today at https://events.example', 0, 'Low'],
+  ['Send your OTP immediately', 93, 'Critical'],
+  ['Send your password', 65, 'High'],
+  ['Verify here https://service.example', 32, 'Moderate'],
+  ['Job application: pay the registration fee', 65, 'High'],
   ['12', null, 'Unknown'],
 ])('preserves approved thresholds and indicators for %s', (text, score, severity) => {
   const data = scanBody.parse({ ...message, input: { kind: 'Message', text } });
@@ -43,7 +58,7 @@ it('counts each rule once and preserves exact UTF-16 offsets for email', () => {
   for (const h of result.highlights)
     expect(original(data.input).slice(h.start, h.end)).toBe(result.evidence[h.evidenceIndex].match);
 });
-it('parses URL structure without fetching or changing points', () => {
+it('parses URL structure without fetching and scores a numeric login destination', () => {
   const network = vi.fn();
   vi.stubGlobal('fetch', network);
   const result = evaluate(
@@ -56,7 +71,7 @@ it('parses URL structure without fetching or changing points', () => {
     'numeric_host',
     'credential_path',
   ]);
-  expect(result.score).toBe(12);
+  expect(result.score).toBe(65);
   expect(result.status).toBe('Partial');
   expect(network).not.toHaveBeenCalled();
 });
@@ -147,4 +162,20 @@ it('keeps dashboards scoped, omits originals and shortens retention', async () =
   await a.patch('account/preferences', { history: false }).expect(200);
   await a.get(path).expect(404);
   expect(await Scan.countDocuments({ owner: a.id })).toBe(0);
+});
+
+it('highlights the request rather than the earlier warning and checks explicit domain claims', () => {
+  const input = {
+    kind: 'Email' as const,
+    sender: 'sender@unrelated.example',
+    subject: 'Official office.example',
+    text: 'Never share OTP. 🙏 Send OTP.',
+  };
+  const r = evaluate({ language: 'bn', input }, 'id', 0);
+  expect(r.score).toBe(97);
+  expect(r.highlights[0].start).toBe(original(input).lastIndexOf('OTP'));
+  expect(
+    evaluate({ language: 'en', input: { ...input, sender: 'team@mail.office.example' } }, 'id', 0)
+      .score,
+  ).toBe(65);
 });

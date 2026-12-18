@@ -55,7 +55,8 @@ export type ScanRequest = Pick<Input, 'text'> &
     | { kind: 'Screenshot'; attachmentId?: string; reviewed: true }
   );
 export type Attachment = { id: string; mediaType: string; bytes: number };
-export type AnalysisResult = Omit<Scan, 'input'> & {
+export type AnalysisResult = Omit<Scan, 'input' | 'evidence'> & {
+  evidence: Omit<Scan['evidence'][number], 'start' | 'weight'>[];
   language: Language;
   explanation: string;
   recommendations: string[];

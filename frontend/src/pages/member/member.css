@@ -95,6 +95,18 @@
   .member-page progress.member-volume {
     color: var(--ss-color-chart-blue);
   }
+  .member-page progress.member-volume[data-rank='2'] {
+    color: var(--ss-color-chart-red);
+  }
+  .member-page progress.member-volume[data-rank='3'] {
+    color: var(--ss-color-chart-amber);
+  }
+  .member-page progress.member-volume[data-rank='4'] {
+    color: var(--ss-color-chart-purple);
+  }
+  .member-page progress.member-volume[data-rank='5'] {
+    color: var(--ss-color-chart-cyan);
+  }
   .member-page progress::-webkit-progress-bar {
     background: var(--ss-color-border-default);
   }

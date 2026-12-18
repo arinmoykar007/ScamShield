@@ -1,3 +1,5 @@
+import { options } from '../features/scans/scanOptions';
+import { languages, languageNames } from '../locales/languages';
 import { useState, type ReactNode } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +17,9 @@ import {
   EvidenceHighlight,
 } from '../components/shared/risk/Indicators';
 import { Dashboard } from '../features/scans/Dashboard';
-import { Choices, NewScan, Rating, Hint } from '../features/scans/Common';
+import { DataTable } from '../components/ui/tables/DataTable';
+import { Icon } from '../components/shared/brand/Icon';
+import { Metrics, Choices, NewScan, Rating, Hint } from '../features/scans/Common';
 import { PageHeader } from '../components/ui/layout/Layout';
 import { Button, Row, Go, Panel, Copy } from '../pages/member/Shared';
 import { Resource, Task, Field, Pager } from './Controls';
@@ -40,28 +44,12 @@ const dashboard = z.object({
 });
 const records = page(summary);
 const comparison = summary.extend({ signals: str.array() }).array();
-const languages = ['en', 'hi', 'bn'] as const;
+
 function Overview() {
   return (
     <Resource path="dashboard" schema={dashboard}>
       {(stats) => <Dashboard stats={stats} />}
     </Resource>
-  );
-}
-function Summary({ r, children }: { r: z.infer<typeof summary>; children?: ReactNode }) {
-  return (
-    <div className="scan-line">
-      <Row spread>
-        <strong>
-          {ui(r.kind)} · {new Date(r.date).toLocaleString()}
-        </strong>
-        <Rating record={r} />
-        <Go link to={'/results?id=' + r.id}>
-          View
-        </Go>
-      </Row>
-      {children}
-    </div>
   );
 }
 function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
@@ -72,17 +60,23 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
   const [extraction, set] = useState<z.infer<typeof ocr>>();
   const [validation, show] = useState('');
   const preference = member.preferences.language;
-  const language = languages[['English', 'Hindi', 'Bengali'].indexOf(preference)] ?? i18n.language;
+  const language = languages.find((code) => languageNames[code] === preference) ?? i18n.language;
   return (
     <>
-      <Row spread>
-        <h1 className="ss-type-display-small">
-          {ui(kind)} · {ui('New scan')}
-        </h1>
-        <Button appearance="link" onClick={choose}>
-          Change type
-        </Button>
-      </Row>
+      <header className="member-heading scan-banner" data-kind={kind}>
+        <Row spread>
+          <Row>
+            <Icon name={options[kind][0]} size={24} />
+            <h1 className="ss-type-display-small">
+              {ui(kind)} · {ui('New scan')}
+            </h1>
+          </Row>
+          <Button appearance="link" onClick={choose}>
+            Change type
+          </Button>
+        </Row>
+        <p>{ui(options[kind][1])}</p>
+      </header>
       <Hint title="Privacy">
         Remove personal information before sending content to the server. Only summaries can be
         retained. A low score does not prove safety.
@@ -105,7 +99,7 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
                 return 'No text extracted. Enter text manually or try another image.';
               set(parsed.data);
               return (
-                parsed.data.status +
+                ui(parsed.data.status === 'complete' ? 'Completed' : 'Partial') +
                 ' · OCR confidence ' +
                 parsed.data.confidence +
                 '%. Review and correct the text below.'
@@ -190,12 +184,12 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
           <Field
             name="ai"
             type="checkbox"
-            label="Allow Gemini to prioritize indicator labels using scan type and language. Original content stays private. Scores are unchanged."
+            label="Allow Gemini to prioritize indicator labels and strengths using scan type and language. Original content stays private. Scores are unchanged."
           />
           <Row>
             <p>
-              Summary retention ·{' '}
-              {member.preferences.history ? member.preferences.retention : 'Off'}
+              {ui('Summary retention')} ·{' '}
+              {ui(member.preferences.history ? member.preferences.retention : 'Off')}
             </p>
             <Go link to="/settings">
               Settings
@@ -225,8 +219,14 @@ function Scanner() {
     </>
   ) : (
     <>
-      <h1 className="ss-type-display-small">{ui('New scan')}</h1>
+      <header className="member-heading">
+        <PageHeader heading="h1" title="New scan" description={ui('Choose what to scan')} />
+      </header>
       <Choices />
+      <Hint title="Privacy">
+        Remove personal information before sending content to the server. Only summaries can be
+        retained. A low score does not prove safety.
+      </Hint>
     </>
   );
 }
@@ -324,12 +324,14 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
   };
   return (
     <>
-      <PageHeader
-        heading="h1"
-        title="Analysis results"
-        description={ui(r.kind) + ' · ' + ui(r.status)}
-        actions={<NewScan />}
-      />
+      <header className="member-heading scan-banner" data-kind={r.kind}>
+        <PageHeader
+          heading="h1"
+          title="Analysis results"
+          description={ui(r.kind) + ' · ' + ui(r.status)}
+          actions={<NewScan />}
+        />
+      </header>
       <Panel title="Risk assessment">
         <Row>
           <RiskScore score={r.score} inline size="Large" />
@@ -350,7 +352,7 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
           </>
         )}
         {(r.kind === 'URL' || r.status === 'Partial') && (
-          <strong>URL reputation unknown. Do not assume this link is safe.</strong>
+          <strong>{ui('Partial analysis. URL reputation unknown. No link was opened.')}</strong>
         )}
       </Panel>
       {'raw' in r ? (
@@ -375,7 +377,7 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
                   <strong>+{e.points}</strong>
                 </Row>
                 {r.ai.status === 'assisted' && r.ai.priorityEvidence === i && (
-                  <strong>AI suggested reviewing this first</strong>
+                  <strong>{ui('AI suggested reviewing this first')}</strong>
                 )}
                 <p>{ui(e.reason)}</p>
               </div>
@@ -390,7 +392,7 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
               </p>
             )}
             {r.structure.map((s) => (
-              <p key={s.code}>{s.reason}</p>
+              <p key={s.code}>{ui(s.reason)}</p>
             ))}
             {r.supplemental?.hits.map((s, i) => (
               <p key={i}>Additional rule · {s.label} (+0)</p>
@@ -455,18 +457,39 @@ function Results() {
   );
 }
 function History() {
+  const [revision, refresh] = useState(0);
   const [filters, filter] = useState<Query>({ page: 1 }),
     [ids, select] = useState<string[]>([]),
     [pair, compare] = useState<z.infer<typeof comparison>>([]);
   const { liveResult, patch } = useScans();
   return (
     <>
-      <PageHeader
-        title="Scan history"
-        heading="h1"
-        description="Search retained summaries. Original inputs are excluded."
-        actions={<NewScan />}
-      />
+      <header className="member-heading">
+        <PageHeader
+          title="Scan history"
+          heading="h1"
+          description="Search retained summaries. Original inputs are excluded."
+          actions={<NewScan />}
+        />
+      </header>
+      <Resource key={revision} path="dashboard" schema={dashboard}>
+        {(d) => (
+          <Resource path="history" schema={records} query={{ stars: 'true', pageSize: 1 }}>
+            {(stars) => (
+              <Metrics
+                rows={[]}
+                history
+                totals={{
+                  'Total scans': d.total,
+                  'Low-risk scans': d.risks.Low,
+                  'Suspicious scans': d.risks.Moderate + d.risks.High + d.risks.Critical,
+                  'Bookmarked scans': stars.total,
+                }}
+              />
+            )}
+          </Resource>
+        )}
+      </Resource>
       <Panel>
         <Task
           title="Search"
@@ -506,30 +529,63 @@ function History() {
       <Resource path="history" schema={records} query={filters}>
         {(d, reload) => (
           <Panel title="Saved scans">
-            {d.items.map((r) => (
-              <Summary key={r.id} r={r}>
-                <Row>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={ids.includes(r.id)}
-                      onChange={(e) => {
-                        compare([]);
-                        select(e.target.checked ? [...ids, r.id] : ids.filter((x) => x !== r.id));
-                      }}
-                    />{' '}
-                    Select
-                  </label>
-                  <Task
-                    title={r.bookmarked ? 'Remove bookmark' : 'Bookmark'}
-                    submit={async () => {
-                      await change('history/bookmark', { ids: [r.id], bookmarked: !r.bookmarked });
-                      reload();
-                    }}
-                  />
-                </Row>
-              </Summary>
-            ))}
+            {d.items.length ? (
+              <DataTable
+                label="Saved scans"
+                rows={d.items}
+                columns={[
+                  { key: 'kind', header: 'Type', cell: (r) => <strong>{ui(r.kind)}</strong> },
+                  { key: 'date', header: 'Date', cell: (r) => new Date(r.date).toLocaleString() },
+                  { key: 'risk', header: 'Risk', cell: (r) => <Rating record={r} /> },
+                  {
+                    key: 'view',
+                    header: 'Details',
+                    cell: (r) => (
+                      <Go link to={'/results?id=' + r.id}>
+                        View
+                      </Go>
+                    ),
+                  },
+                  {
+                    key: 'actions',
+                    header: 'Actions',
+                    cell: (r) => (
+                      <Row>
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={ids.includes(r.id)}
+                            onChange={(e) => {
+                              compare([]);
+                              select(
+                                e.target.checked ? [...ids, r.id] : ids.filter((x) => x !== r.id),
+                              );
+                            }}
+                          />{' '}
+                          {ui('Select')}
+                        </label>
+                        <Task
+                          title={r.bookmarked ? 'Remove bookmark' : 'Bookmark'}
+                          submit={async () => {
+                            await change('history/bookmark', {
+                              ids: [r.id],
+                              bookmarked: !r.bookmarked,
+                            });
+                            refresh((n) => n + 1);
+                            reload();
+                          }}
+                        />
+                      </Row>
+                    ),
+                  },
+                ]}
+              />
+            ) : (
+              <Row>
+                <p>{ui('No matching records')}</p>
+                <NewScan />
+              </Row>
+            )}
             <Pager data={d} go={(page) => filter({ ...filters, page })} />
             <Row>
               {ids.length === 2 && (
@@ -550,6 +606,7 @@ function History() {
                     if (liveResult && ids.includes(liveResult.id)) patch({ liveResult: undefined });
                     select([]);
                     compare([]);
+                    refresh((n) => n + 1);
                     reload();
                   }}
                 />
@@ -618,20 +675,38 @@ function Inbox() {
           reload();
         }
         return (
-          <Panel title="Notifications">
-            <Task title="Mark all as read" submit={() => mark('all')} />
-            {d.items.map((n) => (
-              <Row key={n.id} spread>
-                <strong>{ui(n.title)}</strong>
-                {new Date(n.time).toLocaleString()}
-                <Task
-                  title={n.unread ? 'Mark as read' : 'Mark as unread'}
-                  submit={() => mark([n.id], !n.unread)}
-                />
+          <>
+            <header className="member-heading">
+              <Row spread>
+                <Row>
+                  <Icon name="Bell" size={24} />
+                  <h1 className="ss-type-display-small">{ui('Notifications')}</h1>
+                </Row>
+                <Task title="Mark all as read" submit={() => mark('all')} />
               </Row>
+            </header>
+            {!d.items.length && (
+              <Panel>
+                <p role="status">{ui('No notifications')}</p>
+              </Panel>
+            )}
+            {d.items.map((n) => (
+              <Panel key={n.id}>
+                <Row spread>
+                  <Row>
+                    <Icon name={n.unread ? 'Bell' : 'Check'} size={20} />
+                    <strong>{ui(n.title)}</strong>
+                  </Row>
+                  {new Date(n.time).toLocaleString()}
+                  <Task
+                    title={n.unread ? 'Mark as read' : 'Mark as unread'}
+                    submit={() => mark([n.id], !n.unread)}
+                  />
+                </Row>
+              </Panel>
             ))}
             <Pager data={d} go={go} />
-          </Panel>
+          </>
         );
       }}
     </Resource>

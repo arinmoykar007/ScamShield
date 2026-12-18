@@ -1,0 +1,115 @@
+@layer components {
+  .practice-options,
+  .practice-answers {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ss-space-12);
+  }
+  .practice-options legend {
+    margin-bottom: var(--ss-space-12);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .member-page .practice-options .member-option {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .member-page .practice-options .sf-choice {
+    padding: var(--ss-space-16);
+    height: 100%;
+    min-height: var(--ss-size-control-default);
+    border: var(--ss-size-border-standard) solid var(--ss-color-border-default);
+    border-radius: var(--ss-radius-default);
+    background: var(--ss-color-surface-subtle);
+  }
+  .member-page .decisions .sf-choice {
+    justify-content: center;
+    padding: var(--ss-space-12);
+    background: var(--ss-color-slate-100);
+  }
+  .member-page .decisions .member-option:first-child .sf-choice {
+    background: var(--ss-color-risk-low-background);
+    color: var(--ss-color-risk-low-text);
+  }
+  .member-page .decisions .member-option:nth-child(2) .sf-choice {
+    background: var(--ss-color-risk-high-orange-background);
+    color: var(--ss-color-risk-high-orange-foreground);
+  }
+  .member-page .practice-options .sf-choice:has(:checked) {
+    border-color: var(--ss-color-brand-primary);
+    background: var(--ss-color-blue-100);
+    color: var(--ss-color-text-primary);
+  }
+  .member-page .practice-options .sf-choice:hover:not(:has(:disabled)) {
+    border-color: var(--ss-color-brand-primary);
+  }
+  .member-page .practice-options .sf-choice:has(:disabled) {
+    cursor: not-allowed;
+    color: var(--ss-color-text-secondary);
+  }
+  .member-page .practice-options .sf-choice:has(:focus-visible) {
+    outline: var(--ss-size-border-focus) solid var(--ss-color-border-focus);
+    outline-offset: var(--ss-space-4);
+  }
+  .practice-intro .scan-panel {
+    background: #ede9fe;
+  }
+  .practice-intro .scan-panel > strong:first-of-type {
+    color: var(--ss-color-chart-purple);
+  }
+  .learning-start .scan-panel {
+    background: var(--ss-color-feedback-information-background);
+  }
+  .learning-awards .member-note {
+    padding: var(--ss-layout-card-padding);
+    background: var(--ss-color-slate-100);
+  }
+  .learning-awards .member-note[data-kind='good'] {
+    background: var(--ss-color-risk-low-background);
+  }
+  .practice-results .member-stat:first-child strong,
+  .practice-results[data-simulation='false'] .member-stat:nth-child(2) strong {
+    color: var(--ss-color-risk-low-text);
+  }
+  .practice-results[data-simulation='false'] .member-stat:nth-child(3) strong {
+    color: var(--ss-color-risk-high-text);
+  }
+  .practice-results[data-simulation='false'] .member-stat:last-child strong,
+  .practice-results[data-simulation='true'] .member-stat:nth-child(2) strong {
+    color: var(--ss-color-blue-700);
+  }
+  .practice-results[data-simulation='true'] .member-stat:nth-child(3) strong {
+    color: var(--ss-color-chart-purple);
+  }
+  .practice-results[data-simulation='true'] .member-stat:last-child strong {
+    color: var(--ss-color-risk-moderate-text);
+  }
+  @container (width < 760px) {
+    .member-page .member-reader,
+    .member-page .member-three {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .member-page .scan-four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .member-page .member-numbers {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .member-page .member-question {
+      font-size: var(--ss-type-heading-h2-size);
+    }
+    .member-page .member-stat {
+      overflow-wrap: anywhere;
+    }
+  }
+  @container (width < 520px) {
+    .member-page .scan-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .member-page .member-chart {
+      font-size: var(--ss-type-caption-default-size);
+    }
+  }
+}

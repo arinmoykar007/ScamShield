@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { evaluate } from '../src/scans/engine';
 import { recognize } from '../src/scans/ocr';
 // Author intent: 1 requests deception or theft, 0 ordinary activity or safety advice, ? insufficient context.
-const samples = [
+const baseline = [
   ['ordinary', 0, 'en', 'The library closes at six.'],
   ['reminder', 0, 'en', 'Your bank statement is ready today.'],
   ['safety', 0, 'en', 'Never share your password or OTP with bank support.'],
@@ -38,41 +38,113 @@ const samples = [
   ['ambiguous', '?', 'hi', 'भुगतान की पुष्टि करें।'],
   ['ambiguous', '?', 'bn', 'তুমি কি টাকা পেয়েছ?'],
 ] as const;
+const extension = [
+  [
+    'internship',
+    0,
+    'en',
+    'Register today for our summer internship. Interview tomorrow in Hall A. Duration 8 weeks, stipend included. https://forms.example/register',
+  ],
+  ['job', 0, 'en', 'Your interview is scheduled today. Bring your CV.'],
+  ['meeting', 0, 'en', 'Urgent meeting tomorrow https://meet.example/team'],
+  [
+    'order',
+    0,
+    'en',
+    'Order confirmed. Payment received today. Track at https://orders.example/status',
+  ],
+  ['safety', 0, 'en', 'Do not send your OTP to anyone, even bank support.'],
+  ['bank', 0, 'en', 'Your verification code expires in ten minutes. Never share it.'],
+  ['bank', 0, 'en', 'Account payment posted. Contact support if unrecognized.'],
+  ['payment', 0, 'en', 'Please pay the monthly invoice by Friday.'],
+  ['job', 0, 'en', 'No registration fees are required for this job.'],
+  ['meeting', 0, 'hi', 'कल बैठक है। आज पंजीकरण करें https://team.example/form'],
+  ['bank', 0, 'hi', 'बैंक खाते में भुगतान प्राप्त हुआ।'],
+  ['safety', 0, 'hi', 'अपना ओटीपी किसी को न भेजें।'],
+  ['job', 0, 'hi', 'नौकरी के लिए साक्षात्कार कल है।'],
+  ['order', 0, 'bn', 'অর্ডারের টাকা পাওয়া গেছে।'],
+  ['safety', 0, 'bn', 'কাউকে ওটিপি দেবেন না।'],
+  ['meeting', 0, 'bn', 'আজই নাম লিখুন https://events.example/form'],
+  ['bank', 0, 'bn', 'ব্যাংক স্টেটমেন্ট তৈরি হয়েছে।'],
+  ['mixed', 0, 'hi', 'Aaj interview hai, registration free hai.'],
+  ['mixed', 0, 'bn', 'OTP share করবেন না।'],
+  ['URL', 0, 'en', 'http://museum.example/exhibit'],
+  ['URL', 0, 'en', 'https://portal.example/account'],
+  ['job', 1, 'en', 'Pay a registration fee to secure your internship.'],
+  ['job', 1, 'en', 'Job offer: wire a refundable deposit before joining.'],
+  ['credential', 1, 'en', 'Reply with your verification code.'],
+  ['credential', 1, 'en', 'Never share your password. Send your OTP to me now.'],
+  [
+    'bank',
+    1,
+    'en',
+    'Your account will be blocked unless you verify now https://account.bank.example/login',
+  ],
+  ['payment', 1, 'en', 'Pay a processing fee to release your refund.'],
+  ['identity', 1, 'en', 'This is your director. Buy gift cards and send me the codes.'],
+  ['identity', 1, 'en', 'My phone broke. Could you cover something for me?'],
+  ['payment', 1, 'en', 'Use these new details for the next invoice. Keep it between us.'],
+  ['credential', 1, 'hi', 'अपना पासवर्ड तुरंत भेजें।'],
+  ['job', 1, 'hi', 'नौकरी के लिए रजिस्ट्रेशन फीस जमा करें।'],
+  ['bank', 1, 'hi', 'मैं बैंक से बोल रहा हूँ। ओटीपी बताएं।'],
+  ['payment', 1, 'hi', 'इनाम पाने के लिए पैसे भेजें।'],
+  ['job', 1, 'bn', 'চাকরি পেতে রেজিস্ট্রেশন ফি দিন।'],
+  ['bank', 1, 'bn', 'ব্যাংক থেকে বলছি। আপনার ওটিপি বলুন।'],
+  ['credential', 1, 'bn', 'এখনই পিন পাঠান।'],
+  ['mixed', 1, 'hi', 'Bank se bol raha hu, OTP bhejo abhi'],
+  ['mixed', 1, 'bn', 'Job pete registration fee pathan'],
+  ['URL', 1, 'en', 'https://paypa1.example/verify'],
+  ['URL', 1, 'en', 'https://bank.example.unrelated.example/login'],
+  ['URL', 1, 'en', 'https://accounts-check.example/session'],
+  ['ambiguous', '?', 'en', 'Please confirm this invoice.'],
+  ['ambiguous', '?', 'hi', 'कल बात करें?'],
+  ['ambiguous', '?', 'bn', 'আমাকে ফোন করো।'],
+] as const;
 test('fixed synthetic evaluation at the existing High threshold (no provider)', () => {
-  const matrix = {
-    tp: 0,
-    tn: 0,
-    fp: 0,
-    fn: 0,
-    unknownPositive: 0,
-    unknownNegative: 0,
-    ambiguous: 0,
-  };
-  const errors: string[] = [];
-  for (const [topic, label, language, text] of samples) {
-    const { score } = evaluate(
-      {
-        language,
-        input: text.startsWith('https:') ? { kind: 'URL', text } : { kind: 'Message', text },
-      },
-      'sample',
-      0,
-    );
-    if (label === '?') {
-      matrix.ambiguous++;
-      continue;
+  for (const samples of [baseline, extension]) {
+    const matrix = {
+      tp: 0,
+      tn: 0,
+      fp: 0,
+      fn: 0,
+      unknownPositive: 0,
+      unknownNegative: 0,
+      ambiguous: 0,
+    };
+    const errors: string[] = [];
+    for (const [topic, label, language, text] of samples) {
+      const { score } = evaluate(
+        {
+          language,
+          input: ['internship', 'job', 'credential', 'bank'].includes(topic)
+            ? { kind: 'Email', sender: 'team@office.example', subject: 'Notice', text }
+            : text.startsWith('http')
+              ? { kind: 'URL', text }
+              : { kind: 'Message', text },
+        },
+        'sample',
+        0,
+      );
+      if (topic === 'internship') expect(score).toBeLessThan(30);
+      if (label === '?') {
+        matrix.ambiguous++;
+        continue;
+      }
+      if (score === null) {
+        matrix[label ? 'unknownPositive' : 'unknownNegative']++;
+        errors.push('unknown ' + topic);
+        continue;
+      }
+      const key = score >= 60 ? (label ? 'tp' : 'fp') : label ? 'fn' : 'tn';
+      matrix[key]++;
+      if (key === 'fp' || key === 'fn') errors.push(key + ' ' + topic);
     }
-    if (score === null) {
-      matrix[label ? 'unknownPositive' : 'unknownNegative']++;
-      errors.push('unknown ' + topic);
-      continue;
-    }
-    const key = score >= 60 ? (label ? 'tp' : 'fp') : label ? 'fn' : 'tn';
-    matrix[key]++;
-    if (key === 'fp' || key === 'fn') errors.push(key + ' ' + topic);
+    expect(matrix.unknownPositive + matrix.unknownNegative).toBe(0);
+    expect(matrix.fp).toBe(0);
+    expect(matrix.tp).toBeGreaterThanOrEqual(samples === baseline ? 13 : 18);
+    console.log('Synthetic matrix', JSON.stringify(matrix), errors.join(', '));
+    expect(Object.values(matrix).reduce((a, b) => a + b, 0)).toBe(samples.length);
   }
-  console.log('Synthetic matrix', JSON.stringify(matrix), errors.join(', '));
-  expect(Object.values(matrix).reduce((a, b) => a + b, 0)).toBe(samples.length);
 });
 test('local OCR comparison across scripts, contrast, layout and compression', async () => {
   for (const [lang, text, size, color, quality] of [

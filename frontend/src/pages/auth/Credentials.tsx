@@ -27,12 +27,19 @@ const copy = {
   ],
 };
 type Kind = keyof typeof copy;
-function schema(id: Kind) {
+function schema(id: Kind, live = false) {
   const create = id === 'register' || id === 'reset';
   const optional = z.string().optional();
   return z
     .object({
-      name: id === 'register' ? z.string().trim().min(1, 'Enter your full name.') : optional,
+      name:
+        id === 'register'
+          ? z
+              .string()
+              .trim()
+              .min(1, 'Enter your full name.')
+              .max(live ? 100 : Infinity)
+          : optional,
       email:
         id === 'reset'
           ? optional
@@ -47,9 +54,14 @@ function schema(id: Kind) {
           : z
               .string()
               .min(
-                create ? 12 : 1,
-                create ? 'Use at least 12 characters.' : 'Enter your password.',
-              ),
+                create ? (live ? 15 : 12) : 1,
+                create
+                  ? live
+                    ? 'Use 15 to 128 characters.'
+                    : 'Use at least 12 characters.'
+                  : 'Enter your password.',
+              )
+              .max(live ? 128 : Infinity, 'Use at most 128 characters.'),
       confirm: optional,
       terms: z.boolean().optional(),
       remember: z.boolean().optional(),
@@ -65,7 +77,14 @@ function schema(id: Kind) {
         });
     });
 }
-export function Credentials({ id }: { id: Kind }) {
+export function Credentials({
+  id,
+  liveSubmit,
+}: {
+  id: Kind;
+  liveSubmit?: (values: z.infer<ReturnType<typeof schema>>) => Promise<string | void>;
+}) {
+  const live = !!liveSubmit;
   const login = id === 'login',
     signup = id === 'register',
     reset = id === 'reset',
@@ -82,7 +101,7 @@ export function Credentials({ id }: { id: Kind }) {
     setError,
     control,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(schema(id)) });
+  } = useForm({ resolver: zodResolver(schema(id, live)) });
   const password = useWatch({ control, name: 'password' }) ?? '';
   const strength = password.length < 12 ? 'weak' : password.length >= 16 ? 'strong' : 'fair';
   const [heading, description, submit] = copy[id];
@@ -95,6 +114,11 @@ export function Credentials({ id }: { id: Kind }) {
   }, []);
   const send = async (values: z.infer<ReturnType<typeof schema>>) => {
     try {
+      if (liveSubmit) {
+        const message = await liveSubmit(values);
+        if (message && mounted.current) setError('root', { message });
+        return;
+      }
       if (id === 'forgot') {
         await service!.recover();
         if (mounted.current) navigate('/reset-confirmation');
@@ -141,37 +165,39 @@ export function Credentials({ id }: { id: Kind }) {
         className={'auth-form ' + id}
         onSubmit={(event) => void handleSubmit(send)(event)}
         noValidate
-        autoComplete="off"
+        autoComplete={live ? 'on' : 'off'}
       >
-        <div className="demo-note">
-          {ui(
-            login
-              ? 'Demo only. Use fictional details.'
-              : id === 'forgot'
-                ? 'Demo only. No email will be sent.'
-                : 'Demo only. Use fictional details and a made-up password.',
-          )}
-          {login && (
-            <>
-              <p>{ui('Choose a demo account, then enter any pretend password.')}</p>
-              <div className="demo-buttons">
-                {(['user', 'admin'] as const).map((role) => (
-                  <Button
-                    key={role}
-                    size="small"
-                    appearance="outline"
-                    onClick={() => {
-                      setValue('email', demos[role], { shouldValidate: true });
-                      setFocus('password');
-                    }}
-                  >
-                    {role === 'admin' ? 'Admin demo' : 'User demo'}
-                  </Button>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+        {!live && (
+          <div className="demo-note">
+            {ui(
+              login
+                ? 'Demo only. Use fictional details.'
+                : id === 'forgot'
+                  ? 'Demo only. No email will be sent.'
+                  : 'Demo only. Use fictional details and a made-up password.',
+            )}
+            {login && (
+              <>
+                <p>{ui('Choose a demo account, then enter any pretend password.')}</p>
+                <div className="demo-buttons">
+                  {(['user', 'admin'] as const).map((role) => (
+                    <Button
+                      key={role}
+                      size="small"
+                      appearance="outline"
+                      onClick={() => {
+                        setValue('email', demos[role], { shouldValidate: true });
+                        setFocus('password');
+                      }}
+                    >
+                      {role === 'admin' ? 'Admin demo' : 'User demo'}
+                    </Button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
         {Object.keys(errors).length > 0 && (
           <div role="alert">
             {ui(errors.root?.message ?? 'Check the highlighted fields and try again.')}
@@ -182,6 +208,8 @@ export function Credentials({ id }: { id: Kind }) {
           <TextField
             {...register('name')}
             label="Full name"
+            autoComplete={live ? 'name' : undefined}
+            maxLength={live ? 100 : undefined}
             placeholder="Enter your full name"
             description="Use the name you prefer."
             error={errors.name?.message}
@@ -192,6 +220,8 @@ export function Credentials({ id }: { id: Kind }) {
             {...register('email')}
             label="Email address"
             type="email"
+            autoComplete={live ? 'username' : undefined}
+            maxLength={live ? 254 : undefined}
             placeholder="Enter your email"
             description={
               signup
@@ -205,11 +235,13 @@ export function Credentials({ id }: { id: Kind }) {
           <PasswordField
             {...register('password')}
             label={reset ? 'New password' : 'Password'}
-            autoComplete="new-password"
+            autoComplete={live && login ? 'current-password' : 'new-password'}
             placeholder={reset ? 'Enter your new password' : 'Enter your password'}
             description={
               create
-                ? 'Use a unique password with at least 12 characters.'
+                ? live
+                  ? 'Use 15 to 128 characters.'
+                  : 'Use a unique password with at least 12 characters.'
                 : 'Enter your account password.'
             }
             error={errors.password?.message}
@@ -217,7 +249,7 @@ export function Credentials({ id }: { id: Kind }) {
         )}
         {create && (
           <>
-            {password && (
+            {password && !live && (
               <PasswordStrength label={'Password strength · ' + strength} level={strength} />
             )}
             <PasswordField
@@ -234,11 +266,17 @@ export function Credentials({ id }: { id: Kind }) {
           <Row spread>
             <Checkbox
               {...register('remember')}
-              label="Remember me"
-              title={ui('Extend this tab’s demo session to one hour')}
-              aria-description={ui(
-                'Extends this tab’s demo session to one hour. Reloading ends the session.',
-              )}
+              label={live ? 'Stay signed in for one hour' : 'Remember me'}
+              title={
+                live
+                  ? ui('Stay signed in for one hour')
+                  : ui('Extend this tab’s demo session to one hour')
+              }
+              aria-description={
+                live
+                  ? ui('Stay signed in for one hour')
+                  : ui('Extends this tab’s demo session to one hour. Reloading ends the session.')
+              }
             />
             <Link to="/forgot-password">{ui('Forgot password?')}</Link>
           </Row>
@@ -279,11 +317,13 @@ export function Credentials({ id }: { id: Kind }) {
       <aside className="auth-note">
         <strong>{ui(signup ? 'Your privacy matters' : 'Keep your account secure')}</strong>
         {ui(
-          id === 'forgot'
-            ? 'Never share your reset link or verification code with anyone.'
-            : reset
-              ? 'Use a unique password and never share it with anyone.'
-              : 'Never share your password or verification code with anyone.',
+          live
+            ? 'Never share your password.'
+            : id === 'forgot'
+              ? 'Never share your reset link or verification code with anyone.'
+              : reset
+                ? 'Use a unique password and never share it with anyone.'
+                : 'Never share your password or verification code with anyone.',
         )}
       </aside>
     </>

@@ -27,6 +27,7 @@ const health = z.object({
   reputation: str,
 });
 const lesson = z.object({ id, title: str, published: bool }).array();
+const topics = z.array(z.object({ id, title: str }));
 const counts = z.array(z.object({ _id: str, count: num }));
 const analytics = z.object({
   rangeDays: num,
@@ -600,8 +601,36 @@ function Content() {
                 </select>
               </label>
             </Panel>
+            {!current && (
+              <Resource path="learning/modules" schema={topics}>
+                {(modules) => (
+                  <div className="scan-pair">
+                    {modules.map((m) => {
+                      const lessons = data.filter((l) => l.id.startsWith(m.id + '-'));
+                      if (!lessons.length) return null;
+                      return (
+                        <Panel key={m.id} title={m.title}>
+                          <p>
+                            {ui('Published')} · {lessons.filter((l) => l.published).length}/
+                            {lessons.length}
+                          </p>
+                          <Button onClick={() => select(lessons[0].id)}>
+                            {ui('Manage content')}
+                          </Button>
+                        </Panel>
+                      );
+                    })}
+                  </div>
+                )}
+              </Resource>
+            )}
             {current && (
               <Panel key={selected} title="Edit lesson">
+                <Row>
+                  <Button appearance="link" onClick={() => select('')}>
+                    Learning content
+                  </Button>
+                </Row>
                 <Action
                   title="Save lesson"
                   reload={reload}
@@ -630,6 +659,47 @@ function Content() {
     </Resource>
   );
 }
+function Activity({ d }: { d: z.infer<typeof analytics> }) {
+  return (
+    <>
+      {d.scans && !d.scans.daily.length && (
+        <Panel title="Scan activity">
+          <p role="status">{ui('No activity yet')}</p>
+        </Panel>
+      )}
+      <div className="scan-pair">
+        {Object.entries(d.scans ?? {}).map(([name, rows]) =>
+          rows.length ? (
+            <Bars
+              key={name}
+              title={
+                name === 'risk'
+                  ? 'Risk distribution'
+                  : name === 'scanner'
+                    ? 'Scanner usage'
+                    : 'Scan activity'
+              }
+              labels={rows.map((r) => (name === 'daily' ? r._id.slice(5) : r._id))}
+              values={rows.map((r) => r.count)}
+              max={Math.ceil(Math.max(...rows.map((r) => r.count)) / 4) * 4}
+            />
+          ) : null,
+        )}
+      </div>
+      <Panel title="Reports">
+        <DataTable
+          label="Reports"
+          rows={d.reports.map((r) => ({ ...r, id: r._id.category + '-' + r._id.status }))}
+          columns={[
+            { key: 'category', header: 'Category', cell: (r) => ui(r._id.category) },
+            { key: 'status', header: 'Status', cell: (r) => <StateBadge value={r._id.status} /> },
+            { key: 'count', header: 'Reports', cell: (r) => r.count },
+          ]}
+        />
+      </Panel>
+    </>
+  );
+}
 function Screen({ section }: { section: string }) {
   const [p, go] = useState(1);
   switch (section) {
@@ -637,18 +707,23 @@ function Screen({ section }: { section: string }) {
       return <Directory />;
     case 'overview':
       return (
-        <Resource path="admin/overview" schema={overview}>
-          {(d) => (
-            <Stats
-              items={{
-                Users: d.users,
-                Scans: d.scans,
-                'Pending reports': d.pendingReports,
-                'Open tickets': d.openTickets,
-              }}
-            />
-          )}
-        </Resource>
+        <>
+          <Resource path="admin/overview" schema={overview}>
+            {(d) => (
+              <Stats
+                items={{
+                  Users: d.users,
+                  Scans: d.scans,
+                  'Pending reports': d.pendingReports,
+                  'Open tickets': d.openTickets,
+                }}
+              />
+            )}
+          </Resource>
+          <Resource path="admin/analytics" schema={analytics}>
+            {(d) => <Activity d={d} />}
+          </Resource>
+        </>
       );
     case 'learning':
       return <Content />;
@@ -687,40 +762,26 @@ function Screen({ section }: { section: string }) {
               <Note title="Last 7 days">
                 Aggregate counts only. Private analysis content is unavailable.
               </Note>
-              <Stats
-                items={{
-                  'Active users': d.activity.activeUsers,
-                  Logins: d.activity.logins,
-                  Completed: d.learning.completed,
-                  'Average score': d.learning.averageScore ?? '—',
-                }}
-              />
-              <div className="scan-pair">
-                {Object.entries(d.scans ?? {}).map(([name, rows]) =>
-                  rows.length ? (
-                    <Bars
-                      key={name}
-                      title={
-                        name === 'risk'
-                          ? 'Risk distribution'
-                          : name === 'scanner'
-                            ? 'Scanner usage'
-                            : 'Scan activity'
-                      }
-                      labels={rows.map((r) => (name === 'daily' ? r._id.slice(5) : r._id))}
-                      values={rows.map((r) => r.count)}
-                      max={Math.ceil(Math.max(...rows.map((r) => r.count)) / 4) * 4}
-                    />
-                  ) : null,
-                )}
-              </div>
-              <Panel title="Reports">
-                {d.reports.map((r, i) => (
-                  <p key={i}>
-                    {r._id.category} · {r._id.status} · {r.count}
-                  </p>
-                ))}
-              </Panel>
+              {section === 'analysis' && d.scans ? (
+                <Stats
+                  items={Object.fromEntries(
+                    ['Message', 'Email', 'Screenshot', 'URL'].map((kind) => [
+                      kind,
+                      d.scans?.scanner.find((r) => r._id === kind)?.count ?? 0,
+                    ]),
+                  )}
+                />
+              ) : (
+                <Stats
+                  items={{
+                    'Active users': d.activity.activeUsers,
+                    Logins: d.activity.logins,
+                    Completed: d.learning.completed,
+                    'Average score': d.learning.averageScore ?? '—',
+                  }}
+                />
+              )}
+              <Activity d={d} />
             </>
           )}
         </Resource>
@@ -791,7 +852,9 @@ export default function Admin() {
     <Settings />
   ) : (
     <>
-      <PageHeader heading="h1" title={page.label} description="Administrator workspace" />
+      <header className="member-heading">
+        <PageHeader heading="h1" title={page.label} description={ui('Administrator workspace')} />
+      </header>
       <Screen key={section} section={section} />
     </>
   );

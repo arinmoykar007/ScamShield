@@ -274,3 +274,27 @@
     }
   }
 }
+
+@layer components {
+  .scan-action {
+    display: block;
+    text-align: center;
+    background: var(--ss-color-brand-primary);
+    color: var(--ss-color-surface-default);
+    border-radius: var(--ss-radius-default);
+    padding: var(--ss-space-12);
+    margin-top: auto;
+  }
+  .scan-banner[data-kind='Email'],
+  .scan-pair [data-kind='Email'] .scan-icon {
+    background: #ede9fe;
+  }
+  .scan-banner[data-kind='Screenshot'],
+  .scan-pair [data-kind='Screenshot'] .scan-icon {
+    background: var(--ss-color-risk-low-background);
+  }
+  .scan-banner[data-kind='URL'],
+  .scan-pair [data-kind='URL'] .scan-icon {
+    background: var(--ss-color-risk-high-orange-background);
+  }
+}

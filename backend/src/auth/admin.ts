@@ -14,7 +14,7 @@ export function permit(permission: (typeof grants.admin)[number]): RequestHandle
   return (req, _res, next) => {
     const { user } = state(req);
     requireThat(
-      user.role === 'admin' && user.totp && grants.admin.includes(permission),
+      user.role === 'admin' && user.verified && user.totp && grants.admin.includes(permission),
       403,
       'forbidden',
     );

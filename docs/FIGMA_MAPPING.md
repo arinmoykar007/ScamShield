@@ -1,5 +1,20 @@
 # Figma to React mapping
 
+## B25 live implementation overlay
+
+The [restoration report](B25_RESTORATION.md) records direct frame comparisons, browser evidence, consolidated routes and unverified states. The original demo route inventory below remains the reference for approved designs. It does not guarantee separate live URLs for every interaction.
+
+| Frames | Live source and presentation |
+| --- | --- |
+| 01–02 | Shared public routes and protected live authentication flows |
+| 03–05 | `live/Scans.tsx` with shared scanner options, dashboard, risk indicators, metrics and tables |
+| 06 | `live/Member.tsx` with shared `pages/community/Guidelines.tsx` and `CategoryBars.tsx`. Feed, trends and personal reports use the community subroutes. Report entry and consent share one form. |
+| 07.1–07.13 | `live/Learning.tsx` supplies the server catalog, progress, bookmarks and grading to `pages/learning/LearningView.tsx` and `PracticeView.tsx`. The demo uses the same views. Quiz and simulator results are attempt states. |
+| 08 | `live/Settings.tsx` shares section cards and help topics. Security includes account, two-factor and session actions. The dedicated subroutes open the corresponding panels. |
+| 09 | `live/Admin.tsx` uses real operations, directory, editorial and moderation APIs with shared charts and tables. The provisioning policy limits available actions. |
+
+## Original mapping
+
 The [original design](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) and the owner’s supplied inventory identify 15 pages. F02.2 checked the mapping locally. Page IDs establish references only. The F04–F06 route map below records the approved implementation paths. Future feature mappings remain provisional.
 
 Destinations are relative to `frontend/src/` except for root `docs/`. Supporting pages 10, 11, 12 and 14 inform the work without creating website routes.

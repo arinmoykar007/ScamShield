@@ -2,12 +2,16 @@ import { domainToUnicode } from 'node:url';
 import { z } from 'zod';
 import {
   analyse,
+  misleadingHost,
+  sensitivePath,
+  readablePath,
+  shortHost,
   original,
   validate,
   type Input,
 } from '../../../frontend/src/features/scans/analysis';
 import { requireThat } from '../core';
-export const release = 'f17-v1';
+export const release = 'b25-v3';
 export const language = z.enum(['en', 'hi', 'bn']);
 const text = z
   .string()
@@ -52,7 +56,7 @@ export function structures(input: Input) {
     indicators.push('internationalized_host');
   if (/^\d+(?:\.\d+){3}$/.test(url.hostname)) indicators.push('numeric_host');
   if (url.hostname.split('.').length > 4) indicators.push('deep_subdomains');
-  if (/login|verify|password|account/i.test(url.pathname)) indicators.push('credential_path');
+  if (sensitivePath.test(readablePath(url.pathname))) indicators.push('credential_path');
   const host = url.hostname;
   requireThat(
     host.length <= 253 &&
@@ -60,11 +64,9 @@ export function structures(input: Input) {
     422,
     'invalid_host',
   );
-  if (/(^|\.)(bit\.ly|t\.co|tinyurl\.com|is\.gd|shorturl\.at)$/.test(host))
-    indicators.push('shortened_link');
+  if (shortHost.test(host)) indicators.push('shortened_link');
   if (/(?:pay|wallet|invoice|transfer|refund)/i.test(url.pathname)) indicators.push('payment_path');
-  if (/(?:xn--|(?:paypa1|g[o0]{2}g[l1]e-|micr[o0]s[o0]ft-|amaz0n))/.test(host))
-    indicators.push('possible_lookalike');
+  if (misleadingHost(host)) indicators.push('possible_lookalike');
   if (/https?%3a|https?:\/\/|%40/i.test(url.pathname + url.search))
     indicators.push('embedded_address');
   if (url.port) indicators.push('nonstandard_port');
@@ -84,8 +86,7 @@ export function evaluate({ input, language }: z.infer<typeof scanBody>, id: stri
   requireThat(input.kind !== 'Screenshot' || !input.attachmentId, 501, 'ocr_unavailable');
   const raw = original(input);
   const { score, severity, status, evidence, bookmarked } = analyse(input, id, date);
-  const highlights = evidence.map(({ match }, evidenceIndex) => {
-    const start = raw.indexOf(match);
+  const highlights = evidence.map(({ match, start }, evidenceIndex) => {
     requireThat(
       start >= 0 && raw.slice(start, start + match.length) === match,
       500,
@@ -99,7 +100,13 @@ export function evaluate({ input, language }: z.infer<typeof scanBody>, id: stri
     score,
     severity,
     status,
-    evidence,
+    weights: evidence.map((e) => e.weight),
+    evidence: evidence.map(({ label, points, reason, match }) => ({
+      label,
+      points,
+      reason,
+      match,
+    })),
     bookmarked,
     highlights,
     language,

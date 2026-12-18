@@ -69,9 +69,9 @@ test('account export and erasure require CSRF and proof, exclude secrets and iso
   expect(await Ticket.countDocuments({ owner })).toBe(0);
   expect(await Post.exists({ source: report.body.id })).toBeNull();
 });
-test('rejects object operators, keeps failure bodies private and advertises development delivery', async () => {
+test('rejects object operators, keeps failure bodies private and advertises configured test delivery', async () => {
   const c = client();
-  expect((await c.get('auth/delivery').expect(200)).body.mode).toBe('development');
+  expect((await c.get('auth/delivery').expect(200)).body.mode).toBe('configured');
   const marker = random();
   const res = await c.post('auth/login', { email: { $ne: marker }, password }).expect(422);
   expect(res.text.includes(marker) || res.text.includes(password)).toBe(false);

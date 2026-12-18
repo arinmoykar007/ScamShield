@@ -1,5 +1,10 @@
 # ScamShield overview
 
+**Permanent design rule.** Backend integration must not unnecessarily change the approved frontend design. Data sources may differ, but presentation components should remain consistent.
+
+Use shared presentation with separate data adapters where practical. Verify the live route against its mapped frame and document security or API constraints before approving a visual difference.
+
+
 ScamShield aims to help people recognize potential scams, understand why something looks suspicious and choose safer next steps.
 
 ## Available today

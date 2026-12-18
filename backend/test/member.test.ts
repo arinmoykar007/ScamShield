@@ -1,3 +1,4 @@
+import { questions, scenarios } from '../../frontend/src/pages/learning/content';
 import { it, expect, vi, beforeAll } from 'vitest';
 import { isolated } from './setup';
 import { client } from './client';
@@ -12,7 +13,7 @@ const c = client(),
 let a: Awaited<ReturnType<typeof c.login>>, b: typeof a;
 const scan = {
   language: 'en',
-  input: { kind: 'Message', text: 'urgent OTP account payment PRIVATE' },
+  input: { kind: 'Message', text: 'urgent send OTP for account access PRIVATE' },
 };
 const report = {
   title: 'Private name',
@@ -101,6 +102,47 @@ it('withholds keys and grades complete quizzes and simulations on the server', a
       decisions: cases.map(({ id }: { id: string }) => ({ id, choice: 0, indicators: [] })),
     })
     .expect(200);
+});
+it('grades decisions separately from warning signs and preserves the best attempt', async () => {
+  for (const percent of [0, 40, 100, 0]) {
+    const answers = questions.map(([, choices, key], i) => ({
+      id: String(i),
+      choice:
+        i < (questions.length * percent) / 100
+          ? Number(key)
+          : (Number(key) + 1) % choices.split('|').length,
+    }));
+    const quiz = await b.post('learning/quiz', { moduleId: '0', answers }).expect(200);
+    expect(quiz.body.score).toBe(percent);
+    const decisions = scenarios.map((row, i) => {
+      const key = ['Likely genuine', 'Suspicious', 'Not sure'].indexOf(row[3]);
+      return {
+        id: String(i),
+        choice: i < (scenarios.length * percent) / 100 ? key : (key + 1) % 3,
+        indicators: percent === 0 ? [] : percent === 40 ? [0] : row[5],
+      };
+    });
+    if (percent === 40)
+      await b
+        .post('learning/simulation', {
+          decisions: decisions.map((d, i) => (i ? d : { ...d, indicators: [0, 0] })),
+        })
+        .expect(422);
+    const sim = await b.post('learning/simulation', { decisions }).expect(200);
+    expect(sim.body.score).toBe(percent);
+    expect(sim.body.feedback.map((f: { identified: number }) => f.identified)).toEqual(
+      scenarios.map((row) =>
+        percent === 0
+          ? 0
+          : percent === 40
+            ? Number(row[5].some((n) => Number(n) === 0))
+            : row[5].length,
+      ),
+    );
+  }
+  const { activity } = (await b.get('learning/progress').expect(200)).body;
+  for (const id of ['q0', 'sim'])
+    expect(activity).toContainEqual(expect.objectContaining({ id, score: 100 }));
 });
 it('enforces conversation ownership and notification controls', async () => {
   const ticket = await a

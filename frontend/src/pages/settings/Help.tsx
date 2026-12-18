@@ -3,25 +3,11 @@ import { useState } from 'react';
 import { TextArea, TextField } from '../../components/ui/forms';
 import { useMember } from '../member/useMember';
 import { sensitive, dateLabel } from '../member/model';
-import { Panel, Go, Row, Button, Note, Official, Attachment, Pick, Search } from '../member/Shared';
-const faq = [
-  ['Does low risk guarantee authenticity?', 'No. Verify important requests independently.'],
-  ['How do I report an incorrect result?', 'Use Feedback on the analysis result.'],
-  ['Can I delete scan history?', 'Use Clear scan history in Privacy & data.'],
-  ['Does ScamShield replace official reporting?', 'No. Contact the relevant authorities directly.'],
-];
-const links = [
-  ['Using scam scanners', '/scan'],
-  ['Understanding risk scores', '/results'],
-  ['Account & security', '/settings/security'],
-  ['Privacy & data', '/settings/privacy'],
-  ['Community reporting', '/community/guidelines'],
-  ['Learning Centre', '/learning'],
-];
+import { Panel, Go, Row, Button, Note, Attachment, Pick } from '../member/Shared';
+import { HelpTopics } from './HelpTopics';
 export function Help({ support }: { support: boolean }) {
   const { tickets, profile, preferences, update } = useMember();
-  const [query, set] = useState(''),
-    [message, say] = useState(''),
+  const [message, say] = useState(''),
     [more, show] = useState(false);
   const empty = {
     category: 'Technical issue',
@@ -70,38 +56,7 @@ export function Help({ support }: { support: boolean }) {
     edit(empty);
     say(id + ' created for this session only. Nothing was sent to support.');
   }
-  const match = ([title]: string[]) => title.toLowerCase().includes(query.trim().toLowerCase());
-  if (!support)
-    return (
-      <>
-        <Panel title="How can we help you?">
-          <Search value={query} set={set} placeholder="Search help articles" />
-          <div className="scan-pair">
-            {links.filter(match).map(([name, to]) => (
-              <Go key={to} to={to}>
-                {name}
-              </Go>
-            ))}
-          </div>
-          {![...links, ...faq].some(match) && <p>No matching articles. Try another topic.</p>}
-        </Panel>
-        <Panel title="Frequently asked questions">
-          {faq.filter(match).map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              {a}
-            </details>
-          ))}
-        </Panel>
-        <Row>
-          <Go primary to="/settings/support">
-            Contact support
-          </Go>
-          <Go to="/learning">Learning Centre</Go>
-        </Row>
-        <Official />
-      </>
-    );
+  if (!support) return <HelpTopics />;
   return (
     <>
       <Panel title="Submit support request">

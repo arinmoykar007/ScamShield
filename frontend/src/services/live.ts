@@ -32,6 +32,7 @@ const session = z.discriminatedUnion('stage', [
     until: num,
     duration: num,
     twoFactorEnabled: bool,
+    verified: bool.optional(),
   }),
 ]);
 export type Current = z.infer<typeof session>;
@@ -87,6 +88,15 @@ async function identify(value: Promise<unknown>) {
   csrf = result.stage === 'guest' ? '' : result.csrfToken;
   return result;
 }
+export function registerMember(body: {
+  email: string;
+  password: string;
+  confirmPassword: string;
+  name: string;
+  acceptedTerms: boolean;
+}) {
+  return identify(change('auth/register', body));
+}
 export const identity = {
   current: (_: void, signal?: AbortSignal) => identify(get('auth/current', session, {}, signal)),
   login: (body: Parameters<IdentityService['login']>[0]) => identify(change('auth/login', body)),
@@ -106,7 +116,7 @@ export const identity = {
 >;
 export function failure(e: unknown) {
   if (e instanceof ApiError) {
-    if (e.status === 401) return 'Check your credentials, verification status or one-time code.';
+    if (e.status === 401) return 'Check your email and password or authentication code.';
     if (e.status === 403) return 'Access restricted. Check permissions or refresh your session.';
     if (e.status === 429) return 'Too many requests. Wait before retrying.';
     if (e.status === 404) return 'This item is no longer available.';

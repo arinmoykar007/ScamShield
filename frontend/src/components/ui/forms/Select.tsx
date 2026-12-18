@@ -1,3 +1,4 @@
+import { languageNames } from '../../../locales/languages';
 import { ui } from '../../../locales/ui';
 import {
   useState,
@@ -312,9 +313,9 @@ export function LanguageSelect(
       {...props}
       leadingIcon="Globe"
       options={[
-        { value: 'en', label: 'English', lang: 'en' },
-        { value: 'hi', label: 'हिन्दी — Hindi', lang: 'hi' },
-        { value: 'bn', label: 'বাংলা — Bengali', lang: 'bn' },
+        { value: 'en', label: languageNames.en, lang: 'en' },
+        { value: 'hi', label: 'हिन्दी — ' + languageNames.hi, lang: 'hi' },
+        { value: 'bn', label: 'বাংলা — ' + languageNames.bn, lang: 'bn' },
       ]}
     />
   );

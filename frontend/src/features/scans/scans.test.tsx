@@ -24,7 +24,7 @@ function Demo({ history = false }) {
   );
 }
 it('preserves literal text and merges overlapping evidence while highlighting repeats', () => {
-  const text = '  BANK details\n\tbank  <img src=x> আজ এখনই immediately today!';
+  const text = '  Send BANK details\n\tSend bank details  <img src=x>। এখনই পিন দিন! today!';
   const current = analyse({ kind: 'Message', text }, 'demo', 0);
   const { result } = renderHook(useRepository);
   const { container } = render(
@@ -39,10 +39,9 @@ it('preserves literal text and merges overlapping evidence while highlighting re
   expect(original.querySelector('img')).toBeNull();
   expect(Array.from(original.querySelectorAll('mark'), (m) => m.textContent)).toEqual([
     'BANK details',
-    'bank',
+    'bank details',
     'এখনই',
-    'immediately',
-    'today',
+    'পিন',
   ]);
 });
 it('requires meaningful input and all email fields', () => {
@@ -92,11 +91,11 @@ it('requires confirmation and cancels local processing back to the preview', () 
   expect(screen.queryByRole('progressbar')).toBeNull();
 });
 it('scores once per rule with reconciled capped points and reproducible output', () => {
-  expect(records[1].score).toBe(72);
+  expect(records[1].score).toBe(65);
   expect(new Set(records.map((r) => r.severity)).size).toBe(5);
   const input = {
     ...records[1].input,
-    text: 'urgent urgent account password payment winner https://example.invalid',
+    text: 'urgent urgent send password and pay by gift card https://example.invalid',
   };
   const a = analyse(input, 'id', 0);
   expect(a.score).toBe(100);

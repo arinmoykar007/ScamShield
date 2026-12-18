@@ -75,11 +75,13 @@ export function Note({
     </aside>
   );
 }
-export function Official() {
+export function Official({ live = false }: { live?: boolean }) {
   return (
     <Note title="Official reporting">
-      This demo does not file complaints with police, banks or government agencies. For financial
-      cyber fraud in India, call 1930 or visit{' '}
+      {live
+        ? ui('No external complaint is filed.')
+        : 'This demo does not file complaints with police, banks or government agencies.'}{' '}
+      For financial cyber fraud in India, call 1930 or visit{' '}
       <a className="site-link" href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer">
         cybercrime.gov.in
       </a>

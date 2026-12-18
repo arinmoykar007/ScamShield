@@ -1,9 +1,12 @@
+import { rotate } from './sessions';
+import { log } from '../config';
 import { notify } from '../member/inbox';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import { Audit, Session, User, Token, type Account } from '../database';
 import {
   cookie,
+  Problem,
   digest,
   limit,
   parseInput,
@@ -22,18 +25,22 @@ import {
   open,
   password,
   proof,
+  proofHash,
   seal,
   step,
   verify,
   type Mailer,
 } from './security';
 
-const registration = z.strictObject({
-  name: z.string().trim().min(1).max(100),
-  email,
-  password,
-  acceptedTerms: z.literal(true),
-});
+const registration = z
+  .strictObject({
+    name: z.string().trim().min(1).max(100),
+    email,
+    password,
+    confirmPassword: password,
+    acceptedTerms: z.literal(true),
+  })
+  .refine((v) => v.confirmPassword === v.password, { path: ['confirmPassword'] });
 const address = z.strictObject({ email });
 const token = z.string().regex(/^[a-f0-9]{64}$/);
 const verifyEmail = z.strictObject({ code: token, password });
@@ -46,7 +53,7 @@ const change = z.strictObject({
 });
 const enable = z.strictObject({ code: z.string().regex(/^\d{6}$/) });
 type Update =
-  | { passwordHash: string }
+  | { passwordHash: string; verified?: boolean }
   | { totp: string | null; lastStep: number; recovery: string[] }
   | { role: 'admin' }
   | { suspended: boolean };
@@ -66,7 +73,7 @@ export async function invalidate(
               hash: tokenHash,
               owner: user._id,
               epoch: user.epoch,
-              purpose: 'reset',
+              purpose: 'account',
               expiresAt: { $gt: new Date() },
             },
             { session },
@@ -76,7 +83,13 @@ export async function invalidate(
         'invalid_token',
       );
     const result = await User.updateOne(
-      { _id: user._id, epoch: user.epoch },
+      {
+        _id: user._id,
+        epoch: user.epoch,
+        verified: user.verified,
+        role: user.role,
+        suspended: user.suspended,
+      },
       { $set: update, $inc: { epoch: 1 } },
       { session, runValidators: true },
     );
@@ -84,30 +97,32 @@ export async function invalidate(
     await Session.deleteMany({ owner: user._id }, { session });
     await Token.deleteMany({ owner: user._id }, { session });
     await new Audit({ action, actor, target: user._id }).save({ session });
+    if ('verified' in update && update.verified && !user.verified)
+      await new Audit({ actor, action: 'email.verified' }).save({ session });
   });
 }
 export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
   add('get', '/auth/delivery', 'Email availability', undefined, (_req, res) => {
-    res.json({ mode: !delivery ? 'unavailable' : c.resend ? 'configured' : 'development' });
+    res.json({ mode: delivery && c.resend ? 'configured' : 'unavailable' });
   });
   const throttle = limit(12, 900000);
   add(
     'post',
     '/auth/register',
-    'Request registration',
+    'Create a member and start a session',
     registration,
     throttle,
     async (req, res) => {
-      requireThat(delivery, 503, 'mail_unconfigured');
       const input = parseInput(registration, req.body);
       const passwordHash = await hash(input.password);
-      try {
-        const user = await User.create({ name: input.name, email: input.email, passwordHash });
-        await issue(user, 'verify', delivery);
-      } catch (e) {
-        if (!(e instanceof mongoose.mongo.MongoServerError && e.code === 11000)) throw e;
-      }
-      res.status(202).json({ accepted: true });
+      const user = await User.create({ name: input.name, email: input.email, passwordHash }).catch(
+        (e: unknown) => {
+          if (e instanceof mongoose.mongo.MongoServerError && e.code === 11000)
+            throw new Problem(409, 'registration_failed');
+          throw e;
+        },
+      );
+      await rotate(c, req, res, user, 15 * 60000);
     },
   );
   for (const purpose of ['verify', 'reset'] as const) {
@@ -118,15 +133,20 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
       address,
       throttle,
       async (req, res) => {
-        requireThat(delivery, 503, 'mail_unconfigured');
+        requireThat(delivery && c.resend, 503, 'mail_unconfigured');
         const input = parseInput(address, req.body);
-        const user = await User.findOne({
-          email: input.email,
-          suspended: false,
-          verified: purpose === 'reset',
-        });
-        if (user) await issue(user, purpose, delivery);
+        // Finish the same response before account lookup or provider latency can reveal eligibility.
         res.status(202).json({ accepted: true });
+        try {
+          const user = await User.findOne({
+            email: input.email,
+            suspended: false,
+            ...(purpose === 'verify' ? { verified: false } : {}),
+          });
+          if (user) await issue(c, user, purpose, delivery);
+        } catch {
+          log.warn({ purpose }, 'Account email request failed');
+        }
       },
     );
   }
@@ -137,10 +157,11 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
     verifyEmail,
     throttle,
     async (req, res) => {
+      requireThat(c.resend && delivery, 503, 'mail_unconfigured');
       const input = parseInput(verifyEmail, req.body);
       const record = await Token.findOne({
-        hash: digest(input.code),
-        purpose: 'verify',
+        hash: proofHash(c, 'verify', input.code),
+        purpose: 'account',
         expiresAt: { $gt: new Date() },
       });
       const user =
@@ -156,7 +177,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
         requireThat(
           (
             await Token.deleteOne(
-              { _id: record._id, hash: digest(input.code), expiresAt: { $gt: new Date() } },
+              { _id: record._id, hash: record.hash, expiresAt: { $gt: new Date() } },
               { session },
             )
           ).deletedCount,
@@ -180,10 +201,11 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
     },
   );
   add('post', '/auth/reset', 'Consume password reset proof', reset, throttle, async (req, res) => {
+    requireThat(c.resend && delivery, 503, 'mail_unconfigured');
     const input = parseInput(reset, req.body);
     const record = await Token.findOne({
-      hash: digest(input.proof),
-      purpose: 'reset',
+      hash: proofHash(c, 'reset', input.proof),
+      purpose: 'account',
       expiresAt: { $gt: new Date() },
     });
     const user =
@@ -192,12 +214,11 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
         _id: record.owner,
         epoch: record.epoch,
         suspended: false,
-        verified: true,
       }));
-    requireThat(user, 400, 'invalid_token');
+    requireThat(user && (user.verified || user.role === 'user'), 400, 'invalid_token');
     await invalidate(
       user,
-      { passwordHash: await hash(input.password) },
+      { passwordHash: await hash(input.password), verified: true },
       'password.reset',
       user._id,
       record.hash,
@@ -228,6 +249,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
     throttle,
     async (req, res) => {
       const { user, session } = state(req);
+      requireThat(user.verified, 403, 'forbidden');
       requireThat(!user.totp, 409, 'already_enabled');
       await proof(user, c.key, parseInput(confirm, req.body).password);
       const secret = newSecret();

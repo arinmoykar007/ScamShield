@@ -13,7 +13,7 @@ import {
   RiskBadge,
   EvidenceHighlight,
 } from '../../components/shared/risk/Indicators';
-import { day, original, rules, type Scan } from './analysis';
+import { day, original, detect, type Scan } from './analysis';
 import { Official } from '../../pages/member/Shared';
 import { explanation } from './explanation';
 import { Panel, NewScan, Hint } from './Common';
@@ -23,14 +23,8 @@ import { useScans } from './repository';
 function submittedContent(scan: Scan) {
   const text = original(scan.input);
   // Scoring counts each rule once. Show every occurrence of the rules that contributed evidence.
-  const matches = rules
-    .flatMap(([label, , pattern]) => {
-      if (!scan.evidence.some((e) => e.label === label)) return [];
-      return Array.from(text.matchAll(new RegExp(pattern.source, pattern.flags + 'g')), (m) => ({
-        start: m.index,
-        end: m.index + m[0].length,
-      }));
-    })
+  const matches = detect(scan.input)
+    .map(({ start, match }) => ({ start, end: start + match.length }))
     .sort((a, b) => a.start - b.start);
   const spans: typeof matches = [];
   for (const match of matches) {
