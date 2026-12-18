@@ -105,6 +105,11 @@ export function ocrRoutes({ add, c }: Routes) {
     body,
     authenticated,
     limit(5),
+    // Reuse the existing manual review path without buffering uploads on small instances.
+    (_req, res, next) => {
+      if (c.ocrEnabled === false) return res.json({ status: 'unavailable' });
+      next();
+    },
     slot,
     async (req, res) => {
       const { user } = state(req);

@@ -2,9 +2,19 @@
 
 ## Current status
 
+### B26 production readiness and B27 final testing — local work approved
+
+The owner approved B26 and B27 after manually verifying new registration, login and website functionality without additional issues. Next, confirm compatibility with the isolated production database before restricted manual hosting.
+
+See the [consolidated readiness report](B26_B27_READINESS.md) and [B28 deployment instructions](B24_DEPLOYMENT.md#b28-rollout-after-separate-approval). The production configuration now requires a verified proxy boundary, a single HTTPS browser origin and a separate protected ingress key. The application limits requests using authenticated forwarding information, persists Gemini budget reservations, allows additional cold-start time for session reads and supports a manual screenshot fallback on constrained hosting. The approved b25-v3 scoring and original design remain unchanged.
+
+Backend tests passed 93/93 across 10 files. The frontend run passed 24/25 files. Vitest recorded one failure in the private deep link and confirmed logout test. The complete affected file (`src/routes/App.test.tsx`) passed 10/10 on immediate isolated rerun without changes. The original assertion output was unavailable, so the cause remains unconfirmed. All 25 files have passing results across the two runs. The expected 856 cases reflect the B25 baseline plus one new test. Backend typecheck and build, frontend TypeScript and live production build, lint and formatting in both packages and `git diff --check` passed.
+
+The compiled startup check used loopback services and a disposable replica set. Direct and proxied health and readiness, secure cookie forwarding, CSRF, revocation, SPA fallback and graceful shutdown passed. Chrome verified the member and security workflows, real local OCR, language persistence and the learning exercises. Hosted TLS, ingress behavior, resource limits and Atlas privileges require a separately authorized trial. Keep Gemini, Resend and hosted extraction disabled for initial commissioning. Email recovery is unavailable without a verified sender. No Atlas changes, external delivery, live Gemini requests, deployment or Git checkpoint occurred. B28 hosted verification remains a manual step. B29 remains deferred.
+
 ### B25 complete and approved — 18 December 2026
 
-The owner manually verified and approved the restored website UI/UX, Learning Centre, quiz, simulator and all four scanners (Message, Email, Screenshot and URL), including low-, moderate- and high-risk examples. B25 is complete. B26 has not started. B29 portfolio preparation is deferred. This Git checkpoint includes the earlier authentication and recovery fixes, B24 deployment preparation, contextual detection and b25-v3 calibration, IPv4 startup repair and design restoration. Deployment remains separate and has not been initiated.
+The owner manually verified and approved the restored website UI/UX, Learning Centre, quiz, simulator and all four scanners (Message, Email, Screenshot and URL), including low-, moderate- and high-risk examples. B25 is complete. B26 was unstarted at that checkpoint. B29 portfolio preparation is deferred. This Git checkpoint includes the earlier authentication and recovery fixes, B24 deployment preparation, contextual detection and b25-v3 calibration, IPv4 startup repair and design restoration. Deployment remains separate and has not been initiated.
 
 The [consolidated report](B25_RESTORATION.md) records the route comparison, remaining visual differences, [local screenshot gallery](../frontend/test-results/b25-restoration/index.html), checks and manual review steps. Shared learning and practice views now use server content, grading, awards and saved lessons in live mode. The restoration also covers scanners, history, alerts, community, settings, support and admin presentation. See the [live mapping](FIGMA_MAPPING.md) and [permanent design rule](PROJECT_OVERVIEW.md).
 

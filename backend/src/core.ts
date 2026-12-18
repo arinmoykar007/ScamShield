@@ -7,7 +7,8 @@ import express, {
 } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import { rateLimit } from 'express-rate-limit';
+import { isIP } from 'node:net';
+import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 import { parse, serialize } from 'cookie';
 import { z } from 'zod';
 import { log, type Config } from './config';
@@ -44,7 +45,9 @@ export const cookie = (c: Config, value: string, age: number) =>
 export const limit = (max: number, windowMs = 60000, keyGenerator?: (req: Request) => string) =>
   rateLimit({
     windowMs,
-    ...(keyGenerator ? { keyGenerator } : {}),
+    keyGenerator:
+      keyGenerator ??
+      ((req, res) => ipKeyGenerator(res.locals.clientIP ?? req.socket.remoteAddress ?? 'unknown')),
     limit: max,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
@@ -207,6 +210,28 @@ export function base(c: Config) {
     next();
   });
   app.use(helmet());
+  if (c.production) {
+    if (!c.originSecret) throw Error('Missing proxy credentials');
+    const expected = Buffer.from(c.originSecret);
+    const readinessLimit = limit(60);
+    app.use((req, res, next) => {
+      // Render health checks must reach the service without a Vercel credential.
+      const probe = req.method === 'GET' || req.method === 'HEAD';
+      if (probe && req.path === '/api/v1/health') return next();
+      if (probe && req.path === '/api/v1/ready') return readinessLimit(req, res, next);
+      const provided = Buffer.from(req.get('x-origin-secret') ?? '');
+      requireThat(
+        provided.length === expected.length && timingSafeEqual(provided, expected),
+        403,
+        'origin',
+      );
+      // Vercel replaces XFF with the client IP. Downstream proxies may append hops.
+      const visitor = req.get('x-forwarded-for')?.split(',')[0].trim();
+      requireThat(visitor && isIP(visitor) && !visitor.includes('%'), 403, 'origin');
+      res.locals.clientIP = visitor;
+      next();
+    });
+  }
   app.use(
     cors({
       origin: (o, cb) =>
@@ -216,9 +241,15 @@ export function base(c: Config) {
       methods: ['GET', 'POST', 'PATCH', 'DELETE'],
     }),
   );
-  app.use(limit(150));
+
   const router = express.Router();
   app.use('/api/v1', router);
+  const traffic = limit(150);
+  router.use((req, res, next) => {
+    if ((req.method === 'GET' || req.method === 'HEAD') && ['/ready', '/health'].includes(req.path))
+      return next();
+    return traffic(req, res, next);
+  });
   const api = routes(router, c);
   api.add('get', '/health', 'Liveness', undefined, (_req, res) => {
     res.json({ live: true });
@@ -227,6 +258,7 @@ export function base(c: Config) {
     const ok = await ready();
     res.status(ok ? 200 : 503).json({ ready: ok });
   });
+
   router.use(express.json({ limit: '32kb', inflate: false }));
   router.use(async (req, res, next) => {
     const mutation = !['GET', 'HEAD'].includes(req.method);

@@ -80,7 +80,12 @@ export function operations(api: Routes) {
         : api.c.production
           ? 'unconfigured'
           : 'development',
-      ocr: existsSync(join(__dirname, '../scans/ocr-worker.cjs')) ? 'local' : 'unavailable',
+      ocr:
+        api.c.ocrEnabled === false
+          ? 'disabled'
+          : existsSync(join(__dirname, '../scans/ocr-worker.cjs'))
+            ? 'local'
+            : 'unavailable',
       reputation: 'unconfigured',
       checkedAt: Date.now(),
     });

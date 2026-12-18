@@ -59,7 +59,14 @@ export function get<T>(
   signal?: AbortSignal,
   text = false,
 ) {
-  return request(path, { decode: (v) => schema.parse(v), query, signal, text });
+  // The initial read may wake a sleeping service. Never replay a write.
+  return request(path, {
+    decode: (v) => schema.parse(v),
+    query,
+    signal,
+    text,
+    ...(path === 'auth/current' ? { timeoutMs: 90000 } : {}),
+  });
 }
 export function exportHistory(body: unknown) {
   return request('history/export', {

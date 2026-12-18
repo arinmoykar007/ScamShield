@@ -133,6 +133,18 @@ const audit = new Schema(
 audit.index({ createdAt: -1, _id: -1 });
 audit.index({ actor: 1, createdAt: -1 });
 export const Audit = model('Audit', audit);
+// One counter per provider day shared by all instances. No user or scan data.
+export const GeminiUsage = model(
+  'GeminiUsage',
+  new Schema(
+    {
+      _id: String,
+      used: { type: Number, required: true },
+      expiresAt: { type: Date, required: true, expires: 0 },
+    },
+    { versionKey: false, strict: 'throw' },
+  ),
+);
 export async function connect(uri: string, localDevelopment = false) {
   await mongoose.connect(uri, {
     // The local IPv6 route reaches Atlas TCP but fails before TLS authentication.

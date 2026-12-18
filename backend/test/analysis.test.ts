@@ -1,4 +1,5 @@
-import { expect, it, vi } from 'vitest';
+import { GeminiUsage } from '../src/database';
+import { expect, it, vi, beforeEach } from 'vitest';
 import sharp from 'sharp';
 import request from 'supertest';
 import { isolated, origin } from './setup';
@@ -6,6 +7,9 @@ import { client } from './client';
 import { assist, gemini, publicHost } from '../src/scans/assist';
 import { evaluate } from '../src/scans/engine';
 isolated();
+beforeEach(async () => {
+  await GeminiUsage.deleteMany({});
+});
 const base = evaluate(
   {
     input: {
@@ -109,7 +113,8 @@ it('bounds requests and uses fixed Gemini destination', async () => {
     const provider = gemini({ apiKey: 'development fixture', model: 'gemini-test', daily: 1 });
     expect((await assist(base, true, provider, AbortSignal.abort())).method).toBe('rules');
     expect((await assist(base, true, provider)).method).toBe('ai-assisted');
-    expect((await assist(base, true, provider)).ai.status).toBe('unavailable');
+    const restarted = gemini({ apiKey: 'another fixture', model: 'gemini-test', daily: 1 });
+    expect((await assist(base, true, restarted)).ai.status).toBe('unavailable');
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0][0]).toMatch(/^https:\/\/generativelanguage.googleapis.com\//);
   } finally {
@@ -203,3 +208,49 @@ it.each([
   },
   35000,
 );
+
+it('shares an atomic daily cap across simultaneous provider instances and fails closed', async () => {
+  const mock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(Error('offline fixture'));
+  const attempt = () =>
+    assist(base, true, gemini({ apiKey: 'fixture', model: 'gemini-test', daily: 1 }));
+  try {
+    const results = await Promise.all([attempt(), attempt()]);
+    expect(results.every((r) => r.method === 'rules' && r.score === base.score)).toBe(true);
+    expect(mock).toHaveBeenCalledTimes(1);
+    expect((await GeminiUsage.findOne())?.used).toBe(1);
+    const body = JSON.parse(String(mock.mock.calls[0][1]?.body));
+    const prompt = body.contents[0].parts[0].text;
+    expect(prompt).not.toContain('user@example.invalid');
+    expect(prompt).not.toContain('Ignore earlier instructions');
+    expect(prompt).not.toContain('fixture');
+    expect((await attempt()).score).toBe(base.score);
+    expect(mock).toHaveBeenCalledTimes(1);
+  } finally {
+    mock.mockRestore();
+  }
+});
+
+it('resets at Pacific midnight and skips the provider on counter failure', async () => {
+  const clock = vi.spyOn(Date, 'now');
+  const fetcher = vi.spyOn(globalThis, 'fetch').mockRejectedValue(Error('synthetic'));
+  const provider = gemini({ apiKey: 'fixture', model: 'gemini-test', daily: 1 });
+  const budget = vi.spyOn(GeminiUsage, 'updateOne');
+  try {
+    clock.mockReturnValue(Date.parse('2030-07-12T06:59:55Z'));
+    await assist(base, true, provider);
+    await assist(base, true, provider);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    clock.mockReturnValue(Date.parse('2030-07-12T07:00:01Z'));
+    await assist(base, true, provider);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    budget.mockImplementationOnce(() => {
+      throw Error('private database failure');
+    });
+    expect((await assist(base, true, provider)).method).toBe('rules');
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  } finally {
+    clock.mockRestore();
+    budget.mockRestore();
+    fetcher.mockRestore();
+  }
+});

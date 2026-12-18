@@ -1,3 +1,4 @@
+import { GeminiUsage } from '../database';
 import { z } from 'zod';
 import { rules } from '../../../frontend/src/features/scans/analysis';
 import type { Config } from '../config';
@@ -97,17 +98,27 @@ const instructions = {
     'লিংক এড়িয়ে অফিসিয়াল অ্যাপ ব্যবহার করুন।',
   ],
 };
+const quotaDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Los_Angeles',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
 export function gemini(config: NonNullable<Config['gemini']>): AiProvider {
-  let day = 0,
-    used = 0;
   return {
     async analyze(context, signal) {
-      const today = Math.floor(Date.now() / 86400000);
-      if (day !== today) {
-        day = today;
-        used = 0;
-      }
-      if (++used > config.daily) throw Error();
+      signal.throwIfAborted();
+      const now = Date.now();
+      // Reserve before sending, including failed calls. Once exhausted, the
+      // conditional upsert conflicts with the unique day key and assist falls back.
+      const reservation = await GeminiUsage.updateOne(
+        { _id: quotaDay.format(now), used: { $lt: config.daily } },
+        { $inc: { used: 1 }, $setOnInsert: { expiresAt: new Date(now + 48 * 3600000) } },
+        { upsert: true, writeConcern: { w: 'majority' }, maxTimeMS: 1500 },
+      );
+      if (!reservation.acknowledged || !(reservation.modifiedCount || reservation.upsertedCount))
+        throw Error();
+      signal.throwIfAborted();
       const r = await fetch(
         'https://generativelanguage.googleapis.com/v1beta/models/' +
           config.model +

@@ -89,8 +89,14 @@ it('verifies an unverified member only on single-use email recovery, even with c
   const c = client(),
     letters: string[] = [],
     next = random();
+  const originSecret = random();
   const app = createApp(
-    { ...config, production: true, resend: { apiKey: random(), from: 'test@example.invalid' } },
+    {
+      ...config,
+      production: true,
+      originSecret,
+      resend: { apiKey: random(), from: 'test@example.invalid' },
+    },
     {
       async send(letter) {
         letters.push(letter.token);
@@ -100,6 +106,8 @@ it('verifies an unverified member only on single-use email recovery, even with c
   const post = (path: string, body: object) =>
     request(app)
       .post('/api/v1/auth/' + path)
+      .set('x-origin-secret', originSecret)
+      .set('X-Forwarded-For', '192.0.2.5')
       .set('Origin', origin)
       .send(body);
   await post('register', c.signup).expect(200);
@@ -261,13 +269,21 @@ it.each([false, true])(
   'registers without email and rejects public recovery without a sender (production %s)',
   async (production) => {
     const c = client(),
-      app = createApp({ ...config, production });
+      originSecret = random(),
+      headers = production
+        ? { 'x-origin-secret': originSecret, 'X-Forwarded-For': '192.0.2.2' }
+        : {},
+      app = createApp({ ...config, production, originSecret });
     const post = (path: string, body: object) =>
       request(app)
         .post('/api/v1/auth/' + path)
+        .set(headers)
         .set('Origin', origin)
         .send(body);
-    await request(app).get('/api/v1/auth/delivery').expect(200, { mode: 'unavailable' });
+    await request(app)
+      .get('/api/v1/auth/delivery')
+      .set(headers)
+      .expect(200, { mode: 'unavailable' });
     const r = await post('register', c.signup).expect(200);
     expect(r.body.verified).toBe(false);
     if (production)

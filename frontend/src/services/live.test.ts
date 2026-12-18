@@ -109,3 +109,27 @@ it('does not infer AI consent and rejects mismatched source offsets', async () =
   expect(send.mock.calls[0][1]?.body).not.toContain('aiConsent');
   await expect(scan()).rejects.toMatchObject({ code: 'invalidResponse' });
 });
+
+it('allows a cold start for session reads without retrying writes', async () => {
+  vi.useFakeTimers();
+  const send = vi
+    .fn<typeof fetch>()
+    .mockImplementation(
+      () =>
+        new Promise((resolve) =>
+          setTimeout(() => resolve(Response.json({ stage: 'guest' })), 65000),
+        ),
+    );
+  vi.stubGlobal('fetch', send);
+  try {
+    const session = identity.current();
+    await vi.advanceTimersByTimeAsync(65000);
+    await expect(session).resolves.toMatchObject({ stage: 'guest' });
+    const failed = expect(change('auth/login', {})).rejects.toMatchObject({ code: 'timeout' });
+    await vi.advanceTimersByTimeAsync(20000);
+    await failed;
+    expect(send).toHaveBeenCalledTimes(2);
+  } finally {
+    vi.useRealTimers();
+  }
+});
