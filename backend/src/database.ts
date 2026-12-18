@@ -149,7 +149,6 @@ export async function connect(uri: string, localDevelopment = false) {
   await mongoose.connect(uri, {
     // The local IPv6 route reaches Atlas TCP but fails before TLS authentication.
     ...(localDevelopment && uri.startsWith('mongodb+srv://') ? { family: 4 } : {}),
-    dbName: 'scamshield',
     serverSelectionTimeoutMS: 8000,
     maxPoolSize: 10,
   });

@@ -4,7 +4,7 @@
 
 ### B26 production readiness and B27 final testing — local work approved
 
-The owner approved B26 and B27 after manually verifying new registration, login and website functionality without additional issues. Next, confirm compatibility with the isolated production database before restricted manual hosting.
+The owner approved B26 and B27 after manually verifying new registration, login and website functionality without additional issues. Checkpoint `86ec581` was pushed and verified on main. The follow-up removed hardcoded database overrides in the server and CLI. Production requires `scamshield_production` and development retains `scamshield`. All 15 focused core and production tests passed with disposable MongoDB and the backend build passed. Next, reserve the protected Vercel hostname and obtain the Render service hostname and outbound ranges for manual B28 verification. No hosted checks have run.
 
 See the [consolidated readiness report](B26_B27_READINESS.md) and [B28 deployment instructions](B24_DEPLOYMENT.md#b28-rollout-after-separate-approval). The production configuration now requires a verified proxy boundary, a single HTTPS browser origin and a separate protected ingress key. The application limits requests using authenticated forwarding information, persists Gemini budget reservations, allows additional cold-start time for session reads and supports a manual screenshot fallback on constrained hosting. The approved b25-v3 scoring and original design remain unchanged.
 

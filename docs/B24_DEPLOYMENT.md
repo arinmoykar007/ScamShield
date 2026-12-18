@@ -29,7 +29,7 @@ Render runtime variables follow. These are examples only. Enter secrets directly
 | `NODE_VERSION` | `>=24.19.0 <25` |
 | `NODE_ENV` | `production` is mandatory for HTTPS origins, secure cookies and no development outbox |
 | `ORIGINS` | `https://portfolio.example.invalid` replaced by the one canonical Vercel HTTPS origin without a path or trailing slash. No wildcard, preview URL, localhost or Render origin |
-| `MONGODB_URI` | Secret. Atlas `mongodb+srv` connection string with a `*.mongodb.net` host, encoded username and password and database path `/scamshield` before any query. Keep certificate and hostname validation enabled |
+| `MONGODB_URI` | Secret. Atlas `mongodb+srv` connection string with a `*.mongodb.net` host, encoded username and password and database path `/scamshield_production` before any query. Keep certificate and hostname validation enabled |
 | `SECURITY_KEY` | Secret. Stable, random 32 bytes encoded as 64 hex characters. Keep protected recovery material. Existing ciphertext and MFA require the matching key. Never generate a new key on startup or silently replace one |
 | `ORIGIN_SECRET` | Secret. Independently generated random 32 bytes in 64 hexadecimal characters. Share only with the production Vercel routing environment. Must differ from `SECURITY_KEY`. |
 | `OCR_ENABLED` | `false` for initial commissioning. Set `true` for a supervised capacity trial only after approval. See the fallback and acceptance checks below. |
@@ -69,7 +69,7 @@ Leave `VITE_SERVICE_MODE` and `VITE_API_BASE_URL` unset. Plain `npm run build` s
 
 ## Atlas and free resource limits
 
-1. Confirm the existing free cluster and fixed `scamshield` database are suitable for isolated demo data. If they contain private or development-only records, stop and resolve isolation before connecting. Use a dedicated cluster-restricted database user with `readWrite` only on `scamshield` and no project or cluster administration. Verify required collection, index and transaction permissions. Keep operator access separate.
+1. Use the existing `scamshield_prod_user` restricted to `ScamShieldCluster` with only `readWrite@scamshield_production`. Leave development `scamshield` untouched. Use `mongodb+srv://scamshield_prod_user:<percent-encoded-password>@<actual-Atlas-SRV-host>/scamshield_production?retryWrites=true&w=majority` on Render only. Replace both placeholders privately. Preserve Atlas authentication settings and verified TLS.
 2. After authorization, obtain all [Render outbound CIDRs](https://render.com/docs/outbound-ip-addresses) from the service's Connect → Outbound tab. Add only those required ranges to the [Atlas project IP access list](https://www.mongodb.com/docs/atlas/security/ip-access-list/) with labels. Review project-wide impact and shared regional egress. No unrestricted entries or Vercel ranges. If unavailable, stop. Remove temporary operator IP access when finished.
 3. Review existing schema, duplicate keys, expiry policies and recovery plan before first connection. Startup connects with pool size 10 and explicitly calls `createIndexes()` on every model before listening despite disabled auto-indexing. This can write metadata and activate TTL deletion. Resolve conflicts separately. Never drop indexes as a startup workaround. Readiness pings MongoDB (200 or 503) and cannot prove writes or transactions. Previous Atlas checks covered authentication, ping and read only.
 4. [Render Free](https://render.com/docs/free) sleeps after 15 idle minutes, can take about a minute to resume, has ephemeral disk and 750 shared instance hours/month. Watch bandwidth, build and Vercel usage ceilings. Expect suspension or throttling on exhaustion. The session bootstrap read allows 90 seconds within the [external proxy limit](https://vercel.com/docs/limits). Ordinary reads allow 15 seconds and standard mutations 20 seconds. A wake can still fail. Wait for readiness before retrying reads. Check mutation outcomes before retrying. [Atlas Free](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/) has storage, transfer and throughput limits and can pause after 30 days without connections.
@@ -77,11 +77,38 @@ Leave `VITE_SERVICE_MODE` and `VITE_API_BASE_URL` unset. Plain `npm run build` s
 
 ## B28 rollout after separate approval
 
-1. Approve the local changes, review the final diff and explicitly authorize a Git checkpoint to main. B25 on the remote does not include these controls. Verify matching revisions. Confirm plan eligibility, account ownership, asset permissions, an isolated demo database, known cost limits and a recovery plan. Keep a restricted test audience until release approval.
-2. Reserve the Vercel project and production hostname without giving previews backend access. Create the Render Web Service using the settings above. Keep database secrets unset until the Atlas review. If the platform attempts an initial build before configuration, leave it unconnected. Record the actual Render hostname and outbound ranges privately.
-3. With separate Atlas authorization, set up the dedicated scoped database user and narrow access list described above. Verify collection/index creation, TTL policy and replica-set transaction support. Do not use existing private records for this trial.
+1. Use the same latest main revision including the production database fix on both providers. Reserve the Vercel production hostname first. Before connecting the API, restrict **all** deployment hostnames including aliases to approved testers, for example with an available firewall rule denying requests outside tester IPs. Verify denial from an excluded network. If no free access control is available, stop before connecting production. An unpublished URL and the origin secret alone do not restrict visitors.
+2. Configure Render as above. Obtain its actual HTTPS origin and outbound ranges. Keep the service unconnected until access is ready.
+3. Add only the assigned outbound ranges as described above. Confirm the existing production scope, index and TTL policies and transaction support.
 4. Set the Render variables including the exact Vercel origin and the two independent keys. Deploy Render first. Verify direct `GET /api/v1/health` and `GET /api/v1/ready` return 200. Direct `GET /api/v1/auth/current` must return 403, including with a forged forwarding header. No secrets go into URLs.
 5. Set both Vercel production routing variables, build the same revision and verify DNS and HTTPS. Test both probes, guest `/api/v1/auth/current`, unavailable `/api/v1/auth/delivery`, a JSON API 404, direct reloads of `/login` and a protected page, script and stylesheet types and the CSP console. Confirm no proxy credential appears in responses, assets or logs.
 6. With approval for synthetic writes, check registration, duplicate handling, refresh, login, logout, CSRF, origin rejection, authorization and private history. Verify Secure, HttpOnly, Strict, host-only cookie round trip, expiry, no cache and no token logging. Confirm one visitor cannot rotate rate buckets with request headers and two networks get separate buckets. Verify throttling and recovery without locking real users. Check member/admin separation and MFA with an authorized test identity when available.
 7. Check all four scanners using synthetic content, risk levels and supported languages. Verify manual Screenshot transcription first. For an authorized OCR trial enable extraction, then check each language, a large image, cancellation and a concurrent upload. Monitor Linux RSS, CPU, latency and worker failures. Revert to disabled on timeouts, instability or inadequate headroom. Verify a cold wake after idle. No synthetic keepalive.
 8. Only share the link after checks pass and the owner approves release. Disclose synthetic-only use, unverified accounts, unavailable recovery, structural URL analysis and the OCR/AI status. Monitor service limits and logs. On failure restrict traffic, suspend the affected service or restore the last compatible approved pair. Preserve matching keys, domains and proxy settings. Do not roll back to an unprotected API. Database changes and TTL deletions require separate recovery procedures.
+
+### Manual probes from an allowed network
+
+Run in PowerShell with actual HTTPS origins, no trailing slashes. No keys or session cookies required. Wake the service first. Stop on unexpected results. Confirm denied access separately from an excluded network.
+
+```powershell
+$r = Read-Host 'Render HTTPS origin'
+$v = Read-Host 'Vercel HTTPS origin'
+function Test-ScamShieldRoute($url, $expected, $header = 'Accept: application/json') {
+  $code = curl.exe -sS --max-time 120 -o NUL -w '%{http_code}' -H $header $url
+  if ($LASTEXITCODE -ne 0 -or $code -ne "$expected") { throw "$url returned $code, expected $expected" }
+  "$code $url"
+}
+foreach ($site in @($r,$v)) {
+  Test-ScamShieldRoute "$site/api/v1/health" 200
+  Test-ScamShieldRoute "$site/api/v1/ready" 200
+}
+Test-ScamShieldRoute "$r/api/v1/auth/current" 403
+Test-ScamShieldRoute "$r/api/v1/auth/current" 403 'X-Forwarded-For: 192.0.2.1'
+Test-ScamShieldRoute "$v/api/v1/auth/current" 200 'X-Origin-Secret: invalid'
+Test-ScamShieldRoute "$v/api/v1/auth/current" 403 'Origin: https://untrusted.invalid'
+Test-ScamShieldRoute "$v/api/v1/missing" 404
+Test-ScamShieldRoute "$v/login" 200
+curl.exe -fsS "$v/api/v1/auth/delivery" # expect unavailable
+```
+
+For an approved Gemini trial after deterministic checks, confirm free model availability and project quota. Set the Render-only variables above with a daily limit of 1 and redeploy. Use a synthetic, consented, eligible scan. Check provider usage, unchanged score and deterministic fallback on a second eligible scan, including after restart. Disable with `GEMINI_ENABLED=false`, remove the provider key and redeploy. For OCR revert to `OCR_ENABLED=false` and redeploy. Repeat probes and manual scans. Keep Resend off. If there is no previous compatible production revision, suspend access rather than reverting to a build targeting development.

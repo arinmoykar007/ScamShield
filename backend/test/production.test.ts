@@ -8,7 +8,7 @@ import { random } from '../src/core';
 import { createApp } from '../src/app';
 import { GeminiUsage } from '../src/database';
 
-isolated();
+isolated('scamshield_production');
 const origin = 'https://frontend.example.invalid';
 const env = {
   NODE_ENV: 'production',
@@ -18,7 +18,7 @@ const env = {
   MONGODB_URI:
     'mongodb+srv://fixture:' +
     random() +
-    '@fixture.mongodb.net/scamshield?retryWrites=true&w=majority',
+    '@fixture.mongodb.net/scamshield_production?retryWrites=true&w=majority',
   PORT: '10000',
 };
 const config = configuration(env);
@@ -26,10 +26,13 @@ const app = createApp(config);
 const proxy = { 'X-Origin-Secret': env.ORIGIN_SECRET, 'X-Forwarded-For': '192.0.2.1, 192.0.2.124' };
 const api = '/api/v1/';
 it('rejects incomplete ingress, TLS and sender settings without disclosing configuration', () => {
+  expect(GeminiUsage.db.name).toBe('scamshield_production');
   expect(config.port).toBe(10000);
   expect(config.ocrEnabled).toBe(false);
   expect(configuration({ ...env, OCR_ENABLED: 'true' }).ocrEnabled).toBe(true);
   for (const patch of [
+    { MONGODB_URI: env.MONGODB_URI.replace('_production', '') },
+    { NODE_ENV: 'development' },
     { ORIGIN_SECRET: undefined },
     { ORIGIN_SECRET: env.SECURITY_KEY },
     { ORIGINS: 'https://*.invalid' },

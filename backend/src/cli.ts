@@ -11,10 +11,13 @@ async function run() {
   const c = configuration(process.env);
   const task = process.argv[2];
   if (task === 'ping') {
-    if (!/^mongodb\+srv:\/\/[^/]+@([a-z0-9-]+\.)+mongodb\.net\/scamshield(?:\?|$)/i.test(c.uri))
+    if (
+      !/^mongodb\+srv:\/\/[^/]+@([a-z0-9-]+\.)+mongodb\.net\/scamshield(?:_production)?(?:\?|$)/i.test(
+        c.uri,
+      )
+    )
       throw Error();
     await mongoose.connect(c.uri, {
-      dbName: 'scamshield',
       tls: true,
       tlsAllowInvalidCertificates: false,
       tlsAllowInvalidHostnames: false,
@@ -28,7 +31,7 @@ async function run() {
     return;
   }
   if (task === 'provision' && process.argv[4] === '--confirm') {
-    await mongoose.connect(c.uri, { dbName: 'scamshield' });
+    await mongoose.connect(c.uri);
     await provision(process.argv[3]);
     console.log('Administrator provisioned');
     return;

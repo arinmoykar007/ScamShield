@@ -47,7 +47,9 @@ const config = z.strictObject({
       }),
     )
     .min(1),
-  uri: z.string().regex(/^mongodb(?:\+srv)?:\/\/[^\s]+\/scamshield(?:\?[^\s]*)?$/),
+  uri: z
+    .string()
+    .regex(/^mongodb(?:\+srv)?:\/\/[^/?#\s]+\/scamshield(?:_production)?(?:\?[^\s]*)?$/),
   key: z.string().regex(/^[0-9a-f]{64}$/i),
 });
 export type Config = z.infer<typeof config>;
@@ -74,7 +76,7 @@ function unsafeProduction(c: Config) {
     origin.protocol !== 'https:' ||
     origin.hostname.includes('*') ||
     /(^|\.)localhost$|^127\.|^\[::1\]$/i.test(origin.hostname) ||
-    !/^mongodb\+srv:\/\/[^/?#@\s]+:[^/?#@\s]+@(?:[a-z0-9-]+\.)+mongodb\.net\/scamshield(?:\?|$)/i.test(
+    !/^mongodb\+srv:\/\/[^/?#@\s]+:[^/?#@\s]+@(?:[a-z0-9-]+\.)+mongodb\.net\/scamshield_production(?:\?|$)/i.test(
       c.uri,
     ) ||
     !!c.resend?.from.toLowerCase().endsWith('@resend.dev')
@@ -109,6 +111,7 @@ export function configuration(env: NodeJS.ProcessEnv) {
       (x) => x !== undefined && !['true', 'false'].includes(x),
     ) ||
     /[<>]/.test(result.data.uri) ||
+    (!result.data.production && result.data.uri.split('?')[0].endsWith('/scamshield_production')) ||
     unsafeMongoOptions(result.data.uri) ||
     !['development', 'production'].includes(env.NODE_ENV ?? '') ||
     (env.RENDER === 'true' && !result.data.production) ||

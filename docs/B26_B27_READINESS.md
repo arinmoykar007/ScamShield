@@ -1,6 +1,6 @@
 # B26 and B27 production readiness
 
-**Decision — ready for a restricted B28 commissioning trial after approval. Hold public sharing until the hosted checks pass.** This assessment covers the uncommitted changes on the approved B25 baseline `59ecac3`. No hosting account, deployment, remote push, purchase or Atlas operation was performed. B28 is unstarted and B29 remains deferred.
+**Decision — ready for a restricted B28 commissioning trial after approval. Hold public sharing until the hosted checks pass.** This assessment covers the approved checkpoint `86ec581` on the approved B25 baseline `59ecac3`. No hosting account, deployment, remote push, purchase or Atlas operation was performed. B28 is unstarted and B29 remains deferred.
 
 ## B26 findings and changes
 
@@ -61,7 +61,7 @@ The [deployment guide](B24_DEPLOYMENT.md) is the exact dashboard checklist and e
 
 - Render only — `NODE_ENV`, `NODE_VERSION`, `ORIGINS`, `MONGODB_URI`, `SECURITY_KEY`, `OCR_ENABLED`, `GEMINI_ENABLED`, `GEMINI_DAILY_LIMIT` and `RESEND_ENABLED`. Leave the provider keys absent and use Render's assigned `PORT`.
 - Vercel production routing only — `RENDER_API_ORIGIN`. Both routing and backend environments need the same independent `ORIGIN_SECRET`. Never expose it to browser code or preview builds.
-- Atlas — dedicated cluster-scoped user, `readWrite` only on the isolated `scamshield` database, approved [Render outbound ranges](https://render.com/docs/outbound-ip-addresses) only, verified TLS and review of index and transaction permissions. The application creates required indexes on startup, including the usage counter's TTL index. Confirm existing data and index compatibility before allowing a connection. No Atlas permissions or indexes were tested or changed in this session.
+- Atlas — dedicated cluster-scoped user, `readWrite` only on the isolated `scamshield_production` database, approved [Render outbound ranges](https://render.com/docs/outbound-ip-addresses) only, verified TLS and review of index and transaction permissions. The application creates required indexes on startup, including the usage counter's TTL index. Confirm existing data and index compatibility before allowing a connection. No Atlas permissions or indexes were tested or changed in this session.
 
 ## Changed files
 
