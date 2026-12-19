@@ -2,13 +2,21 @@
 
 ScamShield is a digital safety project that aims to help people check suspicious messages, emails, screenshots and links, understand warning signs and decide what to do next.
 
-## Current status
+## ScamShield v1.0.0 release notes
 
-F00–F17 and B00–B23 are complete for local development. All four B21–B23 review screens are approved. See the [integration handoff](docs/B21_B23_IMPLEMENTATION.md) for verified workflows, test results and remaining limitations. [B24 deployment preparation](docs/B24_DEPLOYMENT.md) is in progress. No hosted deployment has occurred.
+[Open ScamShield](https://scamshield-tau-rust.vercel.app) · [Backend health](https://scamshield-backend-hqjz.onrender.com/api/v1/health) · [Verification record](docs/DEVELOPMENT_PROGRESS.md)
+
+ScamShield is a deployed full-stack portfolio application and educational scam-awareness tool. Members can review highlighted evidence and safety steps for messages, emails, reviewed screenshot transcripts and URLs. The release includes a dashboard, scan history, community reporting, learning, profile settings and role-protected administration with mandatory TOTP.
+
+**Risk scores indicate warning signs.** They are not fraud probabilities. A low score cannot establish safety. Verify sensitive requests independently. The selected hosted checks rated 4/4 genuine cases Low and 10/12 suspicious cases Moderate or higher, up from 4/12. Neither these checks nor the synthetic evaluation establishes real-world accuracy or guarantees fraud prevention.
+
+- Review OCR text before scanning. Large or dense screenshots can fail on free hosting. Hindi screenshot and direct-text scores differed for one job offer. The cause remains unknown. A Bengali lottery fee was underestimated, and mixed-language credential theft was missed even as direct text.
+- Two synthetic gaps remain. A payment redirection to another beneficiary and a billing-themed verification URL with an OTP path both scored zero. URL checks assess structure only. External reputation and Gemini semantic analysis are unavailable.
+- Email verification and email-based password recovery are unavailable while delivery is disabled. Free-tier cold starts can delay requests, and limited CPU and memory constrain OCR.
+
+The release uses Vercel, Render and MongoDB Atlas. See the [deployment guide](docs/B24_DEPLOYMENT.md) for operator procedures. B29 documentation and portfolio deliverables remain deferred.
 
 Before public release, confirm Figma sharing, asset licensing and attribution, and the exposure of personal Git email metadata. Repository visibility changes require explicit approval.
-
-The live app supports four scanners, local OCR, optional AI indicator prioritization, history, reporting, learning, account settings and administration. External URL reputation and general email delivery remain unavailable.
 
 ## Technology
 

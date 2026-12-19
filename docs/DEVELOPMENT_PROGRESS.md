@@ -2,6 +2,18 @@
 
 ## Current status
 
+### B30 completed — ScamShield v1.0.0
+
+[Release notes and limitations](../README.md#scamshield-v100-release-notes). F01–F17 and B01–B28 are complete. B29 documentation and portfolio deliverables remain deferred. B30 closes v1.0 with documentation only. The application baseline is `ffab232` with engine `b28.9-v2`. The preceding checkpoint `7e5530f` changed documentation only.
+
+**New read-only release checks.** The Vercel homepage returned 200 with ScamShield content. Render health and database readiness returned 200. Through the same-origin Vercel proxy, session retrieval returned 200 with guest status and delivery returned 200 with unavailable status. Direct Render session retrieval returned 403 with an origin error. Local main matched GitHub main and the initial working tree was clean.
+
+**Reused evidence.** Earlier local checks covered the public site, registration and login, dashboard, all four scanners, evidence and safety plans, history persistence, community reporting, learning, profile and settings, administrator permissions and MFA, plus responsive desktop and laptop layouts. See the [integration record](B21_B23_IMPLEMENTATION.md) and [readiness checks](B26_B27_READINESS.md). The owner verified production administrator login, System Health, small-image OCR and the hosted B28 results below. No authenticated workflows or scanner evaluations were repeated for B30.
+
+**Security and configuration.** Review of existing evidence found no known release-blocking regression in Argon2id hashing, session and CSRF controls, administrator roles and mandatory TOTP, production database isolation, verified TLS, origin checks, validation, rate limits, secret handling or summary-only scan history. In-memory request limits reset on restart. This review provides no security certification or independent penetration test.
+
+The intended configuration retains the existing administrator and isolated Atlas production database, with OCR enabled, Gemini and Resend disabled and external URL reputation unconfigured. Prior commissioning evidence supports this configuration. Private settings and provider credentials were not inspected. No migration or configuration change is required.
+
 ### B28 completed with documented limitations
 
 The owner confirmed engine `b28.9-v2` in the hosted API response at deployed checkpoint `ffab232fda53e0e118e98a61958be92590b6022e` and verified production administrator access and System Health. B29 remains unstarted.
