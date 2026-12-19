@@ -1,0 +1,36 @@
+# Security and privacy boundaries
+
+[Architecture](ARCHITECTURE.md) · [Data model](DATABASE.md) · [Verification scope](TESTING_AND_EVALUATION.md)
+
+Use fictional content when demonstrating the app. Do not submit passwords, codes, real financial details or third-party personal information. A user can type confidential material even into a field labeled “description”.
+
+## Access controls
+
+| Boundary            | Implemented control                                                                                                                                                                                                                 | What it does not establish                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Password            | [Argon2id](../backend/src/auth/security.ts) hashes passwords. Password changes invalidate existing sessions.                                                                                                                        | Knowing an email address is insufficient for recovery. Hosted email recovery is unavailable.                    |
+| Session             | An opaque cookie is HTTP-only, SameSite Strict and Secure in production. The database stores a digest. The API checks expiration, account epoch and suspension.                                                                     | A valid cookie alone does not authorize every action.                                                           |
+| Login               | Default active sessions last 15 minutes or one hour with the longer option. An enrolled factor creates a five-minute challenge before session rotation.                                                                             | A pending challenge cannot access member data.                                                                  |
+| MFA                 | The TOTP secret is encrypted with AES-256-GCM. The accepted time step is advanced atomically. Eight recovery codes are stored as digests and consumed individually where permitted.                                                 | A recovery code is not a universal substitute for fresh administrator proof.                                    |
+| Authorization       | Member queries scope records by owner. The server checks [administrator grants](../backend/src/auth/admin.ts) and proof for sensitive changes. Public sign-up has no role or operator identity input.                               | Hidden navigation is not a security boundary.                                                                   |
+| First administrator | [Terminal-only bootstrap](../backend/src/auth/bootstrap.ts) requires authorized database access, an unused identifier, exact production confirmation and verified TOTP. Account, singleton guard and audit changes commit together. | Operator-established identity does not prove mailbox ownership. Ordinary promotion still requires verification. |
+
+Production login checks require an eligible, unsuspended administrator with TOTP and either verified email or the immutable operator-established status. The dedicated identity remains subject to the same challenge and role checks. No enrollment material belongs in a demo or issue.
+
+## Transport, abuse and secrets
+
+- [Configuration](../backend/src/config.ts) separates development and production database names, requires a production Atlas SRV address, rejects unsafe TLS options and requires a canonical HTTPS origin. Keep certificate validation enabled.
+- The [Vercel function](../frontend/api/proxy.ts) supplies server-side origin proof. The [API boundary](../backend/src/core.ts) checks origin, session and CSRF requirements. Do not expose private server settings through frontend build variables.
+- Strict schemas, size limits, upload checks, rate limits and OCR concurrency limits constrain requests. Ordinary throttles use process memory and reset on restart. Optional Gemini usage reservations are persisted separately.
+- Use separate database access for each environment. Keep server encryption material separate from proxy credentials. Losing encryption material can make existing MFA enrollment unusable. Avoid dumping environments, requests or screenshots into diagnostics.
+
+## What leaves the browser
+
+1. Live analysis sends submitted content through the proxy to the backend. Server-side OCR requires explicit upload consent. Uploaded bytes and extracted text are processed transiently. Manual entry avoids sending an image but still submits the transcript.
+2. Immediate results include matched text. [History](../backend/src/scans/history.ts) retains selected summary fields under the user's retention policy. Original text and screenshots are excluded. Summary labels can still disclose sensitive context. Handle downloads and printed results as private.
+3. Reports and support tickets are independent stored submissions. Publication choice and moderation gate the limited community projection. Do not assume that disabling history removes these records.
+4. Gemini is disabled. The optional consent path sends indicator metadata, not raw messages or screenshots, and cannot change the score. Email delivery and external reputation are unavailable. URL structure checks do not fetch the submitted site.
+
+## Assurance limits
+
+This document describes implementation and earlier tests. It is not an independent penetration test, compliance assessment or guarantee of security. Free hosting can experience cold starts, memory pressure and service interruption. TTL removal is asynchronous. Provider logs, backups and actual production permissions were not inspected during B29. Use the [operator guide](B24_DEPLOYMENT.md) for deployment boundaries.

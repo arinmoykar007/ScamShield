@@ -1,6 +1,27 @@
 # ScamShield
 
-ScamShield is a digital safety project that aims to help people check suspicious messages, emails, screenshots and links, understand warning signs and decide what to do next.
+**Review a suspicious message, email, screenshot or URL before acting.** ScamShield highlights the evidence behind a risk score and suggests a next step in English, Hindi or Bengali.
+
+[Live application](https://scamshield-tau-rust.vercel.app) · [Design case study](portfolio/CASE_STUDY.md) · [Screenshot gallery](portfolio/CASE_STUDY.md#screen-gallery) · [Developer guide](#start-scamshield-on-windows) · [v1.0.0](https://github.com/arinmoykar007/ScamShield/tree/v1.0.0)
+
+![Four input choices in the local ScamShield workspace](portfolio/screenshots/scanner.png)
+
+## Why ScamShield
+
+A legitimate payment reminder and a disconnection threat can both mention a deadline. Someone deciding whether to respond needs to see which action is being requested and why it matters. ScamShield combines contextual signals, highlights matching text and offers a safety checklist. For a demonstration, use synthetic content such as “Send your OTP immediately” and compare it with “Never share your OTP”.
+
+| Scanner | What the user provides | What to review |
+| --- | --- | --- |
+| Message | SMS or chat text | Requests for secrets, payment pressure and offers |
+| Email | Sender, subject and body | Identity claims, links and instructions. Sender ownership remains unverified. |
+| Screenshot | A cropped PNG or JPEG, or a manual transcript | Check the editable OCR text before analysis. |
+| URL | A complete HTTP or HTTPS address | Host and path indicators. The app does not visit the destination. |
+
+| Evidence and risk | Saved summaries |
+| --- | --- |
+| ![Local result with highlighted evidence](portfolio/screenshots/result.png) | ![Local history of synthetic scans](portfolio/screenshots/history.png) |
+
+These are local B25 interface captures with synthetic data. Earlier scores and controls can differ from the released build.
 
 ## ScamShield v1.0.0 release notes
 
@@ -14,7 +35,7 @@ ScamShield is a deployed full-stack portfolio application and educational scam-a
 - Two synthetic gaps remain. A payment redirection to another beneficiary and a billing-themed verification URL with an OTP path both scored zero. URL checks assess structure only. External reputation and Gemini semantic analysis are unavailable.
 - Email verification and email-based password recovery are unavailable while delivery is disabled. Free-tier cold starts can delay requests, and limited CPU and memory constrain OCR.
 
-The release uses Vercel, Render and MongoDB Atlas. See the [deployment guide](docs/B24_DEPLOYMENT.md) for operator procedures. B29 documentation and portfolio deliverables remain deferred.
+The release uses Vercel, Render and MongoDB Atlas. See the [deployment guide](docs/B24_DEPLOYMENT.md) for operator procedures. The [verification report](docs/TESTING_AND_EVALUATION.md) separates local tests from hosted observations. The documentation and portfolio package follows the tagged release.
 
 Before public release, confirm Figma sharing, asset licensing and attribution, and the exposure of personal Git email metadata. Repository visibility changes require explicit approval.
 
@@ -26,13 +47,42 @@ Before public release, confirm Figma sharing, asset licensing and attribution, a
 
 ## Repository layout
 
-- [frontend/](frontend/README.md) contains the starter, package manifests and development tools.
+- [frontend/](frontend/) contains the React application and the Vercel API function.
+- [backend/](backend/) contains Express routes, Mongoose models, OCR processing and backend tests.
 - [docs/](docs/PROJECT_OVERVIEW.md) contains the product plan, roadmap, mappings and [verified design specifications](docs/design-system/README.md).
 - [Figma design system](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) is the original design reference.
 
+## How it runs
+
+The browser calls `/api/v1` on the Vercel website. A server-side function forwards requests to Express on Render. The API checks the session and permissions, calls the shared detection rules and stores permitted summaries in MongoDB Atlas. Sharp and Tesseract.js process screenshots on the backend. The local live frontend uses Vite's development proxy.
+
+[Architecture](docs/ARCHITECTURE.md) · [API reference](docs/API_REFERENCE.md) · [Database](docs/DATABASE.md) · [Security and privacy](docs/SECURITY_AND_PRIVACY.md)
+
 ## Start ScamShield on Windows
 
-Use Node.js 24.19 or a compatible newer release with npm. On a fresh checkout run `npm.cmd ci` once in each of `backend` and `frontend`. Configure private `backend/.env` using the [environment instructions](docs/B21_B23_IMPLEMENTATION.md#run-locally-on-windows). Use only an authorized database. Normal backend startup can create indexes and live actions can write records.
+Install Git and Node.js 24 with npm. For a fresh checkout, run these commands in PowerShell from your preferred parent directory.
+
+```powershell
+git clone https://github.com/arinmoykar007/ScamShield.git
+Set-Location ScamShield
+npm.cmd --prefix frontend ci
+npm.cmd --prefix backend ci
+if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
+```
+
+Edit the private `backend/.env` locally. Use a development replica set or a separate authorized Atlas development database with transaction and index permissions. For Atlas, allow your current address. Never use production records for development.
+
+| Variable | Development requirement |
+| --- | --- |
+| `NODE_ENV`, `PORT`, `ORIGINS` | Development mode, API port 4000 and the exact local Vite origin on port 5173 |
+| `MONGODB_URI` | A private URI selecting `scamshield`. Production explicitly requires `scamshield_production`. |
+| `SECURITY_KEY` | Generate an independent random 32-byte key locally, represented as 64 hexadecimal characters. Keep it stable and private. |
+| `OCR_ENABLED` | Optional boolean switch. Local OCR uses bundled models. |
+| `GEMINI_ENABLED`, `RESEND_ENABLED` | Leave disabled. No external account is needed for the core scanners. |
+
+Keep values out of Git, browser variables and screenshots. The [Windows setup notes](docs/B21_B23_IMPLEMENTATION.md#run-locally-on-windows) cover prerequisites and historical checks.
+
+Backend startup can create indexes. Live actions can write records.
 
 Double-click [Start-ScamShield.bat](Start-ScamShield.bat) in the repository root. Keep both terminal windows open. The launcher reuses recognized services and starts missing ones. It checks the API on port 4000, MongoDB readiness and the live proxy before opening [ScamShield](http://localhost:5173). It does not install packages, change credentials or update Atlas network rules. To check running services without starting anything or opening a browser, run `.\Start-ScamShield.bat --check` from the root in PowerShell.
 
@@ -82,7 +132,37 @@ Visit http://localhost:5173. For mock mode stop the live frontend and run `npm.c
 - If MongoDB is unavailable, check the private environment file, the scamshield database name, database credentials, replica set or cluster availability, DNS, index permissions and your current IP entry in Atlas. Keep certificate verification enabled and limit network access to authorized addresses. Never paste secrets into logs or issues.
 - Use `PORT=4000` and include `http://localhost:5173` in `ORIGINS`. A missing dependency requires `npm.cmd ci` in the affected package.
 
-From the frontend folder, run `npm run build` to check TypeScript and create a production build. Run `npm run lint` to check code with ESLint.
+## Test and build
+
+Run from the repository root. Backend integration tests use disposable MongoDB and may need to download a test binary on first use. Start with the targeted examples. Omit the file arguments for the full suites.
+
+```powershell
+npm.cmd --prefix backend test -- test/context.test.ts test/scan.test.ts
+npm.cmd --prefix frontend test -- src/features/scans/scans.test.tsx src/services/live.test.ts
+npm.cmd --prefix backend run typecheck
+npm.cmd --prefix backend run build
+npm.cmd --prefix frontend run build -- --mode live
+foreach ($package in 'backend','frontend') {
+    npm.cmd --prefix $package run lint
+    npm.cmd --prefix $package run format:check
+}
+```
+
+## Deployment and privacy
+
+1. Follow the [Atlas and Render instructions](docs/B24_DEPLOYMENT.md#render). Use the repository root for Render, install both packages and start the compiled backend. Configure the production database, verified TLS, one frontend origin and independent server secrets.
+2. Follow the [Vercel instructions](docs/B24_DEPLOYMENT.md#vercel). Use `frontend` as root, the live build and `dist` output. A plain frontend build selects mock mode. The function requires the pinned `BACKEND_URL` and shared `ORIGIN_SECRET` on the server only. Check the pin before using a different backend.
+3. Use matching revisions. Check Render health and readiness, then confirm a guest session through the frontend proxy and a denial on direct backend session access.
+
+Sessions use HTTP-only cookies and CSRF protection. Administrators require a second factor. Saved scan summaries omit originals. Reports and support requests store separate submitted content. Remove personal details before submission.
+
+## Future work
+
+Priorities for a future iteration include comparing OCR text with corrected transcripts, improving mixed-language and advance-fee detection, and evaluating broader examples with independent reviewers. External reputation and email recovery would need separate privacy and operational review. These are proposals.
+
+## Portfolio
+
+[Case study](portfolio/CASE_STUDY.md) · [CV and LinkedIn copy](portfolio/RESUME_CONTENT.md) · [Interview guide](portfolio/INTERVIEW_PREPARATION.md)
 
 ## Project guides
 

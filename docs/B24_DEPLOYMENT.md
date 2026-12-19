@@ -1,10 +1,10 @@
 ﻿# B24 deployment settings and B28 rollout checklist
 
-Local preparation only. No service, billing, DNS, Atlas change or public deployment is authorized. The goal is a personal, non-commercial portfolio demo using synthetic content. Keep the repository private. B24 stays open until hosted checks pass. See [B21–B23 evidence and limitations](B21_B23_IMPLEMENTATION.md).
+ScamShield v1.0.0 is deployed. This guide records the original provisioning and commissioning steps for a personal, non-commercial portfolio application. See [current release status](DEVELOPMENT_PROGRESS.md#current-status) and [local setup](../README.md#start-scamshield-on-windows). Existing installations do not need another bootstrap. Do not use production credentials for development or publish operational settings.
 
-**Release decision.** [B26–B27 verification](B26_B27_READINESS.md) covers local preparation. B28 requires owner approval. Use only synthetic content with isolated accounts, explicit limitations and a controlled audience until the hosted checks below pass. Normal signup and login can operate with email disabled. Only health and readiness probes should be accessible directly on Render.
+**Deployment scope.** [B26–B27 verification](B26_B27_READINESS.md) covers local preparation. Use synthetic content with isolated accounts during commissioning. Obtain owner approval before changing any service, billing, DNS or Atlas setting. Normal signup and login can operate with email disabled. Only health and readiness probes should be accessible directly on Render.
 
-## Dashboard settings for a later approved rollout
+## Dashboard settings for an approved rollout
 
 Use the same reviewed main revision on both platforms. Limit GitHub app access to this repository. Confirm personal ownership and author eligibility first. [Vercel Hobby](https://vercel.com/docs/plans/hobby) is for personal non-commercial use and [private organization repositories are restricted](https://vercel.com/docs/git). Stop if either platform requires billing or a plan upgrade. Keep auto-deploys and untrusted preview builds off while commissioning. Never grant previews access to production data.
 

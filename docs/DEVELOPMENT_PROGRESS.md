@@ -2,9 +2,15 @@
 
 ## Current status
 
+### B29 completed after release — documentation and portfolio package
+
+The owner authorized the previously deferred B29 work after B30. The [README](../README.md) now connects onboarding and deployment to the [architecture](ARCHITECTURE.md), [API](API_REFERENCE.md), [database](DATABASE.md), [security](SECURITY_AND_PRIVACY.md) and [testing evidence](TESTING_AND_EVALUATION.md). The [case study](../portfolio/CASE_STUDY.md) includes 15 local B25 captures. [Resume content](../portfolio/RESUME_CONTENT.md) and the [interview guide](../portfolio/INTERVIEW_PREPARATION.md) explain the AI-assisted process and evidence limits.
+
+This package follows the immutable v1.0.0 checkpoint `b2c9977e71bf4ce72f4dc56d22410fed72fd6d86`. It changes documentation and screenshot assets only. B29 used local route metadata and historical tests, with no production record access, new evaluation, application version or deployment. The owner approved the final package. B29 is complete, concluding F01–F17 and B01–B30 with the documented release limitations.
+
 ### B30 completed — ScamShield v1.0.0
 
-[Release notes and limitations](../README.md#scamshield-v100-release-notes). F01–F17 and B01–B28 are complete. B29 documentation and portfolio deliverables remain deferred. B30 closes v1.0 with documentation only. The application baseline is `ffab232` with engine `b28.9-v2`. The preceding checkpoint `7e5530f` changed documentation only.
+[Release notes and limitations](../README.md#scamshield-v100-release-notes). F01–F17 and B01–B28 are complete. B29 documentation and portfolio deliverables were deferred at release. B30 closes v1.0 with documentation only. The application baseline is `ffab232` with engine `b28.9-v2`. The preceding checkpoint `7e5530f` changed documentation only.
 
 **New read-only release checks.** The Vercel homepage returned 200 with ScamShield content. Render health and database readiness returned 200. Through the same-origin Vercel proxy, session retrieval returned 200 with guest status and delivery returned 200 with unavailable status. Direct Render session retrieval returned 403 with an origin error. Local main matched GitHub main and the initial working tree was clean.
 
