@@ -7,8 +7,10 @@
     "node": ">=24.19"
   },
   "scripts": {
+    "predev": "node src/scans/ocr-worker.cjs --pack",
+    "pretest": "node src/scans/ocr-worker.cjs --pack",
     "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node dist/backend/src/scans/ocr-worker.cjs --pack",
     "start": "node --env-file-if-exists=.env dist/backend/src/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test",

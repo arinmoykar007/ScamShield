@@ -93,6 +93,14 @@ export const messages: Record<string, readonly [string, string]> = {
     'पता असली होस्ट छिपा सकता है या किसी परिचित नाम की नकल कर सकता है।',
     'ঠিকানাটি আসল হোস্ট লুকাতে বা পরিচিত নাম নকল করতে পারে।',
   ],
+  'A hyphenated account prompt in the host accompanies a sensitive path.': [
+    'होस्ट में हाइफ़न से जुड़ा खाता निर्देश और पते में संवेदनशील पथ है।',
+    'হোস্টে হাইফেন দিয়ে যুক্ত অ্যাকাউন্ট নির্দেশের সঙ্গে সংবেদনশীল পাথ আছে।',
+  ],
+  'No text extracted. Enter text manually or try another image.': [
+    'पाठ नहीं मिला। खुद लिखें या दूसरी तस्वीर आज़माएँ।',
+    'লেখা পাওয়া যায়নি। নিজে লিখুন বা অন্য ছবি দিন।',
+  ],
   'A sensitive path uses HTTP or an account-related subdomain.': [
     'संवेदनशील पते में HTTP या खाते से जुड़ा सबडोमेन है।',
     'সংবেদনশীল ঠিকানায় HTTP বা অ্যাকাউন্ট সংক্রান্ত সাবডোমেন আছে।',
@@ -1635,6 +1643,11 @@ export const messages: Record<string, readonly [string, string]> = {
   ],
   'Choose a PNG or JPG to continue.': ['जारी रखने के लिए PNG या JPG चुनें।', 'এগোতে PNG বা JPG বাছুন।'],
   'PNG or JPG · Up to 5 MiB': ['PNG या JPG · अधिकतम 5 MiB', 'PNG বা JPG · সর্বোচ্চ ৫ MiB'],
+  'PNG or JPEG · up to 4 MiB': ['PNG या JPEG · अधिकतम 4 MiB', 'PNG বা JPEG · সর্বোচ্চ ৪ MiB'],
+  'Choose a valid PNG or JPEG up to 4 MiB.': [
+    'अधिकतम 4 MiB की मान्य PNG या JPEG चुनें।',
+    'সর্বোচ্চ ৪ MiB আকারের বৈধ PNG বা JPEG বেছে নিন।',
+  ],
   'Submit feedback?': ['प्रतिक्रिया भेजें?', 'মতামত জমা দেবেন?'],
   'Confirm feedback': ['प्रतिक्रिया की पुष्टि करें', 'মতামত নিশ্চিত করুন'],
   'Review your note for personal information. This replaces any earlier feedback for this demo result.':

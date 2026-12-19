@@ -1,6 +1,6 @@
 # B25 detection and evaluation
 
-B25 is implemented locally and awaits review. The earlier B10–B20 evaluation describes the previous release.
+B25 v3 is the approved historical baseline. The [B28.4 and B28.5 report](B28_SCANNERS.md) covers the proposed b28-v1 rules, language regressions, independent holdout, resource measurements and release limits. The weights and evaluations below describe B25. The earlier B10–B20 evaluation describes the previous release.
 
 ## How the score works
 

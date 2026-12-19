@@ -127,7 +127,7 @@ async function size(width) {
   });
   await delay(200);
 }
-const widths = [320, 390, 768, 1024, 1440];
+const widths = mode === 'b28' ? [1024, 1280, 1366, 1440, 1600, 1920] : [320, 390, 768, 1024, 1440];
 async function layouts(label) {
   for (const width of widths) {
     await size(width);
@@ -881,6 +881,17 @@ async function member() {
       await shot('after-editor-' + kind);
     }
     if (kind === 'Screenshot') {
+      if (mode === 'b28') {
+        await has('4 MiB');
+        await layouts('screenshot upload');
+        for (const width of [1280, 1440]) {
+          await size(width);
+          await shot('b28-upload-' + width);
+        }
+        await run(() => document.querySelector('[type=file]').focus());
+        await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', windowsVirtualKeyCode: 9 });
+        await wait(() => document.activeElement.name === 'language');
+      }
       const upload = async (good) =>
         run(async (good) => {
           const canvas = document.createElement('canvas');
@@ -915,6 +926,10 @@ async function member() {
         await run(() => document.querySelector('textarea').value.toLowerCase().includes('urgent')),
         'rejected malformed image and extracted real text',
       );
+      if (mode === 'b28') {
+        await field('text', 'এখনই OTP भेजें');
+        await shot('b28-edited');
+      }
     } else
       await field(
         'text',
@@ -962,6 +977,10 @@ async function member() {
       await wait(() => /[অ-হ]/.test(document.body.innerText));
     }
     if (kind === 'Email') await wait(() => /[अ-ह]/.test(document.body.innerText));
+  }
+  if (mode === 'b28') {
+    await has('এখনই OTP भेजें');
+    return;
   }
   await go('/history');
   await has('Bookmark');
@@ -1474,7 +1493,7 @@ async function main() {
   else if (mode === 'restoration') await restoration();
   else if (mode === 'b25') await contextual();
   else if (mode === 'auth') await authentication();
-  else if (mode === 'member') await member();
+  else if (mode === 'member' || mode === 'b28') await member();
   else if (mode === 'admin' || mode === 'admin-layout') await admin();
   else if (mode === 'security') await security();
   else if (mode === 'failure') await failure(uri);

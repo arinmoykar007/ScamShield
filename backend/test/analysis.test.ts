@@ -5,6 +5,7 @@ import request from 'supertest';
 import { isolated, origin } from './setup';
 import { client } from './client';
 import { assist, gemini, publicHost } from '../src/scans/assist';
+import { recognize } from '../src/scans/ocr';
 import { evaluate } from '../src/scans/engine';
 isolated();
 beforeEach(async () => {
@@ -149,6 +150,13 @@ it('never forwards unsafe hosts, credentials, ports, paths or query strings', as
   expect(url.structuralIndicators).toEqual(['shortened_link', 'payment_path']);
   expect((await assist(url, false)).reputation).toBe('unknown');
 });
+it('rejects overlap and releases its worker after cancellation', async () => {
+  const controller = new AbortController();
+  const pending = recognize(Buffer.from('invalid'), 'en', controller.signal);
+  await expect(recognize(Buffer.alloc(0), 'hi', controller.signal)).rejects.toThrow('ocr_busy');
+  controller.abort();
+  await expect(pending).rejects.toThrow('ocr_failed');
+});
 it('rejects forged signatures, huge dimensions, oversize files and missing consent', async () => {
   const c = client();
   await c.register();
@@ -163,7 +171,7 @@ it('rejects forged signatures, huge dimensions, oversize files and missing conse
       .field('consent', consent)
       .attach('file', b, 'test.png');
   await upload(Buffer.from('fake')).expect(415);
-  await upload(Buffer.alloc(5 * 1024 * 1024 + 1)).expect(413);
+  await upload(Buffer.alloc(4 * 1024 * 1024 + 1)).expect(413);
   await upload(
     await sharp({ create: { width: 5100, height: 2, channels: 3, background: 'white' } })
       .png()

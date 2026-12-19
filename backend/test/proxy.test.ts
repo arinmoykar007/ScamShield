@@ -69,6 +69,17 @@ it('pins the destination and rebuilds identity headers while preserving session 
   expect(await result.json()).toEqual({ saved: true });
 });
 
+it('keeps the largest live file plus multipart framing below the function limit', async () => {
+  const data = new FormData();
+  data.set('file', new Blob([new Uint8Array(4 * 1024 * 1024)], { type: 'image/jpeg' }), 'scan.jpg');
+  data.set('language', 'bn');
+  data.set('consent', 'true');
+  upstream.mockResolvedValueOnce(new Response(null, { status: 204 }));
+  expect((await send('/api/v1/scans/ocr', { method: 'POST', body: data })).status).toBe(204);
+  const size = (await new Request(...upstream.mock.calls[0]).arrayBuffer()).byteLength;
+  expect(size).toBeGreaterThan(4 * 1024 * 1024);
+  expect(size).toBeLessThan(4500000);
+});
 it('preserves multipart boundaries and binary data', async () => {
   const data = new FormData();
   data.append('language', 'hi');

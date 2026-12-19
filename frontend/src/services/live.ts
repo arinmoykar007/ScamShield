@@ -129,7 +129,7 @@ export function failure(e: unknown) {
     if (e.status === 404) return 'This item is no longer available.';
     if (e.status === 409)
       return 'The record changed or already exists. Refresh and check before retrying.';
-    if (e.status === 413 || e.status === 415) return 'Choose a valid PNG or JPEG up to 5 MB.';
+    if (e.status === 413 || e.status === 415) return 'Choose a valid PNG or JPEG up to 4 MiB.';
     if (e.code === 'validation') return 'Check your input and try again.';
     if (e.code === 'cancelled') return 'Cancelled. Check for saved changes before retrying.';
   }

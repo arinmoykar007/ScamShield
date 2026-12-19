@@ -4,6 +4,8 @@ export const kinds = ['Message', 'Email', 'Screenshot', 'URL'] as const;
 export type Kind = (typeof kinds)[number];
 export type Input = { kind: Kind; text: string; sender?: string; subject?: string };
 export const maxBytes = 5 * 1024 * 1024;
+// Leave room for multipart framing under the hosted function body limit.
+export const liveUploadBytes = 4 * 1024 * 1024;
 export function validate({ kind, text, sender, subject }: Input) {
   if (kind === 'Email') {
     if (!sender || sender.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender.trim()))
@@ -39,7 +41,7 @@ export const rules = [
   [
     'Urgent language',
     28,
-    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|abhi)\b|तुरंत|अभी|बंद हो|এখনই|বন্ধ হবে/i,
+    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi)\b|तुरंत|अभी|बंद हो|এখনই|বন্ধ হবে/i,
     'Time pressure can discourage verification.',
   ],
   [
@@ -57,7 +59,7 @@ export const rules = [
   [
     'Payment request',
     65,
-    /\b(?:pay|payment|transfer|wire|gift cards?|vouchers?|crypto|money|funds|deposit|fees?|wallet|bitcoin|upi)\b|भुगतान|शुल्क|फीस|पैसे|টাকা|ফি(?=\s|$)/i,
+    /\b(?:pay|payments?|transfer|wire|gift cards?|vouchers?|crypto|money|funds|deposit|fees?|wallet|bitcoin|upi|invoices?)\b|भुगतान|शुल्क|फीस|पैसे|টাকা|ফি(?=\s|$)/i,
     'Confirm payment requests through a trusted channel.',
   ],
   [
@@ -70,14 +72,15 @@ export const rules = [
 ] as const;
 
 const request =
-  /\b(?:send|share|provide|enter|reply with|tell|confirm|submit|give|forward|disclose|text|bhejo|batao|pathan|din|karo)\b|भेज|बताए|बताय|साझा करें|दें|दर्ज करें|দিন|পাঠা|বলুন|জানান|শেয়ার করুন/i;
+  /\b(?:send|share|provide|enter|reply with|tell|confirm|submit|give|forward|disclose|text|bhejo|batao|pathan|din|karo)\b|भेज|बताए|बताय|साझा कर|शेयर कर|बताइ|दें|दर्ज करें|দিন|পাঠা|বলুন|জানান|শে(?:য়|য়)ার কর/i;
 const protective =
-  /\b(?:never|do not|don't|don’t|must not|should not|will not|won't|avoid|mat|na kare|no need to)\b|(?:^|\s)न (?:दें|भेज|करें|बताएं)|मत |नहीं|(?:^|\s)না(?:\s|$)|নয়/i;
+  /\b(?:never|do not|don't|don’t|must not|should not|will not|won't|avoid(?!\s+(?:closure|suspension|deactivation|penalties|being blocked|account lock))|mat|na kare|no need to)\b|(?:^|\s)न (?:दें|भेज|करें|बता)|मत |नहीं|(?:^|\s)না(?:\s|[।.!?,]|$)|নয়/i;
 const recruitment =
   /\b(?:job|hiring|internship|recruitment|interview|joining|employment|naukri|refund|prize|winner|lottery|reward|release|winnings)\b|नौकरी|इनाम|চাকরি|পুরস্কার/i;
 const demand =
   /\b(?:pay|transfer|wire|buy|purchase|send|deposit|pathan|bhejo|karo)\b|भेज|जमा करें|भुगतान करें|পাঠা|দিন/i;
-const threat = /suspend|blocked|locked|last chance|final warning|secret|बंद हो|বন্ধ হবে/i;
+const threat =
+  /suspend|blocked|locked|last chance|final warning|secret|keep it between us|बंद हो|বন্ধ হবে/i;
 const verification = /\b(?:verify|login|sign in|unlock|update|confirm|kyc)\b|सत्यापित|যাচাই/i;
 
 export function misleadingHost(host: string) {
@@ -86,7 +89,7 @@ export function misleadingHost(host: string) {
       host,
     ) ||
     /(?:^|\.)(?:bank|paypal|google|amazon|microsoft)\.[^.]+\.[^.]+\./.test(host) ||
-    /(?:^|[.-])(?:bank|account|secure|verify|payment)-(?:login|verify|secure)(?:[.-]|$)/.test(host)
+    /(?:^|[.-])bank-(?:login|verify|secure)(?:[.-]|$)/.test(host)
   );
 }
 export const sensitivePath = /login|verify|password|account|sign[-_]?in|reconfirm|kyc/i;
@@ -99,6 +102,7 @@ export const linkSignals = {
   prompt: [32, 'The message directs you to a link for verification or under threat.'],
   hidden: [30, 'A short, numeric or encoded address makes the destination harder to identify.'],
   account: [35, 'A sensitive path uses HTTP or an account-related subdomain.'],
+  compound: [35, 'A hyphenated account prompt in the host accompanies a sensitive path.'],
   disguise: [60, 'The address could disguise the actual host or imitate a trusted name.'],
   opaqueLogin: [65, 'A sensitive path appears on a numeric or encoded host.'],
   lure: [
@@ -120,7 +124,12 @@ function linkSignal(raw: string): LinkSignal | undefined {
   const host = url.hostname.replace(/\.$/, '');
   const path = readablePath(url.pathname);
   const sensitive = sensitivePath.test(path) || /payment|refund|wallet/i.test(path);
-  if (url.username || url.password || misleadingHost(host)) {
+  if (
+    url.username ||
+    url.password ||
+    misleadingHost(host) ||
+    (sensitive && /(?:^|\.)verify-(?:login|signin|password)(?:\.|$)/.test(host))
+  ) {
     if (/(?:^|[/_-])(?:password|otp|passcode)(?:[/_.-]|$)/i.test(path)) return linkSignals.secret;
     return sensitive ? linkSignals.login : linkSignals.disguise;
   }
@@ -136,12 +145,21 @@ function linkSignal(raw: string): LinkSignal | undefined {
     (url.protocol === 'http:' || /^(?:login|verify|security|payment|account)\./.test(host))
   )
     return linkSignals.account;
+  if (
+    sensitive &&
+    /(?:^|\.)(?:accounts?|secure|payment|security|verify)-(?:login|verification|verify|secure|check)(?:\.|$)/.test(
+      host,
+    )
+  )
+    return linkSignals.compound;
   if (shortHost.test(host)) return linkSignals.hidden;
 }
 
 // Negation applies to one instruction. Look across adjacent clauses only for
 // corroborating evidence such as a job offer preceding a request for money.
 function contextWeight(index: number, match: string, phrase: string, nearby: string) {
+  // Normalize context only. Evidence offsets refer to the original UTF-16 text.
+  phrase = phrase.normalize('NFC');
   const instruction = phrase.replace(/\b(?:do not|don't|never) (?:delay|wait|hesitate)\b/gi, '');
   if (
     protective.test(instruction) ||
@@ -180,14 +198,22 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
         )
       )
         return 0;
+      // A change of payment destination warrants independent confirmation.
+      const redirected =
+        /\b(?:invoices?|payments?|pay|transfer|wire)\b/i.test(phrase) &&
+        /\b(?:use|send|pay|transfer|wire|redirect|switch)\b/i.test(phrase) &&
+        /\b(?:new|replacement|updated|different) (?:bank |payment )?(?:details|account|beneficiary)\b/i.test(
+          phrase,
+        );
       const risky = /gift cards?|vouchers?|crypto|bitcoin|new wallet|refundable deposit/i.test(
         phrase,
       );
       const fee = /fees?|deposit|money|payment|funds|पैसे|फीस|शुल्क|টাকা|ফি/i.test(phrase);
       const bait = recruitment.test(nearby) && fee;
       if (bait && /(?:required|mandatory|must be paid)/i.test(phrase)) return 65;
-      if (!demand.test(phrase)) return 0;
-      if (risky || bait) return 65;
+      if (demand.test(phrase) && (risky || bait)) return 65;
+      if (redirected) return 32;
+      if (/^invoices?$/i.test(match) || !demand.test(phrase)) return 0;
       return urgent || threat.test(nearby) || rules[2][2].test(nearby) ? 32 : 12;
     }
     case 4:

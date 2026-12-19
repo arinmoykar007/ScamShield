@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { ui } from '../locales/ui';
 import { useSession } from '../context/session';
 import { useScans } from '../features/scans/repository';
-import { kinds, type Kind, maxBytes, validate } from '../features/scans/analysis';
+import { kinds, type Kind, liveUploadBytes, validate } from '../features/scans/analysis';
 import { printText } from '../features/scans/report';
 import { Checkbox } from '../components/ui/forms';
 import {
@@ -88,10 +88,14 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             cancel
             submit={async (v, signal) => {
               const file = v.file as unknown as File;
-              if (file.size > maxBytes || !['image/png', 'image/jpeg'].includes(file.type))
-                return 'Choose a valid PNG or JPEG up to 5 MB.';
+              if (
+                !file.size ||
+                file.size > liveUploadBytes ||
+                !['image/png', 'image/jpeg'].includes(file.type)
+              )
+                return 'Choose a valid PNG or JPEG up to 4 MiB.';
               const data = new FormData();
-              data.set('file', file);
+              data.set('file', file, file.type === 'image/png' ? 'scan.png' : 'scan.jpg');
               data.set('consent', 'true');
               data.set('language', v.language);
               const parsed = ocr.safeParse(await change('scans/ocr', data, 'POST', signal));
@@ -109,7 +113,7 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             <Field
               name="file"
               type="file"
-              label="PNG or JPEG · up to 5 MB"
+              label="PNG or JPEG · up to 4 MiB"
               accept="image/png,image/jpeg"
             />
             <Field

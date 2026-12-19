@@ -14,10 +14,11 @@ import {
   type Routes,
 } from '../core';
 import { language } from './engine';
+import { liveUploadBytes } from '../../../frontend/src/features/scans/analysis';
 import type { RequestHandler, Response } from 'express';
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { files: 1, fileSize: 5 * 1024 * 1024, fields: 2, fieldSize: 32, parts: 4 },
+  limits: { files: 1, fileSize: liveUploadBytes + 1, fields: 2, fieldSize: 32, parts: 4 },
 }).single('file');
 const body = z.strictObject({ language, consent: z.literal('true') });
 const extracted = z.strictObject({
@@ -26,8 +27,9 @@ const extracted = z.strictObject({
   partial: z.boolean(),
 });
 let busy = false;
+let workerActive = false;
 const slot: RequestHandler = (req, res, next) => {
-  requireThat(!busy, 429, 'ocr_busy');
+  requireThat(!busy && !workerActive, 429, 'ocr_busy');
   busy = true;
   const timer = setTimeout(() => req.destroy(), 30000);
   res.once('close', () => {
@@ -48,6 +50,8 @@ export function cancellation(res: Response) {
 }
 export function recognize(image: Buffer, language: string, signal: AbortSignal) {
   return new Promise<z.infer<typeof extracted>>((resolve, reject) => {
+    requireThat(!workerActive, 429, 'ocr_busy');
+    requireThat(!signal.aborted, 503, 'ocr_failed');
     const child = fork(join(__dirname, 'ocr-worker.cjs'), [], {
       serialization: 'advanced',
       silent: true,
@@ -59,13 +63,17 @@ export function recognize(image: Buffer, language: string, signal: AbortSignal) 
         PATH: process.env.PATH,
       },
     });
+    // A disconnected request can close before its child has actually exited.
+    workerActive = true;
+    let finished = false;
+    let response: unknown;
     const done = (output?: unknown) => {
+      if (finished) return;
+      finished = true;
       clearTimeout(timer);
       signal.removeEventListener('abort', abort);
-      child.kill();
-      const result = extracted.safeParse(output);
-      if (result.success) resolve(result.data);
-      else reject(new Problem(503, 'ocr_failed'));
+      if (child.exitCode === null && child.signalCode === null) child.kill();
+      response = output;
     };
     const abort = () => done();
     const timer = setTimeout(abort, 20000);
@@ -73,8 +81,12 @@ export function recognize(image: Buffer, language: string, signal: AbortSignal) 
     child.stdout?.resume();
     child.stderr?.resume();
     child.once('error', abort);
-    child.once('exit', () => {
-      if (!child.killed) abort();
+    child.once('close', () => {
+      workerActive = false;
+      abort();
+      const result = extracted.safeParse(response);
+      if (result.success) resolve(result.data);
+      else reject(new Problem(503, 'ocr_failed'));
     });
     child.once('message', done);
     if (signal.aborted) abort();
@@ -117,6 +129,7 @@ export function ocrRoutes({ add, c }: Routes) {
       const file = req.file;
       requireThat(file, 422, 'file_required');
       const image = file.buffer;
+      requireThat(image.length <= liveUploadBytes, 413, 'invalid_upload');
       const png = image.subarray(0, 8).toString('hex') === '89504e470d0a1a0a';
       const jpeg = image.subarray(0, 3).toString('hex') === 'ffd8ff';
       requireThat(

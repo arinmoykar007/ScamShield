@@ -2,6 +2,14 @@
 
 ## Current status
 
+### B28.4 and B28.5 scanner checkpoint approved, hosted review open
+
+The owner reported the proxy deployment at 7dfd165 with OCR, Gemini and Resend off. [Scanner report](B28_SCANNERS.md) records model packaging, mixed-script extraction, the 4 MiB live upload limit, cancellation and deterministic b28-v1 changes. The fresh 38-case sample had 15 TP, 12 TN, 0 FP, 3 FN and 8 ambiguous cases. All eight clear OCR cards matched locally. A separate exploratory Hindi error and Render CPU constraints require caution. Backend and frontend focused checks and local Chrome passed. The visual review is partial.
+
+Checkpoint review verified 38 distinct cases, correcting a summary typo to 17 Low, 6 Moderate, 8 High and 7 Critical. The maximum measured multipart body left 305,343 bytes of headroom. All three packaged models matched and decompressed locally. Reused the 63 backend and 20 frontend passes. No rules or fixtures changed during reconciliation.
+
+Keep B28 open. No production settings or records changed. A GitHub push may deploy automatically. Verify matching revisions, hosted scanner behavior and OCR feasibility before proceeding. A hosted OCR trial requires separate approval. Follow the [production checklist](B24_DEPLOYMENT.md#b284-and-b285-production-checklist). B29 remains deferred.
+
 ### B28 Vercel API proxy prepared locally
 
 The owner confirmed Render startup and liveness on the isolated production setup. The previous rewrite expected a different environment key. A single [Node function](../frontend/api/proxy.ts) now uses the Vercel Production `BACKEND_URL` and `ORIGIN_SECRET` with a pinned Render origin, platform visitor IP, session and CSRF forwarding, separate Set-Cookie fields, no storage or redirects and a bounded cold wake. Local Vite, backend and providers are unchanged.
