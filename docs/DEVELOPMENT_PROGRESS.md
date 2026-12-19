@@ -2,6 +2,29 @@
 
 ## Current status
 
+### B28 completed with documented limitations
+
+The owner confirmed engine `b28.9-v2` in the hosted API response at deployed checkpoint `ffab232fda53e0e118e98a61958be92590b6022e` and verified production administrator access and System Health. B29 remains unstarted.
+
+| Hosted scanner | 01 genuine | 02 suspicious | 03 suspicious | 04 suspicious |
+| --- | ---: | ---: | ---: | ---: |
+| Message (M) | 0 | 63 | 90 | 100 |
+| Email (E) | 0 | 38 | 83 | 100 |
+| Screenshot (S) | 0 | 0 | 38 | 0 |
+| URL (U) | 0 | 46 | 68 | 80 |
+
+All four genuine cases correctly scored Low. Suspicious cases reaching Moderate or above (30+) improved from 4/12 to 10/12. Message, Email and URL passed the selected production smoke tests. Screenshot scanning remains functional with multilingual limitations.
+
+| Multilingual case | Direct text | Screenshot | Remaining limitation |
+| --- | ---: | ---: | --- |
+| Hindi job offer (S02) | 42 | 0 | OCR or input handling may explain the discrepancy. The cause is unconfirmed. |
+| Bengali lottery (S03) | 38 | 38 | Both inputs underestimated the advance-fee risk. |
+| Mixed-language credential theft (S04) | 0 | 0 | Both inputs missed the phishing request. This remains a known false negative. |
+
+Large-image OCR is deferred. External URL reputation, Gemini semantic analysis and email recovery remain unavailable. URL scores reflect structural evidence only. Neither these selected smoke tests nor the earlier synthetic evaluation establishes real-world accuracy.
+
+## Earlier B28 checkpoints
+
 ### B28.8 and B28.9 approved for the combined checkpoint and deployment
 
 The owner manually verified the B28.8 CLI fix, production administrator creation and login. Small multilingual OCR was also confirmed by the owner. B28.9 is verified locally. Production detection verification remains pending until the owner tests all four hosted scanners. All four live inputs pass through analyseLive, scanBody, evaluate and shared analyse. Reviewed OCR text is scored after attachment validation. Supplemental rules annotate the result without replacing the base score. History stores summaries. Gemini receives indicator metadata only with consent and cannot infer missing semantics. No provider changes.
