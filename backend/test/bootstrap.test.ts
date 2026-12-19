@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../src/app';
-import { bootstrapFirst } from '../src/auth/bootstrap';
+import { bootstrapCheck, bootstrapFirst } from '../src/auth/bootstrap';
 import { authenticator, hash } from '../src/auth/security';
 import { random } from '../src/core';
 import { AdminBootstrap, Audit, User, Session } from '../src/database';
@@ -81,6 +81,27 @@ function operator(
     },
   };
 }
+
+it('checks prerequisites with one database confirmation and no enrollment or writes', async () => {
+  const prompts: string[] = [];
+  await bootstrapCheck(c, {
+    async ask(label) {
+      prompts.push(label);
+      return 'scamshield_production';
+    },
+    display() {
+      throw Error('Unexpected enrollment');
+    },
+  });
+  expect(prompts).toEqual(['Type the production database name to confirm']);
+  expect(
+    await Promise.all([
+      User.countDocuments(),
+      AdminBootstrap.countDocuments(),
+      Audit.countDocuments(),
+    ]),
+  ).toEqual([0, 0, 0]);
+});
 
 it('rejects forged identity, wrong environment, wrong confirmation, bad MFA and cancellation without writes', async () => {
   await post('register', { ...member, operatorEstablished: true }).expect(422);

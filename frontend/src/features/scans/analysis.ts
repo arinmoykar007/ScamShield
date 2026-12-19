@@ -41,13 +41,13 @@ export const rules = [
   [
     'Urgent language',
     28,
-    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi)\b|तुरंत|अभी|बंद हो|এখনই|বন্ধ হবে/i,
+    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi|within (?:\d+|one|two|an?) (?:minutes?|hours?)|tonight|deadline|today|by (?:today|midnight|noon|\d)|delet(?:e|ed|ion)|disconnect(?:ed|ion)?|deactivat(?:e|ed|ion)|cut off|do not tell anyone|keep (?:this|it) confidential)\b|काट|कट जाए|आज ही|किसी को मत बता|বিচ্ছিন্ন|কেটে|আজই|तुरंत|अभी|बंद हो|এখনই|বন্ধ হবে/i,
     'Time pressure can discourage verification.',
   ],
   [
     'Sensitive information',
-    65,
-    /\b(?:passwords?|otp|pin|cvv|verification code|one[- ]time (?:code|password)|passcode|bank details|seed phrase)\b|पासवर्ड|ओटीपी|पिन|পিন|ওটিপি|পাসওয়ার্ড|পাসওয়ার্ড/i,
+    80,
+    /\b(?:passwords?|otp|pin|cvv|verification code|one[- ]time (?:code|password)|passcode|bank details|seed phrase|2fa(?: code)?|security code|passw[o0]rd|o[ .-]?t[ .-]?p|card (?:number|details)|account number|bank account details|banking details|net banking credentials|login credentials|authentication code|debit card details)\b|बैंक विवरण|কার্ড নম্বর|पासवर्ड|ओटीपी|पिन|পিন|ওটিপি|পাসওয়ার্ড|পাসওয়ার্ড/i,
     'Never share passwords or one-time codes.',
   ],
   [
@@ -59,28 +59,34 @@ export const rules = [
   [
     'Payment request',
     65,
-    /\b(?:pay|payments?|transfer|wire|gift cards?|vouchers?|crypto|money|funds|deposit|fees?|wallet|bitcoin|upi|invoices?)\b|भुगतान|शुल्क|फीस|पैसे|টাকা|ফি(?=\s|$)/i,
+    /\b(?:pay|payments?|transfer|wire|gift cards?|vouchers?|crypto|money|funds|deposit|fees?|wallet|bitcoin|upi|invoices?|paying|charges?|dues|fine|recharge|paid|rs|inr|rupees)\b|₹|৳|रुपये|रुपए|राशि|पेमेंट|পেমেন্ট|চার্জ|भुगतान|शुल्क|फीस|पैसे|টাকা|ফি(?=\s|[।,.!?]|$)/i,
     'Confirm payment requests through a trusted channel.',
   ],
   [
     'Prize offer',
-    18,
-    /\b(?:prize|winner|lottery|reward|won)\b|इनाम|পুরস্কার/i,
+    38,
+    /\b(?:prize|winner|lottery|reward|won|winnings|jackpot|giveaway)\b|इनाम|लॉटरी|जीत गए|पुरস্কার|লটারি|জিতেছেন/i,
     'Unexpected offers may be used as bait.',
   ],
   ['Web address', 80, /https?:\/\/[^\s<>"']+/i, 'The destination has not been checked.'],
+  [
+    'Earnings offer',
+    70,
+    /\b(?:earn\w*|income|salary|work[- ]from[- ]home|remote job|commission|returns?|profits?|double|investment|tasks?|high[- ]paying|work at home|work remotely)\b|कमाइ|कमा(?:ए|ं)|कमाई|घर बैठे|घर से काम|मुनाफ|रिटर्न|आय|আয়|আয়|ঘরে বসে|উপার্জন|লাভ|গুণ/i,
+    'Verify promised earnings independently before sending money or documents.',
+  ],
 ] as const;
 
 const request =
-  /\b(?:send|share|provide|enter|reply with|tell|confirm|submit|give|forward|disclose|text|bhejo|batao|pathan|din|karo)\b|भेज|बताए|बताय|साझा कर|शेयर कर|बताइ|दें|दर्ज करें|দিন|পাঠা|বলুন|জানান|শে(?:য়|য়)ার কর/i;
+  /\b(?:send|share|provide|enter|reply with|tell|confirm|submit|give|forward|disclose|text me|bhejo|batao|pathan|din|karo|shar(?:es|ing)|sending|providing|request(?:s|ed|ing)?|ask(?:s|ed|ing)?|demands?|demanded|requires?|collect(?:s|ing)?|supply|type|reveal|read out|mail|whatsapp|de do|bataiye|boliye|bhejna|dena)\b|मांग|माँग|चाहिए|देना|চাইছে|চেয়েছে|চেয়েছে|দিতে|পাঠাতে|भेज|बताए|बताय|साझा कर|शेयर कर|बताइ|दें|दर्ज करें|(?:^|\s)দিন|পাঠা|বলুন|জানান|শে(?:য়|য়)ার কর/i;
 const protective =
-  /\b(?:never|do not|don't|don’t|must not|should not|will not|won't|avoid(?!\s+(?:closure|suspension|deactivation|penalties|being blocked|account lock))|mat|na kare|no need to)\b|(?:^|\s)न (?:दें|भेज|करें|बता)|मत |नहीं|(?:^|\s)না(?:\s|[।.!?,]|$)|নয়/i;
+  /\b(?:never|do not|don't|don’t|must not|should not|will not|won't|avoid(?!\s+(?:closure|suspension|deactivation|penalties|being blocked|account lock))|mat|na kare|no need to|not to|do not ever|will never|would never|not required)\b|(?:^|\s)न (?:दें|भेज|करें|बता)|मत |नहीं|(?:^|\s)না(?:\s|[।.!?,]|$)|নয়/i;
 const recruitment =
-  /\b(?:job|hiring|internship|recruitment|interview|joining|employment|naukri|refund|prize|winner|lottery|reward|release|winnings)\b|नौकरी|इनाम|চাকরি|পুরস্কার/i;
+  /\b(?:job|hiring|internship|recruitment|interview|joining|employment|naukri|work[- ]from[- ]home|task|recruiter|vacancy|parcel|redelivery|courier|refund|prize|winner|lottery|reward|release|winnings)\b|नौकरी|भर्ती|लॉटरी|घर बैठे|इनाम|চাকরি|নিয়োগ|নিয়োগ|লটারি|পুরস্কার|পার্সেল/i;
 const demand =
-  /\b(?:pay|transfer|wire|buy|purchase|send|deposit|pathan|bhejo|karo)\b|भेज|जमा करें|भुगतान करें|পাঠা|দিন/i;
+  /\b(?:pay|transfer|wire|buy|purchase|send|deposit|pathan|bhejo|karo|paying|demands?|demanding|asks? for|requests?|requires?|submit|remit|settle|clear|recharge|bharo)\b|करना होगा|चुक|करें|भरें|देना|জমা|করুন|দিতে|भेज|जमा करें|भुगतान करें|পাঠা|(?:^|\s)দিন/i;
 const threat =
-  /suspend|blocked|locked|last chance|final warning|secret|keep it between us|बंद हो|বন্ধ হবে/i;
+  /suspend|blocked|locked|last chance|final warning|secret|keep it between us|confidential|do not tell anyone|delet(?:e|ed|ion)|disconnect|deactivat|cut off|काट|कट जाए|किसी को मत बता|বিচ্ছিন্ন|কেটে|बंद हो|বন্ধ হবে/i;
 const verification = /\b(?:verify|login|sign in|unlock|update|confirm|kyc)\b|सत्यापित|যাচাই/i;
 
 export function misleadingHost(host: string) {
@@ -92,7 +98,8 @@ export function misleadingHost(host: string) {
     /(?:^|[.-])bank-(?:login|verify|secure)(?:[.-]|$)/.test(host)
   );
 }
-export const sensitivePath = /login|verify|password|account|sign[-_]?in|reconfirm|kyc/i;
+export const sensitivePath =
+  /(?:^|[/_.-])(?:login|verify|verification|password|passcode|otp|pin|2fa|account|sign[-_]?in|reconfirm|kyc)(?:$|[/_.-])/i;
 export const shortHost = /(^|\.)(bit\.ly|t\.co|tinyurl\.com|is\.gd|shorturl\.at)$/;
 export function readablePath(path: string) {
   return path.replace(/%([a-f\d]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
@@ -102,8 +109,9 @@ export const linkSignals = {
   prompt: [32, 'The message directs you to a link for verification or under threat.'],
   hidden: [30, 'A short, numeric or encoded address makes the destination harder to identify.'],
   account: [35, 'A sensitive path uses HTTP or an account-related subdomain.'],
-  compound: [35, 'A hyphenated account prompt in the host accompanies a sensitive path.'],
+  compound: [46, 'A hyphenated account prompt in the host accompanies a sensitive path.'],
   disguise: [60, 'The address could disguise the actual host or imitate a trusted name.'],
+  exposed: [62, 'An unencrypted address contains a credential field in its path.'],
   opaqueLogin: [65, 'A sensitive path appears on a numeric or encoded host.'],
   lure: [
     65,
@@ -124,6 +132,14 @@ function linkSignal(raw: string): LinkSignal | undefined {
   const host = url.hostname.replace(/\.$/, '');
   const path = readablePath(url.pathname);
   const sensitive = sensitivePath.test(path) || /payment|refund|wallet/i.test(path);
+  const secret = /(?:^|[/_.-])(?:password|otp|pin|passcode|2fa)(?:[/_.-]|$)/i.test(path);
+  const compound =
+    /(?:^|\.)(?:accounts?|secure|payment|security|verify|bank|wallet|login|support)-(?:login|verification|verify|secure|check|security|update|alert|confirm|validation|support)(?:[.-]|$)/.test(
+      host,
+    );
+  const insecure = url.protocol === 'http:';
+  if (secret && (compound || misleadingHost(host))) return linkSignals.secret;
+  if (compound && sensitive && insecure) return linkSignals.login;
   if (
     url.username ||
     url.password ||
@@ -140,19 +156,47 @@ function linkSignal(raw: string): LinkSignal | undefined {
     !/\.(?:co|com|org|net)\.[a-z]{2}$/.test(host);
   if (sensitive && (brandSubdomain || /urgent|suspend|blocked/i.test(path)))
     return linkSignals.lure;
+  if (compound && sensitive) return linkSignals.compound;
+  if (insecure && secret) return linkSignals.exposed;
+  if (sensitive && /https?%3a|https?:\/\/|%40/i.test(url.pathname + url.search))
+    return linkSignals.disguise;
   if (
     sensitive &&
     (url.protocol === 'http:' || /^(?:login|verify|security|payment|account)\./.test(host))
   )
     return linkSignals.account;
-  if (
-    sensitive &&
-    /(?:^|\.)(?:accounts?|secure|payment|security|verify)-(?:login|verification|verify|secure|check)(?:\.|$)/.test(
-      host,
-    )
-  )
-    return linkSignals.compound;
+
   if (shortHost.test(host)) return linkSignals.hidden;
+}
+
+const deadline =
+  /deadline|within \d+|today|tonight|before|by (?:noon|midnight|\d)|immediate|urgent|now|आज|तुरंत|अभी|আজ|এখন/i;
+const money =
+  /(?:₹|৳|\$|\b(?:rs\.?|inr|usd|taka))\s*[\p{N}]|[\p{N}]\s*(?:rupees|rs\b|taka|रुप|টাকা)/iu;
+const feeTerm = /fees?|deposit|money|payment|funds|charge|recharge|पैसे|फीस|शुल्क|राशि|টাকা|ফি|চার্জ/i;
+const utility =
+  /electric(?:ity)?|utility|power supply|power connection|power will|gas supply|water supply|meter|बिजली|বিদ্যুৎ|বিদ্যুত/i;
+const inducement =
+  /guaranteed|risk[- ]free|no (?:experience|skills?|interview)|easy money|high[- ]paying|part[- ]time|per (?:day|hour|task)|daily|every day|a day|without experience|no qualification|बगैर|हर रोज|whatsapp|telegram|clicks?|liking|rating|simple tasks?|बिना|रोज|प्रतिदिन|हर दिन|गारंटी|आसान|প্রতিদিন|দৈনিক|নিশ্চিত|সহজ/i;
+const employment =
+  /work at home|work remotely|work[- ]from[- ]home|remote (?:job|work)|part[- ]time|job|task|hiring|घर (?:बैठे|से)|नौकरी|ঘরে বসে|চাকরি|বাড়ি থেকে/i;
+const confidential =
+  /keep (?:this|it) (?:secret|confidential|between us)|do not tell anyone|किसी को मत बता/i;
+const educational =
+  /how to|if (?:anyone|someone) asks|scammers? (?:may |will |often )?ask|example of|beware of|fraud awareness|security training|phishing example|scam alert|warning against|watch out for|safety tip|stay safe|सावधान|सतर्क|সতর্ক|সাবধান/i;
+const paid =
+  /no (?:registration |processing |application )?fees?|payment (?:received|posted|confirmed|successful)|has been received|paid in full|no payment|कोई शुल्क नहीं|ফি নেই/i;
+function dangerousFee(nearby: string) {
+  return (
+    recruitment.test(nearby) &&
+    !paid.test(nearby) &&
+    (feeTerm.test(nearby) ||
+      (money.test(nearby) && /pay\b|send|transfer|जमा|পাঠা/i.test(nearby))) &&
+    (demand.test(nearby) ||
+      /required|mandatory|must be paid|deadline|due by|advance fee|upfront|processing fee|registration fee|before joining|देना होगा|लगेगा|লাগবে|আগাম/i.test(
+        nearby,
+      ))
+  );
 }
 
 // Negation applies to one instruction. Look across adjacent clauses only for
@@ -160,18 +204,30 @@ function linkSignal(raw: string): LinkSignal | undefined {
 function contextWeight(index: number, match: string, phrase: string, nearby: string) {
   // Normalize context only. Evidence offsets refer to the original UTF-16 text.
   phrase = phrase.normalize('NFC');
-  const instruction = phrase.replace(/\b(?:do not|don't|never) (?:delay|wait|hesitate)\b/gi, '');
-  if (
-    protective.test(instruction) ||
-    /how to|someone asks|scammers? (?:may |will )?ask|example of|beware of|fraud awareness/i.test(
-      instruction,
-    )
-  )
-    return 0;
-  const urgent = rules[0][2].test(phrase);
+  const instruction = phrase
+    .replace(/(?:अनुभव|experience) (?:की आवश्यकता )?नहीं|অভিজ্ঞতা (?:লাগবে|প্রয়োজন) না/gi, '')
+    .replace(confidential, '')
+    .replace(/\b(?:do not|don't|never) (?:ignore|miss|fail|forget)\b/gi, '')
+    .replace(/\b(?:do not|don't|never) (?:delay|wait|hesitate)\b/gi, '');
+  if (protective.test(instruction) || educational.test(instruction)) return 0;
+  const cutoff = utility.test(nearby) && threat.test(nearby);
+  const coercion =
+    threat.test(nearby) && (cutoff || /account|service|access|बैंक|खाता|অ্যাকাউন্ট/i.test(nearby));
+  const urgent = rules[0][2].test(
+    phrase.replace(/\b(?:today|deadline|by (?:today|midnight|noon|\d)|tonight)\b/gi, ''),
+  );
   const secret = rules[1][2].test(phrase);
+  const notification =
+    /(?:we|bank|support) (?:will )?(?:never|does not|doesn't) ask|do not disclose|was sent to|we have sent|we've sent|your (?:otp|code) expires/i;
   const action =
-    request.test(phrase) && !/\b(?:we|will|have|was|just) (?:sent|send)\b/i.test(phrase);
+    !notification.test(phrase) &&
+    (request.test(phrase) ||
+      /(?:otp|pin|password|2fa code) (?:is |are )?(?:needed|required|requested|चाहिए|भेजो|दिन|দাও)/i.test(
+        phrase,
+      )) &&
+    !/\b(?:we|will|have|was|just) (?:sent|send)\b|(?:otp|code) (?:has been |was )?sent|(?:enter|type).{0,40}(?:official app|on your device)|(?:reset|change|forgot) (?:your )?password|(?:otp|code) (?:is )?\d{4,8}/i.test(
+      phrase,
+    );
   const shorthand =
     urgent &&
     secret &&
@@ -179,12 +235,37 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
     !/expires?|valid|generated|received|sent|is\s+\d/i.test(phrase);
   switch (index) {
     case 0:
+      if (deadline.test(match) && dangerousFee(nearby) && !threat.test(match)) return 18;
+      if (
+        /reminder|due date|scheduled|regular bill/i.test(phrase) &&
+        !threat.test(phrase) &&
+        !secret
+      )
+        return 0;
+      if (
+        threat.test(match) &&
+        !coercion &&
+        !secret &&
+        !confidential.test(phrase) &&
+        /delet|disconnect|cut off|काट|কেটে/i.test(match)
+      )
+        return 0;
+      if (!urgent && !threat.test(match)) return 0;
       return threat.test(match) ||
         (secret && (action || shorthand)) ||
         (rules[3][2].test(phrase) && demand.test(phrase))
         ? 28
         : 0;
     case 1:
+      if (action) {
+        const types = [
+          /(?<!one[- ]time )password|पासवर्ड|পাসও/i,
+          /o[ .-]?t[ .-]?p|2fa|one.time|ओटीपी|ওটিপি/i,
+          /\bpin\b|पिन|পিন/i,
+          /cvv/i,
+        ];
+        if (types.filter((re) => re.test(phrase)).length >= 2) return 80;
+      }
       return action ? 65 : shorthand ? 34 : 0;
     case 2:
       return /manager|director|boss|ceo|bank|support|police|new number|बैंक|ব্যাংক/i.test(phrase) &&
@@ -192,10 +273,16 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
         ? 32
         : 0;
     case 3: {
+      if (paid.test(phrase)) return 0;
+      const asks =
+        demand.test(phrase) || /due|required|outstanding|unpaid|pending|बकाया|বকেয়া/i.test(phrase);
+      if (coercion && (asks || money.test(phrase) || /payment|dues|भुगतान|পেমেন্ট/i.test(phrase)))
+        return 62;
+      if ((feeTerm.test(phrase) || money.test(phrase)) && dangerousFee(nearby)) return 65;
       if (
-        /no (?:registration )?fees?|payment (?:received|posted|confirmed)|has been received|paid in full/i.test(
-          phrase,
-        )
+        money.test(phrase) &&
+        !feeTerm.test(phrase) &&
+        !/pay\b|send|wire|transfer|जमा|পাঠা/i.test(phrase)
       )
         return 0;
       // A change of payment destination warrants independent confirmation.
@@ -208,16 +295,35 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
       const risky = /gift cards?|vouchers?|crypto|bitcoin|new wallet|refundable deposit/i.test(
         phrase,
       );
-      const fee = /fees?|deposit|money|payment|funds|पैसे|फीस|शुल्क|টাকা|ফি/i.test(phrase);
-      const bait = recruitment.test(nearby) && fee;
-      if (bait && /(?:required|mandatory|must be paid)/i.test(phrase)) return 65;
-      if (demand.test(phrase) && (risky || bait)) return 65;
-      if (redirected) return 32;
+      if (demand.test(phrase) && risky) return 65;
+      if (redirected) return 60;
+      if (/reminder|due date|scheduled|regular bill/i.test(phrase) && !threat.test(phrase))
+        return 0;
       if (/^invoices?$/i.test(match) || !demand.test(phrase)) return 0;
       return urgent || threat.test(nearby) || rules[2][2].test(nearby) ? 32 : 12;
     }
     case 4:
-      return 18;
+      if (/contest winner|award ceremony|last year's winner/i.test(phrase)) return 0;
+      return money.test(nearby) ||
+        /claim|unexpected|selected|congratulations|lucky|बधाई|অভিনন্দন/i.test(nearby)
+        ? 38
+        : 18;
+    case 6: {
+      if (/investment|returns?|profit|double|मुनाफ|रिटर्न|লাভ|গুণ/i.test(match)) {
+        if (
+          /guaranteed|risk[- ]free|double your|गारंटी|निश्चित|নিশ্চিত|দ্বিগুণ/i.test(nearby) &&
+          /investment|profit|returns?|money|funds|%|मुनाफ|रिटर्न|লাভ|টাকা/i.test(nearby)
+        )
+          return 70;
+      }
+      if (!employment.test(nearby) || !inducement.test(nearby)) return 0;
+      if (!money.test(nearby) && !/high[- ]paying|easy money|कमाई|আয়|আয়/i.test(nearby)) return 0;
+      return /no (?:experience|interview|skills)|whatsapp|telegram|simple tasks?|बिना|आसान|সহজ/i.test(
+        nearby,
+      )
+        ? 63
+        : 42;
+    }
     default:
       return 0;
   }
@@ -226,7 +332,14 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
 export function detect(input: Input) {
   const raw = original(input);
   const offset = input.kind === 'Email' ? ('From: ' + input.sender + '\nSubject: ').length : 0;
-  const body = raw.slice(offset);
+  // Fold full-width ASCII and whitespace without losing original UTF-16 evidence.
+  const source = raw.slice(offset);
+  const positions: number[] = [];
+  const body = source.replace(/[\s\S]/g, (ch, i) => {
+    if (/[\u200b\u200e\u200f\ufeff]/.test(ch)) return '';
+    positions.push(i);
+    return /[！-～]/.test(ch) ? ch.normalize('NFKC') : ch.replace(/[\t\u00a0]/, ' ');
+  });
   const hits: {
     index: number;
     weight: number;
@@ -245,20 +358,26 @@ export function detect(input: Input) {
     return ' '.repeat(match.length);
   });
   if (input.kind !== 'URL') {
-    for (const part of plain.matchAll(/[^.!?;\n।,]+/gu)) {
+    // Preserve list boundaries inside credential requests, currency and OCR line wraps.
+    const sentences = (input.kind === 'Email' ? plain.replace('\n', ';') : plain)
+      .replace(/\bo\.t\.p\b/gi, (s) => s.replaceAll('.', ' '))
+      .replace(/\b(?:rs|inr)\.|(?<=\d),(?=\d)|(?<=\w)\.(?=[a-z])/gi, (s) => s.slice(0, -1) + ' ');
+    for (const part of sentences.matchAll(/[^.!?;।]+/gu)) {
       const clause = part[0];
 
-      for (const [index, [, , pattern]] of rules.slice(0, 5).entries()) {
+      for (const [index, [, , pattern]] of rules.entries()) {
+        if (index === 5) continue;
         for (const hit of clause.matchAll(new RegExp(pattern, 'gi'))) {
           const start = part.index + hit.index;
-          const nearby = plain.slice(Math.max(0, start - 85), start + 85);
+          const nearby = plain.slice(Math.max(0, start - 125), start + 125);
 
-          const pivot = /\b(?:but|however|instead|then)\b|लेकिन|কিন্তু/i;
+          const pivot =
+            /\b(?:but|however|instead|then)\b|लेकिन|কিন্তু|,(?=\s*(?:now |please )?(?:send|share|give|pay|provide)\b)|\n(?=\s*(?:never|do not|please|send|share|pay)\b)/i;
           const phrase =
             clause
-              .slice(Math.max(0, hit.index - 54), hit.index)
+              .slice(Math.max(0, hit.index - 100), hit.index)
               .split(pivot)
-              .at(-1)! + clause.slice(hit.index, hit.index + hit[0].length + 54).split(pivot)[0];
+              .at(-1)! + clause.slice(hit.index, hit.index + hit[0].length + 100).split(pivot)[0];
           const weight = contextWeight(index, hit[0], phrase, nearby);
           record(index, weight, offset + start, hit[0]);
         }
@@ -287,7 +406,15 @@ export function detect(input: Input) {
         record(2, 32, offset + claim.index!, claim[0]);
     }
   }
-  return hits;
+  return hits.map((hit) => {
+    const i = hit.start - offset;
+    const start = positions[i];
+    return {
+      ...hit,
+      start: offset + start,
+      match: source.slice(start, positions[i + hit.match.length - 1] + 1),
+    };
+  });
 }
 export type Status = 'Completed' | 'Partial' | 'Failed' | 'Unavailable';
 export function analyse(

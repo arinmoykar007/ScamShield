@@ -9,18 +9,28 @@ import { email, hash, newSecret, password, recoveryCodes, seal, step } from './s
 
 const target = 'scamshield_production';
 type Operator = {
+  stage?(
+    step:
+      | 'database confirmation'
+      | 'bootstrap guard and administrator read'
+      | 'users index inspection'
+      | 'credential and MFA enrollment'
+      | 'atomic grant and audit (verify outcome before retrying)',
+  ): void;
   ask(label: string): Promise<string>;
   display(value: string): void;
 };
 
 // Called only by the production CLI. Never import this flow into the web routes.
-export async function bootstrapFirst(c: Config, io: Operator) {
+export async function bootstrapCheck(c: Config, io: Operator) {
+  io.stage?.('database confirmation');
   requireThat(c.production && mongoose.connection.name === target, 403, 'wrong_database');
   requireThat(
     (await io.ask('Type the production database name to confirm')) === target,
     403,
     'not_confirmed',
   );
+  io.stage?.('bootstrap guard and administrator read');
   requireThat(
     !(await AdminBootstrap.exists({ _id: 'first-admin' })) &&
       !(await User.exists({ role: 'admin' })),
@@ -28,6 +38,7 @@ export async function bootstrapFirst(c: Config, io: Operator) {
     'already_initialized',
   );
   // A concurrent public registration must never be adopted or duplicated.
+  io.stage?.('users index inspection');
   const indexes = await User.collection.indexes();
   requireThat(
     indexes.some(
@@ -40,6 +51,11 @@ export async function bootstrapFirst(c: Config, io: Operator) {
     409,
     'email_index_required',
   );
+}
+
+export async function bootstrapFirst(c: Config, io: Operator) {
+  await bootstrapCheck(c, io);
+  io.stage?.('credential and MFA enrollment');
   const address = email.parse(await io.ask('Dedicated new sign-in email'));
   requireThat(email.parse(await io.ask('Repeat sign-in email')) === address, 400, 'email_mismatch');
   requireThat(!(await User.exists({ email: address })), 409, 'existing_account');
@@ -74,6 +90,7 @@ export async function bootstrapFirst(c: Config, io: Operator) {
   );
   io.display('Committing. Wait for the result.');
   // No external prompts or secret generation inside a retriable transaction.
+  io.stage?.('atomic grant and audit (verify outcome before retrying)');
   await mongoose.connection.transaction(
     async (session) => {
       await user.save({ session });
@@ -86,7 +103,7 @@ export async function bootstrapFirst(c: Config, io: Operator) {
   );
 }
 
-export async function bootstrapTerminal(c: Config) {
+export function requirePrivateTerminal(c: Config) {
   const { stdin, stdout, stderr } = process;
   requireThat(
     c.production &&
@@ -98,7 +115,15 @@ export async function bootstrapTerminal(c: Config) {
     403,
     'private_terminal_required',
   );
-  await mongoose.connect(c.uri, { serverSelectionTimeoutMS: 10000, tls: true });
+}
+
+export async function bootstrapTerminal(
+  c: Config,
+  mode: '--check' | '--confirm',
+  stage: Operator['stage'],
+) {
+  requirePrivateTerminal(c);
+  const { stdin, stdout } = process;
   // Suppress readline's echo, editing redraws and history. Display setup material
   // only on the interactive alternate screen, never through the application logger.
   const rl = createInterface({
@@ -119,7 +144,9 @@ export async function bootstrapTerminal(c: Config) {
     '\x1b[?1049h\x1b[2J\x1b[HPrivate setup. Input hidden. Ctrl+C cancels before commit.\n',
   );
   try {
-    await bootstrapFirst(c, {
+    const operation = mode === '--check' ? bootstrapCheck : bootstrapFirst;
+    await operation(c, {
+      stage,
       async ask(label) {
         stdout.write(label + ' > ');
         const answer = await rl.question('', { signal });
@@ -134,5 +161,9 @@ export async function bootstrapTerminal(c: Config) {
     rl.close();
     stdout.write('\x1b[2J\x1b[H\x1b[?1049l');
   }
-  stdout.write('Initial administrator provisioned. Sign in with a new authenticator code.\n');
+  stdout.write(
+    mode === '--check'
+      ? 'Read-only bootstrap prerequisites passed. No account created.\n'
+      : 'Initial administrator provisioned. Sign in with a new authenticator code.\n',
+  );
 }

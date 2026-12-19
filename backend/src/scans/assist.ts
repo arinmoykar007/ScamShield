@@ -65,7 +65,15 @@ const response = z.strictObject({
   priority: z.string().max(50),
   category: z.enum(['pressure', 'identity', 'payment', 'credentials', 'link', 'offer']),
 });
-const contexts = ['pressure', 'credentials', 'identity', 'payment', 'offer', 'link'] as const;
+const contexts = [
+  'pressure',
+  'credentials',
+  'identity',
+  'payment',
+  'offer',
+  'link',
+  'offer',
+] as const;
 const instructions = {
   pressure: [
     'Pause before acting on a deadline.',
@@ -272,9 +280,9 @@ export async function assist(
       'টাকা ফেরত পাওয়া কঠিন হতে পারে।',
     ],
     [
-      'An unexpected prize can be bait.',
-      'अनपेक्षित इनाम एक जाल हो सकता है।',
-      'অপ্রত্যাশিত পুরস্কার ফাঁদ হতে পারে।',
+      'Promised rewards or earnings can be bait.',
+      'इनाम या कमाई का वादा जाल हो सकता है।',
+      'পুরস্কার বা আয়ের প্রতিশ্রুতি ফাঁদ হতে পারে।',
     ],
     [
       'The link destination has not been verified.',

@@ -2,6 +2,29 @@
 
 ## Current status
 
+### B28.8 and B28.9 approved for the combined checkpoint and deployment
+
+The owner manually verified the B28.8 CLI fix, production administrator creation and login. Small multilingual OCR was also confirmed by the owner. B28.9 is verified locally. Production detection verification remains pending until the owner tests all four hosted scanners. All four live inputs pass through analyseLive, scanBody, evaluate and shared analyse. Reviewed OCR text is scored after attachment validation. Supplemental rules annotate the result without replacing the base score. History stores summaries. Gemini receives indicator metadata only with consent and cannot infer missing semantics. No provider changes.
+
+Release `b28.9-v2` expands contextual requests, threats, fee and earnings offers, negation and structural URL combinations. It maps normalized hits back to original text. Thresholds remain 30/60/80. The earlier narrow context and HTTP branch explained reproducible misses on representative inputs. Original private messages and hosted artifacts were not inspected.
+
+After building backend, run `node scanner-evaluation.cjs` there. This synthetic set was authored after scoring changes and separated from 24 development cases. At High or above, 32 strong-risk and 24 ordinary cases were classified. Eight ambiguous cases count only toward the distribution. URL labels reflect structure. No outside adjudication or population accuracy estimate.
+
+| Compiled rules | TP | FP | TN | FN | Precision | Recall | F1 | Low / Moderate / High / Critical |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| b28-v1 | 13 | 0 | 24 | 19 | 100% | 40.6% | 57.8% | 46 / 5 / 6 / 7 |
+| b28.9-v2 | 30 | 0 | 24 | 2 | 100% | 93.8% | 96.8% | 29 / 5 / 14 / 16 |
+
+Strong cases detected before and after by scanner were Message 3→8, Email 3→7, Screenshot 3→8 and URL 4→7, each out of eight. English 3→11 of 12, Hindi 2→4 of 4, Bengali 1→4 of 4 and mixed 3→4 of 4 exclude language-neutral URLs. Both remaining misses scored zero (routing payments to another beneficiary and a billing-validation host with an OTP path). Keep these as known gaps. No genuine case reached Moderate in this sample.
+
+Focused backend tests passed (80) and frontend tests passed (23). A disposable local replica set and compiled production-mode app returned Message 42, Email 65, Screenshot 93 with real small-image extraction, and URL 80. All four summaries matched. Four DOM replay checks passed using the actual API responses, live service and result component. No hosted or interactive browser verification. Deploy both builds from the same commit, refresh clients and verify the response version, highlights, plan and saved history. No seed, migration or new configuration. Large OCR remains deferred. B28 open, B29 unstarted.
+
+### B28.8 CLI diagnostics and verified administrator setup
+
+The previous CLI discarded failure details. The compiled entry point reached the confirmation prompt with simulated connectivity. Mongoose already disabled automatic collection and index creation globally. Both CLI paths now set those options explicitly, share verified TLS and readiness checks, and report sanitized failure stages. Run `node .\dist\backend\src\cli.js ping` then `node .\dist\backend\src\cli.js bootstrap --check` from backend in the configured private terminal. The latter requires database confirmation and stops after read-only guard, administrator and index checks.
+
+Eight focused CLI/bootstrap tests passed on isolated MongoDB. Backend build, typecheck, lint and formatting passed. Scripted Windows TTY confirmation passed with simulated database responses. The owner subsequently confirmed successful production setup and login. No further bootstrap is needed. The earlier generic error did not identify the original driver failure.
+
 ### B28.6 and B28.7 combined Git checkpoint approved
 
 The owner approved the 22-file checkpoint. Focused review confirmed the separate operator identity, mandatory administrator MFA, atomic first-admin guard, strict registration inputs and sanitized OCR diagnostics. Prior focused checks below were reused. Production account creation, hosted verification and any OCR architecture change remain separate. B28 stays open and B29 is unstarted.

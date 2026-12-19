@@ -314,6 +314,15 @@ export const messages: Record<string, readonly [string, string]> = {
     'भरोसेमंद माध्यम से भुगतान के अनुरोध की पुष्टि करें।',
     'বিশ্বস্ত মাধ্যমে টাকা পাঠানোর অনুরোধ যাচাই করুন।',
   ],
+  'Earnings offer': ['कमाई का प्रस्ताव', 'আয়ের প্রস্তাব'],
+  'Verify promised earnings independently before sending money or documents.': [
+    'पैसे या दस्तावेज़ भेजने से पहले कमाई के दावे की स्वतंत्र पुष्टि करें।',
+    'টাকা বা নথি পাঠানোর আগে আয়ের দাবি আলাদাভাবে যাচাই করুন।',
+  ],
+  'An unencrypted address contains a credential field in its path.': [
+    'असुरक्षित पते के पथ में लॉगिन विवरण का संकेत है।',
+    'অনিরাপদ ঠিকানার পথে লগইন তথ্যের ইঙ্গিত রয়েছে।',
+  ],
   'Prize offer': ['इनाम का प्रस्ताव', 'পুরস্কারের প্রস্তাব'],
   'Unexpected offers may be used as bait.': [
     'अचानक मिले प्रस्ताव लालच देने के लिए हो सकते हैं।',
