@@ -902,7 +902,7 @@ async function member() {
           ctx.fillRect(0, 0, 900, 200);
           ctx.fillStyle = 'black';
           ctx.font = '48px Arial';
-          ctx.fillText('Urgent send OTP', 32, 100);
+          if (good !== 'blank') ctx.fillText('Urgent send OTP', 32, 100);
           const dt = new DataTransfer();
           dt.items.add(
             new File(
@@ -916,6 +916,18 @@ async function member() {
       await run(() =>
         document.querySelectorAll('input[required][type=checkbox]').forEach((x) => x.click()),
       );
+      if (mode === 'b28') {
+        await field('text', 'Manual draft');
+        await upload('blank');
+        await click('Extract text');
+        const disabled = process.argv.includes('--ocr-off');
+        await has(disabled ? 'Automatic text extraction is turned off' : 'No text extracted', 30000);
+        check(
+          await run(() => document.querySelector('textarea').value === 'Manual draft'),
+          'OCR fallback preserves manual text',
+        );
+        if (disabled) return;
+      }
       await upload(false);
       await click('Extract text');
       await wait(() => !!document.querySelector('[role=alert]'));
@@ -1410,6 +1422,7 @@ async function main() {
   const app = createApp(
     {
       production: false,
+      ocrEnabled: !process.argv.includes('--ocr-off'),
       key,
       port: 0,
       origins: [origin],

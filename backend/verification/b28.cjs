@@ -1,7 +1,7 @@
 // Run from backend after build. Optional baseline.js is a saved compiled B25 analysis module.
 const { fork } = require('node:child_process');
 const sharp = require('sharp');
-const { existsSync } = require('node:fs');
+const { existsSync, mkdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 const root = '../dist/frontend/src/features/scans/';
 const current = require(root + 'analysis.js');
@@ -117,6 +117,13 @@ async function images() {
       mode === 'invalid'
         ? Buffer.from('bad')
         : await (mode === 'blur' ? image.blur(12) : image).png().toBuffer();
+    if (process.argv.includes('--fixtures')) {
+      // Only deterministic synthetic test inputs, outside the web build.
+      const folder = path.resolve(__dirname, '../../frontend/test-results/b28-ocr');
+      mkdirSync(folder, { recursive: true });
+      const name = mode || language + '-' + fixtures.Screenshot.findIndex((row) => row[1] === text);
+      writeFileSync(path.join(folder, name + '.png'), bytes);
+    }
     const start = performance.now();
     const result = await new Promise((resolve, reject) => {
       const child = fork(__filename, ['worker'], {
@@ -142,7 +149,7 @@ async function images() {
       result.cpu,
       normalize(actual) === normalize(text),
       result.output?.confidence,
-      JSON.stringify(actual),
+      actual.length,
       actual ? current.analyse({ kind: 'Screenshot', text: actual }, 'id', 0).score : '-',
     );
   }

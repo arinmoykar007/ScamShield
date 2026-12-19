@@ -68,7 +68,7 @@ Leave `VITE_SERVICE_MODE` and `VITE_API_BASE_URL` unset. Plain `npm run build` s
 - The [Resend testing sender](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain) cannot deliver general account mail. If approved later, verify a domain you control in Resend, publish the assigned DNS records including SPF and DKIM, verify sender status and limits, and set Render-only `RESEND_FROM` to a plain address on that domain, `RESEND_API_KEY` to a sending key and `RESEND_ENABLED=true`. Confirm delivery with an approved test mailbox first. Production rejects `@resend.dev` when enabled.
 - Treat unverified addresses as untrusted labels. They cannot authorize administrator access, new MFA enrollment or email notifications. Preserve MFA challenges on existing accounts. Before enabling a verified sender, review legacy account provenance, email squatting and the risk of a mailbox owner recovering data entered under someone else's address. Keep demo data synthetic and isolated. A successful emailed reset requires a fresh single-use proof and revokes existing sessions.
 - Login and recovery use generic errors or acknowledgements. Successful immediate registration creates a session while duplicate registration fails. This makes address availability observable despite generic conflict copy. Rate limits remain necessary. Verify proxy and abuse controls before public rollout.
-- For an approved first administrator, verify ownership of a non-suspended verified member with TOTP enrolled. From a secured operator checkout of the same build in `backend`, using privately injected production settings and restricted network access, run `node dist/backend/src/cli.js provision <member-id> --confirm` with the reviewed ID substituted. Never run automatically. Verify audit entry, invalidated sessions, fresh login and MFA. No public role grant, local seed or database edits. The local-only seed command cannot bootstrap Atlas. Compiled rules and lesson content are bundled with the server.
+- For the separately approved, first-only operator identity without mail, see [B28.7](#b287-first-administrator-without-email-delivery). For ordinary provisioning, verify ownership of a non-suspended verified member with TOTP enrolled. From a secured operator checkout of the same build in `backend`, using privately injected production settings and restricted network access, run `node dist/backend/src/cli.js provision <member-id> --confirm` with the reviewed ID substituted. Never run automatically. Verify audit entry, invalidated sessions, fresh login and MFA. No public role grant, local seed or database edits. The local-only seed command cannot bootstrap Atlas. Compiled rules and lesson content are bundled with the server.
 - Application request logs contain ID, method and status with Pino redaction and generic startup errors. Restrict provider log access and retention. Check proxy access logs for query strings, cookies and identifiers. No body logging, debug dumps, secrets, real reports or verification proofs in URLs or screenshots. Review retention, deletion, backup handling and consent before public use.
 
 ## Atlas and free resource limits
@@ -78,6 +78,61 @@ Leave `VITE_SERVICE_MODE` and `VITE_API_BASE_URL` unset. Plain `npm run build` s
 3. Review existing schema, duplicate keys, expiry policies and recovery plan before first connection. Startup connects with pool size 10 and explicitly calls `createIndexes()` on every model before listening despite disabled auto-indexing. This can write metadata and activate TTL deletion. Resolve conflicts separately. Never drop indexes as a startup workaround. Readiness pings MongoDB (200 or 503) and cannot prove writes or transactions. Previous Atlas checks covered authentication, ping and read only.
 4. [Render Free](https://render.com/docs/free) sleeps after 15 idle minutes, can take about a minute to resume, has ephemeral disk and 750 shared instance hours/month. Watch bandwidth, build and Vercel usage ceilings. Expect suspension or throttling on exhaustion. The session bootstrap read allows 90 seconds including the function deadline. Ordinary reads allow 15 seconds and standard mutations 20 seconds. A wake can still fail. Wait for readiness before retrying reads. Check mutation outcomes before retrying. [Atlas Free](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/) has storage, transfer and throughput limits and can pause after 30 days without connections.
 5. [Render Free compute](https://render.com/docs/compute-plans) provides 512 MB and 0.1 CPU. OCR uses in-memory multipart input (one live file up to 4 MiB, 8 million pixels, 5000 per dimension), packaged language data, Sharp and a single child with Tesseract caching off. No persistent uploads needed. The 256 MiB old-space cap excludes native memory, WASM and parent overhead. Upload timeout is 30 seconds, worker timeout 20 seconds and client timeout 60 seconds. With extraction disabled, enter a reviewed transcript directly in Screenshot. The API reports extraction unavailable before buffering an upload. Do not submit images in this mode. Verify Linux binaries, proxy upload limits, peak memory and latency before promising OCR. Stop rollout on resource exhaustion. Small or low-contrast screenshots remain unreliable.
+
+## B28.7 first administrator without email delivery
+
+**Owner procedure for a later approved production run.** First release the reviewed B28.7 backend and verify that Render serves that revision. The prior acae3df backend rejects an administrator without verified email. Use the matching compiled operator checkout. Never run bootstrap as a build step, hosted startup command or web request. Keep the ordinary account separate. Do not register the dedicated address on the website.
+
+Authority comes from the trusted operator's existing production database access and protected configuration. The CLI cannot independently establish who is at the keyboard or compare the supplied SECURITY_KEY with Render. Check the target Atlas cluster and key against the deployed service privately. A different but syntactically valid key would make the authenticator unreadable to the service. Do not generate a replacement key. Use approved network access and TLS. No dashboard changes, paid domain, Gemini or Resend required.
+
+### Windows PowerShell
+
+1. Use a private, unrecorded Windows Terminal session, at least 60 columns by 16 rows. No PowerShell transcript, screen sharing, recording, pipes, redirection or shared clipboard. Use a trusted Node 24.19+ checkout with dependencies installed. Before loading any production configuration, run the following and confirm HEAD is the approved deployed revision and the checkout is clean.
+
+```powershell
+Set-Location 'C:\Projects\ScamShield'
+git status --short --branch
+git rev-parse HEAD
+Set-Location .\backend
+npm.cmd run build
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+```
+
+2. Use your existing authorized secret manager to inject NODE_ENV=production, ORIGINS (the exact live website origin), MONGODB_URI, SECURITY_KEY and ORIGIN_SECRET into a private process. Do not use backend/.env, which is for development. If the values are already available through your authorized configuration but not injected, the following alternative prompts privately in a fresh shell. It sets only local process variables. Close the shell immediately after the operation. Never put values in command history or a tracked file.
+
+```powershell
+$env:NODE_ENV = 'production'
+$env:ORIGINS = 'https://scamshield-tau-rust.vercel.app'
+$env:GEMINI_ENABLED = 'false'
+$env:RESEND_ENABLED = 'false'
+foreach ($field in 'MONGODB_URI','SECURITY_KEY','ORIGIN_SECRET') {
+    $privateValue = Read-Host "Existing production $field" -AsSecureString
+    try {
+        [Environment]::SetEnvironmentVariable(
+            $field, [Net.NetworkCredential]::new('', $privateValue).Password, 'Process'
+        )
+    } finally {
+        $privateValue.Dispose()
+    }
+}
+```
+
+3. Run only after authorization to create the production account. The command inherits the process settings and never loads the development file. The secret values are in process memory until exit. Use a dedicated trusted machine.
+
+```powershell
+node .\dist\backend\src\cli.js bootstrap --confirm
+```
+
+4. Input is hidden. Type **scamshield_production** at the confirmation prompt. Enter an unused dedicated email identifier twice, then a unique password of 15–128 characters twice. Store it privately. The CLI checks the active database, existing administrators, permanent marker, unique email index and address availability.
+5. In the authenticator app choose manual setup and time-based codes. Use ScamShield and the dedicated address as the label. Enter the setup key displayed only on the private terminal screen. Use SHA1, six digits and a 30-second period. Enter a current six-digit code within five minutes. The overall interactive timeout is 15 minutes.
+6. Save all eight single-use recovery codes in a secure vault before continuing. Type **CREATE ADMIN** to commit. Ctrl+C before confirmation cancels setup. Wait for the success message and close the terminal. If the result is uncertain, check the existing account and audit events privately before trying again. Never clear the marker or edit account fields to retry.
+7. Wait for the next authenticator code. In a signed-out browser open [Login](https://scamshield-tau-rust.vercel.app/login), enter the dedicated address and password, then complete [the challenge](https://scamshield-tau-rust.vercel.app/verify-admin). Open [Overview](https://scamshield-tau-rust.vercel.app/admin), then [System health](https://scamshield-tau-rust.vercel.app/admin/health). Check OCR. Disabled means the running flag is off, local means the worker exists with OCR enabled, and unavailable means the worker is missing. Local does not prove extraction works.
+
+### Boundaries and recovery
+
+The CLI establishes the operator identity, leaving verified false. Unverified labels are accurate. No verification email, email-based recovery or verification audit is issued for this identity. The account must have the administrator role, be unsuspended and have TOTP enrolled. A recovery code can satisfy a login challenge once. Administrators cannot turn off MFA. There is no password or authenticator bypass. Losing the password or all factors requires separate recovery review.
+
+The new account, encrypted TOTP, hashed recovery codes, role, session and token invalidation, totp.enabled and admin.bootstrap.cli events and the permanent first-admin marker commit together. The new account ID identifies the audit target and actor. Audit entries expire under the existing policy. The marker does not expire. Any existing administrator, including a suspended one, blocks bootstrap. The normal provision command for separately authorized, verified, MFA-enrolled members remains available and also closes the first-admin path. No routine database edits are required.
 
 ## B28.4 and B28.5 production checklist
 

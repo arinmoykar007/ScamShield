@@ -179,6 +179,36 @@ it('rejects forged signatures, huge dimensions, oversize files and missing conse
   ).expect(422);
   await upload(Buffer.from('fake'), 'false').expect(422);
 });
+it('distinguishes an empty image from disabled extraction', async () => {
+  const c = client();
+  await c.register();
+  const s = await c.login();
+  const image = await sharp({
+    create: { width: 400, height: 140, channels: 3, background: 'white' },
+  })
+    .png()
+    .toBuffer();
+  await request(c.app)
+    .post('/api/v1/scans/ocr')
+    .set('Cookie', s.cookie)
+    .set('Origin', origin)
+    .set('X-CSRF-Token', s.csrf)
+    .field('language', 'en')
+    .field('consent', 'true')
+    .attach('file', image, 'blank.png')
+    .expect(200, { status: 'unavailable', reason: 'empty' });
+}, 30000);
+it('preserves white letters on transparent screenshots', async () => {
+  const image = await sharp(
+    Buffer.from(
+      '<svg width="900" height="240"><text x="20" y="120" fill="white" font-size="50">Urgent send OTP</text></svg>',
+    ),
+  )
+    .png()
+    .toBuffer();
+  const result = await recognize(image, 'en', new AbortController().signal);
+  expect(result.text).toContain('OTP');
+}, 30000);
 it.each([
   ['en', 'URGENT PAYMENT', 'URGENT'],
   ['hi', 'भारत सरकार', 'भारत'],

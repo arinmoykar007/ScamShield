@@ -2,6 +2,20 @@
 
 ## Current status
 
+### B28.6 and B28.7 combined Git checkpoint approved
+
+The owner approved the 22-file checkpoint. Focused review confirmed the separate operator identity, mandatory administrator MFA, atomic first-admin guard, strict registration inputs and sanitized OCR diagnostics. Prior focused checks below were reused. Production account creation, hosted verification and any OCR architecture change remain separate. B28 stays open and B29 is unstarted.
+
+### B28.7 first administrator bootstrap implementation
+
+[Owner procedure and recovery limits](B24_DEPLOYMENT.md#b287-first-administrator-without-email-delivery). The production-only interactive CLI creates one dedicated operator-established identity without asserting email ownership. It checks the database name and unused identifier, verifies TOTP and requires recovery-code storage confirmation before the atomic grant. A durable singleton prevents concurrent and repeated bootstraps. Existing member provisioning still requires verified email and TOTP. No public enrollment endpoint or UI changes.
+
+Backend build, TypeScript, lint and scoped formatting passed. All 32 focused bootstrap, authentication, administrator and production tests passed on disposable loopback replicas. Tests covered simultaneous attempts, cancellation, ordinary-user denial, OTP replay, one-use recovery, session revocation and protected health access. Compiled CLI refused missing confirmation, extra arguments, redirected input and development configuration. Successful enrollment was exercised through simulated operator input, not a live Windows production terminal. No production accounts, environment settings or database records changed. B28.6 accompanies this checkpoint. Keep B28 open for release, separate owner provisioning approval and hosted checks. B29 remains unstarted.
+
+### B28.6 OCR diagnosis in progress
+
+The owner reported OCR_ENABLED=true in Render and HTTP 200 with an unavailable response on acae3df. That revision merges disabled extraction and no usable text. The actual running configuration and failing input remain unverified. [B28.6 findings and next steps](B28_SCANNERS.md#b286-production-diagnosis) cover sanitized diagnostics, transparent PNG handling, translated fallback messages, local compiled tests and the browser-only experiment. The changes are local. No hosted action was taken. Keep B28 open and B29 unstarted pending production evidence and an architecture decision.
+
 ### B28.4 and B28.5 scanner checkpoint approved, hosted review open
 
 The owner reported the proxy deployment at 7dfd165 with OCR, Gemini and Resend off. [Scanner report](B28_SCANNERS.md) records model packaging, mixed-script extraction, the 4 MiB live upload limit, cancellation and deterministic b28-v1 changes. The fresh 38-case sample had 15 TP, 12 TN, 0 FP, 3 FN and 8 ambiguous cases. All eight clear OCR cards matched locally. A separate exploratory Hindi error and Render CPU constraints require caution. Backend and frontend focused checks and local Chrome passed. The visual review is partial.

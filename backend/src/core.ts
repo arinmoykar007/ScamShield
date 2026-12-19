@@ -56,7 +56,10 @@ export const limit = (max: number, windowMs = 60000, keyGenerator?: (req: Reques
 export function loginEligible(user: Account) {
   return (
     !user.suspended &&
-    (user.role === 'user' || (user.role === 'admin' && user.verified && !!user.totp))
+    (user.role === 'user' ||
+      (user.role === 'admin' &&
+        (user.verified || user.operatorEstablished === true) &&
+        !!user.totp))
   );
 }
 export type State = { user: Account; session: Login; raw: string };

@@ -210,7 +210,7 @@ it('preserves manual scans, history, privacy and authorization through the produ
     .set(headers)
     .field('language', 'en')
     .field('consent', 'true')
-    .expect(200, { status: 'unavailable' });
+    .expect(200, { status: 'unavailable', reason: 'disabled' });
   await request(app)
     .patch(api + 'account/preferences')
     .set(headers)

@@ -34,7 +34,14 @@ import {
   type Query,
   str,
 } from '../services/live';
-import { summary, retained, ocr, analyseLive, type Result } from '../services/analysis';
+import {
+  summary,
+  retained,
+  ocr,
+  extractScreenshot,
+  analyseLive,
+  type Result,
+} from '../services/analysis';
 import type { ScanRequest, Language } from '../services/contracts';
 const dashboard = z.object({
   total: num,
@@ -98,14 +105,14 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
               data.set('file', file, file.type === 'image/png' ? 'scan.png' : 'scan.jpg');
               data.set('consent', 'true');
               data.set('language', v.language);
-              const parsed = ocr.safeParse(await change('scans/ocr', data, 'POST', signal));
-              if (!parsed.success)
-                return 'No text extracted. Enter text manually or try another image.';
-              set(parsed.data);
+              const result = await extractScreenshot(data, signal);
+              if (signal.aborted) return false;
+              if (typeof result === 'string') return result;
+              set(result);
               return (
-                ui(parsed.data.status === 'complete' ? 'Completed' : 'Partial') +
+                ui(result.status === 'complete' ? 'Completed' : 'Partial') +
                 ' · OCR confidence ' +
-                parsed.data.confidence +
+                result.confidence +
                 '%. Review and correct the text below.'
               );
             }}

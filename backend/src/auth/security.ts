@@ -21,6 +21,7 @@ export const authenticator = (secret: string, email: string) =>
     period: 30,
     algorithm: 'SHA1',
   });
+export const recoveryCodes = () => Array.from({ length: 8 }, () => random().slice(0, 32));
 export const newSecret = () => new Secret({ size: 20 }).base32;
 export function seal(value: string, key: string, id: string) {
   const iv = randomBytes(12);

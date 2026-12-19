@@ -21,6 +21,39 @@ export const ocr = z.object({
   text: str,
   attachmentId: str,
 });
+const unavailable = z.object({
+  status: z.literal('unavailable'),
+  reason: z.enum(['disabled', 'empty', 'low_confidence']).optional(),
+});
+export async function extractScreenshot(data: FormData, signal: AbortSignal) {
+  let value: unknown;
+  try {
+    value = await change('scans/ocr', data, 'POST', signal);
+  } catch (error) {
+    if (error instanceof ApiError) {
+      if (error.code === 'timeout')
+        return 'Text extraction timed out. Try a smaller crop or enter text manually.';
+      if (error.status === 503 || error.status === 504)
+        return 'Text extraction is unavailable. Enter text manually or try again later.';
+    }
+    throw error;
+  }
+  const result = ocr.safeParse(value);
+  if (result.success) return result.data;
+  const failure = unavailable.safeParse(value);
+  if (failure.success) {
+    switch (failure.data.reason) {
+      case 'disabled':
+        return 'Automatic text extraction is turned off. Enter text manually.';
+      case 'empty':
+        return 'No text extracted. Enter text manually or try another image.';
+      case 'low_confidence':
+        return 'The text was unclear. Try a clearer crop or enter text manually.';
+    }
+  }
+  // Older servers returned the same response for disabled and empty OCR.
+  return 'Text extraction is unavailable. Enter text manually or try again later.';
+}
 const response = summary.extend({
   persisted: bool,
   plan: str.array(),

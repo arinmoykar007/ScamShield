@@ -97,6 +97,22 @@ export const messages: Record<string, readonly [string, string]> = {
     'होस्ट में हाइफ़न से जुड़ा खाता निर्देश और पते में संवेदनशील पथ है।',
     'হোস্টে হাইফেন দিয়ে যুক্ত অ্যাকাউন্ট নির্দেশের সঙ্গে সংবেদনশীল পাথ আছে।',
   ],
+  'Automatic text extraction is turned off. Enter text manually.': [
+    'पाठ निकालने की सुविधा बंद है। पाठ खुद लिखें।',
+    'স্বয়ংক্রিয়ভাবে লেখা পড়ার সুবিধা বন্ধ আছে। নিজে লিখুন।',
+  ],
+  'Text extraction is unavailable. Enter text manually or try again later.': [
+    'अभी पाठ नहीं निकाला जा सकता। खुद लिखें या बाद में फिर कोशिश करें।',
+    'এখন লেখা পড়ার সুবিধা পাওয়া যাচ্ছে না। নিজে লিখুন বা পরে আবার চেষ্টা করুন।',
+  ],
+  'The text was unclear. Try a clearer crop or enter text manually.': [
+    'पाठ स्पष्ट नहीं था। साफ़ हिस्सा काटकर भेजें या खुद लिखें।',
+    'লেখা অস্পষ্ট। স্পষ্ট অংশটি কেটে দিন বা নিজে লিখুন।',
+  ],
+  'Text extraction timed out. Try a smaller crop or enter text manually.': [
+    'पाठ निकालने का समय समाप्त हो गया। छोटा हिस्सा काटकर भेजें या खुद लिखें।',
+    'লেখা পড়ার সময় শেষ হয়েছে। ছোট অংশ কেটে দিন বা নিজে লিখুন।',
+  ],
   'No text extracted. Enter text manually or try another image.': [
     'पाठ नहीं मिला। खुद लिखें या दूसरी तस्वीर आज़माएँ।',
     'লেখা পাওয়া যায়নি। নিজে লিখুন বা অন্য ছবি দিন।',

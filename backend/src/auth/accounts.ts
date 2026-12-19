@@ -10,7 +10,6 @@ import {
   digest,
   limit,
   parseInput,
-  random,
   requireThat,
   state,
   type Routes,
@@ -22,6 +21,7 @@ import {
   hash,
   issue,
   newSecret,
+  recoveryCodes,
   open,
   password,
   proof,
@@ -64,42 +64,52 @@ export async function invalidate(
   actor = user._id,
   tokenHash?: string,
 ) {
-  await mongoose.connection.transaction(async (session) => {
-    if (tokenHash)
-      requireThat(
-        (
-          await Token.deleteOne(
-            {
-              hash: tokenHash,
-              owner: user._id,
-              epoch: user.epoch,
-              purpose: 'account',
-              expiresAt: { $gt: new Date() },
-            },
-            { session },
-          )
-        ).deletedCount,
-        400,
-        'invalid_token',
-      );
-    const result = await User.updateOne(
-      {
-        _id: user._id,
-        epoch: user.epoch,
-        verified: user.verified,
-        role: user.role,
-        suspended: user.suspended,
-      },
-      { $set: update, $inc: { epoch: 1 } },
-      { session, runValidators: true },
+  await mongoose.connection.transaction((session) =>
+    invalidateInSession(session, user, update, action, actor, tokenHash),
+  );
+}
+export async function invalidateInSession(
+  session: mongoose.ClientSession,
+  user: Account,
+  update: Update,
+  action: string,
+  actor = user._id,
+  tokenHash?: string,
+) {
+  if (tokenHash)
+    requireThat(
+      (
+        await Token.deleteOne(
+          {
+            hash: tokenHash,
+            owner: user._id,
+            epoch: user.epoch,
+            purpose: 'account',
+            expiresAt: { $gt: new Date() },
+          },
+          { session },
+        )
+      ).deletedCount,
+      400,
+      'invalid_token',
     );
-    requireThat(result.modifiedCount, 409, 'stale_account');
-    await Session.deleteMany({ owner: user._id }, { session });
-    await Token.deleteMany({ owner: user._id }, { session });
-    await new Audit({ action, actor, target: user._id }).save({ session });
-    if ('verified' in update && update.verified && !user.verified)
-      await new Audit({ actor, action: 'email.verified' }).save({ session });
-  });
+  const result = await User.updateOne(
+    {
+      _id: user._id,
+      epoch: user.epoch,
+      verified: user.verified,
+      role: user.role,
+      suspended: user.suspended,
+    },
+    { $set: update, $inc: { epoch: 1 } },
+    { session, runValidators: true },
+  );
+  requireThat(result.modifiedCount, 409, 'stale_account');
+  await Session.deleteMany({ owner: user._id }, { session });
+  await Token.deleteMany({ owner: user._id }, { session });
+  await new Audit({ action, actor, target: user._id }).save({ session });
+  if ('verified' in update && update.verified && !user.verified)
+    await new Audit({ actor, action: 'email.verified' }).save({ session });
 }
 export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
   add('get', '/auth/delivery', 'Email availability', undefined, (_req, res) => {
@@ -141,6 +151,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
           const user = await User.findOne({
             email: input.email,
             suspended: false,
+            operatorEstablished: { $ne: true },
             ...(purpose === 'verify' ? { verified: false } : {}),
           });
           if (user) await issue(c, user, purpose, delivery);
@@ -277,7 +288,7 @@ export function accountRoutes({ add, c }: Routes, delivery?: Mailer) {
         open(session.pending, c.key, user.id),
         parseInput(enable, req.body).code,
       );
-      const codes = Array.from({ length: 8 }, () => random().slice(0, 32));
+      const codes = recoveryCodes();
       await invalidate(
         user,
         { totp: session.pending, lastStep, recovery: codes.map(digest) },

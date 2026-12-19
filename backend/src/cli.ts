@@ -10,6 +10,13 @@ import { digest } from './core';
 async function run() {
   const c = configuration(process.env);
   const task = process.argv[2];
+  if (task === 'bootstrap') {
+    if (!c.production || process.argv.length !== 4 || process.argv[3] !== '--confirm')
+      throw Error();
+    const { bootstrapTerminal } = await import('./auth/bootstrap');
+    await bootstrapTerminal(c);
+    return;
+  }
   if (task === 'ping') {
     if (
       !/^mongodb\+srv:\/\/[^/]+@([a-z0-9-]+\.)+mongodb\.net\/scamshield(?:_production)?(?:\?|$)/i.test(

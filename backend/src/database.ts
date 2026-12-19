@@ -32,6 +32,7 @@ const user = new Schema(
     last: { type: String, default: '' },
     phone: { type: String, default: '' },
     verified: { type: Boolean, default: false },
+    operatorEstablished: { type: Boolean, immutable: true },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     suspended: { type: Boolean, default: false },
     epoch: { type: Number, default: 0 },
@@ -44,6 +45,17 @@ const user = new Schema(
   options,
 );
 export const User = model('User', user);
+// Permanent single-document guard, independent of the expiring audit history.
+export const AdminBootstrap = model(
+  'AdminBootstrap',
+  new Schema(
+    {
+      _id: String,
+      owner,
+    },
+    options,
+  ),
+);
 export type Account = InstanceType<typeof User>;
 const session = new Schema(
   {

@@ -2,7 +2,23 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { change, identity, exportHistory } from './live';
 import { printText } from '../features/scans/report';
-import { analyseLive } from './analysis';
+import { analyseLive, extractScreenshot } from './analysis';
+it.each([
+  [{ status: 'unavailable' }, 200, 'is unavailable'],
+  [{ status: 'unavailable', reason: 'disabled' }, 200, 'turned off'],
+  [{ status: 'unavailable', reason: 'empty' }, 200, 'No text extracted'],
+  [{ status: 'unavailable', reason: 'low_confidence' }, 200, 'unclear'],
+  [{ code: 'ocr_failed' }, 503, 'is unavailable'],
+  [{}, 200, 'is unavailable'],
+] as const)(
+  'handles OCR response %j without inferring empty text',
+  async (body, status, message) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(body, { status })));
+    expect(await extractScreenshot(new FormData(), new AbortController().signal)).toContain(
+      message,
+    );
+  },
+);
 it('prints inert summary text and removes the temporary document', () => {
   let output = '',
     elements = 0;

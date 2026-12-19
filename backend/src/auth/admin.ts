@@ -1,9 +1,19 @@
 import { z } from 'zod';
 import type { RequestHandler } from 'express';
-import { Audit, User, grants } from '../database';
-import { limit, objectId, paging, parseInput, requireThat, state, type Routes } from '../core';
+import mongoose from 'mongoose';
+import { AdminBootstrap, Audit, User, grants, type Account } from '../database';
+import {
+  loginEligible,
+  limit,
+  objectId,
+  paging,
+  parseInput,
+  requireThat,
+  state,
+  type Routes,
+} from '../core';
 import { factor, password, verify } from './security';
-import { invalidate } from './accounts';
+import { invalidate, invalidateInSession } from './accounts';
 const decision = z.strictObject({
   action: z.enum(['suspend', 'restore']),
   reason: z.enum(['abuse', 'security', 'review']),
@@ -14,7 +24,7 @@ export function permit(permission: (typeof grants.admin)[number]): RequestHandle
   return (req, _res, next) => {
     const { user } = state(req);
     requireThat(
-      user.role === 'admin' && user.verified && user.totp && grants.admin.includes(permission),
+      user.role === 'admin' && loginEligible(user) && grants.admin.includes(permission),
       403,
       'forbidden',
     );
@@ -29,7 +39,33 @@ export async function provision(id: string) {
     verified: true,
   });
   requireThat(user?.totp, 403, 'ineligible');
-  await invalidate(user, { role: 'admin' }, 'admin.provisioned.cli');
+  await mongoose.connection.transaction((session) => grantAdministrator(session, user));
+}
+export async function grantAdministrator(session: mongoose.ClientSession, user: Account) {
+  requireThat(user.role === 'user' && !user.suspended && user.totp, 403, 'ineligible');
+  const guard = { _id: 'first-admin' };
+  if (user.operatorEstablished === true) {
+    requireThat(
+      !user.verified && !(await User.exists({ role: 'admin' }).session(session)),
+      409,
+      'already_initialized',
+    );
+    // Concurrent bootstraps and regular promotions contend on the same unique _id.
+    await new AdminBootstrap({ ...guard, owner: user._id }).save({ session });
+  } else {
+    requireThat(user.verified, 403, 'ineligible');
+    await AdminBootstrap.updateOne(
+      guard,
+      { $setOnInsert: { owner: user._id } },
+      { upsert: true, session },
+    );
+  }
+  await invalidateInSession(
+    session,
+    user,
+    { role: 'admin' },
+    user.operatorEstablished ? 'admin.bootstrap.cli' : 'admin.provisioned.cli',
+  );
 }
 export function adminRoutes({ add, c }: Routes) {
   add(
