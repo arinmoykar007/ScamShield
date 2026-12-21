@@ -4,6 +4,12 @@ import { change, identity, exportHistory } from './live';
 import { printText } from '../features/scans/report';
 import { analyseLive, extractScreenshot } from './analysis';
 it.each([
+  [{}, 415, 'PNG or JPEG'],
+  [{}, 413, 'Image too large'],
+  [{ code: 'image_too_large' }, 422, 'Image too large'],
+  [{}, 429, 'busy'],
+  [{ code: 'ocr_failed_resource' }, 503, 'available processing resources'],
+  [{}, 504, 'timed out'],
   [{ status: 'unavailable' }, 200, 'is unavailable'],
   [{ status: 'unavailable', reason: 'disabled' }, 200, 'turned off'],
   [{ status: 'unavailable', reason: 'empty' }, 200, 'No text extracted'],

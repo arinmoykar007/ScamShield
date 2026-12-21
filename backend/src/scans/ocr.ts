@@ -122,7 +122,16 @@ export function recognize(image: Buffer, language: string, signal: AbortSignal, 
       } else {
         const known = workerFailure.safeParse(response);
         log.warn({ id, outcome: known.success ? known.data.failure : failure, elapsedMs }, 'ocr');
-        reject(new Problem(503, 'ocr_failed'));
+        const resource =
+          failure === 'resource' ||
+          failure === 'resource_suspected' ||
+          (known.success && known.data.failure === 'resource');
+        reject(
+          new Problem(
+            failure === 'timeout' ? 504 : 503,
+            resource ? 'ocr_failed_resource' : 'ocr_failed',
+          ),
+        );
       }
     });
     child.once('message', done);
@@ -180,14 +189,19 @@ export function ocrRoutes({ add, c }: Routes) {
       );
       const info = await sharp(image, { limitInputPixels: 8000000, failOn: 'warning' })
         .metadata()
-        .catch(() => null);
+        .catch((error: unknown) => {
+          if (error instanceof Error && /pixel limit/i.test(error.message))
+            throw new Problem(422, 'image_too_large');
+          return null;
+        });
+      requireThat(info, 422, 'invalid_image');
       requireThat(
-        info &&
-          info.format === (png ? 'png' : 'jpeg') &&
-          info.width <= 5000 &&
-          info.height <= 5000 &&
-          info.width * info.height <= 8000000 &&
-          (info.pages ?? 1) === 1,
+        info.width <= 5000 && info.height <= 5000 && info.width * info.height <= 8000000,
+        422,
+        'image_too_large',
+      );
+      requireThat(
+        info.format === (png ? 'png' : 'jpeg') && (info.pages ?? 1) === 1,
         422,
         'invalid_image',
       );

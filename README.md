@@ -23,6 +23,12 @@ A legitimate payment reminder and a disconnection threat can both mention a dead
 
 These are local B25 interface captures with synthetic data. Earlier scores and controls can differ from the released build.
 
+## v1.1.0 candidate · local review only
+
+The [released v1.0.0](https://github.com/arinmoykar007/ScamShield/tree/v1.0.0) remains the hosted baseline. This candidate removes the unavailable optional AI control, keeps screenshot upload consent separate from transcript review and improves translated guidance. OCR remains server-side with the same upload, pixel and time limits. Tall images can be split at a clear gap. The rules address multilingual credential requests, fees, earnings lures, changed beneficiaries and suspicious billing hosts.
+
+[Candidate results and limitations](docs/TESTING_AND_EVALUATION.md#v110-candidate) include a remaining false positive. Review recognized text before acting. A low score cannot guarantee safety. Hosted verification and release approval are pending.
+
 ## ScamShield v1.0.0 release notes
 
 [Open ScamShield](https://scamshield-tau-rust.vercel.app) · [Backend health](https://scamshield-backend-hqjz.onrender.com/api/v1/health) · [Verification record](docs/DEVELOPMENT_PROGRESS.md)

@@ -83,6 +83,12 @@ Full results also include an ID, date, reasons, explanation, safety plan, AI sta
 
 **POST `/scans/ocr`** uses multipart fields `file`, `language` and `consent` (string true). Submit one single-page PNG or JPEG up to 4 MiB, 5,000 pixels per dimension and 8 million pixels total. A complete or partial result includes text, confidence and a short-lived attachment reference. An unavailable result may report disabled, empty or low_confidence. Allow manual correction before POST `/scans`.
 
+### Pending v1.1.0 clarification
+
+The live client omits `aiConsent`. Existing requests and success shapes remain compatible. The candidate uses rule version `v1.1.0-rules.1` before any policy suffix. The response subset above describes v1.0.0.
+
+For `POST /scans/ocr` the candidate distinguishes 413 (byte limit), 415 (unsupported format), 422 with `image_too_large` (decoded limits), 429 (busy or throttled), 503 with `ocr_failed_resource` (resource failure or suspected termination) and 504 (recognition timeout). Other failures may still use 503 with `ocr_failed`. Clients should also handle the existing unavailable response and network timeouts. A failed extraction never supplies a risk score.
+
 ## History and dashboard
 
 | Method and route                                  | Request or result                                                                     |

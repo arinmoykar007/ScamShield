@@ -31,6 +31,14 @@ Production login checks require an eligible, unsuspended administrator with TOTP
 3. Reports and support tickets are independent stored submissions. Publication choice and moderation gate the limited community projection. Do not assume that disabling history removes these records.
 4. Gemini is disabled. The optional consent path sends indicator metadata, not raw messages or screenshots, and cannot change the score. Email delivery and external reputation are unavailable. URL structure checks do not fetch the submitted site.
 
+## Before making the repository public
+
+The v1.1.0 candidate removes the unavailable AI checkbox. Local transcript confirmation grants no external consent. The OCR path still sends the image to the application's backend only after explicit upload consent.
+
+Visibility remains blocked pending owner confirmation that the previously exposed Gemini key has been revoked. A disabled integration does not invalidate a leaked credential. Confirm acceptance of historical Git author metadata, public infrastructure references, Figma link access and redistribution rights for exported graphics and branding. Font and Lucide notices are present. There is no repository-wide license. Do not infer permission to redistribute from file availability.
+
+The focused local review of tracked files and reachable Git history found no confirmed embedded credential. Pattern scans cannot prove absence from history, external copies or provider logs. If a historical secret is confirmed, revoke it first and review cleanup separately before publication. Do not rewrite releases or tags without approval.
+
 ## Assurance limits
 
 This document describes implementation and earlier tests. It is not an independent penetration test, compliance assessment or guarantee of security. Free hosting can experience cold starts, memory pressure and service interruption. TTL removal is asynchronous. Provider logs, backups and actual production permissions were not inspected during B29. Use the [operator guide](B24_DEPLOYMENT.md) for deployment boundaries.

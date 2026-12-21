@@ -56,6 +56,14 @@ flowchart TD
 
 The client distinguishes unavailable extraction from empty or uncertain text. A successful response carries the editable transcript and a ten-minute signature bound to the user and text. Corrections or expiry cause the editor to omit the attachment reference. The user can still submit reviewed text. The score reflects the submitted text, so recognition errors can change the result.
 
+### v1.1.0 candidate changes
+
+The server still owns the score. A separate browser experiment did not establish compatibility with the deployed script policy, which does not permit WebAssembly compilation. Browser workers and models are not packaged in the frontend. The candidate keeps authenticated upload, existing progress and cancellation, a single killable OCR child and a 20-second recognition budget. No external OCR service receives the image.
+
+After rotation, images taller than 1,800 pixels with a height-to-width ratio above 1.8 fit inside 1,200 × 2,700. Other images retain the 1,800 × 1,800 bounds. A small Hindi- or Bengali-selected image can be enlarged by up to 25% with rounding. The grayscale stage inverts predominantly dark images. Tall images split only at a clear horizontal gap near the middle. At most two non-overlapping bands run sequentially in one worker. This avoids duplicate overlap lines and preserves intentional repetitions. The reported confidence is the lower of the nonempty bands. No suitable gap means a single pass.
+
+The live form omits AI consent. The required screenshot review checkbox is local and independent of server OCR upload consent. Any future provider option needs a separate explicit opt-in.
+
 ## Provider boundaries
 
 [Optional assistance](../backend/src/scans/assist.ts) can prioritize existing indicators with consent, policy permission, configuration, quota, a deadline and response validation. It receives metadata rather than source content. Its failure leaves deterministic scoring available. Gemini, email delivery and external URL reputation are unavailable in this release. Production operation is described in the [deployment guide](B24_DEPLOYMENT.md).

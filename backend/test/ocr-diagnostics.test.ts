@@ -45,7 +45,13 @@ it.each([
       detail: 'private transcript',
     });
   child.emit('close', null, outcome === 'resource_suspected' ? 'SIGKILL' : null);
-  await expect(pending).rejects.toThrow('ocr_failed');
+  await expect(pending).rejects.toMatchObject({
+    status: outcome === 'timeout' ? 504 : 503,
+    code:
+      outcome === 'resource' || outcome === 'resource_suspected'
+        ? 'ocr_failed_resource'
+        : 'ocr_failed',
+  });
   expect(warning.mock.calls).toEqual([
     [{ id: 'request-id', outcome, elapsedMs: outcome === 'timeout' ? 20000 : 0 }, 'ocr'],
   ]);

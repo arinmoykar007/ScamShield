@@ -13,6 +13,8 @@ type Options<T> = {
 );
 
 type Failure =
+  | 'ocrResource'
+  | 'ocrSize'
   | 'configuration'
   | 'cancelled'
   | 'timeout'
@@ -46,10 +48,23 @@ export class ApiError extends Error {
   }
 }
 
-async function failure(response: Response) {
+async function failure(response: Response, path: string) {
   const { status } = response;
+  if (path === 'scans/ocr' && status === 503) {
+    const data: unknown = await response.json().catch(() => null);
+    if (data && typeof data === 'object' && 'code' in data && data.code === 'ocr_failed_resource')
+      return new ApiError('ocrResource', status);
+  }
   if (status === 400 || status === 422) {
     const data: unknown = await response.json().catch(() => null);
+    if (
+      path === 'scans/ocr' &&
+      data &&
+      typeof data === 'object' &&
+      'code' in data &&
+      data.code === 'image_too_large'
+    )
+      return new ApiError('ocrSize', status);
     const errors = data && typeof data === 'object' && 'errors' in data ? data.errors : null;
     // Only keep machine codes. UI adapters must map known codes to local translations.
     const fields =
@@ -141,7 +156,7 @@ export function createHttpClient(baseUrl: string, send: Transport) {
           cache: 'no-store',
         }),
       ]);
-      if (!response.ok) throw await Promise.race([aborted, failure(response)]);
+      if (!response.ok) throw await Promise.race([aborted, failure(response, path)]);
       try {
         const value: unknown =
           response.status === 204

@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
+import { ApiError } from '../services/http';
 import { ui } from '../locales/ui';
 import { useSession } from '../context/session';
 import { useScans } from '../features/scans/repository';
@@ -82,7 +83,13 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             Change type
           </Button>
         </Row>
-        <p>{ui(options[kind][1])}</p>
+        <p>
+          {ui(
+            kind === 'Screenshot'
+              ? 'Upload a clear screenshot with readable text. Crop unnecessary areas and avoid very long or blurry images.'
+              : options[kind][1],
+          )}
+        </p>
       </header>
       <Hint title="Privacy">
         Remove personal information before sending content to the server. Only summaries can be
@@ -95,12 +102,11 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             cancel
             submit={async (v, signal) => {
               const file = v.file as unknown as File;
-              if (
-                !file.size ||
-                file.size > liveUploadBytes ||
-                !['image/png', 'image/jpeg'].includes(file.type)
-              )
-                return 'Choose a valid PNG or JPEG up to 4 MiB.';
+              set(undefined);
+              if (!file?.size || !['image/png', 'image/jpeg'].includes(file.type))
+                return 'Choose a readable PNG or JPEG image.';
+              if (file.size > liveUploadBytes)
+                return 'Image too large. Crop to 4 MiB or less, 8 megapixels or less and at most 5,000 pixels per side.';
               const data = new FormData();
               data.set('file', file, file.type === 'image/png' ? 'scan.png' : 'scan.jpg');
               data.set('consent', 'true');
@@ -111,9 +117,10 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
               set(result);
               return (
                 ui(result.status === 'complete' ? 'Completed' : 'Partial') +
-                ' · OCR confidence ' +
-                result.confidence +
-                '%. Review and correct the text below.'
+                ' · ' +
+                ui('OCR confidence: {{value}}%. Review and correct the text below.', {
+                  value: result.confidence,
+                })
               );
             }}
           >
@@ -130,8 +137,8 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
               defaultValue={language}
             />
             <label>
-              <input type="checkbox" required /> Upload this image for server OCR. Images are
-              processed transiently.
+              <input type="checkbox" required />{' '}
+              {ui('Upload this image for server OCR. Images are processed transiently.')}
             </label>
           </Task>
         </Panel>
@@ -159,7 +166,19 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             const error = validate(input);
             show(error);
             if (error) return false;
-            const result = await analyseLive(input, v.language as Language, !!v.ai, signal);
+            const result = await analyseLive(input, v.language as Language, false, signal).catch(
+              (error) => {
+                if (
+                  error instanceof ApiError &&
+                  ['server', 'timeout', 'network', 'invalidResponse'].includes(error.code)
+                ) {
+                  show('Analysis is unavailable. Check your connection and try again.');
+                  return;
+                }
+                throw error;
+              },
+            );
+            if (!result) return false;
             if (!signal.aborted) {
               patch({ liveResult: result, draft: undefined });
               nav('/results');
@@ -183,7 +202,8 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
           />
           {kind === 'Screenshot' && (
             <label>
-              <input type="checkbox" required /> I reviewed the transcript.
+              <input key={extraction?.attachmentId ?? kind} type="checkbox" required />{' '}
+              {ui('I have reviewed the information above and confirm it is ready for analysis.')}
             </label>
           )}
           <Field
@@ -191,11 +211,6 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             options={languages}
             label="Analysis language"
             defaultValue={language}
-          />
-          <Field
-            name="ai"
-            type="checkbox"
-            label="Allow Gemini to prioritize indicator labels and strengths using scan type and language. Original content stays private. Scores are unchanged."
           />
           <Row>
             <p>
@@ -398,7 +413,7 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
                 {ui(
                   r.score === null
                     ? 'Insufficient context. Retry with more information.'
-                    : 'No matching warning patterns. Other risks may exist.',
+                    : 'No significant suspicious indicators were identified. Always verify the sender before sharing personal information or making payments.',
                 )}
               </p>
             )}

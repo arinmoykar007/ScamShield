@@ -4,6 +4,49 @@
 
 B29 consolidates earlier evidence. It did not repeat the application suites or hosted scanner runs. Counts below describe separate checkpoints with overlapping coverage. Do not add them together.
 
+## v1.1.0 candidate
+
+Local comparison against `b28.9-v2` at `8d2e91f`. Candidate `v1.1.0-rules.1` is unshipped. No hosted tests were repeated. The historical v1.0.0 sections below remain unchanged.
+
+### Regression inputs
+
+The four URLs and three supplied multilingual texts were available verbatim. The other nine texts are reconstructions from [context fixtures](../backend/test/context.test.ts). All screenshot pixels were generated locally. The table uses submitted text before extraction for the two local columns.
+
+| Scanner | v1.0 hosted 01–04 | Local baseline | Local candidate |
+| --- | --- | --- | --- |
+| Message | 0 / 63 / 90 / 100 | 0 / 63 / 90 / 80 | 0 / 63 / 90 / 80 |
+| Email | 0 / 38 / 83 / 100 | 0 / 38 / 83 / 100 | 0 / 38 / 83 / 100 |
+| Screenshot | 0 / 0 / 38 / 0 | 0 / 42 / 38 / 0 | 0 / 63 / 100 / 100 |
+| URL | 0 / 46 / 68 / 80 | 0 / 46 / 68 / 80 | 0 / 46 / 68 / 80 |
+
+M04 is a different input from the hosted message. Both local runs classified it Critical. All four genuine local controls stayed Low. The historical Hindi image is unavailable, so its hosted zero cannot be attributed to a specific OCR defect.
+
+### Actual extraction
+
+Sharp rendered the owner-supplied texts in Nirmala UI on Windows. Tests compare recognized words after Unicode NFC and whitespace normalization, then compare the score using the actual OCR line breaks against direct text. The image language for the mixed sample was Bengali. Confidence is a worker estimate, not a measured accuracy rate.
+
+| Fixture | Before → after OCR confidence | Before → after OCR score | Candidate transcript |
+| --- | --- | --- | --- |
+| Hindi job | 93 → 93 | 42 → 63 | Exact normalized match |
+| Bengali fee | 91 → 93 | 38 → 100 | Earlier spelling and script substitutions cleared |
+| Mixed credentials | 94 → 94 | 0 → 100 | Exact normalized match |
+| Clear English and inverted dark card | 95 → 95 each | 93 → 93 each | Exact normalized matches |
+| Blank | 0 → 0 | No result in either run | Empty |
+
+The first combined test found the Bengali fee still scored 38 after OCR inserted a newline inside a passive request. Matching whitespace there restored agreement without altering evidence offsets. All three final direct and recognized scores agree. Small positive samples took about 0.9–1.9 seconds locally.
+
+A 743 × 3,184 synthetic email-like notice with 68 numbered lines retained all 68 lines in order in both runs. Normalized text matched. Elapsed recognition was 16.32 seconds before and 8.45 seconds after, with confidence 92 and 94 respectively. This is one local comparison. Peak RSS and hosted capacity were not measured. The 4 MiB, 8 MP, 5,000-pixel per side, 5,000-character and 20-second worker limits remain. Long or dense images can still require cropping or manual input.
+
+### Detection checks
+
+- **Reused 64 cases.** At 60+, true positives increased from 30 to 32, false negatives fell from 2 to 0, true negatives stayed at 24 and false positives stayed at 0. Eight ambiguous inputs remain ungraded. Low / Moderate / High / Critical changed from 29 / 5 / 14 / 16 to 27 / 5 / 15 / 17. Only the previously identified beneficiary redirection (0→60) and billing verification path (0→80) changed. These known cases are regression evidence.
+- **12 development variations.** A new Hindi daily-pay example initially scored zero without an earnings verb. A contextual daily-amount match corrected it. These cases are development tests.
+- **Eight separate synthetic checks after the rule changes.** Four intended strong risks and four controls. At 60+, TP/FP/TN/FN changed from 2/1/3/2 to 4/1/3/0. Score bands changed from 5/0/3/0 to 3/0/4/1. The mixed credential case went from 0 to 80 and Bengali fee from 0 to 65. No strong credential case in this small set was missed by the candidate. A genuine mixed-language payment confirmation followed by a job-application receipt scored 65 in both versions. Keep this false positive open. No tuning used this set.
+
+### Verification scope
+
+The initial backend pass had 100 successes and the single Bengali line-break failure. The affected 39-case file passed after correction. Frontend targeted tests passed 29/29. Backend build, typecheck, live frontend TypeScript build, affected ESLint and Prettier checks passed. The local compiled live app used disposable MongoDB for Chrome checks at 1,440 and 390 CSS pixels. Message, Screenshot and Low result views had no horizontal overflow. No fresh Figma review, full-suite run or hosted feasibility claim.
+
 ## Local evidence
 
 | Checkpoint                           | What was exercised                                                                                                                                              | Recorded result and scope                                                                                                                                                                                    |

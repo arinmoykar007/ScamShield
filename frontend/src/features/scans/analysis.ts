@@ -41,7 +41,7 @@ export const rules = [
   [
     'Urgent language',
     28,
-    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi|within (?:\d+|one|two|an?) (?:minutes?|hours?)|tonight|deadline|today|by (?:today|midnight|noon|\d)|delet(?:e|ed|ion)|disconnect(?:ed|ion)?|deactivat(?:e|ed|ion)|cut off|do not tell anyone|keep (?:this|it) confidential)\b|काट|कट जाए|आज ही|किसी को मत बता|বিচ্ছিন্ন|কেটে|আজই|तुरंत|अभी|बंद हो|এখনই|বন্ধ হবে/i,
+    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi|within (?:\d+|one|two|an?) (?:minutes?|hours?)|tonight|deadline|today|by (?:today|midnight|noon|\d)|delet(?:e|ed|ion)|disconnect(?:ed|ion)?|deactivat(?:e|ed|ion)|cut off|do not tell anyone|keep (?:this|it) confidential)\b|काट|कट जाए|आज ही|किसी को मत बता|বিচ্ছিন্ন|কেটে|আজই|तुरंत|अभी|बंद हो|ब्लॉक हो|ব্লক করা|এখনই|বন্ধ হবে/i,
     'Time pressure can discourage verification.',
   ],
   [
@@ -72,7 +72,7 @@ export const rules = [
   [
     'Earnings offer',
     70,
-    /\b(?:earn\w*|income|salary|work[- ]from[- ]home|remote job|commission|returns?|profits?|double|investment|tasks?|high[- ]paying|work at home|work remotely)\b|कमाइ|कमा(?:ए|ं)|कमाई|घर बैठे|घर से काम|मुनाफ|रिटर्न|आय|আয়|আয়|ঘরে বসে|উপার্জন|লাভ|গুণ/i,
+    /\b(?:earn\w*|income|salary|work[- ]from[- ]home|remote job|commission|returns?|profits?|double|investment|tasks?|high[- ]paying|work at home|work remotely)\b|(?:रोजाना|प्रतिदिन|हर दिन|दैनिक|প্রতিদিন|দৈনিক)(?=\s*(?:₹|৳|\p{N}))|कमाइ|कमा(?:ए|ं)|कमाई|घर बैठे|घर से काम|मुनाफ|रिटर्न|आय|আয়|আয়|ঘরে বসে|উপার্জন|লাভ|গুণ/iu,
     'Verify promised earnings independently before sending money or documents.',
   ],
 ] as const;
@@ -86,7 +86,7 @@ const recruitment =
 const demand =
   /\b(?:pay|transfer|wire|buy|purchase|send|deposit|pathan|bhejo|karo|paying|demands?|demanding|asks? for|requests?|requires?|submit|remit|settle|clear|recharge|bharo)\b|करना होगा|चुक|करें|भरें|देना|জমা|করুন|দিতে|भेज|जमा करें|भुगतान करें|পাঠা|(?:^|\s)দিন/i;
 const threat =
-  /suspend|blocked|locked|last chance|final warning|secret|keep it between us|confidential|do not tell anyone|delet(?:e|ed|ion)|disconnect|deactivat|cut off|काट|कट जाए|किसी को मत बता|বিচ্ছিন্ন|কেটে|बंद हो|বন্ধ হবে/i;
+  /suspend|blocked|locked|last chance|final warning|secret|keep it between us|confidential|do not tell anyone|delet(?:e|ed|ion)|disconnect|deactivat|cut off|काट|कट जाए|किसी को मत बता|বিচ্ছিন্ন|কেটে|बंद हो|ब्लॉक हो|ব্লক করা|বন্ধ হবে/i;
 const verification = /\b(?:verify|login|sign in|unlock|update|confirm|kyc)\b|सत्यापित|যাচাই/i;
 
 export function misleadingHost(host: string) {
@@ -134,7 +134,7 @@ function linkSignal(raw: string): LinkSignal | undefined {
   const sensitive = sensitivePath.test(path) || /payment|refund|wallet/i.test(path);
   const secret = /(?:^|[/_.-])(?:password|otp|pin|passcode|2fa)(?:[/_.-]|$)/i.test(path);
   const compound =
-    /(?:^|\.)(?:accounts?|secure|payment|security|verify|bank|wallet|login|support)-(?:login|verification|verify|secure|check|security|update|alert|confirm|validation|support)(?:[.-]|$)/.test(
+    /(?:^|\.)(?:accounts?|secure|payment|security|verify|bank|wallet|login|support|billing)-(?:login|verification|verify|secure|check|security|update|alert|confirm|validation|support)(?:[.-]|$)/.test(
       host,
     );
   const insecure = url.protocol === 'http:';
@@ -177,13 +177,19 @@ const feeTerm = /fees?|deposit|money|payment|funds|charge|recharge|पैसे|
 const utility =
   /electric(?:ity)?|utility|power supply|power connection|power will|gas supply|water supply|meter|बिजली|বিদ্যুৎ|বিদ্যুত/i;
 const inducement =
-  /guaranteed|risk[- ]free|no (?:experience|skills?|interview)|easy money|high[- ]paying|part[- ]time|per (?:day|hour|task)|daily|every day|a day|without experience|no qualification|बगैर|हर रोज|whatsapp|telegram|clicks?|liking|rating|simple tasks?|बिना|रोज|प्रतिदिन|हर दिन|गारंटी|आसान|প্রতিদিন|দৈনিক|নিশ্চিত|সহজ/i;
+  /guaranteed|risk[- ]free|no (?:experience|skills?|interview)|easy money|high[- ]paying|part[- ]time|per (?:day|hour|task)|daily|every day|a day|without experience|no qualification|बगैर|दैनिक|हर रोज|whatsapp|telegram|clicks?|liking|rating|simple tasks?|बिना|रोज|प्रतिदिन|हर दिन|गारंटी|आसान|প্রতিদিন|দৈনিক|নিশ্চিত|সহজ/i;
 const employment =
   /work at home|work remotely|work[- ]from[- ]home|remote (?:job|work)|part[- ]time|job|task|hiring|घर (?:बैठे|से)|नौकरी|ঘরে বসে|চাকরি|বাড়ি থেকে/i;
 const confidential =
   /keep (?:this|it) (?:secret|confidential|between us)|do not tell anyone|किसी को मत बता/i;
 const educational =
-  /how to|if (?:anyone|someone) asks|scammers? (?:may |will |often )?ask|example of|beware of|fraud awareness|security training|phishing example|scam alert|warning against|watch out for|safety tip|stay safe|सावधान|सतर्क|সতর্ক|সাবধান/i;
+  /how to|if (?:anyone|someone) asks|scammers? (?:may |will |often )?ask|example of|beware of|fraud awareness|security training|phishing example|scam alert|warning against|watch out for|safety tip|stay safe|सावधान|सतर्क|সতর্ক|সাবধান|চাইবে না|কখনও দেবেন না/i;
+// Bengali passive wording can describe an actual solicitation. Keep the
+// phrase-local warning and negation checks before assigning any points.
+const requestedBn =
+  /চাও(?:য়া|য়া)\s+(?:হ(?:য়ে|য়ে)ছে|হচ্ছে|হল)|দাবি\s+(?:করেছে|করা\s+হ(?:য়ে|য়ে)ছে)|চা(?:ইছে|ইলো|ইল)/i;
+const noExperience =
+  /(?:अनुभव|इंटरव्यू|साक्षात्कार)[^।.!?]{0,34}(?:जर[ुू]रत|ज़रूरत|आवश्यकता|अनिवार्य|जरूरी|ज़रूरी) नहीं|(?:অভিজ্ঞতা|ইন্টারভিউ).{0,22}(?:লাগবে না|প্রয়োজন নেই|ছাড়াই)/i;
 const paid =
   /no (?:registration |processing |application )?fees?|payment (?:received|posted|confirmed|successful)|has been received|paid in full|no payment|कोई शुल्क नहीं|ফি নেই/i;
 function dangerousFee(nearby: string) {
@@ -193,6 +199,7 @@ function dangerousFee(nearby: string) {
     (feeTerm.test(nearby) ||
       (money.test(nearby) && /pay\b|send|transfer|जमा|পাঠা/i.test(nearby))) &&
     (demand.test(nearby) ||
+      requestedBn.test(nearby) ||
       /required|mandatory|must be paid|deadline|due by|advance fee|upfront|processing fee|registration fee|before joining|देना होगा|लगेगा|লাগবে|আগাম/i.test(
         nearby,
       ))
@@ -222,6 +229,7 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
   const action =
     !notification.test(phrase) &&
     (request.test(phrase) ||
+      requestedBn.test(phrase) ||
       /(?:otp|pin|password|2fa code) (?:is |are )?(?:needed|required|requested|चाहिए|भेजो|दिन|দাও)/i.test(
         phrase,
       )) &&
@@ -288,7 +296,7 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
       // A change of payment destination warrants independent confirmation.
       const redirected =
         /\b(?:invoices?|payments?|pay|transfer|wire)\b/i.test(phrase) &&
-        /\b(?:use|send|pay|transfer|wire|redirect|switch)\b/i.test(phrase) &&
+        /\b(?:use|send|pay|transfer|wire|redirect|switch|route)\b/i.test(phrase) &&
         /\b(?:new|replacement|updated|different) (?:bank |payment )?(?:details|account|beneficiary)\b/i.test(
           phrase,
         );
@@ -318,6 +326,7 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
       }
       if (!employment.test(nearby) || !inducement.test(nearby)) return 0;
       if (!money.test(nearby) && !/high[- ]paying|easy money|कमाई|আয়|আয়/i.test(nearby)) return 0;
+      if (money.test(nearby) && noExperience.test(nearby.normalize('NFC'))) return 63;
       return /no (?:experience|interview|skills)|whatsapp|telegram|simple tasks?|बिना|आसान|সহজ/i.test(
         nearby,
       )

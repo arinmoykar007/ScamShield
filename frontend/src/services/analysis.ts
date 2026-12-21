@@ -31,10 +31,18 @@ export async function extractScreenshot(data: FormData, signal: AbortSignal) {
     value = await change('scans/ocr', data, 'POST', signal);
   } catch (error) {
     if (error instanceof ApiError) {
-      if (error.code === 'timeout')
+      if (error.status === 413 || error.code === 'ocrSize')
+        return 'Image too large. Crop to 4 MiB or less, 8 megapixels or less and at most 5,000 pixels per side.';
+      if (error.status === 415 || error.status === 422)
+        return 'Choose a readable PNG or JPEG image.';
+      if (error.status === 429)
+        return 'Text extraction is busy or rate limited. Wait before retrying or enter text manually.';
+      if (error.code === 'ocrResource')
+        return 'The image exceeded available processing resources. Crop a smaller section or enter text manually.';
+      if (error.code === 'timeout' || error.status === 504)
         return 'Text extraction timed out. Try a smaller crop or enter text manually.';
-      if (error.status === 503 || error.status === 504)
-        return 'Text extraction is unavailable. Enter text manually or try again later.';
+      if (error.status === 503)
+        return 'Text extraction is unavailable. Try a smaller crop or enter text manually.';
     }
     throw error;
   }
@@ -46,7 +54,7 @@ export async function extractScreenshot(data: FormData, signal: AbortSignal) {
       case 'disabled':
         return 'Automatic text extraction is turned off. Enter text manually.';
       case 'empty':
-        return 'No text extracted. Enter text manually or try another image.';
+        return "No text extracted. We couldn't read this screenshot clearly. Try uploading a clearer or cropped image. You can also copy the text into the Message Scanner.";
       case 'low_confidence':
         return 'The text was unclear. Try a clearer crop or enter text manually.';
     }

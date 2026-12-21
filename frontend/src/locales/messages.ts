@@ -219,11 +219,61 @@ export const messages: Record<string, readonly [string, string]> = {
     'यह आकलन केवल नियमों पर आधारित है। एआई की मदद नहीं माँगी गई।',
     'এই বিশ্লেষণ কেবল নিয়মের উপর ভিত্তি করে হয়েছে। এআই সহায়তা চাওয়া হয়নি।',
   ],
-  'Allow Gemini to prioritize indicator labels and strengths using scan type and language. Original content stays private. Scores are unchanged.':
+  'Upload a clear screenshot with readable text. Crop unnecessary areas and avoid very long or blurry images.':
     [
-      'Gemini को स्कैन के प्रकार, भाषा और संकेतों के नाम व ताकत से प्राथमिकता तय करने दें। मूल सामग्री निजी रहती है। स्कोर नहीं बदलता।',
-      'স্ক্যানের ধরন, ভাষা এবং সংকেতের নাম ও গুরুত্ব দিয়ে Gemini-কে অগ্রাধিকার ঠিক করতে দিন। মূল বিষয়বস্তু গোপন থাকে। স্কোর বদলায় না।',
+      'साफ़ और पढ़ने योग्य स्क्रीनशॉट अपलोड करें। अनावश्यक हिस्से काटें और बहुत लंबी या धुंधली तस्वीरें न भेजें।',
+      'পড়ার উপযোগী স্পষ্ট স্ক্রিনশট আপলোড করুন। অপ্রয়োজনীয় অংশ কেটে দিন। খুব লম্বা বা ঝাপসা ছবি এড়িয়ে চলুন।',
     ],
+  'I have reviewed the information above and confirm it is ready for analysis.': [
+    'मैंने ऊपर दी गई जानकारी जाँच ली है और पुष्टि करता हूँ कि यह विश्लेषण के लिए तैयार है।',
+    'আমি উপরের তথ্য পর্যালোচনা করেছি এবং নিশ্চিত করছি যে এটি বিশ্লেষণের জন্য প্রস্তুত।',
+  ],
+  'Upload this image for server OCR. Images are processed transiently.': [
+    'पाठ पहचानने के लिए यह चित्र सर्वर पर भेजें। चित्र केवल अस्थायी रूप से संसाधित होता है।',
+    'লেখা পড়ার জন্য ছবিটি সার্ভারে পাঠান। ছবিটি সাময়িকভাবে প্রক্রিয়া করা হয়।',
+  ],
+  'No significant suspicious indicators were identified. Always verify the sender before sharing personal information or making payments.':
+    [
+      'कोई प्रमुख संदिग्ध संकेत नहीं मिला। निजी जानकारी देने या भुगतान करने से पहले हमेशा भेजने वाले की पहचान जाँचें।',
+      'উল্লেখযোগ্য সন্দেহজনক লক্ষণ মেলেনি। ব্যক্তিগত তথ্য দেওয়া বা অর্থ পাঠানোর আগে সর্বদা প্রেরকের পরিচয় যাচাই করুন।',
+    ],
+  "No text extracted. We couldn't read this screenshot clearly. Try uploading a clearer or cropped image. You can also copy the text into the Message Scanner.":
+    [
+      'पाठ नहीं मिला। अधिक साफ़ या कटी हुई तस्वीर भेजें। आप पाठ को संदेश स्कैनर में भी डाल सकते हैं।',
+      'লেখা পড়া যায়নি। আরও স্পষ্ট বা কেটে নেওয়া ছবি দিন। মেসেজ স্ক্যানারেও লেখা কপি করতে পারেন।',
+    ],
+  'Choose a readable PNG or JPEG image.': [
+    'पढ़ने योग्य PNG या JPEG चित्र चुनें।',
+    'পড়ার উপযোগী PNG বা JPEG ছবি বেছে নিন।',
+  ],
+  'Image too large. Crop to 4 MiB or less, 8 megapixels or less and at most 5,000 pixels per side.':
+    [
+      'चित्र बड़ा है। काटकर 4 MiB, 8 मेगापिक्सेल और हर तरफ़ 5,000 पिक्सेल की सीमा में रखें।',
+      'ছবিটি বড়। কেটে ৪ MiB, ৮ মেগাপিক্সেল এবং প্রতি পাশে ৫,০০০ পিক্সেলের মধ্যে রাখুন।',
+    ],
+  'Text extraction is busy or rate limited. Wait before retrying or enter text manually.': [
+    'पाठ पहचान सेवा व्यस्त है या अनुरोध सीमा पूरी हो गई है। थोड़ी देर बाद प्रयास करें या पाठ खुद लिखें।',
+    'লেখা পড়ার পরিষেবা ব্যস্ত বা অনুরোধের সীমা পূর্ণ। পরে চেষ্টা করুন বা নিজে লিখুন।',
+  ],
+  'Text extraction is unavailable. Try a smaller crop or enter text manually.': [
+    'पाठ पहचान उपलब्ध नहीं है। चित्र का छोटा हिस्सा भेजें या खुद लिखें।',
+    'লেখা পড়ার পরিষেবা অনুপলব্ধ। ছোট অংশ কেটে দিন বা নিজে লিখুন।',
+  ],
+  'OCR confidence: {{value}}%. Review and correct the text below.': [
+    'पाठ पहचान का भरोसा: {{value}}%। नीचे पाठ जाँचें और सुधारें।',
+    'লেখা শনাক্তকরণের আস্থা: {{value}}%। নীচের লেখা যাচাই ও সংশোধন করুন।',
+  ],
+  'Analysis is unavailable. Check your connection and try again.': [
+    'विश्लेषण उपलब्ध नहीं है। कनेक्शन जाँचें और फिर प्रयास करें।',
+    'বিশ্লেষণ অনুপলব্ধ। সংযোগ যাচাই করে আবার চেষ্টা করুন।',
+  ],
+  'The image exceeded available processing resources. Crop a smaller section or enter text manually.':
+    [
+      'चित्र के लिए पर्याप्त संसाधन नहीं हैं। छोटा हिस्सा काटें या पाठ खुद लिखें।',
+      'ছবিটি প্রক্রিয়া করার মতো পর্যাপ্ত সংস্থান নেই। ছোট অংশ কেটে দিন বা নিজে লিখুন।',
+    ],
+  'Extract text': ['पाठ निकालें', 'লেখা পড়ুন'],
+  'Reviewed text': ['जाँचा गया पाठ', 'পর্যালোচিত লেখা'],
   'Review content': ['सामग्री की समीक्षा करें', 'বিষয়বস্তু পর্যালোচনা করুন'],
   'Safety plan': ['सुरक्षा योजना', 'সুরক্ষা পরিকল্পনা'],
   'Summary retention': ['सारांश रखने की अवधि', 'সারাংশ সংরক্ষণের সময়'],

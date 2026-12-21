@@ -2,6 +2,12 @@
 
 ## Current status
 
+### v1.1.0 candidate — local implementation awaiting review
+
+U01–U10 are documented in the [candidate results](TESTING_AND_EVALUATION.md#v110-candidate), [OCR design](ARCHITECTURE.md#v110-candidate-changes), [API notes](API_REFERENCE.md#pending-v110-clarification) and [public visibility checklist](SECURITY_AND_PRIVACY.md#before-making-the-repository-public). The candidate follows documentation checkpoint `8d2e91f`. There is no v1.0.1 or new release tag. The existing hosted observations below belong to v1.0.0.
+
+Local builds and focused checks passed after correcting a Bengali line break. The remaining mixed-language false positive, free-tier OCR limits and public visibility blockers are open. No production trial or public release is implied. Commit, push, deployment, tagging and any change of visibility require owner approval.
+
 ### B29 completed after release — documentation and portfolio package
 
 The owner authorized the previously deferred B29 work after B30. The [README](../README.md) now connects onboarding and deployment to the [architecture](ARCHITECTURE.md), [API](API_REFERENCE.md), [database](DATABASE.md), [security](SECURITY_AND_PRIVACY.md) and [testing evidence](TESTING_AND_EVALUATION.md). The [case study](../portfolio/CASE_STUDY.md) includes 15 local B25 captures. [Resume content](../portfolio/RESUME_CONTENT.md) and the [interview guide](../portfolio/INTERVIEW_PREPARATION.md) explain the AI-assisted process and evidence limits.

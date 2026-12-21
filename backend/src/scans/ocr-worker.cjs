@@ -64,12 +64,22 @@ process.once('message', async ({ image, language }) => {
     stage = 'decode';
     const source = sharp(image, { limitInputPixels: 8000000, failOn: 'warning' })
       .rotate()
-      .resize(1800, 1800, { fit: 'inside', withoutEnlargement: true })
       .toColourspace('srgb');
+    const meta = await source.metadata();
+    const { width, height } = meta.autoOrient ?? meta;
+    const tall = height > 1800 && height > width * 1.8;
+    // Preserve more vertical resolution within the existing 3.24 MP working budget.
+    // Small Indic glyphs benefit from a modest enlargement before recognition.
+    const enlarge = lang !== 'eng' && Math.max(width, height) < 1300;
+    const side = enlarge ? Math.ceil(Math.max(width, height) * 1.25) : 1800;
+    source.resize(tall ? 1200 : side, tall ? 2700 : side, {
+      fit: 'inside',
+      withoutEnlargement: !enlarge,
+    });
     // Preserve light text on transparent backgrounds without decoding twice.
     let background = '#fff';
     let pixels = source;
-    if ((await source.metadata()).hasAlpha) {
+    if (meta.hasAlpha) {
       const { data, info } = await source.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       let transparent = false;
       let dark = false;
@@ -85,7 +95,30 @@ process.once('message', async ({ image, language }) => {
         raw: { width: info.width, height: info.height, channels: info.channels },
       });
     }
-    const clean = await pixels.flatten({ background }).grayscale().png().toBuffer();
+    const { data: gray, info } = await pixels
+      .flatten({ background })
+      .grayscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    let darkSamples = 0;
+    for (let i = 0; i < gray.length; i += 31) if (gray[i] < 100) darkSamples++;
+    if (darkSamples * 31 > gray.length * 0.6) {
+      for (let i = 0; i < gray.length; i++) gray[i] = 255 - gray[i];
+    }
+    // Split only at a clear inter-line gap. Disjoint bands preserve repeated
+    // lines and reading order without clipping or duplicating overlap text.
+    const ends = [info.height];
+    if (tall) {
+      const middle = Math.floor(info.height / 2);
+      for (let d = 0; d < info.height / 8 && ends.length === 1; d++) {
+        for (const y of [middle - d, middle + d]) {
+          if (gray.subarray((y - 2) * info.width, (y + 2) * info.width).every((v) => v >= 210)) {
+            ends.unshift(y);
+            break;
+          }
+        }
+      }
+    }
     stage = 'initialization';
     worker = await createWorker(models, 1, {
       langPath,
@@ -94,9 +127,24 @@ process.once('message', async ({ image, language }) => {
       errorHandler: fail,
     });
     stage = 'recognition';
-    const {
-      data: { text, confidence },
-    } = await worker.recognize(clean);
+    let top = 0;
+    const parts = [];
+    let confidence = 100;
+    for (const bottom of ends) {
+      const clean = await sharp(gray.subarray(top * info.width, bottom * info.width), {
+        raw: { width: info.width, height: bottom - top, channels: 1 },
+      })
+        .png()
+        .toBuffer();
+      const { data } = await worker.recognize(clean);
+      if (data.text.trim()) {
+        parts.push(data.text.trim());
+        confidence = Math.min(confidence, data.confidence);
+      }
+      top = bottom;
+    }
+    const text = parts.join('\n');
+    if (!text) confidence = 0;
     // Borders on blank cards can yield isolated, low-confidence glyphs.
     const cleanText = confidence < 50 && !/\p{L}\p{M}*\p{L}/u.test(text) ? '' : text.trim();
     const transcript = cleanText.slice(0, 5000).replace(/[\uD800-\uDBFF]$/, '');
