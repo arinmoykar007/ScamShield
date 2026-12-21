@@ -2,6 +2,29 @@
 
 ## Current status
 
+### v1.2.0 U11–U18 · local review, external context blocked
+
+**Isolated run completed on 21 December 2026.** The owner authorized five additional synthetic attempts without Atlas. The local ledger confirms exactly eight distinct attempts across both sessions. No application or production changes. At 60+, rules TP/FP/TN/FN were 3/2/1/2 (60% precision and recall). Final results including fallback were 4/1/2/1 (80% precision and recall). Six HTTP 200 classifications aligned with expected intent, two passed evidence validation. This small synthetic run does not establish real-world accuracy.
+
+| Case | Rules → final | Live result | Elapsed ms |
+| --- | --- | --- | ---: |
+| Parcel | 65 → 0 | Accepted negated payment | 1520 |
+| Internship | 65 → 65 | Ordinary, rejected payment category for bank details | 1148 |
+| Credential email | 0 → 0 | No HTTP response before timeout | 6023 |
+| Remote job | 65 → 65 | HTTP 503 | 5524 |
+| Hindi job | 65 → 65 | Suspicious, unsupported earnings alongside fee | 1329 |
+| Bengali lottery | 83 → 83 | Suspicious, prize severity exceeded supporting level | 1289 |
+| Mixed OTP | 0 → 65 | Accepted credential demand | 2043 |
+| Mixed receipt | 0 → 0 | Ordinary, duplicate payment observations | 2559 |
+
+Keep contextual processing disabled. Review prompt and schema alignment, credential fallback coverage and latency measurements before further testing. The earlier partial checkpoint follows.
+
+Isolated live verification (21 December, India). The owner confirmed an adult professional test, matching key and Free Tier dashboard limits. The 28-day peak was an estimate of headroom, not a live remaining balance. The default CLI address selection with strict TLS succeeded twice and showed 0/20 used for 20 December Pacific time. The development-only runner in `backend/verification/gemini-live.cjs` recorded three of eight attempts locally without writing Atlas. Parcel 65 → 0 (accepted negation, 1520 ms), internship 65 → 65 (ordinary but wrong indicator, 1148 ms), credential email 0 → 0 (timeout, 6023 ms). At 60+, rules had TP/FP/TN/FN 0/2/0/1 and the final pipeline 0/1/1/1. Both precision and recall were zero on this partial set. A continuation preflight failed and a bounded diagnostic returned ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR on three nodes. Cases 4–8 remain unattempted pending a verified counter or separate test budget. No production activation or end-to-end test.
+
+Focused follow-up on 2026-12-21: the configured backend key returned HTTP 200 for the Gemini 3.1 Flash-Lite model catalog and listed generateContent. No generations were sent. Current project quota, tier and developer eligibility still require confirmation. Eight new synthetic rules baselines (parcel, internship, credential email, fake job, Hindi fee, Bengali lottery, mixed OTP, mixed receipt) scored 65, 65, 0, 65, 65, 83, 0 and 0. At 60+ there were three true positives, two false positives, two false negatives and one true negative. Live hybrid comparison remains open.
+
+The approved U01–U10 checkpoint is `e1cdbe2`. The v1.1.0 limitations and public visibility checklist below remain open. The [batch report](U11_U18.md) records a server-side prototype with mocked contextual scoring, regression results and release blockers. The live route retains rules scoring and optional label prioritization. No external text processing, deployment, new tag or U19–U30 work.
+
 ### v1.1.0 candidate — local implementation awaiting review
 
 U01–U10 are documented in the [candidate results](TESTING_AND_EVALUATION.md#v110-candidate), [OCR design](ARCHITECTURE.md#v110-candidate-changes), [API notes](API_REFERENCE.md#pending-v110-clarification) and [public visibility checklist](SECURITY_AND_PRIVACY.md#before-making-the-repository-public). The candidate follows documentation checkpoint `8d2e91f`. There is no v1.0.1 or new release tag. The existing hosted observations below belong to v1.0.0.

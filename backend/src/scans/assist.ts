@@ -1,3 +1,11 @@
+import {
+  contextualRequest,
+  prepare,
+  reconcile,
+  type ContextDocument,
+  type ContextProvider,
+} from './context';
+import type { scanBody } from './engine';
 import { GeminiUsage } from '../database';
 import { z } from 'zod';
 import { rules } from '../../../frontend/src/features/scans/analysis';
@@ -112,87 +120,110 @@ const quotaDay = new Intl.DateTimeFormat('en-CA', {
   month: '2-digit',
   day: '2-digit',
 });
-export function gemini(config: NonNullable<Config['gemini']>): AiProvider {
+export function gemini(config: NonNullable<Config['gemini']>): AiProvider & ContextProvider {
   return {
-    async analyze(context, signal) {
-      signal.throwIfAborted();
-      const now = Date.now();
-      // Reserve before sending, including failed calls. Once exhausted, the
-      // conditional upsert conflicts with the unique day key and assist falls back.
-      const reservation = await GeminiUsage.updateOne(
-        { _id: quotaDay.format(now), used: { $lt: config.daily } },
-        { $inc: { used: 1 }, $setOnInsert: { expiresAt: new Date(now + 48 * 3600000) } },
-        { upsert: true, writeConcern: { w: 'majority' }, maxTimeMS: 1500 },
-      );
-      if (!reservation.acknowledged || !(reservation.modifiedCount || reservation.upsertedCount))
-        throw Error();
-      signal.throwIfAborted();
-      const r = await fetch(
-        'https://generativelanguage.googleapis.com/v1beta/models/' +
-          config.model +
-          ':generateContent',
-        {
-          method: 'POST',
-          signal,
-          redirect: 'error',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': config.apiKey },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text:
-                      'Only contextual rule matches are supplied. Prioritize strong credential or payment requests over supporting urgency, identity and link signals. Strengths correspond to indicators in order. Do not infer sender authenticity, intent beyond the labels or safety. Return its exact label as priority and corresponding category. Mapping: ' +
+    review(document, signal) {
+      return send(document, signal, true);
+    },
+    analyze(context, signal) {
+      return send(context, signal, false);
+    },
+  };
+  async function send(
+    context: Context | ContextDocument,
+    signal: AbortSignal,
+    contextual: boolean,
+  ) {
+    signal.throwIfAborted();
+    const now = Date.now();
+    // Reserve before sending, including failed calls. Once exhausted, the
+    // conditional upsert conflicts with the unique day key and assist falls back.
+    const reservation = await GeminiUsage.updateOne(
+      { _id: quotaDay.format(now), used: { $lt: config.daily } },
+      { $inc: { used: 1 }, $setOnInsert: { expiresAt: new Date(now + 48 * 3600000) } },
+      { upsert: true, writeConcern: { w: 'majority' }, maxTimeMS: 1500 },
+    );
+    if (!reservation.acknowledged || !(reservation.modifiedCount || reservation.upsertedCount))
+      throw Error();
+    signal.throwIfAborted();
+    const r = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/' +
+        config.model +
+        ':generateContent',
+      {
+        method: 'POST',
+        signal,
+        redirect: 'error',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': config.apiKey },
+        body: JSON.stringify({
+          ...(contextual ? { systemInstruction: contextualRequest.systemInstruction } : {}),
+          contents: [
+            {
+              parts: [
+                {
+                  text: contextual
+                    ? JSON.stringify(context)
+                    : 'Only contextual rule matches are supplied. Prioritize strong credential or payment requests over supporting urgency, identity and link signals. Strengths correspond to indicators in order. Do not infer sender authenticity, intent beyond the labels or safety. Return its exact label as priority and corresponding category. Mapping: ' +
                       JSON.stringify(
                         Object.fromEntries(rules.map(([name], i) => [name, contexts[i]])),
                       ) +
                       ' Context: ' +
                       JSON.stringify(context),
-                  },
-                ],
-              },
-            ],
-            generationConfig: {
-              temperature: 0,
-              maxOutputTokens: 512,
-              responseMimeType: 'application/json',
-              responseJsonSchema: {
-                type: 'object',
-                properties: {
-                  priority: { type: 'string' },
-                  category: { type: 'string', enum: contexts },
                 },
-                required: ['priority', 'category'],
-              },
+              ],
             },
-          }),
-        },
-      );
-      if (!r.ok || !r.body) {
-        await r.body?.cancel();
-        throw Error();
-      }
-      const reader = r.body.getReader();
-      let bytes = 0;
-      const chunks: Uint8Array[] = [];
-      for (;;) {
-        const part = await reader.read();
-        if (part.done) break;
-        bytes += part.value.length;
-        if (bytes > 16384) {
-          await reader.cancel();
-          return null;
-        }
-        chunks.push(part.value);
-      }
-      try {
-        const c = JSON.parse(Buffer.concat(chunks).toString()).candidates[0];
-        return c.finishReason === 'STOP' ? JSON.parse(c.content.parts[0].text) : null;
-      } catch {
+          ],
+          generationConfig: {
+            temperature: 0,
+            maxOutputTokens: 512,
+            responseMimeType: 'application/json',
+            responseJsonSchema: contextual
+              ? contextualRequest.schema
+              : {
+                  type: 'object',
+                  properties: {
+                    priority: { type: 'string' },
+                    category: { type: 'string', enum: contexts },
+                  },
+                  required: ['priority', 'category'],
+                },
+          },
+        }),
+      },
+    );
+    if (!r.ok || !r.body) {
+      await r.body?.cancel();
+      throw Error();
+    }
+    const reader = r.body.getReader();
+    let bytes = 0;
+    const chunks: Uint8Array[] = [];
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) break;
+      bytes += part.value.length;
+      if (bytes > 16384) {
+        await reader.cancel();
         return null;
       }
-    },
-  };
+      chunks.push(part.value);
+    }
+    try {
+      const candidates = JSON.parse(Buffer.concat(chunks).toString()).candidates;
+      if (!Array.isArray(candidates) || candidates.length !== 1) return null;
+      const c = candidates[0];
+      if (
+        !Array.isArray(c.content.parts) ||
+        c.content.parts.length !== 1 ||
+        typeof c.content.parts[0].text !== 'string' ||
+        c.content.parts[0].functionCall
+      )
+        return null;
+      return c.finishReason === 'STOP' ? JSON.parse(c.content.parts[0].text) : null;
+    } catch {
+      return null;
+    }
+  }
 }
 async function bounded<T>(signal: AbortSignal, run: () => Promise<T>) {
   signal.throwIfAborted();
@@ -316,8 +347,11 @@ export async function assist(
       code,
       reason: structuralReasons[code],
     })),
-    method: priority >= 0 ? 'ai-assisted' : 'rules',
-    ai: { status, priorityEvidence: priority >= 0 ? priority : null },
+    method: result.method === 'hybrid' ? 'hybrid' : priority >= 0 ? 'ai-assisted' : 'rules',
+    ai: {
+      status: result.method === 'hybrid' ? 'assisted' : status,
+      priorityEvidence: priority >= 0 ? priority : null,
+    },
     reputation: reputationStatus,
     undetected: rules.map(([name]) => name).filter((name) => !labels.includes(name)),
     confidence: result.status === 'Unavailable' ? 'insufficient' : 'limited',
@@ -325,4 +359,44 @@ export async function assist(
       ...new Set([...actions, ...(indicators.includes('identity') ? [] : result.recommendations)]),
     ],
   };
+}
+
+// Legacy consent covers label ordering only. A contextual request never retries
+// through that path and needs a separately approved server-side provider.
+export async function analyzeScan(
+  base: Result,
+  data: z.infer<typeof scanBody>,
+  signal: AbortSignal,
+  labels?: AiProvider,
+  contextual?: ContextProvider,
+) {
+  const { input } = data;
+  if (!data.contextConsent || (input.kind !== 'Message' && input.kind !== 'Email'))
+    return assist(
+      base,
+      !!data.aiConsent,
+      labels,
+      signal,
+      undefined,
+      input.kind === 'URL' ? input.text : undefined,
+    );
+  const timed = AbortSignal.any([signal, AbortSignal.timeout(6000)]);
+  let status = 'unavailable';
+  if (contextual && base.score !== null && inflight < 2 && !timed.aborted) {
+    inflight++;
+    try {
+      const prepared = prepare(input);
+      const raw = await bounded(timed, () => contextual.review(prepared.document, timed));
+      timed.throwIfAborted();
+      const updated = reconcile(base, input, prepared, raw);
+      if (updated) return assist(updated, false, undefined, signal);
+      status = 'invalid_response';
+    } catch {
+      status = 'unavailable';
+    } finally {
+      inflight--;
+    }
+  }
+  const fallback = await assist(base, false, undefined, signal);
+  return { ...fallback, ai: { status, priorityEvidence: null } };
 }

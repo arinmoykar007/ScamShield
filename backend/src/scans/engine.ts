@@ -20,6 +20,7 @@ const text = z
 export const scanBody = z.strictObject({
   language,
   aiConsent: z.literal(true).optional(),
+  contextConsent: z.literal('minimized-text-v1').optional(),
   input: z.discriminatedUnion('kind', [
     z.strictObject({ kind: z.literal('Message'), text }),
     z.strictObject({

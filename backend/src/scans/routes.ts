@@ -13,7 +13,7 @@ import {
   type Routes,
 } from '../core';
 import { lifetime, settings } from '../member/profile';
-import { assist, gemini } from './assist';
+import { analyzeScan, gemini } from './assist';
 import { ocrRoutes, reviewed, cancellation } from './ocr';
 import { evaluate, scanBody } from './engine';
 import { z } from 'zod';
@@ -62,13 +62,12 @@ export function scanRoutes(api: Routes) {
       const supplementalSignals = await supplemental(policy?.active, original(data.input));
       if (supplementalSignals) base.ruleVersion += '+' + supplementalSignals.release;
       const result = {
-        ...(await assist(
+        // No contextual provider for private scans. Unpaid terms prohibit private data.
+        ...(await analyzeScan(
           base,
-          !!data.aiConsent,
-          policy?.aiEnabled === false ? undefined : ai,
+          data,
           cancellation(res),
-          undefined,
-          data.input.kind === 'URL' ? data.input.text : undefined,
+          policy?.aiEnabled === false ? undefined : ai,
         )),
         supplemental: supplementalSignals,
       };
