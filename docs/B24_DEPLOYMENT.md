@@ -2,6 +2,17 @@
 
 ## v1.2.0 upgrade checklist
 
+### U31 Gemini scoring
+
+Leave scoring disabled on the current public service. [Gemini API terms](https://ai.google.dev/gemini-api/terms) restrict use to professional or business applications, prohibit clients directed at or likely to be accessed by minors and restrict regions and unpaid submissions. Treat consent and minimization as privacy controls only. They do not establish eligibility.
+
+1. Before enabling, establish an eligible, restricted professional environment, enforce adult-only access and supported regions, and review data handling, disclosures and lawful use. A list of account IDs alone cannot establish these conditions. If the public audience cannot qualify, use a separate access-controlled deployment or assess a different service under its own terms.
+2. This implementation reserves real contextual scoring for an approved paid project. Confirm terms, retention, model availability, billing approval and remaining quota separately. The server cannot check the billing tier or verify age or location. No billing or hosting change was made during U31.
+3. After approval, use the existing protected backend configuration with `GEMINI_ENABLED=true`, `GEMINI_MODEL=gemini-3.1-flash-lite`, restricted `GEMINI_API_KEY` and `GEMINI_DAILY_LIMIT` at most 20. Set `GEMINI_SCORING_MODE=restricted-paid` and `GEMINI_SCORING_USERS` to comma-separated individually approved, verified account IDs. Never expose these settings in the client. The existing admin AI policy must permit scoring. The mode is an operator declaration, not a billing or compliance check.
+4. With separate authorization, validate synthetic inputs on an eligible staging instance using the new structured schema before any production promotion. Check evidence, localized consent, model score versus final score, fallbacks, provider health and daily counter. No release or production activation is implied. Remove the scoring mode and allowlist to disable this path, or disable Gemini entirely. No database migration required.
+
+### Baseline rollout
+
 Local candidate only. After approval, record deployment IDs, revision and protected settings. Preserve https://scamshield-tau-rust.vercel.app and existing projects. Check auto-deploy triggers before pushing.
 
 1. **Render baseline.** No mandatory new variables for rules-only operation. Preserve Node 24.19+ compatibility, `NODE_ENV=production`, `ORIGINS`, production `MONGODB_URI` targeting `scamshield_production`, `SECURITY_KEY`, `ORIGIN_SECRET` and platform port binding. Never copy local credentials. Preserve admin identities, MFA and indexes. No schema migration, reseeding or admin provisioning is planned.

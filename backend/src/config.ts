@@ -36,6 +36,11 @@ const config = z.strictObject({
     .strictObject({
       apiKey: z.string().trim().min(12),
       model: z.string().regex(/^gemini-[a-z0-9.-]{1,60}$/),
+      scoringUsers: z
+        .array(z.string().regex(/^[a-f0-9]{24}$/))
+        .min(1)
+        .max(100)
+        .optional(),
       daily: z.coerce.number().int().min(1).max(20),
     })
     .optional(),
@@ -109,6 +114,9 @@ export function configuration(env: NodeJS.ProcessEnv) {
             apiKey: env.GEMINI_API_KEY,
             model: env.GEMINI_MODEL,
             daily: env.GEMINI_DAILY_LIMIT ?? 20,
+            ...(env.GEMINI_SCORING_MODE === 'restricted-paid'
+              ? { scoringUsers: env.GEMINI_SCORING_USERS?.split(',').map((id) => id.trim()) ?? [] }
+              : {}),
           }
         : undefined,
     resend:

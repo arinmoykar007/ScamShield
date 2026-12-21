@@ -11,7 +11,7 @@ import {
   type Input,
 } from '../../../frontend/src/features/scans/analysis';
 import { requireThat } from '../core';
-export const release = 'v1.2.0-rules.2';
+export const release = 'v1.2.0-rules.3';
 export const language = z.enum(['en', 'hi', 'bn']);
 const text = z
   .string()
@@ -20,6 +20,7 @@ const text = z
 export const scanBody = z.strictObject({
   language,
   aiConsent: z.literal(true).optional(),
+  scoringConsent: z.literal('gemini-score-v1').optional(),
   reputationConsent: z.literal('public-domain-prefix-v1').optional(),
   contextConsent: z.literal('minimized-text-v1').optional(),
   input: z.discriminatedUnion('kind', [

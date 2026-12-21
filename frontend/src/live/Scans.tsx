@@ -1,6 +1,6 @@
 import { options } from '../features/scans/scanOptions';
 import { languages, languageNames } from '../locales/languages';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -32,6 +32,7 @@ import {
   notices,
   download,
   exportHistory,
+  get,
   type Query,
   str,
 } from '../services/live';
@@ -41,6 +42,7 @@ import {
   ocr,
   extractScreenshot,
   analyseLive,
+  assessments,
   type Result,
 } from '../services/analysis';
 import type { ScanRequest, Language } from '../services/contracts';
@@ -67,6 +69,23 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
   const { i18n } = useTranslation();
   const [extraction, set] = useState<z.infer<typeof ocr>>();
   const [validation, show] = useState('');
+  const [eligible, allowScoring] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    void get(
+      'scans/ai-eligibility',
+      z.object({ eligible: z.boolean() }),
+      undefined,
+      controller.signal,
+    )
+      .then((result) => {
+        if (!controller.signal.aborted) allowScoring(result.eligible);
+      })
+      .catch(() => {
+        /* Never opt in when eligibility cannot be established. */
+      });
+    return () => controller.abort();
+  }, []);
   const preference = member.preferences.language;
   const language = languages.find((code) => languageNames[code] === preference) ?? i18n.language;
   return (
@@ -172,6 +191,7 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
               false,
               signal,
               v.reputation === 'on',
+              eligible && v.scoring === 'on',
             ).catch((error) => {
               if (
                 error instanceof ApiError &&
@@ -204,6 +224,14 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             maxLength={5000}
             defaultValue={extraction?.text}
           />
+          {eligible && (
+            <label>
+              <input key={extraction?.attachmentId ?? kind} type="checkbox" name="scoring" />{' '}
+              {ui(
+                'Use Google Gemini for this scan. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.',
+              )}
+            </label>
+          )}
           {kind === 'URL' && (
             <label>
               <input type="checkbox" name="reputation" />{' '}
@@ -387,7 +415,17 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
         {'raw' in r && (
           <>
             <p lang={r.language}>{r.explanation}</p>
-            {reputation !== 'listed' && <p>{ui(guidance(r.ai.status))}</p>}
+            {r.ai.status === 'scored' && r.ai.classification ? (
+              <p>
+                {ui('Gemini assessment')} · {ui(assessments[r.ai.classification])} ·{' '}
+                {r.ai.modelScore}/100{' '}
+                {reputation === 'listed' && ui('A domain reputation match also applies.')}
+              </p>
+            ) : r.ai.status === 'scoring_fallback' ? (
+              <p>{ui('Gemini could not score this scan. Local rules were used.')}</p>
+            ) : (
+              reputation !== 'listed' && <p>{ui(guidance(r.ai.status))}</p>
+            )}
           </>
         )}
         {(r.kind === 'URL' || r.status === 'Partial') &&

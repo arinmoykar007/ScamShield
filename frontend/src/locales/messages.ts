@@ -1,4 +1,32 @@
 export const messages: Record<string, readonly [string, string]> = {
+  'Use Google Gemini for this scan. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.':
+    [
+      'इस जाँच में Google Gemini का उपयोग करें। जोखिम के आकलन के लिए सीमित पाठ (समीक्षित स्क्रीनशॉट पाठ या ईमेल विषय सहित) या URL संरचना के संकेत भेजें। निजी जानकारी न दें। सेवा उपलब्ध न होने पर नियम लागू होंगे।',
+      'এই স্ক্যানে Google Gemini ব্যবহার করুন। ঝুঁকি বিশ্লেষণের জন্য সীমিত লেখা (যাচাই করা স্ক্রিনশটের লেখা বা ইমেলের বিষয় সহ) বা URL গঠনের সংকেত পাঠান। ব্যক্তিগত তথ্য দেবেন না। পরিষেবা না পেলে নিয়ম প্রযোজ্য হবে।',
+    ],
+  'Gemini assessment': ['Gemini का आकलन', 'Gemini মূল্যায়ন'],
+  'Gemini could not score this scan. Local rules were used.': [
+    'Gemini इस जाँच का स्कोर नहीं दे सका। स्थानीय नियम इस्तेमाल हुए।',
+    'Gemini এই স্ক্যানের স্কোর দিতে পারেনি। স্থানীয় নিয়ম ব্যবহার করা হয়েছে।',
+  ],
+  'A domain reputation match also applies.': [
+    'डोमेन की प्रतिष्ठा का मिलान भी लागू हुआ।',
+    'ডোমেনের সুনামের মিলও প্রযোজ্য হয়েছে।',
+  ],
+  'Possible coercion': ['संभावित दबाव', 'সম্ভাব্য চাপ'],
+  'Possible credential phishing': [
+    'लॉगिन जानकारी चुराने का संभावित प्रयास',
+    'লগইন তথ্য চুরির সম্ভাব্য চেষ্টা',
+  ],
+  'Possible impersonation': ['संभावित फ़र्ज़ी पहचान', 'সম্ভাব্য ভুয়া পরিচয়'],
+  'Possible payment fraud': ['संभावित भुगतान धोखाधड़ी', 'সম্ভাব্য পেমেন্ট প্রতারণা'],
+  'Possible prize scam': ['संभावित इनाम का धोखा', 'সম্ভাব্য পুরস্কার প্রতারণা'],
+  'Suspicious link structure': ['संदिग्ध लिंक संरचना', 'সন্দেহজনক লিংকের গঠন'],
+  'Possible job or earnings scam': ['नौकरी या कमाई का संभावित धोखा', 'সম্ভাব্য চাকরি বা আয়ের প্রতারণা'],
+  'No clear scam signal in the supplied context': [
+    'दिए गए संदर्भ में धोखाधड़ी का कोई स्पष्ट संकेत नहीं',
+    'দেওয়া তথ্যে প্রতারণার স্পষ্ট সংকেত নেই',
+  ],
   'More than 5,000 characters detected. Crop the image into sections and scan each separately.': [
     '5,000 से अधिक अक्षर मिले। छवि को भागों में काटकर अलग-अलग स्कैन करें।',
     '৫,০০০টির বেশি অক্ষর পাওয়া গেছে। ছবিটি কয়েকটি অংশে কেটে আলাদাভাবে স্ক্যান করুন।',

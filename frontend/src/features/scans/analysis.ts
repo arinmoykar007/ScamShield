@@ -41,13 +41,13 @@ export const rules = [
   [
     'Urgent language',
     28,
-    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi|within (?:\d+|one|two|an?) (?:minutes?|hours?)|tonight|deadline|today|by (?:today|midnight|noon|\d)|delet(?:e|ed|ion)|disconnect(?:ed|ion)?|deactivat(?:e|ed|ion)|cut off|do not tell anyone|keep (?:this|it) confidential)\b|काट|कट जाए|आज ही|किसी को मत बता|বিচ্ছিন্ন|কেটে|আজই|तुरंत|अभी|बंद हो|ब्लॉक हो|ব্লক করা|এখনই|বন্ধ হবে/i,
+    /\b(?:urgent(?:ly)?|immediately|act now|right now|now|suspend\w*|suspension|blocked|locked|last chance|final warning|keep (?:this|it) secret|keep it between us|abhi|within (?:\d+|one|two|an?) (?:minutes?|hours?)|tonight|deadline|today|by (?:today|midnight|noon|\d)|delet(?:e|ed|ion)|disconnect(?:ed|ion)?|deactivat(?:e|ed|ion)|cut off|do not tell anyone|keep (?:this|it) confidential)\b|काट|कट जाए|आज ही|किसी को मत बता|বিচ্ছিন্ন|কেটে|আজই|तुरंत|अभी|बंद हो|ब्लॉक हो|ব্লক করা|এখনই|বন্ধ হবে/i,
     'Time pressure can discourage verification.',
   ],
   [
     'Sensitive information',
     80,
-    /\b(?:passwords?|otp|pin|cvv|verification code|one[- ]time (?:code|password)|passcode|bank details|seed phrase|2fa(?: code)?|security code|passw[o0]rd|o[ .-]?t[ .-]?p|card (?:number|details)|account number|bank account details|banking details|net banking credentials|login credentials|authentication (?:code|information|details)|debit card details)\b|बैंक विवरण|কার্ড নম্বর|पासवर्ड|ओटीपी|पिन|পিন|ওটিপি|পাসওয়ার্ড|পাসওয়ার্ড/i,
+    /\b(?:passw[o0]rds?(?!\s+reset\s+request\b)|otps?|pins?|cvv|verification codes?|one[- ]time (?:code|password)|passcode|bank details|seed phrase|2fa(?: code)?|security code|o[ .-]?t[ .-]?p|card (?:number|details)|account number|bank account details|banking details|net banking credentials|login credentials|authentication (?:codes?|information|details)|debit card details)\b|बैंक विवरण|কার্ড নম্বর|पासवर्ड|ओटीपी|पिन|পিন|ওটিপি|পাসওয়ার্ড|পাসওয়ার্ড/i,
     'Never share passwords or one-time codes.',
   ],
   [
@@ -78,7 +78,7 @@ export const rules = [
 ] as const;
 
 const request =
-  /\b(?:send|share|provide|enter|reply with|tell|confirm|submit|give|forward|disclose|text me|bhejo|batao|pathan|din|karo|shar(?:es|ing)|sending|providing|request(?:s|ed|ing)?|ask(?:s|ed|ing)?|demands?|demanded|requires?|collect(?:s|ing)?|supply|type|reveal|read out|mail|whatsapp|de do|bataiye|boliye|bhejna|dena)\b|मांग|माँग|चाहिए|देना|চাইছে|চেয়েছে|চেয়েছে|দিতে|পাঠাতে|भेज|बताए|बताय|साझा कर|शेयर कर|बताइ|दें|दर्ज करें|(?:^|\s)দিন|পাঠা|বলুন|জানান|শে(?:য়|য়)ার কর/i;
+  /\b(?:send|share|provide|enter|(?:reply|respond)\s+(?:to\s+(?:us|me)\s+)?with|tell|confirm|submit|give|forward|disclose|text me|bhejo|batao|pathan|din|karo|shar(?:es|ing)|sending|providing|request(?:s|ed|ing)?|ask(?:s|ed|ing)?|demands?|demanded|requires?|collect(?:s|ing)?|supply|type|reveal|read out|mail|whatsapp|de do|bataiye|boliye|bhejna|dena)\b|मांग|माँग|चाहिए|देना|চাইছে|চেয়েছে|চেয়েছে|দিতে|পাঠাতে|भेज|बताए|बताय|साझा कर|शेयर कर|बताइ|दें|दर्ज करें|(?:^|\s)দিন|পাঠা|বলুন|জানান|শে(?:য়|য়)ার কর/i;
 const protective =
   /\b(?:never|do not|don't|don’t|must not|should not|will not|won't|avoid(?!\s+(?:closure|suspension|deactivation|penalties|being blocked|account lock))|mat|na kare|no need to|not to|do not ever|will never|would never|not required)\b|(?:^|\s)न (?:दें|भेज|करें|बता)|मत |नहीं|(?:^|\s)না(?:\s|[।.!?,]|$)|নয়/i;
 const recruitment =
@@ -206,6 +206,15 @@ function dangerousFee(nearby: string) {
   );
 }
 
+// "Avoid" can introduce a threatened outcome rather than a warning about disclosure.
+// Strip only that use from the negation check, leaving all other warnings intact.
+const avoidConsequence =
+  /\bavoid\s+(?:(?:a|an|the|your|permanent|temporary|immediate|bank|account|card|service|access|being|getting)\s+){0,5}(?:suspension|closure|deactivation|termination|lockout|blocking|blocked|locked|suspended|loss of access)\b/gi;
+const indirectCredential =
+  /\b(?:(?:we|i)\s+(?:need|require)\s+your\s+(?:(?:banking|login|atm|bank)\s+)?(?:password|pin|otp|authentication code)(?!\s+(?:reset|policy|requirements?))|(?:password|pin|otp|2fa code|authentication code|verification code|passcode)\s+(?:(?:is|are|will be)\s+)?(?:needed|required|requested|must be (?:sent|shared|provided|entered|confirmed)))\b/i;
+const credentialWarning =
+  /\b(?:if (?:you are |you're )?asked to|(?:(?:does|did|would) not|doesn't|shouldn't|mustn't|no one should) (?:ask|request|require|need|send|share|reply|enter|confirm|provide)|no need for|security awareness|phishing awareness|fraud prevention|scammers? (?:may |will |often )?(?:tell|request|demand))\b/i;
+
 // Negation applies to one instruction. Look across adjacent clauses only for
 // corroborating evidence such as a job offer preceding a request for money.
 function contextWeight(index: number, match: string, phrase: string, nearby: string) {
@@ -216,14 +225,21 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
     .replace(confidential, '')
     .replace(/\b(?:do not|don't|never) (?:ignore|miss|fail|forget)\b/gi, '')
     .replace(/\b(?:do not|don't|never) (?:delay|wait|hesitate)\b/gi, '');
-  if (protective.test(instruction) || educational.test(instruction)) return 0;
+  const secret = rules[1][2].test(phrase);
+  const suspension = index === 0 && /^suspension$/i.test(match);
+  const credentialContext = suspension || (secret && (index === 0 || index === 1));
+  if (
+    protective.test(credentialContext ? instruction.replace(avoidConsequence, '') : instruction) ||
+    educational.test(instruction) ||
+    (credentialContext && credentialWarning.test(instruction))
+  )
+    return 0;
   const cutoff = utility.test(nearby) && threat.test(nearby);
   const coercion =
     threat.test(nearby) && (cutoff || /account|service|access|बैंक|खाता|অ্যাকাউন্ট/i.test(nearby));
   const urgent = rules[0][2].test(
-    phrase.replace(/\b(?:today|deadline|by (?:today|midnight|noon|\d)|tonight)\b/gi, ''),
+    phrase.replace(/\b(?:suspension|today|deadline|by (?:today|midnight|noon|\d)|tonight)\b/gi, ''),
   );
-  const secret = rules[1][2].test(phrase);
   const notification =
     /\b(?:does not|did not|doesn't) (?:request|ask for) (?:your )?(?:bank details|password|pin|otp)\b(?!.*\b(?:send|include|reply|provide|attach|share)\b)|(?:we|bank|support) (?:will )?(?:never|does not|doesn't) ask|do not disclose|was sent to|we have sent|we've sent|your (?:otp|code) expires/i;
   const action =
@@ -236,9 +252,8 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
           phrase,
         )) ||
       requestedBn.test(phrase) ||
-      /(?:otp|pin|password|2fa code) (?:is |are )?(?:needed|required|requested|चाहिए|भेजो|दिन|দাও)/i.test(
-        phrase,
-      )) &&
+      indirectCredential.test(phrase) ||
+      /(?:otp|pin|password|2fa code) (?:is |are )?(?:चाहिए|भेजो|দিন|দাও)/i.test(phrase)) &&
     !/\b(?:we|will|have|was|just) (?:sent|send)\b|(?:otp|code) (?:has been |was )?sent|(?:enter|type).{0,40}(?:official app|on your device)|(?:reset|change|forgot) (?:your )?password|(?:otp|code) (?:is )?\d{4,8}/i.test(
       phrase,
     );
@@ -249,6 +264,7 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
     !/expires?|valid|generated|received|sent|is\s+\d/i.test(phrase);
   switch (index) {
     case 0:
+      if (suspension) return 28;
       if (deadline.test(match) && dangerousFee(nearby) && !threat.test(match)) return 18;
       if (
         /reminder|due date|scheduled|regular bill/i.test(phrase) &&
@@ -275,7 +291,7 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
         const types = [
           /(?<!one[- ]time )password|पासवर्ड|পাসও/i,
           /o[ .-]?t[ .-]?p|2fa|one.time|ओटीपी|ওটিপি/i,
-          /\bpin\b|पिन|পিন/i,
+          /\bpins?\b|पिन|পিন/i,
           /cvv/i,
         ];
         if (types.filter((re) => re.test(phrase)).length >= 2) return 80;
@@ -430,15 +446,25 @@ export function detect(input: Input) {
         record(2, 32, offset + claim.index!, claim[0]);
     }
   }
-  return hits.map((hit) => {
-    const i = hit.start - offset;
-    const start = positions[i];
-    return {
-      ...hit,
-      start: offset + start,
-      match: source.slice(start, positions[i + hit.match.length - 1] + 1),
-    };
-  });
+  // A suspension notice alone is not a demand. Require a nearby, independently
+  // validated solicitation, even if a comma separates the threat and request.
+  const demands = hits.filter((hit) => hit.index === 1 && hit.weight >= 65);
+  return hits
+    .filter(
+      (hit) =>
+        hit.index !== 0 ||
+        !/^suspension$/i.test(hit.match) ||
+        demands.some((d) => Math.abs(d.start - hit.start) <= 125),
+    )
+    .map((hit) => {
+      const i = hit.start - offset;
+      const start = positions[i];
+      return {
+        ...hit,
+        start: offset + start,
+        match: source.slice(start, positions[i + hit.match.length - 1] + 1),
+      };
+    });
 }
 export type Status = 'Completed' | 'Partial' | 'Failed' | 'Unavailable';
 export function analyse(

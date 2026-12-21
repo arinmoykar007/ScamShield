@@ -64,6 +64,16 @@ export async function extractScreenshot(data: FormData, signal: AbortSignal) {
   // Older servers returned the same response for disabled and empty OCR.
   return 'Text extraction is unavailable. Enter text manually or try again later.';
 }
+export const assessments = {
+  coercion: 'Possible coercion',
+  phishing: 'Possible credential phishing',
+  impersonation: 'Possible impersonation',
+  payment_fraud: 'Possible payment fraud',
+  prize_scam: 'Possible prize scam',
+  suspicious_link: 'Suspicious link structure',
+  job_scam: 'Possible job or earnings scam',
+  ordinary: 'No clear scam signal in the supplied context',
+} as const;
 const response = summary.extend({
   persisted: bool,
   reputation: z.enum(['listed', 'no_match', 'unknown', 'unavailable']).optional(),
@@ -72,7 +82,12 @@ const response = summary.extend({
   explanation: str,
   recommendations: str.array(),
   structure: z.array(z.object({ code: str, reason: str })),
-  ai: z.object({ status: str, priorityEvidence: num.nullable() }),
+  ai: z.object({
+    status: str,
+    priorityEvidence: num.nullable(),
+    classification: z.enum(Object.keys(assessments) as (keyof typeof assessments)[]).optional(),
+    modelScore: num.int().min(0).max(100).optional(),
+  }),
   evidence: z.array(
     z.object({
       label: z.enum(rules.map((r) => r[0])),
@@ -99,6 +114,7 @@ export async function analyseLive(
   ai: boolean,
   signal: AbortSignal,
   reputation = false,
+  scoring = false,
 ) {
   if (validate(input)) throw new ApiError('validation');
   const raw = original(input);
@@ -111,7 +127,7 @@ export async function analyseLive(
         ...(reputation && input.kind === 'URL'
           ? { reputationConsent: 'public-domain-prefix-v1' }
           : {}),
-        ...(ai ? { aiConsent: true } : {}),
+        ...(scoring ? { scoringConsent: 'gemini-score-v1' } : ai ? { aiConsent: true } : {}),
       },
       'POST',
       signal,
@@ -119,6 +135,11 @@ export async function analyseLive(
   );
   if (
     result.kind !== input.kind ||
+    (result.ai.status === 'scored' &&
+      (!scoring ||
+        !result.ai.classification ||
+        result.ai.modelScore === undefined ||
+        (result.reputation !== 'listed' && result.ai.modelScore !== result.score))) ||
     result.language !== language ||
     result.highlights.some(
       (h) =>

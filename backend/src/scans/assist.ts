@@ -16,6 +16,13 @@ import type { evaluate } from './engine';
 import { isIP } from 'node:net';
 import { domainToUnicode } from 'node:url';
 import ipaddr from 'ipaddr.js';
+import {
+  scoringInput,
+  scoringRequest,
+  verifyScore,
+  type Scorer,
+  type ScoringDocument,
+} from './scoring';
 
 type Result = ReturnType<typeof evaluate>;
 type Context = {
@@ -113,20 +120,25 @@ const instructions = {
     'লিংক এড়িয়ে অফিসিয়াল অ্যাপ ব্যবহার করুন।',
   ],
 };
-export function gemini(config: NonNullable<Config['gemini']>): AiProvider & ContextProvider {
+export function gemini(
+  config: NonNullable<Config['gemini']>,
+): AiProvider & ContextProvider & Scorer {
   const run = gate('ai', 15);
   return {
+    score(document, signal, user) {
+      return run(user, signal, () => send(document, signal, scoringRequest));
+    },
     review(document, signal) {
-      return run('context', signal, () => send(document, signal, true));
+      return run('context', signal, () => send(document, signal, contextualRequest));
     },
     analyze(context, signal, user = 'labels') {
-      return run(user, signal, () => send(context, signal, false));
+      return run(user, signal, () => send(context, signal));
     },
   };
   async function send(
-    context: Context | ContextDocument,
+    context: Context | ContextDocument | ScoringDocument,
     signal: AbortSignal,
-    contextual: boolean,
+    contextual?: typeof contextualRequest | typeof scoringRequest,
   ) {
     signal.throwIfAborted();
     await reserve(day.format(Date.now()), Math.min(20, config.daily));
@@ -141,7 +153,7 @@ export function gemini(config: NonNullable<Config['gemini']>): AiProvider & Cont
         redirect: 'error',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': config.apiKey },
         body: JSON.stringify({
-          ...(contextual ? { systemInstruction: contextualRequest.systemInstruction } : {}),
+          ...(contextual ? { systemInstruction: contextual.systemInstruction } : {}),
           contents: [
             {
               parts: [
@@ -163,7 +175,7 @@ export function gemini(config: NonNullable<Config['gemini']>): AiProvider & Cont
             maxOutputTokens: 512,
             responseMimeType: 'application/json',
             responseJsonSchema: contextual
-              ? contextualRequest.schema
+              ? contextual.schema
               : {
                   type: 'object',
                   properties: {
@@ -232,6 +244,7 @@ export async function assist(
   reputation?: Reputation,
   url?: string,
   user?: string,
+  prediction?: NonNullable<ReturnType<typeof verifyScore>>,
 ) {
   const { weights, ...assessment } = result;
   const labels = result.evidence.map((e) => e.label);
@@ -319,6 +332,7 @@ export async function assist(
   );
   const first = priority >= 0 ? priority : leading;
   if (actions.length) actions.unshift(...actions.splice(first, 1));
+  if (prediction) actions.unshift(...prediction.plan.map((i) => instructions[contexts[i]][lang]));
   let reputationStatus: Verdict = 'unknown';
   const host = url && publicHost(url);
   if (host && eligibleRoot(host) && reputation) {
@@ -356,15 +370,25 @@ export async function assist(
       bn: 'নিয়ম ও ডোমেনের সুনামের তথ্য থেকে এই অনুমান করা হয়েছে।',
     }[result.language];
   }
+  const explanationText = prediction
+    ? [
+        ...prediction.explanation.map((i) => rationale[contexts.indexOf(contexts[i])][lang]),
+        result.explanation,
+      ].join(' ')
+    : explanation;
   return {
     ...assessment,
-    explanation: reputationStatus === 'listed' ? assessment.explanation : explanation,
+    explanation:
+      reputationStatus === 'listed' && !prediction ? assessment.explanation : explanationText,
     structure: result.structuralIndicators.map((code) => ({
       code,
       reason: structuralReasons[code],
     })),
-    method:
-      reputationStatus === 'listed'
+    method: prediction
+      ? reputationStatus === 'listed'
+        ? 'gemini+reputation'
+        : 'gemini'
+      : reputationStatus === 'listed'
         ? 'rules+reputation'
         : result.method === 'hybrid'
           ? 'hybrid'
@@ -372,7 +396,10 @@ export async function assist(
             ? 'ai-assisted'
             : 'rules',
     ai: {
-      status: result.method === 'hybrid' ? 'assisted' : status,
+      status: prediction ? 'scored' : result.method === 'hybrid' ? 'assisted' : status,
+      ...(prediction
+        ? { classification: prediction.classification, modelScore: prediction.result.score }
+        : {}),
       priorityEvidence: priority >= 0 ? priority : null,
     },
     reputation: reputationStatus,
@@ -394,8 +421,49 @@ export async function analyzeScan(
   contextual?: ContextProvider,
   reputation?: Reputation,
   user?: string,
+  scorer?: Scorer,
 ) {
   const { input } = data;
+  if (data.scoringConsent) {
+    // This consent never falls through to a second Gemini call. Reputation
+    // has independent consent and still runs after timeout or invalid output.
+    const started = Date.now();
+    let status = 'ineligible';
+    let prediction: ReturnType<typeof verifyScore>;
+    const url = input.kind === 'URL' ? input.text : undefined;
+    if (scorer && user && base.score !== null && (!url || publicHost(url))) {
+      const payload = scoringInput(base, input);
+      if (payload) {
+        const timed = AbortSignal.any([signal, AbortSignal.timeout(8000)]);
+        try {
+          const output = await bounded(timed, () => scorer.score(payload.document, timed, user));
+          timed.throwIfAborted();
+          prediction = verifyScore(base, input, payload, output);
+          if (!prediction) {
+            status = 'invalid_response';
+            record('ai', 'invalid_response', started);
+          }
+        } catch {
+          status = 'unavailable';
+        }
+      }
+    }
+    const result = await assist(
+      prediction?.result ?? base,
+      false,
+      undefined,
+      signal,
+      data.reputationConsent
+        ? (reputation ?? { lookup: async () => 'unavailable' as const })
+        : undefined,
+      url,
+      user,
+      prediction,
+    );
+    return prediction
+      ? result
+      : { ...result, ai: { status: 'scoring_fallback', reason: status, priorityEvidence: null } };
+  }
   if (!data.contextConsent || input.kind === 'URL')
     return assist(
       base,

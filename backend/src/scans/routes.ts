@@ -36,6 +36,23 @@ export function scanRoutes(api: Routes) {
   ocrRoutes(api);
   const reputation = c.safeBrowsing ? safeBrowsing(c.safeBrowsing) : undefined;
   const ai = c.gemini ? gemini(c.gemini) : undefined;
+  const eligible = (id: string, verified: boolean) =>
+    verified && c.gemini?.scoringUsers?.includes(id) === true;
+  add(
+    'get',
+    '/scans/ai-eligibility',
+    'Check access to Gemini scoring',
+    undefined,
+    authenticated,
+    async (req, res) => {
+      const { user } = state(req);
+      res.json({
+        eligible:
+          eligible(user.id, user.verified) &&
+          (await Policy.findOne(singleton))?.aiEnabled !== false,
+      });
+    },
+  );
   add(
     'post',
     '/scans',
@@ -64,7 +81,7 @@ export function scanRoutes(api: Routes) {
       const supplementalSignals = await supplemental(policy?.active, original(data.input));
       if (supplementalSignals) base.ruleVersion += '+' + supplementalSignals.release;
       const result = {
-        // No contextual provider for private scans. Unpaid terms prohibit private data.
+        // Per-request authorization is independent of the client capability check.
         ...(await analyzeScan(
           base,
           data,
@@ -73,6 +90,7 @@ export function scanRoutes(api: Routes) {
           undefined,
           reputation,
           user.id,
+          policy?.aiEnabled !== false && eligible(user.id, user.verified) ? ai : undefined,
         )),
         supplemental: supplementalSignals,
       };

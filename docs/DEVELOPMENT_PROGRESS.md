@@ -2,6 +2,20 @@
 
 ## Current status
 
+### U31 extension · Gemini scoring implemented locally, activation blocked
+
+The server uses a separate per-scan opt-in, verified account allowlist and the existing administrator switch. Eligible scans request a model-authored score, classification, clause references, points, explanation codes and ordered actions. Validated codes render localized guidance. The corrected rules still run for validation and fallback. Unsupported references, invalid totals, weaker risk bands and reduced URL scores fail closed. An independently consented Safe Browsing listing retains its floor. See the [API](API_REFERENCE.md) and [activation conditions](B24_DEPLOYMENT.md#u31-gemini-scoring).
+
+Sixteen new backend tests passed with synthetic fixtures, including the authenticated API, all four scanner types, privacy filtering, score changes, denied access, quota accounting, model rejection and reputation fallback. The focused frontend consent test passed. Local production-build browser checks at 1440 and 390 pixels showed an unchecked consent box and distinguished a simulated score of 94 from a 93-point rules fallback on HTTP 503. No retries. Backend and frontend compilation, TypeScript and affected lint checks passed. No live model score or accuracy claim. The model contract still requires authorized live verification.
+
+### U31 · local credential detection correction awaiting approval
+
+The owner identified deployed revision `ec6cd93`. Its compiled `v1.2.0-rules.2` engine reproduced 28/100 on the supplied bank alert for Message, Email and reviewed Screenshot text. The warning filter interpreted avoiding a threatened consequence as avoiding disclosure. The local `v1.2.0-rules.3` revision distinguishes those cases, recognizes indirect requests and requires a nearby validated solicitation for suspension evidence. Each scanner returned 100/100 without AI. The blocked-account threat contributed 28 points and the credential list contributed the remaining 72 under the existing cap.
+
+Focused verification passed 123 backend and 3 frontend tests, including 31 new tests covering the incident, independent variations and legitimate notices. Multilingual OCR checks used local images. Reputation checks used fixtures. TypeScript, affected lint and formatting, backend compilation and live-mode frontend build passed. No hosted retest, provider calls, release or deployment. Earlier evaluation metrics belong to their original rule versions.
+
+## Previous release preparation
+
 ### v1.2.0 U25–U30 · local candidate for owner review
 
 2026-12-21. Approved U19–U24 checkpoint `efd78f8b2a2b32e67bf6ff8ca75cd044d15b289b` follows `63e0252` and `e1cdbe2`. The v1.0.0 tag remains unchanged.

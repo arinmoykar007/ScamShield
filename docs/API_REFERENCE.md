@@ -1,5 +1,11 @@
 # HTTP API reference · v1.0.0
 
+## U31 extension · disabled by default
+
+Authenticated `GET /api/v1/scans/ai-eligibility` returns an `eligible` boolean for displaying consent. The server checks the verified account, server allowlist and admin policy again on submission. Eligibility does not guarantee a provider result. `POST /api/v1/scans` accepts optional `scoringConsent: "gemini-score-v1"` for this submission only. This path takes precedence over older AI fields and cannot retry through them. Reputation consent remains independent.
+
+Gemini receives reduced clauses for messages, email subject/body or reviewed OCR text. URL requests supply structural codes only. The response uses `ai.status=scored`, `ai.classification`, `ai.modelScore` and `method=gemini` or `gemini+reputation`. The final score can exceed the model score when a separately authorized Google listing imposes its floor. `scoring_fallback` identifies local assessment after ineligibility, unavailability or a rejected model result. No consent means no scoring call. Historical summaries keep the rule version suffix `+gemini.1` only for accepted predictions.
+
 ## v1.2.0 local candidate delta
 
 The API prefix remains `/api/v1`. Existing authenticated `POST /scans` inputs work without external consent. Use the existing session and CSRF protections. Optional fields are top-level and omitted by default.

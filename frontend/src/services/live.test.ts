@@ -120,15 +120,28 @@ it('does not infer AI consent and rejects mismatched source offsets', async () =
       Response.json({ ...data, highlights: [{ start: 1, end: 6, evidenceIndex: 0 }] }),
     );
   vi.stubGlobal('fetch', send);
-  const scan = () =>
+  const scan = (scoring = false) =>
     analyseLive(
       { kind: 'Message', text: 'Urgent test' },
       'en',
       false,
       new AbortController().signal,
+      false,
+      scoring,
     );
   expect((await scan()).score).toBe(28);
   expect(send.mock.calls[0][1]?.body).not.toContain('aiConsent');
+  expect(send.mock.calls[0][1]?.body).not.toContain('scoringConsent');
+  await expect(scan()).rejects.toMatchObject({ code: 'invalidResponse' });
+  const scored = {
+    ...data,
+    ai: { status: 'scored', priorityEvidence: null, modelScore: 28, classification: 'coercion' },
+  };
+  send.mockResolvedValueOnce(Response.json(scored)).mockResolvedValueOnce(Response.json(scored));
+  expect((await scan(true)).ai.status).toBe('scored');
+  expect(JSON.parse(String(send.mock.calls[2][1]?.body))).toMatchObject({
+    scoringConsent: 'gemini-score-v1',
+  });
   await expect(scan()).rejects.toMatchObject({ code: 'invalidResponse' });
 });
 
