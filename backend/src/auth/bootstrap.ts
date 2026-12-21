@@ -8,7 +8,7 @@ import { grantAdministrator } from './admin';
 import { email, hash, newSecret, password, recoveryCodes, seal, step } from './security';
 
 const target = 'scamshield_production';
-type Operator = {
+export type Operator = {
   stage?(
     step:
       | 'database confirmation'
@@ -122,6 +122,16 @@ export async function bootstrapTerminal(
   mode: '--check' | '--confirm',
   stage: Operator['stage'],
 ) {
+  const operation = mode === '--check' ? bootstrapCheck : bootstrapFirst;
+  await privateTerminal(c, (io) => operation(c, { ...io, stage }));
+  process.stdout.write(
+    mode === '--check'
+      ? 'Read-only bootstrap prerequisites passed. No account created.\n'
+      : 'Initial administrator provisioned. Sign in with a new authenticator code.\n',
+  );
+}
+
+export async function privateTerminal(c: Config, run: (io: Operator) => Promise<void>) {
   requirePrivateTerminal(c);
   const { stdin, stdout } = process;
   // Suppress readline's echo, editing redraws and history. Display setup material
@@ -144,9 +154,7 @@ export async function bootstrapTerminal(
     '\x1b[?1049h\x1b[2J\x1b[HPrivate setup. Input hidden. Ctrl+C cancels before commit.\n',
   );
   try {
-    const operation = mode === '--check' ? bootstrapCheck : bootstrapFirst;
-    await operation(c, {
-      stage,
+    await run({
       async ask(label) {
         stdout.write(label + ' > ');
         const answer = await rl.question('', { signal });
@@ -161,9 +169,4 @@ export async function bootstrapTerminal(
     rl.close();
     stdout.write('\x1b[2J\x1b[H\x1b[?1049l');
   }
-  stdout.write(
-    mode === '--check'
-      ? 'Read-only bootstrap prerequisites passed. No account created.\n'
-      : 'Initial administrator provisioned. Sign in with a new authenticator code.\n',
-  );
 }

@@ -1,5 +1,52 @@
 ﻿# B24 deployment settings and B28 rollout checklist
 
+## U33 owner-only Groq grant
+
+After release approval, deploy the reviewed backend with all AI and email delivery disabled. No frontend change or migration is needed. Use only the owner's own regular account. In a separate signed-in browser profile, match its active `/api/v1/auth/current` ID and member role with the administrator directory, the original registration records and the owner's private credentials. Do not export a session response. Independently establish adulthood (18+ and local majority) before attesting. The CLI checks account control and records the operator's approval. It cannot establish legal age or mailbox ownership. Never collect another person's password.
+
+Only after authorization for production writes, use a trusted private terminal without recording, transcription, screen sharing or redirected input. Use the approved checkout and installed dependencies. Compare HEAD to the deployed U33 revision. Use the existing authorized Atlas network path. Build before entering secrets.
+
+```powershell
+Set-Location 'C:\Projects\ScamShield'
+git status --short
+git rev-parse HEAD
+# Stop if there are changes or HEAD differs from the deployed U33 revision.
+Set-Location .\backend
+.\node_modules\.bin\tsc.cmd -p tsconfig.build.json
+if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
+```
+
+In that fresh PowerShell process run the following. Choose exactly one operation. All secret prompts use the current production values. Do not load the development .env or supply the Groq key. Closing this dedicated shell after the command clears process settings.
+
+```powershell
+$operation = Read-Host 'Type grant or revoke'
+if ($operation -cnotin 'grant','revoke') { throw 'Invalid operation' }
+$env:NODE_ENV = 'production'
+$env:ORIGINS = 'https://scamshield-tau-rust.vercel.app'
+$env:GEMINI_ENABLED = 'false'
+$env:GROQ_ENABLED = 'false'
+$env:OPENROUTER_ENABLED = 'false'
+$env:RESEND_ENABLED = 'false'
+try {
+    foreach ($field in 'MONGODB_URI','SECURITY_KEY','ORIGIN_SECRET') {
+        $value = Read-Host "Existing production $field" -AsSecureString
+        try {
+            [Environment]::SetEnvironmentVariable($field, [Net.NetworkCredential]::new('', $value).Password, 'Process')
+        } finally { $value.Dispose() }
+    }
+    node .\dist\backend\src\cli.js pilot "--$operation"
+    if ($LASTEXITCODE -ne 0) { throw 'Stop and check the audit before retrying' }
+} finally {
+    foreach ($field in 'MONGODB_URI','SECURITY_KEY','ORIGIN_SECRET') {
+        [Environment]::SetEnvironmentVariable($field, $null, 'Process')
+    }
+}
+```
+
+Confirm `scamshield_production`, administrator sign-in email and password, checked member ID and member sign-in email. For a grant supply the member password, then type `I OWN THIS ACCOUNT AND AM 18+`. Use the member authenticator if enrolled. Otherwise add a separate member TOTP entry (SHA1, six digits, 30 seconds), enter a valid code within five minutes and vault the eight recovery codes. Type `GRANT GROQ` then enter a fresh administrator TOTP. The CLI expires after 15 minutes. Confirm `pilot.groq.granted` in the audit and log in again with a fresh member code. Check that verified remains false and twoFactorEnabled is true.
+
+Only after provider approval use the Render settings below with this member ID alone. Check Admin AI policy, consent and eligibility. A Groq outage routes this pilot to rules. Revocation uses the same procedure with `revoke`, `REVOKE GROQ` and fresh administrator TOTP. It requires no member factor, leaves MFA intact and takes effect on subsequent requests without restart. Check `pilot.groq.revoked` and remove the ID from Render (disable Groq when removing the last ID). Already transmitted requests cannot be recalled. Password changes, MFA removal and suspension invalidate the grant. Reapproval is then required. Standard verified-account policy still applies if email is actually verified later.
+
 ## U32 restricted scoring
 
 The [Groq Services Agreement](https://console.groq.com/docs/legal/services-agreement) §§2–4 and 6 allows integration into a customer application. Direct service access requires age 18+. For an application likely to reach minors, the customer must separately address applicable minor-use and privacy law. Do not assume email verification proves age. The adult pilot allowlist and per-scan checkbox are ScamShield safeguards. Groq requires input rights, necessary consents and notices, account protection, applicable model terms and lawful processing including transfers under the [DPA](https://console.groq.com/docs/legal/customer-data-processing-addendum). ZDR does not supply those rights.

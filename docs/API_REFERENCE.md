@@ -1,5 +1,9 @@
 # HTTP API reference · v1.0.0
 
+## U33 Groq pilot exception
+
+The [owner-only CLI grant](B24_DEPLOYMENT.md#u33-owner-only-groq-grant) provides a separate Groq-only eligibility path for the explicitly approved unverified member with MFA. The server also checks current security epoch, role, Groq allowlist and admin policy. It accepts only multi-provider scoring consent for this grant. There is no public grant API and no change to the email verification flag.
+
 ## U32 multi-provider scoring · disabled by default
 
 Use the authenticated eligibility check below and explicit per-scan `scoringConsent: "multi-score-v1"` for automatic provider selection. Each provider requires its own verified account allowlist. Older consent remains Gemini-only. No client provider selection is accepted. Only reduced clauses or URL structure codes are eligible. Accepted assessments use `ai.status=scored`, `method=ai-scored` or `ai+reputation` and suffix `+ai.1`. Uncertain or unsupported results cannot replace the rules. A generic `scoring_fallback` discloses local scoring without provider details.

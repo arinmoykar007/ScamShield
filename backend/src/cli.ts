@@ -17,6 +17,8 @@ const hints = new Map<unknown, string>([
   ['password_mismatch', 'Password confirmation did not match.'],
   ['invalid_proof', 'Authenticator verification failed. Check device time.'],
   ['invalid_code', 'Invalid or expired enrollment code.'],
+  ['pilot_ineligible', 'Check the member, grant state and administrator eligibility.'],
+  ['stale_account', 'Account changed. Recheck eligibility before retrying.'],
   ['ABORT_ERR', 'Input cancelled or timed out.'],
 ]);
 
@@ -53,6 +55,22 @@ export async function run(args: string[], env: NodeJS.ProcessEnv) {
       stage = 'database readiness ping';
       if (!(await ready())) throw Error();
     };
+    if (task === 'pilot') {
+      if (!c.production || args.length !== 2 || (option !== '--grant' && option !== '--revoke'))
+        throw Error();
+      const { requirePrivateTerminal, privateTerminal } = await import('./auth/bootstrap');
+      const { pilot } = await import('./auth/pilot');
+      requirePrivateTerminal(c);
+      await connectAtlas();
+      stage = 'Groq pilot authorization (check audit before retrying)';
+      await privateTerminal(c, (io) => pilot(c, option, io));
+      console.log(
+        option === '--grant'
+          ? 'Groq pilot granted. Sign in again with MFA.'
+          : 'Groq pilot revoked. MFA retained.',
+      );
+      return;
+    }
     if (task === 'bootstrap') {
       if (!c.production || args.length !== 2 || (option !== '--confirm' && option !== '--check'))
         throw Error();

@@ -4,7 +4,7 @@ import { Policy, singleton, supplemental } from '../admin/governance';
 import { original } from '../../../frontend/src/features/scans/analysis';
 import { notify } from '../member/inbox';
 import mongoose, { Types } from 'mongoose';
-import { Scan, User } from '../database';
+import { Scan, User, type Account } from '../database';
 import {
   authenticated,
   limit,
@@ -38,6 +38,19 @@ export function scanRoutes(api: Routes) {
   const reputation = c.safeBrowsing ? safeBrowsing(c.safeBrowsing) : undefined;
   const ai = c.gemini ? gemini(c.gemini) : undefined;
   const providers = pool(c);
+  // state(req) loads the current account and security epoch on every request.
+  const scorer = (user: Account, legacy = false) =>
+    providers.forUser(
+      user.id,
+      user.verified,
+      ai,
+      legacy,
+      !user.verified &&
+        user.role === 'user' &&
+        !user.suspended &&
+        !!user.totp &&
+        user.groqPilotEpoch === user.epoch,
+    );
   add(
     'get',
     '/scans/ai-eligibility',
@@ -47,9 +60,7 @@ export function scanRoutes(api: Routes) {
     async (req, res) => {
       const { user } = state(req);
       res.json({
-        eligible:
-          !!providers.forUser(user.id, user.verified, ai) &&
-          (await Policy.findOne(singleton))?.aiEnabled !== false,
+        eligible: !!scorer(user) && (await Policy.findOne(singleton))?.aiEnabled !== false,
       });
     },
   );
@@ -86,7 +97,7 @@ export function scanRoutes(api: Routes) {
           base,
           data,
           cancellation(res),
-          policy?.aiEnabled === false || !ai
+          policy?.aiEnabled === false || !ai || !user.verified
             ? undefined
             : {
                 async analyze(context, signal) {
@@ -98,12 +109,7 @@ export function scanRoutes(api: Routes) {
           reputation,
           user.id,
           policy?.aiEnabled !== false
-            ? providers.forUser(
-                user.id,
-                user.verified,
-                ai,
-                data.scoringConsent === 'gemini-score-v1',
-              )
+            ? scorer(user, data.scoringConsent === 'gemini-score-v1')
             : undefined,
         )),
         supplemental: supplementalSignals,

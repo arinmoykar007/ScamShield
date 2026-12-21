@@ -95,10 +95,11 @@ export class ProviderPool {
     verified: boolean,
     gemini: Scorer | undefined,
     legacy = false,
+    groqPilot = false,
   ): Scorer | undefined {
     const order = (this.c.providerOrder ?? providerNames).filter(
       (name) =>
-        verified &&
+        (verified || (groqPilot && name === 'groq')) &&
         (!legacy || name === 'gemini') &&
         this.c[name]?.scoringUsers?.includes(user) &&
         (name !== 'gemini' || gemini),

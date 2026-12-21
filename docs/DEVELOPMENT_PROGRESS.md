@@ -2,6 +2,12 @@
 
 ## Current status
 
+### U33 · owner-only Groq pilot access implemented locally
+
+The [private operator command](B24_DEPLOYMENT.md#u33-owner-only-groq-grant) checks the administrator and member credentials, explicit adult and ownership attestation, member TOTP and administrator TOTP. The optional Groq grant binds to the current account security epoch. Granting invalidates old sessions. Revocation removes the grant without removing MFA. Audit entries identify actor and target. No account is promoted or marked email-verified. This path still requires the Groq account allowlist, admin policy and per-scan consent. Other providers remain ineligible through this grant.
+
+Focused pilot, CLI, bootstrap, verified scoring and pool tests passed with disposable local data and simulated AI. TypeScript, backend compilation and scoped lint passed. No production accounts changed. Owner eligibility review, release, private enrollment and pilot activation remain pending. No live provider verification was performed for U33.
+
 ### U32.1 · response alignment verified locally
 
 The shared prompt defines evidence coverage, point caps, totals, first-row mappings and multilingual negation. Chat requests number minimized clauses. Hindi urgency survives minimization. Admin health receives bounded rejection codes without submitted text. Existing evidence checks, severe-risk safeguards and failover remain in force. The 28 affected backend tests, build, types and scoped lint passed.

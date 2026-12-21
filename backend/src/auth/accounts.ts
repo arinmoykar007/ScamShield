@@ -53,6 +53,7 @@ const change = z.strictObject({
 });
 const enable = z.strictObject({ code: z.string().regex(/^\d{6}$/) });
 type Update =
+  | { groqPilotEpoch: number; lastStep: number; totp?: string; recovery?: string[] }
   | { passwordHash: string; verified?: boolean }
   | { totp: string | null; lastStep: number; recovery: string[] }
   | { role: 'admin' }

@@ -32,6 +32,8 @@ const user = new Schema(
     last: { type: String, default: '' },
     phone: { type: String, default: '' },
     verified: { type: Boolean, default: false },
+    // A separate Groq grant expires on any account security epoch change.
+    groqPilotEpoch: Number,
     operatorEstablished: { type: Boolean, immutable: true },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     suspended: { type: Boolean, default: false },
