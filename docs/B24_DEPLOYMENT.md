@@ -1,5 +1,16 @@
 ﻿# B24 deployment settings and B28 rollout checklist
 
+## v1.2.0 upgrade checklist
+
+Local candidate only. After approval, record deployment IDs, revision and protected settings. Preserve https://scamshield-tau-rust.vercel.app and existing projects. Check auto-deploy triggers before pushing.
+
+1. **Render baseline.** No mandatory new variables for rules-only operation. Preserve Node 24.19+ compatibility, `NODE_ENV=production`, `ORIGINS`, production `MONGODB_URI` targeting `scamshield_production`, `SECURITY_KEY`, `ORIGIN_SECRET` and platform port binding. Never copy local credentials. Preserve admin identities, MFA and indexes. No schema migration, reseeding or admin provisioning is planned.
+2. **Provider controls.** Keep `GEMINI_ENABLED=false` and `RESEND_ENABLED=false`. No contextual provider, VirusTotal credentials or client-side secrets. The Resend exposure remains unresolved. Preserve OCR policy. If disabled, leave `OCR_ENABLED=false` pending approved hosted resource tests. Manual transcript entry remains available.
+3. **Optional reputation.** Default `SAFE_BROWSING_ENABLED=false`. After eligibility, non-commercial use, consent and quota review, set a dedicated restricted Render-only `SAFE_BROWSING_API_KEY`, `SAFE_BROWSING_DAILY_LIMIT=20` and enable the flag. Gemini's separate synthetic budget of 20/day grants no production approval.
+4. **Build and order.** Use the existing Render build and start commands below. Deploy the approved backend first and verify readiness. Use the same revision for Vercel, root `frontend`, `npm run build -- --mode live`, output `dist`. Preserve `BACKEND_URL` and the shared server-only `ORIGIN_SECRET`. No Vercel changes expected.
+5. **Smoke test.** Check canonical site, direct origin denial, login, session renewal, admin MFA, denied member access, language selection, scans with consent off, evidence, history isolation and System Health. Test image resources and live providers only under separate authorization. Watch errors, latency, quotas and memory.
+6. **Rollback.** Stop on authorization, isolation, scoring, readiness or resource regressions. Disable affected optional integrations. Restore the previous Vercel deployment then its matching Render revision and compatible settings. Preserve the database and encryption key. Repeat readiness and authorization checks. Never restore revoked secrets or reset user data.
+
 ScamShield v1.0.0 is deployed. This guide records the original provisioning and commissioning steps for a personal, non-commercial portfolio application. See [current release status](DEVELOPMENT_PROGRESS.md#current-status) and [local setup](../README.md#start-scamshield-on-windows). Existing installations do not need another bootstrap. Do not use production credentials for development or publish operational settings.
 
 **Deployment scope.** [B26–B27 verification](B26_B27_READINESS.md) covers local preparation. Use synthetic content with isolated accounts during commissioning. Obtain owner approval before changing any service, billing, DNS or Atlas setting. Normal signup and login can operate with email disabled. Only health and readiness probes should be accessible directly on Render.

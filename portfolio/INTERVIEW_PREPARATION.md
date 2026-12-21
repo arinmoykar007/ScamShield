@@ -1,5 +1,13 @@
 # Explaining ScamShield in an interview
 
+## v1.2.0 candidate questions
+
+**Why keep the model out of the scoring decision?** It can suggest observations, but the server checks category and evidence before assigning bounded points. Four of eight historical synthetic responses failed validation. One timed out and one returned 503. Real user text stays off that provider path.
+
+**How did a successful HTTP request fail?** Google returned protobuf to a JSON decoder. Explicit JSON negotiation restored two live no-match responses. A four-byte prefix can collide, so enforcement needs a local full-hash match. Positive matches were tested with fixtures only.
+
+**Which result would you improve first?** Email recall was 4/8. A late password request scored 28. I would collect a separate set of long emails and legitimate warnings before considering changes. A 64-case synthetic exercise cannot establish real-world reliability.
+
 [Live site](https://scamshield-tau-rust.vercel.app) · [Design walkthrough](CASE_STUDY.md) · [System diagram](../docs/ARCHITECTURE.md) · [Evidence](../docs/TESTING_AND_EVALUATION.md)
 
 Use these as speaking notes. Start with a user decision, trace one request, and finish with a limitation you can demonstrate. Adjust any first-person claim to match your own work.

@@ -30,6 +30,8 @@ const origin = 'http://127.0.0.1:4313',
   password = random(),
   email = random().slice(0, 10) + '@example.invalid';
 const mode = process.argv[2] || 'member';
+const releaseCheck = mode === 'release';
+const originSecret = random();
 const delay = (n) => new Promise((resolve) => setTimeout(resolve, n));
 let mongo,
   api,
@@ -127,7 +129,7 @@ async function size(width) {
   });
   await delay(200);
 }
-const widths = mode === 'b28' ? [1024, 1280, 1366, 1440, 1600, 1920] : [320, 390, 768, 1024, 1440];
+const widths = releaseCheck ? [390, 1440] : mode === 'b28' ? [1024, 1280, 1366, 1440, 1600, 1920] : [320, 390, 768, 1024, 1440];
 async function layouts(label) {
   for (const width of widths) {
     await size(width);
@@ -913,9 +915,7 @@ async function member() {
           );
           document.querySelector('[type=file]').files = dt.files;
         }, good);
-      await run(() =>
-        document.querySelectorAll('input[required][type=checkbox]').forEach((x) => x.click()),
-      );
+      await run(() => document.querySelector('[type=file]').form.querySelector('[type=checkbox]').click());
       if (mode === 'b28') {
         await field('text', 'Manual draft');
         await upload('blank');
@@ -930,7 +930,8 @@ async function member() {
       }
       await upload(false);
       await click('Extract text');
-      await wait(() => !!document.querySelector('[role=alert]'));
+      for (let i = 0; i < 40 && last !== 'scans/ocr 415'; i++) await delay(100);
+      check(last === 'scans/ocr 415', 'invalid upload rejected');
       await upload(true);
       await click('Extract text');
       await has('OCR confidence', 30000);
@@ -954,7 +955,8 @@ async function member() {
       await field('subject', 'Account alert');
       await field('language', 'hi');
     }
-    if (kind === 'Message') await field('ai', true);
+    if (kind === 'Screenshot')
+      await run(() => document.querySelector('textarea').form.querySelector('[type=checkbox]').click());
     if (kind === 'URL') await field('language', 'bn');
     await click('Analyze');
     await has('Safety plan');
@@ -968,7 +970,7 @@ async function member() {
     );
     await has('Submit feedback');
     if (kind === 'Message') {
-      await has('unavailable');
+      await has('detection rules only');
       await layouts('analysis');
       check(
         await run(
@@ -1437,7 +1439,8 @@ async function main() {
   }
   const app = createApp(
     {
-      production: false,
+      production: releaseCheck,
+      ...(releaseCheck ? { originSecret } : {}),
       ...(mode === 'batch2' ? { safeBrowsing: { apiKey: 'synthetic fixture', daily: 2 } } : {}),
       ocrEnabled: !process.argv.includes('--ocr-off'),
       key,
@@ -1465,7 +1468,10 @@ async function main() {
       host: '127.0.0.1',
       port: 4313,
       strictPort: true,
-      proxy: { '/api/v1': 'http://127.0.0.1:' + api.address().port },
+      proxy: { '/api/v1': {
+        target: 'http://127.0.0.1:' + api.address().port,
+        ...(releaseCheck ? { headers: { 'x-origin-secret': originSecret, 'x-forwarded-for': '127.0.0.1' } } : {}),
+      } },
     },
   });
   for (const base of [origin, 'http://127.0.0.1:' + api.address().port])
@@ -1612,6 +1618,18 @@ async function main() {
     await practice(true, 0);
     await practice(false, 4);
     await practice(true, 2);
+  } else if (releaseCheck) {
+    await member();
+    const reviewer = await fixture('Health reviewer', true);
+    await signIn(reviewer.address);
+    await has('Authenticator or recovery');
+    await submit('Verify', { code: reviewer.totp.generate() });
+    await has('Pending reports');
+    await route('/admin/health');
+    await has('Uptime');
+    await has('unconfigured');
+    await layouts('release health');
+    console.log('PASS authenticated production-mode health');
   } else if (mode === 'audit') await audit();
   else if (mode === 'restoration') await restoration();
   else if (mode === 'b25') await contextual();

@@ -1,5 +1,13 @@
 # ScamShield · application materials
 
+## v1.2.0 candidate · local engineering evidence
+
+- Built multilingual risk assessment across messages, email, reviewed OCR transcripts and URLs with server-validated evidence and optional Google Safe Browsing v5 hash-prefix lookups.
+- Evaluated 64 synthetic scenarios, separating eight ambiguous cases. Deterministic rules achieved 71.9% recall and 83.6% F1 on 56 labeled cases. Tested Gemini contextual interpretation separately with synthetic input.
+- Verified production-mode browser workflows against an isolated API and database, including MFA, access control, OCR and localized results.
+
+Describe this as a local candidate until deployment is confirmed.
+
 [Live app](https://scamshield-tau-rust.vercel.app) · [Repository](https://github.com/arinmoykar007/ScamShield) · [Case study](CASE_STUDY.md)
 
 Use the version that fits the available space. Check repository and Figma access before sharing links. The live application can be shown without granting source access.

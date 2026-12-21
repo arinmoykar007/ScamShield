@@ -1,5 +1,11 @@
 # ScamShield · Designing a pause before payment
 
+## v1.2.0 local review
+
+A payment reminder and a request to divert funds can sound alike. I recorded expected labels before scoring and kept uncertain messages separate. The rules caught 23 of 32 scams. Four misses came from email, including a credential demand near the end of a long bulletin. None of 24 genuine examples crossed the high-risk threshold.
+
+Users can review extracted evidence and opt into a domain-root prefix check without submitting a full URL to Google. A negative lookup leaves structural risk in place. Gemini contextual analysis was evaluated separately on synthetic inputs. The public deployment and existing gallery predate this candidate. [Evaluation and limitations](../docs/TESTING_AND_EVALUATION.md#u25-independent-evaluation).
+
 [Live website](https://scamshield-tau-rust.vercel.app) · [Figma reference](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) · [Architecture](../docs/ARCHITECTURE.md) · [Evaluation](../docs/TESTING_AND_EVALUATION.md)
 
 ![Local landing page with a sample risk assessment](screenshots/home.png)

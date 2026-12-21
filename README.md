@@ -1,5 +1,17 @@
 # ScamShield
 
+## v1.2.0 release notes · local candidate
+
+The public link still points to the existing release. This candidate improves English, Hindi, Bengali and mixed-script detection, including credential requests, payment redirection and warnings. Screenshot recognition can split tall images before transcript review. Small or faint text may still fail.
+
+The live client uses rules by default. An optional Google Safe Browsing v5 check sends a four-byte domain-root hash prefix after consent. A no-match result cannot establish safety. Real scan text stays out of Gemini. Separate synthetic experiments tested evidence-checked AI interpretation.
+
+On [64 fresh scenarios](docs/TESTING_AND_EVALUATION.md#u25-independent-evaluation), the rules caught 23 of 32 scams and flagged none of 24 genuine examples. Eight ambiguous cases were scored separately. See the [deployment checklist](docs/B24_DEPLOYMENT.md#v120-upgrade-checklist) before promoting this candidate.
+
+### Local candidate setup
+
+Use Node 24.19+, install both packages with `npm ci` in each folder and configure the ignored `backend/.env` for the development database. Keep external services off for regression tests. On Windows use `Start-ScamShield.bat` and check running services with `Start-ScamShield.bat --check`. The API uses port 4000 and live Vite uses 5173. Standard Atlas startup has been intermittent. A separate local verification used default address selection with TLS verification intact. The launcher itself still uses the standard startup path.
+
 **Review a suspicious message, email, screenshot or URL before acting.** ScamShield highlights the evidence behind a risk score and suggests a next step in English, Hindi or Bengali.
 
 [Live application](https://scamshield-tau-rust.vercel.app) · [Design case study](portfolio/CASE_STUDY.md) · [Screenshot gallery](portfolio/CASE_STUDY.md#screen-gallery) · [Developer guide](#start-scamshield-on-windows) · [v1.0.0](https://github.com/arinmoykar007/ScamShield/tree/v1.0.0)

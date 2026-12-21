@@ -13,11 +13,11 @@ it('keeps original evidence across scripts, language choices and reviewed transc
     ['Do not share your OTP', 0],
     ['Avoid sharing your OTP', 0],
     ['Confirm your OTP अभी to avoid closure.', 93],
-    ['Please switch payments to the replacement account.', 32],
+    ['Please switch payments to the replacement account.', 60],
     ['Your password was changed.', 0],
     ['Pay the new account with bitcoin', 65],
-    ['Please pay the invoice to our new account', 32],
-    ['Use new details for this invoice. Keep it between us.', 60],
+    ['Please pay the invoice to our new account', 60],
+    ['Use new details for this invoice. Keep it between us.', 88],
     ['Internship applications close today.', 0],
   ] as const)
     for (const language of ['en', 'hi', 'bn'])
@@ -40,11 +40,11 @@ it('keeps original evidence across scripts, language choices and reviewed transc
 });
 it('requires corroboration for generic account words and keeps URL analysis partial', () => {
   for (const [text, score] of [
-    ['https://account-verification.example/secure-login', 35],
+    ['https://account-verification.example/secure-login', 46],
     ['https://secure-login.example/', 0],
     ['https://service.example/login', 0],
     ['https://accounts-check.example/books', 0],
-    ['https://security-check.example/sign-in', 35],
+    ['https://security-check.example/sign-in', 46],
     ['http://portal.example/login', 35],
     ['https://paypa1.example/login', 68],
   ] as const) {

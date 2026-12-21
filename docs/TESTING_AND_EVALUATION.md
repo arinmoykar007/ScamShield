@@ -1,5 +1,37 @@
 # Verification and evaluation · v1.0.0
 
+## U25 independent evaluation
+
+2026-12-21 · Build the backend and run `node verification/u25.cjs` from backend. The [runner](../backend/verification/u25.cjs) fixes labels before scoring 64 new synthetic scenarios through `v1.2.0-rules.2`. No tuning, network or database. Labels are scenario assumptions without external adjudication. URLs have assumed intent and no language. Screenshot inputs are reviewed transcripts. Mixed text uses the English response locale.
+
+Each scanner has eight scams, six genuine cases and two ambiguous cases. At 60+, percentages below exclude ambiguous cases. Bands include them in order Low 0–29, Moderate 30–59, High 60–79 and Critical 80–100.
+
+| Group | TP | TN | FP | FN | Precision | Recall | F1 | Accuracy | Bands |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| All | 23 | 24 | 0 | 9 | 100 | 71.9 | 83.6 | 83.9 | 39/2/11/12 |
+| Message | 6 | 6 | 0 | 2 | 100 | 75 | 85.7 | 85.7 | 9/1/1/5 |
+| Email | 4 | 6 | 0 | 4 | 100 | 50 | 66.7 | 71.4 | 12/0/3/1 |
+| Screenshot | 6 | 6 | 0 | 2 | 100 | 75 | 85.7 | 85.7 | 9/1/1/5 |
+| URL | 7 | 6 | 0 | 1 | 100 | 87.5 | 93.3 | 92.9 | 9/0/6/1 |
+| English | 3 | 5 | 0 | 3 | 100 | 50 | 66.7 | 72.7 | 9/0/0/3 |
+| Hindi | 4 | 4 | 0 | 2 | 100 | 66.7 | 80 | 80 | 7/1/3/1 |
+| Bengali | 3 | 5 | 0 | 3 | 100 | 50 | 66.7 | 72.7 | 8/1/1/2 |
+| Mixed | 6 | 4 | 0 | 0 | 100 | 100 | 100 | 100 | 6/0/1/5 |
+
+All eight ambiguous cases scored 0. No genuine case reached 60. Misses by ID and score were Hindi bank impersonation (8, 32), Bengali payment diversion (12, 0), late credential demand (19, 28), supplier diversion (20, 12), arrest threat (24, 0), visa fee (28, 0), starter kit purchase (35, 0), Bengali work deposit (44, 54) and a port plus embedded transfer destination (60, 0). Seven misses were Low. Earlier datasets differ. No trend or population accuracy is inferred.
+
+### Separate provider evidence
+
+- Mock tests exercise contextual acceptance, rejection, deadlines and fallback only.
+- Historical live synthetic Gemini before Batch 2 used `gemini-3.1-flash-lite`. Assisted results changed parcel 65→0 and mixed OTP 0→65. Four responses failed validation, including the internship category mismatch, Hindi job, Bengali lottery and mixed receipt. Credential phishing timed out at 6,023 ms and the remote job returned HTTP 503. All six fallbacks retained rules scores. The revised contextual path has no new live benchmark.
+- Historical Google v5 checks consumed five reservations. Three HTTP 200 results were unavailable before JSON negotiation. Two corrected HTTP 200 JSON replies returned no match on example.org (0→0, 898 ms) and example.com (35→35, 407 ms). Authenticated health matched the last latency. Listed and collision cases are fixtures only. No provider calls in U25–U30.
+
+### U26–U28 local regression
+
+One full run per package followed by targeted retries. Vitest recorded 25 current frontend and 18 backend files. Two frontend files passed in isolation (13 tests). Two backend reliability tests passed after five older expectations were reconciled with the approved 60-point payment diversion and 46-point compound URL rules. No production scoring change. TypeScript, lint, formatting, backend build and live bundle passed.
+
+From frontend run `npm run build -- --mode live --outDir dist/live`. From backend run `npm run build` then `node verification/browser.cjs release --no-shots` with local Chrome and MongoDB test binaries. The harness uses disposable loopback MongoDB, a temporary authenticated proxy and production middleware. It checks API registration, dashboard, all four scans, invalid upload rejection, real OCR, transcript confirmation, evidence, comparison, reports, community, learning, profile, preferences, logout and administrator MFA/health. Layout checks include 390 and 1440 pixels with English, Hindi and Bengali switching. Offline and provider fault coverage comes from tests. Hosted behavior remains unverified.
+
 [Project history](DEVELOPMENT_PROGRESS.md) · [Reproduction commands](../README.md#test-and-build)
 
 B29 consolidates earlier evidence. It did not repeat the application suites or hosted scanner runs. Counts below describe separate checkpoints with overlapping coverage. Do not add them together.

@@ -2,6 +2,17 @@
 
 ## Current status
 
+### v1.2.0 U25–U30 · local candidate for owner review
+
+2026-12-21. Approved U19–U24 checkpoint `efd78f8b2a2b32e67bf6ff8ca75cd044d15b289b` follows `63e0252` and `e1cdbe2`. The v1.0.0 tag remains unchanged.
+
+- U25 — [Independent synthetic evaluation](TESTING_AND_EVALUATION.md#u25-independent-evaluation) found 23 TP, 24 TN, 0 FP and 9 FN at 60 with eight ambiguous cases excluded. No tuning.
+- U26–U27 — Frontend and backend regressions passed after targeted follow-ups. Updated five legacy score expectations and the obsolete browser consent and OCR checks. No production logic changed. [Security review](SECURITY_AND_PRIVACY.md) records outstanding credential and publication risks.
+- U28 — Production-mode browser checks passed against isolated local services. Launcher readiness passed using a running development backend with default address selection and verified TLS. Standard cold startup remains intermittent. Hosted OCR capacity, faint text, live malicious matches and production contextual eligibility remain unresolved.
+- U29–U30 — [Release notes](../README.md), portfolio and [deployment and rollback checklist](B24_DEPLOYMENT.md#v120-upgrade-checklist) updated. No further live provider checks, final commit, tag, deployment or public release. Await owner decision.
+
+## Earlier checkpoints
+
 ### v1.2.0 U19–U24 · local candidate awaiting review
 
 Batch 1 was checkpointed at `63e0252`. [Batch 2 implementation and verification](U19_U24.md) covers the shared detection corrections, opt-in domain reputation adapter, OCR changes, provider limits and System Health. Real contextual submissions remain disabled. Standard Atlas startup, small-text OCR, live malicious reputation detection and hosted resource checks remain open. No release or authorization for U25–U30 is implied.

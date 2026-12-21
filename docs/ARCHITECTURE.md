@@ -1,5 +1,17 @@
 # ScamShield architecture
 
+## v1.2.0 candidate · provider boundaries
+
+The API validates the scanner-specific input and calls the shared deterministic rules (`v1.2.0-rules.2`). Evidence offsets refer to the original input. The server processes screenshot pixels with Sharp and Tesseract, including optional whitespace splits for tall images. A user reviews the transcript before scoring. The same text engine handles multilingual messages, emails and reviewed screenshots.
+
+Three paths have different authority.
+
+- Legacy Gemini label prioritization can reorder guidance with explicit consent and policy approval. It receives category metadata, never arbitrary source text, and cannot set points. The current live client leaves it off.
+- The isolated contextual path asks Gemini for structured observations about minimized clauses. The server validates source, category, severity and negation, deduplicates evidence and computes points locally. New demand weights are limited by the rule ceiling and 65, with total score capped at 100. No contextual provider is wired into the application route.
+- Opted-in eligible URL roots use a fixed Google v5 endpoint. Four SHA-256 bytes select candidates. The full 32 bytes must match locally for a listed verdict. An enforceable match sets a floor of 80. Other outcomes preserve the original score.
+
+Daily counters are atomic and provider-specific in MongoDB. Prefix cache, cooldowns, concurrency gates and recent health observations are per process. Health distinguishes configuration from recent success. See [provider limits](U19_U24.md) and [evaluation](TESTING_AND_EVALUATION.md#u25-independent-evaluation).
+
 [Start locally](../README.md#start-scamshield-on-windows) · [API](API_REFERENCE.md) · [Storage](DATABASE.md) · [Controls](SECURITY_AND_PRIVACY.md)
 
 ## A live request

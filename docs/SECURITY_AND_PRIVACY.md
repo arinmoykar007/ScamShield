@@ -1,5 +1,15 @@
 # Security and privacy boundaries
 
+## v1.2.0 release-delta review
+
+Local regression and code review covered production proxy authentication, member ownership filters, CSRF, MFA, admin denial, input limits, throttles, OCR worker bounds and provider fallback. Consent to upload a screenshot or review a transcript grants no external processing permission. The live client omits AI consent. The contextual provider remains disconnected for real content. Neither redaction nor consent overrides provider terms. A future change requires eligibility review and separate localized disclosure.
+
+In synthetic contextual tests the prompt treats clauses as data. Server checks reject unsupported evidence and model-selected scores. These controls reduce injection risk without proving immunity. English, Hindi and Bengali domain-consent copy explains that prefixes may identify public domains. Only eligible roots are hashed. The request forbids redirects and uses a fixed HTTPS destination. The submitted URL is never fetched. Negative results preserve structural evidence.
+
+**Open credential risk.** The owner declined rotation of an exposed Resend key. Delivery remains disabled. Disabling delivery does not revoke the credential or prevent independent use. Revoke it before enabling email and assess provider activity. Keep the repository private pending the existing publication checks below. Do not replace the production encryption key with a development value.
+
+This focused review does not establish complete assurance or constitute independent penetration testing.
+
 [Architecture](ARCHITECTURE.md) · [Data model](DATABASE.md) · [Verification scope](TESTING_AND_EVALUATION.md)
 
 Use fictional content when demonstrating the app. Do not submit passwords, codes, real financial details or third-party personal information. A user can type confidential material even into a field labeled “description”.

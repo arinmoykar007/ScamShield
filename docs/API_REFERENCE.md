@@ -1,5 +1,19 @@
 # HTTP API reference · v1.0.0
 
+## v1.2.0 local candidate delta
+
+The API prefix remains `/api/v1`. Existing authenticated `POST /scans` inputs work without external consent. Use the existing session and CSRF protections. Optional fields are top-level and omitted by default.
+
+| Field | Meaning |
+| --- | --- |
+| `aiConsent: true` | Legacy indicator ordering only, subject to configuration and policy |
+| `contextConsent: "minimized-text-v1"` | Separate contextual contract for text, currently unavailable through application routes |
+| `reputationConsent: "public-domain-prefix-v1"` | Permits an eligible URL root prefix lookup, never the full URL |
+
+The analysis includes `reputation`. A locally confirmed `listed` result imposes an 80 floor. `no_match` means no exact threat match. `unknown` includes skipped or non-enforceable results. `unavailable` covers failed or unconfigured lookups. The last three leave structural points intact. Invalid JSON or unsupported media cannot yield a clean verdict. Older clients should tolerate additional fields.
+
+`POST /scans/ocr` takes a consented PNG or JPEG, up to 4 MiB, 8 megapixels and 5,000 pixels per side. Review extracted text before analysis. `GET /admin/health` requires an administrator and reports recent provider state and latency. A configured but untested service is `configured_unprobed`. No new public test route was added.
+
 Use `/api/v1` on the website origin. Local live Vite serves `http://localhost:5173/api/v1` and the local API listens on port 4000 by default. In production the browser uses [the Vercel origin](https://scamshield-tau-rust.vercel.app). Only the health probes are intended for direct Render access.
 
 The tables use paths relative to that base. Replace `{id}` with the identifier returned by the relevant list. [Route registration](../backend/src/app.ts) and the [OpenAPI generator](../backend/src/core.ts) are authoritative for request schemas. With the local API running, inspect them in PowerShell.
