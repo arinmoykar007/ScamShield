@@ -2,6 +2,20 @@
 
 ## Current status
 
+### U32.1 · response alignment verified locally
+
+The shared prompt defines evidence coverage, point caps, totals, first-row mappings and multilingual negation. Chat requests number minimized clauses. Hindi urgency survives minimization. Admin health receives bounded rejection codes without submitted text. Existing evidence checks, severe-risk safeguards and failover remain in force. The 28 affected backend tests, build, types and scoped lint passed.
+
+Eight isolated live synthetic Groq GPT-OSS-120B generations returned HTTP 200 (9,310 tokens). Seven passed validation. Delivery and recruitment remained 0. A placement fee and starter-kit deposit each moved from 12 to 65. The bank alert stayed 100. Hindi moved from 83 to 93 and mixed-language phishing from 93 to 100. The Bengali proposal of 100 failed evidence validation and the rules retained 83. These targeted cases cannot estimate real-world performance. No Gemini or OpenRouter generation was attempted. The prior OpenRouter 429 source remains indeterminate. Keep external processing disabled pending [owner review](B24_DEPLOYMENT.md#u32-restricted-scoring).
+
+### U32 · local routing verified, public activation blocked
+
+U31 checkpoint `6690b81` is preserved. Message, Email, reviewed Screenshot and structural URL scoring share explicit consent, provider-specific access lists, bounded failover and automatic priority restoration. Each new eligible scan starts at the highest available priority. Only one recovery request probes a failed provider. No background generation runs. The 30-scan Pacific-day allowance counts a user reservation once across attempts, including unsuccessful service attempts. Gemini retains 20/day. Chat daily counters use UTC. Unreported usage retains the conservative token reservation. No raw response cache was added.
+
+The isolated synthetic run exhausted its eight approved attempts. Groq GPT-OSS-120B returned seven HTTP 200 responses (6,602 reported tokens). Only delivery and remote job passed validation, both equal to the rules. The bank alert remained 100. Advance-fee, Hindi, Bengali and mixed-language results also retained the rules. The single GLM-5.3 free request through Decart returned 429. There were no retries or Gemini calls. This does not establish improved detection or eligibility for public submissions.
+
+Eleven simulated routing tests passed, including simultaneous requests, validation rejection, quota resets and failback. Local production-mode browser checks used disposable MongoDB and simulated providers. Verified a displayed Groq score after simulated Gemini failure, rules fallback, admin health behind MFA, localized consent and keyboard interaction. Backend compilation, frontend live build, affected type, lint and formatting checks passed. Direct Figma comparison and live multi-provider recovery remain unverified. Before a restricted pilot, resolve validation quality, confirm project limits and complete the [activation review](B24_DEPLOYMENT.md#u32-restricted-scoring). Keep providers disabled pending approval.
+
 ### U31 extension · Gemini scoring implemented locally, activation blocked
 
 The server uses a separate per-scan opt-in, verified account allowlist and the existing administrator switch. Eligible scans request a model-authored score, classification, clause references, points, explanation codes and ordered actions. Validated codes render localized guidance. The corrected rules still run for validation and fallback. Unsupported references, invalid totals, weaker risk bands and reduced URL scores fail closed. An independently consented Safe Browsing listing retains its floor. See the [API](API_REFERENCE.md) and [activation conditions](B24_DEPLOYMENT.md#u31-gemini-scoring).

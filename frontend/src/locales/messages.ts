@@ -1,13 +1,13 @@
 export const messages: Record<string, readonly [string, string]> = {
-  'Use Google Gemini for this scan. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.':
+  'Allow AI scoring by Google Gemini, Groq or OpenRouter (Decart), including fallback between services. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.':
     [
-      'इस जाँच में Google Gemini का उपयोग करें। जोखिम के आकलन के लिए सीमित पाठ (समीक्षित स्क्रीनशॉट पाठ या ईमेल विषय सहित) या URL संरचना के संकेत भेजें। निजी जानकारी न दें। सेवा उपलब्ध न होने पर नियम लागू होंगे।',
-      'এই স্ক্যানে Google Gemini ব্যবহার করুন। ঝুঁকি বিশ্লেষণের জন্য সীমিত লেখা (যাচাই করা স্ক্রিনশটের লেখা বা ইমেলের বিষয় সহ) বা URL গঠনের সংকেত পাঠান। ব্যক্তিগত তথ্য দেবেন না। পরিষেবা না পেলে নিয়ম প্রযোজ্য হবে।',
+      'Google Gemini, Groq या OpenRouter (Decart) से AI जाँच और ज़रूरत पर दूसरी सेवा का उपयोग स्वीकार करें। जोखिम के आकलन के लिए सीमित पाठ (समीक्षित स्क्रीनशॉट पाठ या ईमेल विषय सहित) या URL संरचना के संकेत भेजें। निजी जानकारी न दें। सेवा उपलब्ध न होने पर नियम लागू होंगे।',
+      'Google Gemini, Groq বা OpenRouter (Decart) দিয়ে AI যাচাই এবং প্রয়োজনে অন্য পরিষেবায় পাঠানোর অনুমতি দিন। ঝুঁকি বিশ্লেষণের জন্য সীমিত লেখা (যাচাই করা স্ক্রিনশটের লেখা বা ইমেলের বিষয় সহ) বা URL গঠনের সংকেত পাঠান। ব্যক্তিগত তথ্য দেবেন না। পরিষেবা না পেলে নিয়ম প্রযোজ্য হবে।',
     ],
-  'Gemini assessment': ['Gemini का आकलन', 'Gemini মূল্যায়ন'],
-  'Gemini could not score this scan. Local rules were used.': [
-    'Gemini इस जाँच का स्कोर नहीं दे सका। स्थानीय नियम इस्तेमाल हुए।',
-    'Gemini এই স্ক্যানের স্কোর দিতে পারেনি। স্থানীয় নিয়ম ব্যবহার করা হয়েছে।',
+  'AI assessment': ['AI का आकलन', 'AI মূল্যায়ন'],
+  'AI could not score this scan. Local rules were used.': [
+    'AI इस जाँच का स्कोर नहीं दे सका। स्थानीय नियम इस्तेमाल हुए।',
+    'AI এই স্ক্যানের স্কোর দিতে পারেনি। স্থানীয় নিয়ম ব্যবহার করা হয়েছে।',
   ],
   'A domain reputation match also applies.': [
     'डोमेन की प्रतिष्ठा का मिलान भी लागू हुआ।',

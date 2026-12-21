@@ -8,6 +8,7 @@ import { Audit, User, Scan, ready } from '../database';
 import { Progress } from '../member/learning';
 import { Ticket, Report, live } from '../member/records';
 import { parseInput, type Routes } from '../core';
+import { pool } from '../scans/pool';
 const settings = z.strictObject({ aiEnabled: z.boolean(), reportsEnabled: z.boolean() });
 const period = z.strictObject({ rangeDays: z.enum(['7', '30']).default('7') });
 const deadline = { maxTimeMS: 4000 };
@@ -72,17 +73,20 @@ export function operations(api: Routes) {
   read(api, 'health', 'operations.read', async (_req, res) => {
     const database = await ready();
     const p = database ? await Policy.findOne(singleton) : null;
-    const ai = p?.aiEnabled === false || !api.c.gemini ? undefined : recent('ai');
+    const configured = !!(api.c.gemini || api.c.groq || api.c.openrouter);
+    const ai = p?.aiEnabled === false || !configured ? undefined : recent('ai');
+    const providers = await pool(api.c).health(p?.aiEnabled !== false, database);
     const ocr = api.c.ocrEnabled === false ? undefined : recent('ocr');
     const reputation = api.c.safeBrowsing ? recent('reputation') : undefined;
     res.json({
       database,
+      providers,
       latency: { ai: ai?.latencyMs, ocr: ocr?.latencyMs, reputation: reputation?.latencyMs },
       uptimeSeconds: Math.floor(process.uptime()),
       ai:
         p?.aiEnabled === false
           ? 'disabled'
-          : api.c.gemini
+          : configured
             ? (ai?.state ?? 'configured_unprobed')
             : 'unconfigured',
       email: api.c.resend

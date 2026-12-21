@@ -228,7 +228,7 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             <label>
               <input key={extraction?.attachmentId ?? kind} type="checkbox" name="scoring" />{' '}
               {ui(
-                'Use Google Gemini for this scan. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.',
+                'Allow AI scoring by Google Gemini, Groq or OpenRouter (Decart), including fallback between services. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.',
               )}
             </label>
           )}
@@ -417,12 +417,11 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
             <p lang={r.language}>{r.explanation}</p>
             {r.ai.status === 'scored' && r.ai.classification ? (
               <p>
-                {ui('Gemini assessment')} · {ui(assessments[r.ai.classification])} ·{' '}
-                {r.ai.modelScore}/100{' '}
-                {reputation === 'listed' && ui('A domain reputation match also applies.')}
+                {ui('AI assessment')} · {ui(assessments[r.ai.classification])} · {r.ai.modelScore}
+                /100 {reputation === 'listed' && ui('A domain reputation match also applies.')}
               </p>
             ) : r.ai.status === 'scoring_fallback' ? (
-              <p>{ui('Gemini could not score this scan. Local rules were used.')}</p>
+              <p>{ui('AI could not score this scan. Local rules were used.')}</p>
             ) : (
               reputation !== 'listed' && <p>{ui(guidance(r.ai.status))}</p>
             )}

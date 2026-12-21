@@ -1,4 +1,5 @@
 import { safeBrowsing } from './reputation';
+import { pool } from './pool';
 import { Policy, singleton, supplemental } from '../admin/governance';
 import { original } from '../../../frontend/src/features/scans/analysis';
 import { notify } from '../member/inbox';
@@ -36,19 +37,18 @@ export function scanRoutes(api: Routes) {
   ocrRoutes(api);
   const reputation = c.safeBrowsing ? safeBrowsing(c.safeBrowsing) : undefined;
   const ai = c.gemini ? gemini(c.gemini) : undefined;
-  const eligible = (id: string, verified: boolean) =>
-    verified && c.gemini?.scoringUsers?.includes(id) === true;
+  const providers = pool(c);
   add(
     'get',
     '/scans/ai-eligibility',
-    'Check access to Gemini scoring',
+    'Check access to contextual scoring',
     undefined,
     authenticated,
     async (req, res) => {
       const { user } = state(req);
       res.json({
         eligible:
-          eligible(user.id, user.verified) &&
+          !!providers.forUser(user.id, user.verified, ai) &&
           (await Policy.findOne(singleton))?.aiEnabled !== false,
       });
     },
@@ -86,11 +86,25 @@ export function scanRoutes(api: Routes) {
           base,
           data,
           cancellation(res),
-          policy?.aiEnabled === false ? undefined : ai,
+          policy?.aiEnabled === false || !ai
+            ? undefined
+            : {
+                async analyze(context, signal) {
+                  await providers.reserveScan(user.id);
+                  return ai.analyze(context, signal, user.id);
+                },
+              },
           undefined,
           reputation,
           user.id,
-          policy?.aiEnabled !== false && eligible(user.id, user.verified) ? ai : undefined,
+          policy?.aiEnabled !== false
+            ? providers.forUser(
+                user.id,
+                user.verified,
+                ai,
+                data.scoringConsent === 'gemini-score-v1',
+              )
+            : undefined,
         )),
         supplemental: supplementalSignals,
       };

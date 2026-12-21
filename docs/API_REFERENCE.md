@@ -1,5 +1,11 @@
 # HTTP API reference · v1.0.0
 
+## U32 multi-provider scoring · disabled by default
+
+Use the authenticated eligibility check below and explicit per-scan `scoringConsent: "multi-score-v1"` for automatic provider selection. Each provider requires its own verified account allowlist. Older consent remains Gemini-only. No client provider selection is accepted. Only reduced clauses or URL structure codes are eligible. Accepted assessments use `ai.status=scored`, `method=ai-scored` or `ai+reputation` and suffix `+ai.1`. Uncertain or unsupported results cannot replace the rules. A generic `scoring_fallback` discloses local scoring without provider details.
+
+Admin health includes `providers` with daily reservations, rolling minute counters, cooldown seconds, last validated success, last recovery (epoch milliseconds), latency and sanitized failures. These are application observations. They do not measure the provider's total remaining allowance.
+
 ## U31 extension · disabled by default
 
 Authenticated `GET /api/v1/scans/ai-eligibility` returns an `eligible` boolean for displaying consent. The server checks the verified account, server allowlist and admin policy again on submission. Eligibility does not guarantee a provider result. `POST /api/v1/scans` accepts optional `scoringConsent: "gemini-score-v1"` for this submission only. This path takes precedence over older AI fields and cannot retry through them. Reputation consent remains independent.

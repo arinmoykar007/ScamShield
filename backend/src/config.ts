@@ -17,6 +17,8 @@ export const log = pino({
       'apiKey',
       'key',
       'gemini',
+      'groq',
+      'openrouter',
       'safeBrowsing',
       'resend',
       '*.password',
@@ -25,7 +27,29 @@ export const log = pino({
     remove: true,
   },
 });
+export const providerNames = ['gemini', 'groq', 'openrouter'] as const;
+const chatConfig = (max: number) =>
+  z
+    .strictObject({
+      apiKey: z.string().trim().min(12),
+      scoringUsers: z
+        .array(z.string().regex(/^[a-f0-9]{24}$/))
+        .min(1)
+        .max(100),
+      daily: z.coerce.number().int().min(1).max(max),
+      rpm: z.coerce.number().int().min(1).max(8),
+      tpm: z.coerce.number().int().min(1).max(8000),
+      tpd: z.coerce.number().int().min(1).max(200000),
+    })
+    .optional();
 const config = z.strictObject({
+  providerOrder: z
+    .array(z.enum(providerNames))
+    .length(3)
+    .refine((a) => new Set(a).size === 3)
+    .optional(),
+  groq: chatConfig(80),
+  openrouter: chatConfig(40),
   production: z.boolean(),
   ocrEnabled: z.boolean().optional(),
   originSecret: z
@@ -100,7 +124,21 @@ function validateProduction(c: Config) {
   if (c.resend?.from.toLowerCase().endsWith('@resend.dev')) throw new ConfigurationError('resend');
 }
 export function configuration(env: NodeJS.ProcessEnv) {
+  const chat = (prefix: 'GROQ' | 'OPENROUTER') =>
+    env[prefix + '_ENABLED'] === 'true'
+      ? {
+          apiKey: env[prefix + '_API_KEY'],
+          scoringUsers: env[prefix + '_SCORING_USERS']?.split(',').map((s) => s.trim()),
+          daily: env[prefix + '_DAILY_LIMIT'] ?? (prefix === 'GROQ' ? 80 : 40),
+          rpm: env[prefix + '_RPM'] ?? 8,
+          tpm: env[prefix + '_TPM'] ?? 8000,
+          tpd: env[prefix + '_TPD'] ?? 200000,
+        }
+      : undefined;
   const result = config.safeParse({
+    providerOrder: env.AI_PROVIDER_ORDER?.split(',').map((s) => s.trim()),
+    groq: chat('GROQ'),
+    openrouter: chat('OPENROUTER'),
     safeBrowsing:
       env.SAFE_BROWSING_ENABLED === 'true'
         ? {
@@ -141,6 +179,8 @@ export function configuration(env: NodeJS.ProcessEnv) {
     throw new ConfigurationError('NODE_TLS_REJECT_UNAUTHORIZED');
   for (const name of [
     'GEMINI_ENABLED',
+    'GROQ_ENABLED',
+    'OPENROUTER_ENABLED',
     'RESEND_ENABLED',
     'OCR_ENABLED',
     'SAFE_BROWSING_ENABLED',
@@ -158,6 +198,9 @@ export function configuration(env: NodeJS.ProcessEnv) {
       uri: 'MONGODB_URI',
       port: 'PORT',
       gemini: 'gemini',
+      groq: 'providers',
+      openrouter: 'providers',
+      providerOrder: 'providers',
       safeBrowsing: 'safeBrowsing',
       resend: 'resend',
     } as const;

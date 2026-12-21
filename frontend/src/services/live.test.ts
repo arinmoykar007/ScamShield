@@ -140,7 +140,7 @@ it('does not infer AI consent and rejects mismatched source offsets', async () =
   send.mockResolvedValueOnce(Response.json(scored)).mockResolvedValueOnce(Response.json(scored));
   expect((await scan(true)).ai.status).toBe('scored');
   expect(JSON.parse(String(send.mock.calls[2][1]?.body))).toMatchObject({
-    scoringConsent: 'gemini-score-v1',
+    scoringConsent: 'multi-score-v1',
   });
   await expect(scan()).rejects.toMatchObject({ code: 'invalidResponse' });
 });

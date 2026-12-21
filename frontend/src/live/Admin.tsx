@@ -19,6 +19,27 @@ import '../pages/admin/admin.css';
 const overview = z.object({ users: num, scans: num, pendingReports: num, openTickets: num });
 const policy = z.object({ aiEnabled: bool, reportsEnabled: bool });
 const health = z.object({
+  providers: z
+    .array(
+      z.object({
+        name: str,
+        status: str,
+        used: num.nullable(),
+        limit: num,
+        tokens: num.nullable(),
+        minute: num,
+        minuteTokens: num,
+        rpm: num,
+        tpm: num,
+        tpd: num,
+        cooldown: num,
+        lastSuccess: num.nullable(),
+        latency: num.nullable(),
+        error: str.nullable(),
+        recovered: num.nullable(),
+      }),
+    )
+    .optional(),
   database: bool,
   uptimeSeconds: num,
   ai: str,
@@ -827,6 +848,24 @@ function Screen({ section }: { section: string }) {
                   Database: <StateBadge value={d.database ? 'Active' : 'Unavailable'} />,
                   Uptime: d.uptimeSeconds + ' s',
                   'AI assistance': serviceStatus(d.ai, d.latency?.ai),
+                  ...Object.fromEntries(
+                    (d.providers ?? []).map((p) => [
+                      p.name,
+                      [
+                        serviceStatus(p.status, p.latency ?? undefined),
+                        p.limit && 'Day ' + (p.used ?? '—') + '/' + p.limit,
+                        p.limit && 'Minute ' + p.minute + '/' + p.rpm,
+                        p.limit && 'TPM ' + p.minuteTokens + '/' + p.tpm,
+                        p.tokens !== null && 'TPD ' + p.tokens + '/' + p.tpd,
+                        p.cooldown > 0 && 'Cooldown ' + p.cooldown + ' s',
+                        p.lastSuccess && 'Last success ' + new Date(p.lastSuccess).toISOString(),
+                        p.error && 'Last error ' + p.error,
+                        p.recovered && 'Recovered ' + new Date(p.recovered).toISOString(),
+                      ]
+                        .filter(Boolean)
+                        .join(' · '),
+                    ]),
+                  ),
                   Email: serviceStatus(d.email),
                   OCR: serviceStatus(d.ocr, d.latency?.ocr),
                   Reputation: serviceStatus(d.reputation, d.latency?.reputation),

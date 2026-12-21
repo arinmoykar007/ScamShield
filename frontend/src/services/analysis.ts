@@ -127,7 +127,7 @@ export async function analyseLive(
         ...(reputation && input.kind === 'URL'
           ? { reputationConsent: 'public-domain-prefix-v1' }
           : {}),
-        ...(scoring ? { scoringConsent: 'gemini-score-v1' } : ai ? { aiConsent: true } : {}),
+        ...(scoring ? { scoringConsent: 'multi-score-v1' } : ai ? { aiConsent: true } : {}),
       },
       'POST',
       signal,

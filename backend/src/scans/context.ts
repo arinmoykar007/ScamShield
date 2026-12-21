@@ -38,6 +38,7 @@ export const contextualRequest = {
 // Even this reduced sequence is potentially private and requires separate consent.
 const vocabulary = new Set(
   (
+    'अभी keep between tonight urgently ' +
     'banking atm respond immediately avoid permanent temporary suspension closure getting deactivation should must required now right within minutes pins otps codes passwords fraud scam warning beware avoid deposit replacement personal urgent invoice beneficiary refund new balance call supplier instead purchase kit starter remote employment taxes gift cards personal secrecy secret private stop danger verify demands your passcodes administrator सरकारी खाता बंद बैंक तुरंत ओटीपी पासवर्ड बताओ बताएं খাতা বন্ধ পাসওয়ার্ড বলুন পাঠান দেবেন ' +
     'a the no not never do does we will you your my from to for is are have has been of during by and but before after required need additional ask request share give send reply with forward enter tell disclose confirm provide include attach return submit email text us me password passwords otp pin cvv passcode verification code bank details account card login authentication information security credentials payment received confirmed successful paid fee pay transfer deposit wire money processing registration charge advance parcel delivery prize lottery reward won claim winner release unlock earn salary daily guaranteed job recruitment placement interview internship application deadline apply experience needed without urgent immediately today suspended blocked locked manager calling official support boss i am this ' +
     'नहीं न मत कभी भी आपका अपना पासवर्ड ओटीपी पिन भेजें दें बताएं शुल्क भुगतान पैसे नौकरी घर बैठे रोजाना कमाने का मौका किसी अनुभव या इंटरव्यू की जरूरत है जवाब बैंक अकाउंट ब्लॉक हो जाएगा तुरंत करें मिला प्राप्त ' +
@@ -51,6 +52,8 @@ function minimize(value: string) {
       vocabulary.has(word.toLowerCase()) ? word.toLowerCase() : '_',
     )
     .replace(/_(?:\s*_)+/g, '_')
+    .replace(/([\p{L}\p{M}])_/gu, '$1 _')
+    .replace(/_([\p{L}\p{M}])/gu, '_ $1')
     .trim();
 }
 export type ContextDocument = { clauses: string[] };

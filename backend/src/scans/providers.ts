@@ -20,7 +20,10 @@ export function recent(service: Service) {
   return value && Date.now() - value.at < 300000 ? value : undefined;
 }
 export class ProviderFailure extends Error {
-  constructor(readonly category: State) {
+  constructor(
+    readonly category: State,
+    readonly retryMs = 0,
+  ) {
     super(category);
   }
 }
@@ -44,15 +47,16 @@ export async function reserve(id: string, cap: number) {
     );
   }
 }
-export function failure(status: number) {
+export function failure(status: number, retryMs = 0) {
   return new ProviderFailure(
-    status === 503
+    status >= 500
       ? 'provider_unavailable'
       : status === 429
         ? 'quota_exhausted'
         : [401, 403].includes(status)
           ? 'authentication'
           : 'unavailable',
+    retryMs,
   );
 }
 // One instance per configured adapter. Shared daily limits are reserved in Mongo.
@@ -89,8 +93,12 @@ export function gate(service: 'ai' | 'reputation', rpm: number) {
           ? error.category
           : 'unavailable';
       record(service, state, start);
-      blocked =
-        Date.now() + (state === 'quota_exhausted' || state === 'authentication' ? 60000 : 10000);
+      const delay = error instanceof ProviderFailure ? error.retryMs : 0;
+      blocked = Math.max(
+        blocked,
+        Date.now() +
+          (delay || (state === 'quota_exhausted' || state === 'authentication' ? 60000 : 10000)),
+      );
       throw error;
     } finally {
       active--;

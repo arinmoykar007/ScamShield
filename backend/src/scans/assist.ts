@@ -16,6 +16,7 @@ import type { evaluate } from './engine';
 import { isIP } from 'node:net';
 import { domainToUnicode } from 'node:url';
 import ipaddr from 'ipaddr.js';
+import { resetDelay, type Receipt } from './chat';
 import {
   scoringInput,
   scoringRequest,
@@ -123,10 +124,10 @@ const instructions = {
 export function gemini(
   config: NonNullable<Config['gemini']>,
 ): AiProvider & ContextProvider & Scorer {
-  const run = gate('ai', 15);
+  const run = gate('ai', 10);
   return {
-    score(document, signal, user) {
-      return run(user, signal, () => send(document, signal, scoringRequest));
+    score(document, signal, user, _accept, observe) {
+      return run(user, signal, () => send(document, signal, scoringRequest, observe));
     },
     review(document, signal) {
       return run('context', signal, () => send(document, signal, contextualRequest));
@@ -139,6 +140,7 @@ export function gemini(
     context: Context | ContextDocument | ScoringDocument,
     signal: AbortSignal,
     contextual?: typeof contextualRequest | typeof scoringRequest,
+    observe?: (r: Receipt) => void,
   ) {
     signal.throwIfAborted();
     await reserve(day.format(Date.now()), Math.min(20, config.daily));
@@ -188,9 +190,17 @@ export function gemini(
         }),
       },
     );
+    observe?.({
+      http: r.status,
+      delay: resetDelay(r.headers),
+      limit: null,
+      left: null,
+      tpm: null,
+      tokensLeft: null,
+    });
     if (!r.ok || !r.body) {
       await r.body?.cancel();
-      throw failure(r.status);
+      throw failure(r.status, resetDelay(r.headers));
     }
     const reader = r.body.getReader();
     let bytes = 0;
@@ -432,18 +442,24 @@ export async function analyzeScan(
     let prediction: ReturnType<typeof verifyScore>;
     const url = input.kind === 'URL' ? input.text : undefined;
     if (scorer && user && base.score !== null && (!url || publicHost(url))) {
-      const payload = scoringInput(base, input);
+      const payload = scoringInput(base, input, data.scoringConsent === 'multi-score-v1');
       if (payload) {
-        const timed = AbortSignal.any([signal, AbortSignal.timeout(8000)]);
+        const timed = AbortSignal.any([signal, AbortSignal.timeout(13000)]);
         try {
-          const output = await bounded(timed, () => scorer.score(payload.document, timed, user));
+          const output = await bounded(timed, () =>
+            scorer.score(payload.document, timed, user, (value, rejected) => {
+              prediction = verifyScore(base, input, payload, value, rejected);
+              return !!prediction;
+            }),
+          );
           timed.throwIfAborted();
-          prediction = verifyScore(base, input, payload, output);
+          prediction ??= verifyScore(base, input, payload, output);
           if (!prediction) {
             status = 'invalid_response';
             record('ai', 'invalid_response', started);
           }
         } catch {
+          prediction = undefined;
           status = 'unavailable';
         }
       }
@@ -460,6 +476,16 @@ export async function analyzeScan(
       user,
       prediction,
     );
+    if (data.scoringConsent === 'multi-score-v1') {
+      if (!prediction)
+        return { ...result, ai: { status: 'scoring_fallback', priorityEvidence: null } };
+      return {
+        ...result,
+        method: result.reputation === 'listed' ? 'ai+reputation' : 'ai-scored',
+        ruleVersion: result.ruleVersion.replace('+gemini.1', '+ai.1'),
+        explanation: result.explanation.replace('Gemini', 'AI'),
+      };
+    }
     return prediction
       ? result
       : { ...result, ai: { status: 'scoring_fallback', reason: status, priorityEvidence: null } };

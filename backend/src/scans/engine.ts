@@ -20,7 +20,7 @@ const text = z
 export const scanBody = z.strictObject({
   language,
   aiConsent: z.literal(true).optional(),
-  scoringConsent: z.literal('gemini-score-v1').optional(),
+  scoringConsent: z.enum(['gemini-score-v1', 'multi-score-v1']).optional(),
   reputationConsent: z.literal('public-domain-prefix-v1').optional(),
   contextConsent: z.literal('minimized-text-v1').optional(),
   input: z.discriminatedUnion('kind', [

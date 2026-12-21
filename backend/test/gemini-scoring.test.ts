@@ -5,6 +5,7 @@ import { config, isolated, origin } from './setup';
 import { client } from './client';
 import { evaluate, scanBody } from '../src/scans/engine';
 import { analyzeScan } from '../src/scans/assist';
+import { scoringInput, verifyScore } from '../src/scans/scoring';
 import { Policy, singleton } from '../src/admin/governance';
 import { day, recent } from '../src/scans/providers';
 import { GeminiUsage } from '../src/database';
@@ -28,6 +29,26 @@ const payload = (value: unknown) =>
     candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(value) }] } }],
   });
 const model = { apiKey: 'synthetic-only', model: 'gemini-3.1-flash-lite', daily: 4 };
+it('reports only bounded rejection categories and keeps risk safeguards', () => {
+  const data = scanBody.parse({ ...consent, input });
+  const base = evaluate(data, 'id', 0);
+  const p = scoringInput(base, data.input, true)!;
+  for (const [raw, reason] of [
+    [null, 'malformed_output'],
+    [{ ...decision, score: 95 }, 'inconsistent_total'],
+    [{ ...decision, classification: 'coercion' }, 'mapping_mismatch'],
+    [
+      { ...decision, evidence: decision.evidence.map((e) => ({ ...e, clause: 8 })) },
+      'unsupported_evidence',
+    ],
+    [{ ...decision, score: 70, evidence: decision.evidence.slice(0, 1) }, 'risk_protection'],
+    [{ ...decision, classification: 'uncertain' }, 'uncertain'],
+  ] as const) {
+    const report = vi.fn();
+    expect(verifyScore(base, data.input, p, raw, report)).toBeUndefined();
+    expect(report.mock.calls).toEqual([[reason]]);
+  }
+});
 it('requires explicit deployment policy and approved IDs, even when the label adapter is enabled', () => {
   const env = {
     NODE_ENV: 'development',

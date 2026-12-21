@@ -1,5 +1,15 @@
 ﻿# B24 deployment settings and B28 rollout checklist
 
+## U32 restricted scoring
+
+The [Groq Services Agreement](https://console.groq.com/docs/legal/services-agreement) §§2–4 and 6 allows integration into a customer application. Direct service access requires age 18+. For an application likely to reach minors, the customer must separately address applicable minor-use and privacy law. Do not assume email verification proves age. The adult pilot allowlist and per-scan checkbox are ScamShield safeguards. Groq requires input rights, necessary consents and notices, account protection, applicable model terms and lawful processing including transfers under the [DPA](https://console.groq.com/docs/legal/customer-data-processing-addendum). ZDR does not supply those rights.
+
+Keep results advisory and evaluate accuracy. Do not make financial decisions, give professional advice, send protected health information or use the service for prohibited activities under the [AUP](https://console.groq.com/docs/legal/ai-policy). Use only submissions authorized for external analysis, including third-party content. Route private or uncertain material to local rules. No paid upgrade requirement for this integration was found in the reviewed terms. [Free plan limits](https://console.groq.com/docs/rate-limits) are ceilings shared with other usage.
+
+Keep all three providers disabled for public traffic. Deploy the backend first with `AI_PROVIDER_ORDER=gemini,groq,openrouter`, then the matching frontend. Check readiness, signed-in rules results and administrator health. No migration is required. Retain the existing MongoDB replica set for transactional accounting. Rolling limits, cooldowns and recovery telemetry assume a single backend process.
+
+Only after separate approval, verify project-specific limits, data rights, age and region controls, ZDR, applicable terms and the administrator AI switch. For a restricted adult pilot set backend-only `GROQ_API_KEY`, `GROQ_SCORING_USERS` (comma-separated approved verified IDs), `GROQ_ENABLED=true` and limits no higher than `GROQ_DAILY_LIMIT=80`, `GROQ_RPM=8`, `GROQ_TPM=8000`, `GROQ_TPD=200000`. Reduce these to any lower project caps. Use synthetic content until review clears other data. Verify an opted-in scan, quota and fallback. Disable Groq to roll back. Keep `GEMINI_ENABLED=false` under the existing restrictions and `OPENROUTER_ENABLED=false` pending separate approval and successful zero-cost validation.
+
 ## v1.2.0 upgrade checklist
 
 ### U31 Gemini scoring
