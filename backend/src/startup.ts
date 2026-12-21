@@ -10,6 +10,8 @@ const configurationReasons = {
     'MONGODB_URI invalid. Check credentials format, Atlas SRV host, TLS and database path',
   NODE_TLS_REJECT_UNAUTHORIZED: 'NODE_TLS_REJECT_UNAUTHORIZED disables TLS verification',
   GEMINI_ENABLED: 'GEMINI_ENABLED must be true or false',
+  SAFE_BROWSING_ENABLED: 'SAFE_BROWSING_ENABLED must be true or false',
+  safeBrowsing: 'Check SAFE_BROWSING_API_KEY and SAFE_BROWSING_DAILY_LIMIT',
   RESEND_ENABLED: 'RESEND_ENABLED must be true or false',
   OCR_ENABLED: 'OCR_ENABLED must be true or false',
   gemini: 'Check GEMINI_API_KEY, GEMINI_MODEL and GEMINI_DAILY_LIMIT',

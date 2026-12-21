@@ -14,6 +14,7 @@ afterEach(() => {
 });
 
 it.each([
+  'too_long',
   'models_missing',
   'initialization',
   'resource',
@@ -46,11 +47,13 @@ it.each([
     });
   child.emit('close', null, outcome === 'resource_suspected' ? 'SIGKILL' : null);
   await expect(pending).rejects.toMatchObject({
-    status: outcome === 'timeout' ? 504 : 503,
+    status: outcome === 'too_long' ? 422 : outcome === 'timeout' ? 504 : 503,
     code:
-      outcome === 'resource' || outcome === 'resource_suspected'
-        ? 'ocr_failed_resource'
-        : 'ocr_failed',
+      outcome === 'too_long'
+        ? 'ocr_too_long'
+        : outcome === 'resource' || outcome === 'resource_suspected'
+          ? 'ocr_failed_resource'
+          : 'ocr_failed',
   });
   expect(warning.mock.calls).toEqual([
     [{ id: 'request-id', outcome, elapsedMs: outcome === 'timeout' ? 20000 : 0 }, 'ocr'],

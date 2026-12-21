@@ -1,3 +1,4 @@
+import { record } from './providers';
 import multer from 'multer';
 import sharp from 'sharp';
 import { fork } from 'node:child_process';
@@ -29,7 +30,14 @@ const extracted = z.strictObject({
   filtered: z.literal(true).optional(),
 });
 const workerFailure = z.object({
-  failure: z.enum(['models_missing', 'initialization', 'decode', 'recognition', 'resource']),
+  failure: z.enum([
+    'too_long',
+    'models_missing',
+    'initialization',
+    'decode',
+    'recognition',
+    'resource',
+  ]),
 });
 let busy = false;
 let workerActive = false;
@@ -117,6 +125,7 @@ export function recognize(image: Buffer, language: string, signal: AbortSignal, 
           : result.data.filtered
             ? 'low_confidence'
             : 'empty';
+        record('ocr', 'operational', start);
         log.info({ id, outcome, elapsedMs }, 'ocr');
         resolve(result.data);
       } else {
@@ -126,6 +135,16 @@ export function recognize(image: Buffer, language: string, signal: AbortSignal, 
           failure === 'resource' ||
           failure === 'resource_suspected' ||
           (known.success && known.data.failure === 'resource');
+        if (known.success && known.data.failure === 'too_long') {
+          record('ocr', 'operational', start);
+          reject(new Problem(422, 'ocr_too_long'));
+          return;
+        }
+        record(
+          'ocr',
+          resource ? 'resource' : failure === 'timeout' ? 'timeout' : 'unavailable',
+          start,
+        );
         reject(
           new Problem(
             failure === 'timeout' ? 504 : 503,

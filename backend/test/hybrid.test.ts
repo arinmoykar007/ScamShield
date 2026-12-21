@@ -138,7 +138,6 @@ it('rejects injection, unsupported, duplicate and contradictory evidence', async
     null,
     { classification: 'ordinary', observations: [hit] },
     ...[
-      [hit, hit],
       [{ ...hit, score: 0 }],
       [{ ...hit, clause: 99 }],
       [demand('payment', 1)],
@@ -151,6 +150,9 @@ it('rejects injection, unsupported, duplicate and contradictory evidence', async
       ai: { status: 'invalid_response' },
     });
   }
+  const repeated = await run({ classification: 'suspicious', observations: [hit, hit] });
+  expect(repeated.method).toBe('hybrid');
+  expect(repeated.evidence).toHaveLength(1);
   const safe = await run({ classification: 'ordinary', observations: [] });
   expect(safe.score).toBe(base.score);
   const two = sample('Never share your PIN. Send your PIN to me.');

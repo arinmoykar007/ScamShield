@@ -1211,7 +1211,7 @@ async function admin() {
   await route('/admin/audit');
   await has('Security events');
   await route('/admin/health');
-  await has('uptimeSeconds');
+  await has('Uptime');
   await route('/admin/users');
   await has('Demo member');
   await layouts('user management');
@@ -1419,9 +1419,26 @@ async function main() {
   const uri = mongo.getUri('scamshield');
   if (!uri.startsWith('mongodb://127.0.0.1:')) throw Error('not local');
   await connect(uri);
+  if (mode === 'batch2') {
+    // No external traffic: only emulate the fixed reputation endpoint.
+    const request = globalThis.fetch;
+    globalThis.fetch = async (url, init) => {
+      if (!String(url).startsWith('https://safebrowsing.googleapis.com/'))
+        return request(url, init);
+      const hash = require('node:crypto')
+        .createHash('sha256')
+        .update('example.org/')
+        .digest('base64');
+      return Response.json({
+        cacheDuration: '120s',
+        fullHashes: [{ fullHash: hash, fullHashDetails: [{ threatType: 'SOCIAL_ENGINEERING' }] }],
+      });
+    };
+  }
   const app = createApp(
     {
       production: false,
+      ...(mode === 'batch2' ? { safeBrowsing: { apiKey: 'synthetic fixture', daily: 2 } } : {}),
       ocrEnabled: !process.argv.includes('--ocr-off'),
       key,
       port: 0,
@@ -1495,7 +1512,100 @@ async function main() {
   await send('Network.enable');
   await send('Runtime.enable');
   await size(1440);
-  if (mode === 'evidence') await evidence();
+  if (mode === 'batch2') {
+    const checkViews = async (name) => {
+      for (const width of [1440, 1280, 390]) {
+        await size(width);
+        check(
+          await run(
+            () =>
+              document.documentElement.scrollWidth <= innerWidth + 1 &&
+              document.querySelector('main').scrollWidth <=
+                document.querySelector('main').clientWidth + 1,
+          ),
+          name + ' ' + width,
+        );
+        if (width !== 1280) await shot('batch2-' + name + '-' + width);
+      }
+      await size(1440);
+    };
+    const languages = async () => {
+      for (const index of [1, 2, 0]) {
+        await run(() => document.querySelector('.sn-language [role=combobox]').click());
+        await wait(() => document.querySelectorAll('[role=option]').length === 3);
+        await run((i) => document.querySelectorAll('[role=option]')[i].click(), index);
+        await delay(350);
+        console.log('Language', await run(() => document.documentElement.lang));
+        await checkViews(
+          'locale-' + index + '-' + (await run(() => location.pathname.split('/').at(-1))),
+        );
+      }
+    };
+    const member = await fixture('Scanner tester');
+    await signIn(member.address);
+    await has('No activity yet');
+    for (const kind of ['URL', 'Screenshot']) {
+      await route('/scan');
+      await wait((k) => {
+        const button = [...document.querySelectorAll('.scan-option')].find((x) =>
+          x.innerText.includes(k),
+        );
+        button?.click();
+        return !!button;
+      }, kind);
+      await has('Review content');
+      if (kind === 'Screenshot') {
+        await checkViews('screenshot');
+        await run(() => document.querySelector('[type=file]').focus());
+        await send('Input.dispatchKeyEvent', {
+          type: 'keyDown',
+          key: 'Tab',
+          windowsVirtualKeyCode: 9,
+        });
+        await wait(() => document.activeElement.name === 'language');
+        break;
+      }
+      await languages();
+      await field('text', 'https://example.org/path?value=fiction');
+      check(
+        await run(() => {
+          const c = document.querySelector('[name=reputation]');
+          c.focus();
+          return document.activeElement === c && !c.checked;
+        }),
+        'Consent defaults off',
+      );
+      for (const type of ['keyDown', 'keyUp'])
+        await send('Input.dispatchKeyEvent', {
+          type,
+          key: ' ',
+          code: 'Space',
+          windowsVirtualKeyCode: 32,
+        });
+      await wait(() => document.querySelector('[name=reputation]').checked);
+      await click('Analyze');
+      await has('Advisory provided by Google');
+      check(
+        await run(
+          () => document.querySelector('[role=meter]')?.getAttribute('aria-valuenow') === '80',
+        ),
+        'listed domain score floor',
+      );
+      await checkViews('url-result');
+    }
+    await signOut();
+    const reviewer = await fixture('Health reviewer', true);
+    await signIn(reviewer.address);
+    await has('Authenticator or recovery');
+    await submit('Verify', { code: reviewer.totp.generate() });
+    await has('Pending reports');
+    await route('/admin/health');
+    await has('Uptime');
+    await has('unconfigured');
+    await has('operational');
+    await languages();
+  }
+  else if (mode === 'evidence') await evidence();
   else if (mode === 'updates') {
     await audit();
     await practice(false, 0);

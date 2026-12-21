@@ -166,18 +166,22 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             const error = validate(input);
             show(error);
             if (error) return false;
-            const result = await analyseLive(input, v.language as Language, false, signal).catch(
-              (error) => {
-                if (
-                  error instanceof ApiError &&
-                  ['server', 'timeout', 'network', 'invalidResponse'].includes(error.code)
-                ) {
-                  show('Analysis is unavailable. Check your connection and try again.');
-                  return;
-                }
-                throw error;
-              },
-            );
+            const result = await analyseLive(
+              input,
+              v.language as Language,
+              false,
+              signal,
+              v.reputation === 'on',
+            ).catch((error) => {
+              if (
+                error instanceof ApiError &&
+                ['server', 'timeout', 'network', 'invalidResponse'].includes(error.code)
+              ) {
+                show('Analysis is unavailable. Check your connection and try again.');
+                return;
+              }
+              throw error;
+            });
             if (!result) return false;
             if (!signal.aborted) {
               patch({ liveResult: result, draft: undefined });
@@ -200,6 +204,14 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             maxLength={5000}
             defaultValue={extraction?.text}
           />
+          {kind === 'URL' && (
+            <label>
+              <input type="checkbox" name="reputation" />{' '}
+              {ui(
+                'Check a public domain with Google Safe Browsing if available. Only a short hash prefix of the domain is sent. It may identify the domain. Leave unchecked for private addresses.',
+              )}
+            </label>
+          )}
           {kind === 'Screenshot' && (
             <label>
               <input key={extraction?.attachmentId ?? kind} type="checkbox" required />{' '}
@@ -340,6 +352,7 @@ function printSummaries(
   );
 }
 function Details({ r }: { r: Result | z.infer<typeof retained> }) {
+  const reputation = 'raw' in r ? r.reputation : undefined;
   const saved = !('raw' in r) || r.persisted;
   const share = {
     kind: r.kind,
@@ -374,12 +387,51 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
         {'raw' in r && (
           <>
             <p lang={r.language}>{r.explanation}</p>
-            <p>{ui(guidance(r.ai.status))}</p>
+            {reputation !== 'listed' && <p>{ui(guidance(r.ai.status))}</p>}
           </>
         )}
-        {(r.kind === 'URL' || r.status === 'Partial') && (
-          <strong>{ui('Partial analysis. URL reputation unknown. No link was opened.')}</strong>
-        )}
+        {(r.kind === 'URL' || r.status === 'Partial') &&
+          (reputation === 'listed' ? (
+            <div>
+              <strong>{ui('This domain may be dangerous. No link was opened.')}</strong>{' '}
+              <a
+                className="underline"
+                href="https://developers.google.com/safe-browsing/v4/advisory"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Advisory provided by Google
+              </a>
+              {' · '}
+              <a
+                className="underline"
+                href="https://developers.google.com/search/docs/monitor-debug/security/malware"
+                rel="noreferrer"
+                target="_blank"
+              >
+                {ui('Malware')}
+              </a>
+              {' · '}
+              <a
+                className="underline"
+                href="https://developers.google.com/search/docs/monitor-debug/security/social-engineering"
+                rel="noreferrer"
+                target="_blank"
+              >
+                {ui('Social engineering')}
+              </a>
+            </div>
+          ) : (
+            <strong>
+              {ui(
+                reputation === 'no_match'
+                  ? 'No known threat found for the domain root. Other paths are unchecked. This does not prove safety.'
+                  : reputation === 'unavailable'
+                    ? 'URL reputation unavailable. No link was opened.'
+                    : 'Partial analysis. URL reputation unknown. No link was opened.',
+              )}
+            </strong>
+          ))}
       </Panel>
       {'raw' in r ? (
         <div className="scan-pair">
@@ -405,7 +457,13 @@ function Details({ r }: { r: Result | z.infer<typeof retained> }) {
                 {r.ai.status === 'assisted' && r.ai.priorityEvidence === i && (
                   <strong>{ui('AI suggested reviewing this first')}</strong>
                 )}
-                <p>{ui(e.reason)}</p>
+                <p>
+                  {ui(
+                    reputation === 'listed' && e.label === 'Web address'
+                      ? 'Domain reputation match. The score is at least 80.'
+                      : e.reason,
+                  )}
+                </p>
               </div>
             ))}
             {!r.evidence.length && (

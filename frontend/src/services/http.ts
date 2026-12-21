@@ -13,6 +13,7 @@ type Options<T> = {
 );
 
 type Failure =
+  | 'ocrLength'
   | 'ocrResource'
   | 'ocrSize'
   | 'configuration'
@@ -57,6 +58,14 @@ async function failure(response: Response, path: string) {
   }
   if (status === 400 || status === 422) {
     const data: unknown = await response.json().catch(() => null);
+    if (
+      path === 'scans/ocr' &&
+      data &&
+      typeof data === 'object' &&
+      'code' in data &&
+      data.code === 'ocr_too_long'
+    )
+      return new ApiError('ocrLength', status);
     if (
       path === 'scans/ocr' &&
       data &&

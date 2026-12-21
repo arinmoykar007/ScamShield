@@ -17,6 +17,7 @@ export const log = pino({
       'apiKey',
       'key',
       'gemini',
+      'safeBrowsing',
       'resend',
       '*.password',
       '*.token',
@@ -35,7 +36,13 @@ const config = z.strictObject({
     .strictObject({
       apiKey: z.string().trim().min(12),
       model: z.string().regex(/^gemini-[a-z0-9.-]{1,60}$/),
-      daily: z.coerce.number().int().min(1).max(100),
+      daily: z.coerce.number().int().min(1).max(20),
+    })
+    .optional(),
+  safeBrowsing: z
+    .strictObject({
+      apiKey: z.string().trim().min(12),
+      daily: z.coerce.number().int().min(1).max(500),
     })
     .optional(),
   resend: z.strictObject({ apiKey: z.string().trim().min(12), from: z.email() }).optional(),
@@ -89,6 +96,13 @@ function validateProduction(c: Config) {
 }
 export function configuration(env: NodeJS.ProcessEnv) {
   const result = config.safeParse({
+    safeBrowsing:
+      env.SAFE_BROWSING_ENABLED === 'true'
+        ? {
+            apiKey: env.SAFE_BROWSING_API_KEY,
+            daily: env.SAFE_BROWSING_DAILY_LIMIT ?? 20,
+          }
+        : undefined,
     gemini:
       env.GEMINI_ENABLED === 'true'
         ? {
@@ -117,7 +131,12 @@ export function configuration(env: NodeJS.ProcessEnv) {
     throw new ConfigurationError('NODE_ENV');
   if (env.NODE_TLS_REJECT_UNAUTHORIZED === '0')
     throw new ConfigurationError('NODE_TLS_REJECT_UNAUTHORIZED');
-  for (const name of ['GEMINI_ENABLED', 'RESEND_ENABLED', 'OCR_ENABLED'] as const) {
+  for (const name of [
+    'GEMINI_ENABLED',
+    'RESEND_ENABLED',
+    'OCR_ENABLED',
+    'SAFE_BROWSING_ENABLED',
+  ] as const) {
     const value = env[name];
     if (value !== undefined && !['true', 'false'].includes(value))
       throw new ConfigurationError(name);
@@ -131,6 +150,7 @@ export function configuration(env: NodeJS.ProcessEnv) {
       uri: 'MONGODB_URI',
       port: 'PORT',
       gemini: 'gemini',
+      safeBrowsing: 'safeBrowsing',
       resend: 'resend',
     } as const;
     const field = result.error.issues[0]?.path[0];

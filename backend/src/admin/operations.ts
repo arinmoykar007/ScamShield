@@ -1,3 +1,4 @@
+import { recent } from '../scans/providers';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
@@ -69,12 +70,21 @@ export function operations(api: Routes) {
     });
   });
   read(api, 'health', 'operations.read', async (_req, res) => {
-    const p = await Policy.findOne(singleton);
+    const database = await ready();
+    const p = database ? await Policy.findOne(singleton) : null;
+    const ai = p?.aiEnabled === false || !api.c.gemini ? undefined : recent('ai');
+    const ocr = api.c.ocrEnabled === false ? undefined : recent('ocr');
+    const reputation = api.c.safeBrowsing ? recent('reputation') : undefined;
     res.json({
-      database: await ready(),
+      database,
+      latency: { ai: ai?.latencyMs, ocr: ocr?.latencyMs, reputation: reputation?.latencyMs },
       uptimeSeconds: Math.floor(process.uptime()),
       ai:
-        p?.aiEnabled === false ? 'disabled' : api.c.gemini ? 'configured_unprobed' : 'unconfigured',
+        p?.aiEnabled === false
+          ? 'disabled'
+          : api.c.gemini
+            ? (ai?.state ?? 'configured_unprobed')
+            : 'unconfigured',
       email: api.c.resend
         ? 'configured_unprobed'
         : api.c.production
@@ -84,9 +94,11 @@ export function operations(api: Routes) {
         api.c.ocrEnabled === false
           ? 'disabled'
           : existsSync(join(__dirname, '../scans/ocr-worker.cjs'))
-            ? 'local'
+            ? (ocr?.state ?? 'configured_unprobed')
             : 'unavailable',
-      reputation: 'unconfigured',
+      reputation: api.c.safeBrowsing
+        ? (reputation?.state ?? 'configured_unprobed')
+        : 'unconfigured',
       checkedAt: Date.now(),
     });
   });

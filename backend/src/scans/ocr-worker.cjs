@@ -70,8 +70,10 @@ process.once('message', async ({ image, language }) => {
     const tall = height > 1800 && height > width * 1.8;
     // Preserve more vertical resolution within the existing 3.24 MP working budget.
     // Small Indic glyphs benefit from a modest enlargement before recognition.
-    const enlarge = lang !== 'eng' && Math.max(width, height) < 1300;
-    const side = enlarge ? Math.ceil(Math.max(width, height) * 1.25) : 1800;
+    const enlarge = Math.max(width, height) < (lang === 'eng' ? 950 : 1300);
+    const side = enlarge
+      ? Math.min(1800, Math.ceil(Math.max(width, height) * (lang === 'eng' ? 1.6 : 1.25)))
+      : 1800;
     source.resize(tall ? 1200 : side, tall ? 2700 : side, {
       fit: 'inside',
       withoutEnlargement: !enlarge,
@@ -100,15 +102,42 @@ process.once('message', async ({ image, language }) => {
       .grayscale()
       .raw()
       .toBuffer({ resolveWithObject: true });
+    // Stretch muted foregrounds without amplifying nearly blank noise.
+    const levels = new Uint32Array(256);
+    for (const value of gray) levels[value]++;
+    let low = 0,
+      high = 255,
+      lower = 0,
+      upper = 0;
+    while (low < 255 && lower + levels[low] < gray.length * 0.005) lower += levels[low++];
+    while (high > 0 && upper + levels[high] < gray.length * 0.005) upper += levels[high--];
+    if (high - low >= 28 && high - low < 170)
+      for (let i = 0; i < gray.length; i++)
+        gray[i] = Math.max(0, Math.min(255, Math.round(((gray[i] - low) * 255) / (high - low))));
     let darkSamples = 0;
     for (let i = 0; i < gray.length; i += 31) if (gray[i] < 100) darkSamples++;
     if (darkSamples * 31 > gray.length * 0.6) {
       for (let i = 0; i < gray.length; i++) gray[i] = 255 - gray[i];
     }
+    // Inverted light frames can touch text and defeat both gap detection
+    // and recognition. Clear only near-solid dark strips at the outer edges.
+    const clearBorder = (length, span, step, stride) => {
+      for (const direction of [1, -1]) {
+        for (let n = 0; n < Math.floor(length / 10); n++) {
+          const start = (direction === 1 ? n : length - 1 - n) * step;
+          let ink = 0;
+          for (let k = 0; k < span; k++) if (gray[start + k * stride] < 55) ink++;
+          if (ink < span * 0.97) break;
+          for (let k = 0; k < span; k++) gray[start + k * stride] = 255;
+        }
+      }
+    };
+    clearBorder(info.height, info.width, info.width, 1);
+    clearBorder(info.width, info.height, 1, info.width);
     // Split only at a clear inter-line gap. Disjoint bands preserve repeated
     // lines and reading order without clipping or duplicating overlap text.
     const ends = [info.height];
-    if (tall) {
+    if (tall || (info.height > 1450 && info.height > info.width)) {
       const middle = Math.floor(info.height / 2);
       for (let d = 0; d < info.height / 8 && ends.length === 1; d++) {
         for (const y of [middle - d, middle + d]) {
@@ -131,11 +160,13 @@ process.once('message', async ({ image, language }) => {
     const parts = [];
     let confidence = 100;
     for (const bottom of ends) {
-      const clean = await sharp(gray.subarray(top * info.width, bottom * info.width), {
+      const band = sharp(gray.subarray(top * info.width, bottom * info.width), {
         raw: { width: info.width, height: bottom - top, channels: 1 },
-      })
-        .png()
-        .toBuffer();
+      });
+      // Give the first and last baselines of each segment a white margin.
+      if (ends.length > 1)
+        band.extend({ top: 24, bottom: 24, left: 16, right: 16, background: 'white' });
+      const clean = await band.png().toBuffer();
       const { data } = await worker.recognize(clean);
       if (data.text.trim()) {
         parts.push(data.text.trim());
@@ -147,13 +178,17 @@ process.once('message', async ({ image, language }) => {
     if (!text) confidence = 0;
     // Borders on blank cards can yield isolated, low-confidence glyphs.
     const cleanText = confidence < 50 && !/\p{L}\p{M}*\p{L}/u.test(text) ? '' : text.trim();
-    const transcript = cleanText.slice(0, 5000).replace(/[\uD800-\uDBFF]$/, '');
+    if (cleanText.length > 5000) {
+      sent = true;
+      process.send({ failure: 'too_long' });
+      return;
+    }
     if (!sent)
       process.send({
-        text: transcript,
+        text: cleanText,
         confidence,
-        partial: cleanText.length > transcript.length,
-        ...(text.trim() && !transcript ? { filtered: true } : {}),
+        partial: false,
+        ...(text.trim() && !cleanText ? { filtered: true } : {}),
       });
   } catch (error) {
     fail(error);

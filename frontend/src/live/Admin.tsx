@@ -25,6 +25,9 @@ const health = z.object({
   email: str,
   ocr: str,
   reputation: str,
+  latency: z
+    .object({ ai: num.optional(), ocr: num.optional(), reputation: num.optional() })
+    .optional(),
 });
 const lesson = z.object({ id, title: str, published: bool }).array();
 const topics = z.array(z.object({ id, title: str }));
@@ -822,11 +825,11 @@ function Screen({ section }: { section: string }) {
               <Facts
                 items={{
                   Database: <StateBadge value={d.database ? 'Active' : 'Unavailable'} />,
-                  uptimeSeconds: d.uptimeSeconds,
-                  'AI assistance': d.ai.replaceAll('_', ' '),
-                  Email: d.email.replaceAll('_', ' '),
-                  OCR: d.ocr,
-                  Reputation: d.reputation,
+                  Uptime: d.uptimeSeconds + ' s',
+                  'AI assistance': serviceStatus(d.ai, d.latency?.ai),
+                  Email: serviceStatus(d.email),
+                  OCR: serviceStatus(d.ocr, d.latency?.ocr),
+                  Reputation: serviceStatus(d.reputation, d.latency?.reputation),
                 }}
               />
             </Panel>
@@ -842,6 +845,17 @@ function Screen({ section }: { section: string }) {
     default:
       return <Queue section={section} />;
   }
+}
+function serviceStatus(value: string, ms?: number) {
+  return (
+    ui(
+      value === 'resource'
+        ? 'Resource limit'
+        : value === 'configured_unprobed'
+          ? 'Configured, awaiting check'
+          : value.replaceAll('_', ' '),
+    ) + (ms === undefined ? '' : ' · ' + ms + ' ms')
+  );
 }
 export default function Admin() {
   const { pathname } = useLocation();

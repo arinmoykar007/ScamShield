@@ -1,3 +1,4 @@
+import { safeBrowsing } from './reputation';
 import { Policy, singleton, supplemental } from '../admin/governance';
 import { original } from '../../../frontend/src/features/scans/analysis';
 import { notify } from '../member/inbox';
@@ -33,6 +34,7 @@ export function summary(row: InstanceType<typeof Scan>) {
 export function scanRoutes(api: Routes) {
   const { add, c } = api;
   ocrRoutes(api);
+  const reputation = c.safeBrowsing ? safeBrowsing(c.safeBrowsing) : undefined;
   const ai = c.gemini ? gemini(c.gemini) : undefined;
   add(
     'post',
@@ -68,6 +70,9 @@ export function scanRoutes(api: Routes) {
           data,
           cancellation(res),
           policy?.aiEnabled === false ? undefined : ai,
+          undefined,
+          reputation,
+          user.id,
         )),
         supplemental: supplementalSignals,
       };

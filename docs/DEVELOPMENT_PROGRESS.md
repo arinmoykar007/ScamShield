@@ -2,6 +2,14 @@
 
 ## Current status
 
+### v1.2.0 U19–U24 · local candidate awaiting review
+
+Batch 1 was checkpointed at `63e0252`. [Batch 2 implementation and verification](U19_U24.md) covers the shared detection corrections, opt-in domain reputation adapter, OCR changes, provider limits and System Health. Real contextual submissions remain disabled. Standard Atlas startup, small-text OCR, live malicious reputation detection and hosted resource checks remain open. No release or authorization for U25–U30 is implied.
+
+2026-12-21 compatibility follow-up — Explicit JSON negotiation resolved the response mismatch. Both live root checks returned HTTP 200 and no match, preserving scores of 0 and 35. The development quota advanced from 3 to 5 of 20. Authenticated health reported operational with the same 407 ms as the last live observation. Eighteen focused tests passed. Full-hash positives and collisions were tested with fixtures only.
+
+2026-12-21 initial local verification — Development key rotated after zero encrypted MFA secrets, pending enrollments and unexpired sessions. Readiness passed with default address selection and strict TLS. Three live Safe Browsing root lookups returned HTTP 200 and consumed 3/20 requests. The adapter returned unavailable for all three. The confirmed protobuf response on the third lookup was incompatible with the JSON decoder. Isolated authenticated health checks reflected live failure telemetry. Four focused mocked tests passed. No live AI calls or production changes.
+
 ### v1.2.0 U11–U18 · local review, external context blocked
 
 **Isolated run completed on 21 December 2026.** The owner authorized five additional synthetic attempts without Atlas. The local ledger confirms exactly eight distinct attempts across both sessions. No application or production changes. At 60+, rules TP/FP/TN/FN were 3/2/1/2 (60% precision and recall). Final results including fallback were 4/1/2/1 (80% precision and recall). Six HTTP 200 classifications aligned with expected intent, two passed evidence validation. This small synthetic run does not establish real-world accuracy.

@@ -47,7 +47,7 @@ export const rules = [
   [
     'Sensitive information',
     80,
-    /\b(?:passwords?|otp|pin|cvv|verification code|one[- ]time (?:code|password)|passcode|bank details|seed phrase|2fa(?: code)?|security code|passw[o0]rd|o[ .-]?t[ .-]?p|card (?:number|details)|account number|bank account details|banking details|net banking credentials|login credentials|authentication code|debit card details)\b|बैंक विवरण|কার্ড নম্বর|पासवर्ड|ओटीपी|पिन|পিন|ওটিপি|পাসওয়ার্ড|পাসওয়ার্ড/i,
+    /\b(?:passwords?|otp|pin|cvv|verification code|one[- ]time (?:code|password)|passcode|bank details|seed phrase|2fa(?: code)?|security code|passw[o0]rd|o[ .-]?t[ .-]?p|card (?:number|details)|account number|bank account details|banking details|net banking credentials|login credentials|authentication (?:code|information|details)|debit card details)\b|बैंक विवरण|কার্ড নম্বর|पासवर्ड|ओटीपी|पिन|পিন|ওটিপি|পাসওয়ার্ড|পাসওয়ার্ড/i,
     'Never share passwords or one-time codes.',
   ],
   [
@@ -225,10 +225,16 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
   );
   const secret = rules[1][2].test(phrase);
   const notification =
-    /(?:we|bank|support) (?:will )?(?:never|does not|doesn't) ask|do not disclose|was sent to|we have sent|we've sent|your (?:otp|code) expires/i;
+    /\b(?:does not|did not|doesn't) (?:request|ask for) (?:your )?(?:bank details|password|pin|otp)\b(?!.*\b(?:send|include|reply|provide|attach|share)\b)|(?:we|bank|support) (?:will )?(?:never|does not|doesn't) ask|do not disclose|was sent to|we have sent|we've sent|your (?:otp|code) expires/i;
   const action =
     !notification.test(phrase) &&
     (request.test(phrase) ||
+      (/\b(?:include|attach|enclose|paste|put|write)\b.{0,60}\b(?:your|the|a)?\s*(?:password|otp|pin|passcode|cvv|authentication (?:code|information|details)|login credentials)\b(?!\s+(?:reset|policy|requirements?|guidelines?)\b)/i.test(
+        phrase,
+      ) &&
+        !/\b(?:does not|did not|not to|should never|without|mustn't|shouldn't|cannot|can't|no need|not include)\b/i.test(
+          phrase,
+        )) ||
       requestedBn.test(phrase) ||
       /(?:otp|pin|password|2fa code) (?:is |are )?(?:needed|required|requested|चाहिए|भेजो|दिन|দাও)/i.test(
         phrase,
@@ -281,6 +287,15 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
         ? 32
         : 0;
     case 3: {
+      // Discount only a negated charge in this clause, never a separate demand.
+      if (
+        /^(?:payment|fee|deposit)$/i.test(match) &&
+        /\bno (?:additional|extra|further) (?:payment|fee|deposit) (?:is )?(?:required|needed)\b/i.test(
+          phrase,
+        ) &&
+        !/\b(?:pay|wire|transfer|send|remit|submit)\b/i.test(phrase)
+      )
+        return 0;
       if (paid.test(phrase)) return 0;
       const asks =
         demand.test(phrase) || /due|required|outstanding|unpaid|pending|बकाया|বকেয়া/i.test(phrase);

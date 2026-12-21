@@ -6,7 +6,9 @@ import {
   type ContextProvider,
 } from './context';
 import type { scanBody } from './engine';
-import { GeminiUsage } from '../database';
+import { day, reserve, gate, failure, record } from './providers';
+import { eligibleRoot, type Reputation, type Verdict } from './reputation';
+import { riskFor } from '../../../frontend/src/components/shared/risk/risk';
 import { z } from 'zod';
 import { rules } from '../../../frontend/src/features/scans/analysis';
 import type { Config } from '../config';
@@ -23,12 +25,9 @@ type Context = {
   strengths: ('weak' | 'moderate' | 'strong')[];
 };
 export interface AiProvider {
-  analyze(context: Context, signal: AbortSignal): Promise<unknown>;
+  analyze(context: Context, signal: AbortSignal, user?: string): Promise<unknown>;
 }
-// Reputation adapters may query a fixed registry by host. Never dereference the host.
-export interface Reputation {
-  lookup(host: string, signal: AbortSignal): Promise<'unknown' | 'listed'>;
-}
+export type { Reputation } from './reputation';
 export const structuralReasons: Record<string, string> = {
   unencrypted_http: 'HTTP does not protect the connection with TLS.',
   numeric_host: 'A numeric address can obscure the site identity.',
@@ -114,19 +113,14 @@ const instructions = {
     'লিংক এড়িয়ে অফিসিয়াল অ্যাপ ব্যবহার করুন।',
   ],
 };
-const quotaDay = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Los_Angeles',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
 export function gemini(config: NonNullable<Config['gemini']>): AiProvider & ContextProvider {
+  const run = gate('ai', 15);
   return {
     review(document, signal) {
-      return send(document, signal, true);
+      return run('context', signal, () => send(document, signal, true));
     },
-    analyze(context, signal) {
-      return send(context, signal, false);
+    analyze(context, signal, user = 'labels') {
+      return run(user, signal, () => send(context, signal, false));
     },
   };
   async function send(
@@ -135,16 +129,7 @@ export function gemini(config: NonNullable<Config['gemini']>): AiProvider & Cont
     contextual: boolean,
   ) {
     signal.throwIfAborted();
-    const now = Date.now();
-    // Reserve before sending, including failed calls. Once exhausted, the
-    // conditional upsert conflicts with the unique day key and assist falls back.
-    const reservation = await GeminiUsage.updateOne(
-      { _id: quotaDay.format(now), used: { $lt: config.daily } },
-      { $inc: { used: 1 }, $setOnInsert: { expiresAt: new Date(now + 48 * 3600000) } },
-      { upsert: true, writeConcern: { w: 'majority' }, maxTimeMS: 1500 },
-    );
-    if (!reservation.acknowledged || !(reservation.modifiedCount || reservation.upsertedCount))
-      throw Error();
+    await reserve(day.format(Date.now()), Math.min(20, config.daily));
     signal.throwIfAborted();
     const r = await fetch(
       'https://generativelanguage.googleapis.com/v1beta/models/' +
@@ -193,7 +178,7 @@ export function gemini(config: NonNullable<Config['gemini']>): AiProvider & Cont
     );
     if (!r.ok || !r.body) {
       await r.body?.cancel();
-      throw Error();
+      throw failure(r.status);
     }
     const reader = r.body.getReader();
     let bytes = 0;
@@ -246,10 +231,12 @@ export async function assist(
   signal = AbortSignal.timeout(6000),
   reputation?: Reputation,
   url?: string,
+  user?: string,
 ) {
   const { weights, ...assessment } = result;
   const labels = result.evidence.map((e) => e.label);
   const indicators = labels.map((label) => contexts[rules.findIndex(([name]) => name === label)]);
+  const started = Date.now();
   let status = 'not_requested',
     priority = -1;
   const timed = AbortSignal.any([signal, AbortSignal.timeout(6000)]);
@@ -288,6 +275,7 @@ export async function assist(
       }
     }
   } else if (consent) status = 'no_evidence';
+  if (status === 'invalid_response') record('ai', 'invalid_response', started);
   const lang = ['en', 'hi', 'bn'].indexOf(result.language);
   const rationale = [
     [
@@ -331,23 +319,58 @@ export async function assist(
   );
   const first = priority >= 0 ? priority : leading;
   if (actions.length) actions.unshift(...actions.splice(first, 1));
-  let reputationStatus = 'unknown';
+  let reputationStatus: Verdict = 'unknown';
   const host = url && publicHost(url);
-  if (host && reputation && !timed.aborted)
+  if (host && eligibleRoot(host) && reputation) {
+    const deadline = AbortSignal.any([timed, AbortSignal.timeout(3000)]);
     try {
-      if ((await bounded(timed, () => reputation.lookup(host, timed))) === 'listed')
-        reputationStatus = 'listed';
+      reputationStatus = await bounded(deadline, () => reputation.lookup(host, deadline, user));
     } catch {
-      /* Unknown stays unknown. */
+      reputationStatus = 'unavailable';
     }
+  }
+  // A confirmed full hash imposes a floor, never a second additive URL penalty.
+  if (reputationStatus === 'listed' && assessment.score !== null && url) {
+    const score = Math.max(80, assessment.score);
+    const [label, , , reason] = rules[5];
+    const i = assessment.evidence.findIndex((e) => e.label === label);
+    const delta = score - assessment.score;
+    if (i < 0) {
+      assessment.highlights = [
+        ...assessment.highlights,
+        { start: 0, end: url.length, evidenceIndex: assessment.evidence.length },
+      ];
+      assessment.evidence = [...assessment.evidence, { label, reason, points: delta, match: url }];
+      labels.push(label);
+      actions.unshift(instructions.link[lang]);
+    } else
+      assessment.evidence = assessment.evidence.map((e, j) =>
+        i === j ? { ...e, points: e.points + delta } : e,
+      );
+    assessment.score = score;
+    assessment.severity = riskFor(score).severity;
+    assessment.ruleVersion += '+sb-root.1';
+    assessment.explanation = {
+      en: 'Rules and a domain reputation match informed this estimate.',
+      hi: 'यह अनुमान नियमों और डोमेन की प्रतिष्ठा पर आधारित है।',
+      bn: 'নিয়ম ও ডোমেনের সুনামের তথ্য থেকে এই অনুমান করা হয়েছে।',
+    }[result.language];
+  }
   return {
     ...assessment,
-    explanation,
+    explanation: reputationStatus === 'listed' ? assessment.explanation : explanation,
     structure: result.structuralIndicators.map((code) => ({
       code,
       reason: structuralReasons[code],
     })),
-    method: result.method === 'hybrid' ? 'hybrid' : priority >= 0 ? 'ai-assisted' : 'rules',
+    method:
+      reputationStatus === 'listed'
+        ? 'rules+reputation'
+        : result.method === 'hybrid'
+          ? 'hybrid'
+          : priority >= 0
+            ? 'ai-assisted'
+            : 'rules',
     ai: {
       status: result.method === 'hybrid' ? 'assisted' : status,
       priorityEvidence: priority >= 0 ? priority : null,
@@ -369,18 +392,26 @@ export async function analyzeScan(
   signal: AbortSignal,
   labels?: AiProvider,
   contextual?: ContextProvider,
+  reputation?: Reputation,
+  user?: string,
 ) {
   const { input } = data;
-  if (!data.contextConsent || (input.kind !== 'Message' && input.kind !== 'Email'))
+  if (!data.contextConsent || input.kind === 'URL')
     return assist(
       base,
       !!data.aiConsent,
-      labels,
+      labels && user
+        ? { analyze: (context, token) => labels.analyze(context, token, user) }
+        : labels,
       signal,
-      undefined,
+      data.reputationConsent && input.kind === 'URL'
+        ? (reputation ?? { lookup: async () => 'unavailable' as const })
+        : undefined,
       input.kind === 'URL' ? input.text : undefined,
+      user,
     );
-  const timed = AbortSignal.any([signal, AbortSignal.timeout(6000)]);
+  const started = Date.now();
+  const timed = AbortSignal.any([signal, AbortSignal.timeout(8000)]);
   let status = 'unavailable';
   if (contextual && base.score !== null && inflight < 2 && !timed.aborted) {
     inflight++;
@@ -391,6 +422,7 @@ export async function analyzeScan(
       const updated = reconcile(base, input, prepared, raw);
       if (updated) return assist(updated, false, undefined, signal);
       status = 'invalid_response';
+      record('ai', 'invalid_response', started);
     } catch {
       status = 'unavailable';
     } finally {

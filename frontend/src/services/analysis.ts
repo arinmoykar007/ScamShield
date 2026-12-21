@@ -31,6 +31,8 @@ export async function extractScreenshot(data: FormData, signal: AbortSignal) {
     value = await change('scans/ocr', data, 'POST', signal);
   } catch (error) {
     if (error instanceof ApiError) {
+      if (error.code === 'ocrLength')
+        return 'More than 5,000 characters detected. Crop the image into sections and scan each separately.';
       if (error.status === 413 || error.code === 'ocrSize')
         return 'Image too large. Crop to 4 MiB or less, 8 megapixels or less and at most 5,000 pixels per side.';
       if (error.status === 415 || error.status === 422)
@@ -64,6 +66,7 @@ export async function extractScreenshot(data: FormData, signal: AbortSignal) {
 }
 const response = summary.extend({
   persisted: bool,
+  reputation: z.enum(['listed', 'no_match', 'unknown', 'unavailable']).optional(),
   plan: str.array(),
   language: z.enum(['en', 'hi', 'bn']),
   explanation: str,
@@ -95,11 +98,24 @@ export async function analyseLive(
   language: Language,
   ai: boolean,
   signal: AbortSignal,
+  reputation = false,
 ) {
   if (validate(input)) throw new ApiError('validation');
   const raw = original(input);
   const result = response.parse(
-    await change('scans', { input, language, ...(ai ? { aiConsent: true } : {}) }, 'POST', signal),
+    await change(
+      'scans',
+      {
+        input,
+        language,
+        ...(reputation && input.kind === 'URL'
+          ? { reputationConsent: 'public-domain-prefix-v1' }
+          : {}),
+        ...(ai ? { aiConsent: true } : {}),
+      },
+      'POST',
+      signal,
+    ),
   );
   if (
     result.kind !== input.kind ||

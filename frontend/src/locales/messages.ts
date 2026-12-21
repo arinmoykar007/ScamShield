@@ -1,4 +1,52 @@
 export const messages: Record<string, readonly [string, string]> = {
+  'More than 5,000 characters detected. Crop the image into sections and scan each separately.': [
+    '5,000 से अधिक अक्षर मिले। छवि को भागों में काटकर अलग-अलग स्कैन करें।',
+    '৫,০০০টির বেশি অক্ষর পাওয়া গেছে। ছবিটি কয়েকটি অংশে কেটে আলাদাভাবে স্ক্যান করুন।',
+  ],
+  'Check a public domain with Google Safe Browsing if available. Only a short hash prefix of the domain is sent. It may identify the domain. Leave unchecked for private addresses.':
+    [
+      'उपलब्ध होने पर Google Safe Browsing से सार्वजनिक डोमेन जाँचें। डोमेन के हैश का केवल शुरुआती हिस्सा भेजा जाता है। इससे डोमेन की पहचान हो सकती है। निजी पते के लिए इसे न चुनें।',
+      'উপলব্ধ থাকলে Google Safe Browsing দিয়ে প্রকাশ্য ডোমেন যাচাই করুন। কেবল ডোমেনের হ্যাশের প্রথম অংশ পাঠানো হয়। এটি দিয়ে ডোমেন চেনা যেতে পারে। ব্যক্তিগত ঠিকানার জন্য এটি বাছবেন না।',
+    ],
+  'This domain may be dangerous. No link was opened.': [
+    'यह डोमेन खतरनाक हो सकता है। कोई लिंक नहीं खोला गया।',
+    'এই ডোমেন বিপজ্জনক হতে পারে। কোনো লিংক খোলা হয়নি।',
+  ],
+  'No known threat found for the domain root. Other paths are unchecked. This does not prove safety.':
+    [
+      'डोमेन के मुख्य पते पर कोई ज्ञात खतरा नहीं मिला। अन्य पथों की जाँच नहीं हुई। यह सुरक्षा का प्रमाण नहीं है।',
+      'ডোমেনের মূল ঠিকানায় পরিচিত হুমকি পাওয়া যায়নি। অন্য পাথগুলি যাচাই করা হয়নি। এটি নিরাপত্তার প্রমাণ নয়।',
+    ],
+  'Domain reputation match. The score is at least 80.': [
+    'डोमेन जोखिम सूची में मिला। स्कोर कम से कम 80 है।',
+    'ঝুঁকির তালিকায় ডোমেনটি মিলেছে। স্কোর অন্তত ৮০।',
+  ],
+  Malware: ['मैलवेयर', 'ম্যালওয়্যার'],
+  'Social engineering': ['सोशल इंजीनियरिंग', 'সামাজিক কৌশলে প্রতারণা'],
+  'Configured, awaiting check': ['कॉन्फ़िगर किया गया, जाँच बाकी', 'সেট করা হয়েছে, পরীক্ষা বাকি'],
+  'Resource limit': ['संसाधन सीमा', 'রিসোর্স সীমা'],
+  Database: ['डेटाबेस', 'ডেটাবেস'],
+  Uptime: ['सक्रिय समय', 'চালু থাকার সময়'],
+  Reputation: ['डोमेन जाँच', 'ডোমেন যাচাই'],
+  'AI assistance': ['एआई सहायता', 'এআই সহায়তা'],
+  development: ['विकास मोड', 'ডেভেলপমেন্ট মোড'],
+  'Change type': ['प्रकार बदलें', 'ধরন বদলান'],
+  Analyze: ['विश्लेषण करें', 'বিশ্লেষণ করুন'],
+  'Remove personal information before sending content to the server. Only summaries can be retained. A low score does not prove safety.':
+    [
+      'सर्वर पर भेजने से पहले निजी जानकारी हटा दें। केवल सारांश रखे जा सकते हैं। कम स्कोर सुरक्षा का प्रमाण नहीं है।',
+      'সার্ভারে পাঠানোর আগে ব্যক্তিগত তথ্য সরিয়ে দিন। কেবল সারাংশ রাখা যেতে পারে। কম স্কোর নিরাপত্তার প্রমাণ নয়।',
+    ],
+  disabled: ['बंद', 'বন্ধ'],
+  unconfigured: ['सेट नहीं किया गया', 'সেট করা হয়নি'],
+  'provider unavailable': ['सेवा प्रदाता अनुपलब्ध', 'পরিষেবা প্রদানকারী অনুপলব্ধ'],
+  unavailable: ['अनुपलब्ध', 'অনুপলব্ধ'],
+  operational: ['कार्यरत', 'চালু'],
+  'quota exhausted': ['कोटा समाप्त', 'কোটা শেষ'],
+  'invalid response': ['अमान्य उत्तर', 'অবৈধ উত্তর'],
+  timeout: ['समय समाप्त', 'সময় শেষ'],
+  busy: ['व्यस्त', 'ব্যস্ত'],
+  authentication: ['प्रमाणीकरण त्रुटि', 'প্রমাণীকরণে ত্রুটি'],
   'No external complaint is filed.': [
     'कोई बाहरी शिकायत दर्ज नहीं होती।',
     'বাইরে কোনো অভিযোগ দায়ের করা হয় না।',
