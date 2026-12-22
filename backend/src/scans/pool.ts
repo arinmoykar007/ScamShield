@@ -14,6 +14,7 @@ type Slot = {
   lastSuccess?: number;
   recovered?: number;
   error?: string;
+  outcome?: 'connected_response_rejected' | 'rate_limited';
   latency?: number;
   quotaDay?: string;
   minuteLimited?: boolean;
@@ -173,6 +174,7 @@ export class ProviderPool {
             )
               throw new ProviderFailure('invalid_response');
             s.lastSuccess = Date.now();
+            s.outcome = undefined;
             if (recovering) {
               s.recovered = s.lastSuccess;
               s.minuteLimited = false;
@@ -187,11 +189,12 @@ export class ProviderPool {
             return raw;
           } catch (e) {
             if (signal.aborted) throw e;
-            const state = attempt.aborted
-              ? 'timeout'
-              : e instanceof ProviderFailure
-                ? e.category
-                : 'unavailable';
+            const state =
+              attempt.aborted || (e instanceof DOMException && e.name === 'TimeoutError')
+                ? 'timeout'
+                : e instanceof ProviderFailure
+                  ? e.category
+                  : 'unavailable';
             if (state === 'quota_exhausted' && !receipt && !attempt.aborted) s.quotaDay = dailyId;
             else if (state !== 'busy') {
               s.failures++;
@@ -209,6 +212,15 @@ export class ProviderPool {
               );
             }
             s.error = state === 'invalid_response' ? (rejection ?? 'malformed_output') : state;
+            s.outcome =
+              receipt?.http === 429
+                ? 'rate_limited'
+                : state === 'invalid_response' &&
+                    receipt &&
+                    receipt.http >= 200 &&
+                    receipt.http < 300
+                  ? 'connected_response_rejected'
+                  : undefined;
             record('ai', state, now);
           } finally {
             s.latency = Date.now() - now;
@@ -274,7 +286,12 @@ export class ProviderPool {
                     : 'operational';
       return {
         name,
-        status,
+        status:
+          s.outcome && (status === 'cooldown' || status === 'configured_unprobed')
+            ? status === 'cooldown'
+              ? s.outcome + '_cooldown'
+              : 'last_' + s.outcome + '_awaiting_check'
+            : status,
         used: count,
         limit: limit?.daily ?? 0,
         tokens: limit?.tpd ? tokens : null,

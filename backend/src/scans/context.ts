@@ -39,14 +39,20 @@ export const contextualRequest = {
 const vocabulary = new Set(
   (
     'अभी keep between tonight urgently ' +
+    'selected position reserve refundable onboarding training appointment letter offer receive issued upon once joining secure confirm mandatory waived optional payroll direct interview fees ' +
+    'নিয়োগ নিয়োগপত্র চাকরি পেতে আগে পরে জন্য প্রশিক্ষণ জামানত ডিপোজিট দিতে হবে করুন নেই ' +
+    'नियुक्ति पत्र नौकरी पहले बाद लिए जमा डिपॉजिट जमानत प्रशिक्षण फीस होगा पक्की ' +
     'banking atm respond immediately avoid permanent temporary suspension closure getting deactivation should must required now right within minutes pins otps codes passwords fraud scam warning beware avoid deposit replacement personal urgent invoice beneficiary refund new balance call supplier instead purchase kit starter remote employment taxes gift cards personal secrecy secret private stop danger verify demands your passcodes administrator सरकारी खाता बंद बैंक तुरंत ओटीपी पासवर्ड बताओ बताएं খাতা বন্ধ পাসওয়ার্ড বলুন পাঠান দেবেন ' +
     'a the no not never do does we will you your my from to for is are have has been of during by and but before after required need additional ask request share give send reply with forward enter tell disclose confirm provide include attach return submit email text us me password passwords otp pin cvv passcode verification code bank details account card login authentication information security credentials payment received confirmed successful paid fee pay transfer deposit wire money processing registration charge advance parcel delivery prize lottery reward won claim winner release unlock earn salary daily guaranteed job recruitment placement interview internship application deadline apply experience needed without urgent immediately today suspended blocked locked manager calling official support boss i am this ' +
     'नहीं न मत कभी भी आपका अपना पासवर्ड ओटीपी पिन भेजें दें बताएं शुल्क भुगतान पैसे नौकरी घर बैठे रोजाना कमाने का मौका किसी अनुभव या इंटरव्यू की जरूरत है जवाब बैंक अकाउंट ब्लॉक हो जाएगा तुरंत करें मिला प्राप्त ' +
     'না কখনও আপনার পিন ওটিপি পাসওয়ার্ড পাঠান দিন টাকা ফি প্রসেসিং আজই লটারি জিতেছেন পুরস্কার পাওয়ার জন্য চাওয়া হয়েছে বাতিল হবে পেমেন্ট হয়েছে পেয়েছি জমা এখনই ব্যাংক থেকে'
-  ).split(' '),
+  )
+    .normalize('NFC')
+    .split(' '),
 );
 function minimize(value: string) {
   return value
+    .normalize('NFC')
     .replace(/\S+@\S+|(?:https?:\/\/|www\.)\S+/giu, '_')
     .replace(/[\p{L}\p{M}\p{N}_]+|[^\s]/gu, (word) =>
       vocabulary.has(word.toLowerCase()) ? word.toLowerCase() : '_',
@@ -65,10 +71,13 @@ export function prepare(input: Input) {
   const offset = input.kind === 'Email' ? ('From: ' + input.sender + '\nSubject: ').length : 0;
   const masked = raw
     .slice(offset)
+    .replace(/[！-～]/gu, (ch) => ch.normalize('NFKC'))
     .replace(
       /\S+@\S+|(?:https?:\/\/|www\.)\S+|\b(?:otp|password|pin|cvv|passcode)\s*(?:[:=]|is\b)\s*\S+/giu,
       (s) => '_'.repeat(s.length),
-    );
+    )
+    // Keep the amount and its condition in one clause. Preserve UTF-16 offsets.
+    .replace(/\b(rs|inr)\.(?=\s*\p{N})/giu, '$1 ');
   const parts = Array.from(masked.matchAll(/[^.!?;।\n]+/gu), (m) => ({
     start: offset + m.index,
     value: m[0],

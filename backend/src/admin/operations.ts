@@ -74,7 +74,8 @@ export function operations(api: Routes) {
     const database = await ready();
     const p = database ? await Policy.findOne(singleton) : null;
     const configured = !!(api.c.gemini || api.c.groq || api.c.openrouter);
-    const ai = p?.aiEnabled === false || !configured ? undefined : recent('ai');
+    const ai =
+      p?.aiEnabled === false || !configured ? undefined : (recent('scoring') ?? recent('ai'));
     const providers = await pool(api.c).health(p?.aiEnabled !== false, database);
     const ocr = api.c.ocrEnabled === false ? undefined : recent('ocr');
     const reputation = api.c.safeBrowsing ? recent('reputation') : undefined;

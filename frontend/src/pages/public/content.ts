@@ -760,11 +760,11 @@ export const sections: Record<
     {
       k: 'PRIVACY & TERMS',
       title: 'Your information. Your choices.',
-      desc: 'Understand how ScamShield is intended to handle information and the limits of its guidance.',
+      desc: 'Learn what ScamShield processes and which checks you control.',
       tint: 'e8f2fc',
       preview: [
-        'Design-stage notice',
-        'This is a portfolio prototype. These draft policies describe intended behaviour, not verified live practices. Final policies require implementation review before launch.',
+        'Your scan choices',
+        'Confirming the content does not authorize external checks. AI analysis and domain reputation checks are optional and require separate permission for each scan.',
       ],
     },
   ],
@@ -939,22 +939,22 @@ export const articles = [
   [
     '01 / PRIVACY',
     'Privacy overview',
-    'ScamShield is intended to help users understand suspicious content. Share only information needed for analysis. Never submit passwords, OTPs, payment credentials or unnecessary personal details.',
+    'ScamShield processes scans on its server. Remove personal, sensitive and confidential information, including passwords and one-time codes. Only submit content you have permission to share.',
   ],
   [
     '02 / INFORMATION',
     'Information and purpose',
-    'Planned inputs include message and email text, screenshots, URLs, account details and optional community reports. Intended purposes include analysis, account access, saved history and moderation. Actual collection and processing will be documented before launch.',
+    'The server checks messages, emails and URLs. Screenshot uploads require permission for temporary server OCR. Review the extracted text before analysis. External AI receives only reduced message text, email subject and body, reviewed screenshot text or URL structure signals. Images, sender fields and full URLs are excluded from AI requests.',
   ],
   [
     '03 / USER CHOICES',
     'Storage, retention and deletion',
-    'Planned controls include reviewing and deleting saved scans and managing account information. Retention periods, deletion processes and applicable user rights must be confirmed before launch.',
+    'Scan history stores summaries according to your retention settings. You can delete saved scans. Reduced text may still reveal private details. Provider processing and retention depend on the applicable service terms and legal obligations.',
   ],
   [
     '04 / SERVICES',
     'Third-party services and cookies',
-    'OCR, reputation checks, hosting and authentication may involve external providers. Provider identities, data transfers, cookie use and relevant choices will be disclosed once selected.',
+    'The Groq pilot is restricted to approved adults. With AI permission, eligible scans may use Google Gemini, Groq or OpenRouter via Decart, including fallback between eligible services. Local rules apply if no assessment passes validation. Separately, Google Safe Browsing may receive a four-byte hash prefix of a public domain. This may identify the domain. Leave this off for private addresses. Session cookies support sign-in.',
   ],
   [
     '05 / TERMS',

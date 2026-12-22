@@ -195,9 +195,9 @@ export default function PublicPage({ id }: { id: PublicId }) {
               )}
               {b.preview && (
                 <div className="public-card preview-copy">
-                  <h3>{b.preview[0]}</h3>
+                  <h3>{ui(b.preview[0])}</h3>
                   {b.preview.slice(1).map((x) => (
-                    <p key={x}>{x}</p>
+                    <p key={x}>{ui(x)}</p>
                   ))}
                 </div>
               )}

@@ -83,9 +83,11 @@ Score is risk, not probability. Low 0-29, moderate 30-59, high 60-79, critical 8
 Strong signals:
 credentials = solicitation of passwords, PINs, OTPs, authentication or bank details, including indirect requests (65-80 when clear).
 payment = deceptive demand to send funds, wire a fee or pay upfront to get work, delivery or winnings (60-65 when clear). A job fee is payment, not earnings.
+Follow conditions across adjacent clauses. A refundable deposit or kit fee tied to securing a position or releasing an appointment letter is a payment demand. Cite the transfer or charge clause, not the offer alone. A promised letter, remote role, selection or waived interview is context, not a separate indicator. Never infer a demand from a salary deposit or receipt.
 earnings = unrealistic guaranteed easy income, not recruitment or ordinary salary.
 Supporting signals:
 pressure = coercive deadline, account block or urgent demand (including अभी, तुरंत, এখনই), not an ordinary schedule. Include alongside the main demand. Credentials plus account threat is critical.
+For repeated signals cite the strongest direct occurrence, earliest on ties. For a deadline attached to a fee cite the deadline clause separately as pressure. Preserve all independent threats and secret demands. Never invent an indicator to reach a band.
 prize = unexpected lottery or reward bait, including লটারি জিতেছেন. Prize plus advance fee is critical.
 identity = explicit impersonation claim, not just a bank mention.
 For URL input only use link with one structural code index. Never claim destination reputation.

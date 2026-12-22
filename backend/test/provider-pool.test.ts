@@ -6,7 +6,7 @@ import { ProviderPool } from '../src/scans/pool';
 import { models, resetDelay } from '../src/scans/chat';
 import { analyzeScan, gemini } from '../src/scans/assist';
 import { evaluate, scanBody } from '../src/scans/engine';
-import { day } from '../src/scans/providers';
+import { day, recent } from '../src/scans/providers';
 
 isolated();
 const id = 'a'.repeat(24);
@@ -134,10 +134,44 @@ it('fails over on invalid evidence then 503, tries a pinned free endpoint once a
   const r = await scan();
   expect(r).toMatchObject({ score: 64, method: 'ai-scored', ai: { status: 'scored' } });
   expect((await p.health(true, true))[0].error).toBe('inconsistent_total');
+  expect((await p.health(true, true))[0].status).toBe('connected_response_rejected_cooldown');
+  expect(recent('scoring')?.state).toBe('assessment_accepted');
   expect(JSON.stringify(r)).not.toMatch(/gemini|groq|openrouter/i);
   expect(calls).toEqual(['gemini', 'groq', 'openrouter']);
   expect((await GeminiUsage.findOne({ _id: /^scan:/ }))?.used).toBe(1);
 });
+it.each(['invalid', 'rate', 'timeout'])(
+  'distinguishes %s from final rule fallback without another request',
+  async (reason) => {
+    const { scan, p } = fixture(
+      (n) => {
+        if (reason === 'rate')
+          return new Response(null, { status: 429, headers: { 'Retry-After': '60' } });
+        if (reason === 'timeout') throw new DOMException('timeout', 'TimeoutError');
+        return response(n, { ...verdict, evidence: [{ ...verdict.evidence[0], clause: 91 }] });
+      },
+      { ...setup, gemini: undefined, openrouter: undefined },
+    );
+    expect((await scan()).method).toBe('rules');
+    expect(recent('scoring')?.state).toBe('rules_fallback');
+    expect((await p.health(true, true))[1]).toMatchObject({
+      status:
+        reason === 'invalid'
+          ? 'connected_response_rejected_cooldown'
+          : reason === 'rate'
+            ? 'rate_limited_cooldown'
+            : 'cooldown',
+      error:
+        reason === 'invalid'
+          ? 'unsupported_evidence'
+          : reason === 'rate'
+            ? 'quota_exhausted'
+            : 'timeout',
+      lastSuccess: null,
+    });
+    expect(calls).toEqual(['groq']);
+  },
+);
 it('returns the rules when all fail and preserves U31 evidence', async () => {
   const { scan } = fixture(async () => {
     throw Error('do not render');

@@ -2,6 +2,38 @@
 
 ## Current status
 
+### U36.1 · free provider readiness at the U37 local checkpoint
+
+All three external adapters are implemented. Only Groq is enabled for the authorized pilot. U34 returned four live Groq assessments, accepted three and blocked one downgrade. Simulated failover and failback establish routing behavior, not live availability. Deterministic scoring remains available independently.
+
+OpenRouter authenticated the free account and listed `z-ai/glm-5.3:free` on the fixed `decart/fp4` route with zero token pricing, structured outputs and ZDR. Both isolated synthetic attempts returned HTTP 429 with a five-second retry delay. Delivery took 1,979 ms and retained 0 Low. Recruitment took 1,341 ms and retained 83 Critical. Both scores came from rules. Neither response supplied an assessment or token count. The second identified `upstream_provider_shared_pool`. The older U32 failure lacks equivalent diagnostics. Free allowance remained 50/50 and recorded spending remained $0. Keep OpenRouter disabled pending capacity and successful validated free inference.
+
+Gemini remains disabled. Its unpaid terms can accommodate eligible adult professional synthetic evaluation in supported regions, but prohibit personal, sensitive or confidential inputs. ScamShield separately requires restricted-paid scoring and verified allowlisted accounts. No Gemini request was made in U36.1.
+
+Ordinary registration and login remain unchanged. Membership alone grants no external scoring. Self-service access still needs approved identity, adult and regional checks, revocable provider authorization and per-scan consent. Pilot and administrator MFA remain mandatory. Only a local checkpoint is approved.
+
+### U35 and U36 · local scanner consent and provider readiness
+
+All four live forms require one accuracy confirmation. External AI and domain reputation remain separate, optional and initially unchecked. OCR upload permission and transcript review remain separate. The Privacy Policy carries the provider disclosures in English, Hindi and Bengali. Changes cover live Scans, messages, public content and PublicPage, the browser verification helper and this log. U34 remains intact.
+
+Local verification passed 109 focused backend tests including administrator MFA and 29 frontend tests, type checks, scoped lint and formatting, backend compilation and the live-mode frontend build. The production bundle ran against a disposable local backend. Checked all four forms in all three languages at 390, 1280 and 1440 px, keyboard confirmation, ordinary registration and login, hidden AI for unauthorized members, pilot MFA, rules, local OCR and independent simulated AI and URL reputation consent. Full form captures are local under frontend/test-results/u35. Figma reference review used frame metadata only.
+
+Simulated routing verified Gemini → Groq → OpenRouter → rules, first success, rejected evidence, severe-risk protection, rate limits, quota reset, timeouts, bounded concurrent recovery and priority restoration on new scans without background generations. Admin health separates provider response outcomes and final fallback. An environment-disabled provider can appear unconfigured. No new live inference or production checks were made.
+
+Keep AI_PROVIDER_ORDER=gemini,groq,openrouter, the existing restricted Groq pilot and both GEMINI_ENABLED=false and OPENROUTER_ENABLED=false. No new deployment variables. The Groq-only operator grant cannot authorize either other provider.
+
+- [Gemini terms](https://ai.google.dev/gemini-api/terms) restrict age, purpose, geography and unpaid inputs. The application requires genuine restricted-paid scoring and verified allowlisted accounts. Free model availability cannot satisfy this gate.
+- [OpenRouter limits](https://openrouter.ai/docs/api/reference/limits) and the [fixed model catalog](https://openrouter.ai/api/v1/models/z-ai/glm-5.3:free/endpoints) do not establish current account capacity. Decart fp4 was listed as free, structured and [ZDR eligible](https://openrouter.ai/api/v1/endpoints/zdr). Require account and endpoint verification, applicable [terms](https://openrouter.ai/terms), verified allowlisted users and separately approved synthetic validation before activation. The prior 429 cause remains unconfirmed.
+- Optional self-service eligibility and abuse controls remain proposals. No pilot expansion, deployment or provider activation is approved.
+
+### U34 · local recruitment detection and AI reliability
+
+The compiled baseline reproduced T01–T04 at 12, 0, 65 and 100. Rules revision 4 scores them at 83, 0, 65 and 100 for Message, Email and reviewed Screenshot text. T01 combines a 65-point conditional payment with 18 points for time pressure. The earlier detector missed placement and appointment-letter context. Minimization lost key recruitment wording and split the currency abbreviation from the deadline. Updated clause handling preserves the original offsets and keeps amounts withheld. No model output is required for these scores.
+
+The new local set at threshold 60 detected 10/10 contextual scams and kept all 17 ordinary controls below 30. The existing fixed evaluation had 32 true positives, 33 true negatives, zero false positives and two misses (identity and URL), excluding six ambiguous items. These are synthetic checks. The simulated validator accepted grounded payment and pressure, rejected three invalid citations or duplicates and blocked two downgrades. Admin health separates the final scoring outcome from a connected but rejected response and rate limiting. Existing consent, pilot authorization, quota, recovery, OCR and reputation tests passed. Scoped lint, formatting, types and production builds passed.
+
+Historical production observations supplied by the owner include one accepted and two rejected Groq assessments. No raw response was available to identify the precise citation or score. Validation remains all-or-nothing. The shared rules file lives under frontend source but the live site renders the backend result and accepts the existing health strings. Rebuild the backend from the full checkout. U35 also requires a frontend deployment for the new forms and disclosures.
+
 ### U33 · owner-only Groq pilot access implemented locally
 
 The [private operator command](B24_DEPLOYMENT.md#u33-owner-only-groq-grant) checks the administrator and member credentials, explicit adult and ownership attestation, member TOTP and administrator TOTP. The optional Groq grant binds to the current account security epoch. Granting invalidates old sessions. Revocation removes the grant without removing MFA. Audit entries identify actor and target. No account is promoted or marked email-verified. This path still requires the Groq account allowlist, admin policy and per-scan consent. Other providers remain ineligible through this grant.

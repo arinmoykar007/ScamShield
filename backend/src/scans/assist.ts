@@ -464,6 +464,8 @@ export async function analyzeScan(
         }
       }
     }
+    // Final disposition is independent of transport success and individual failovers.
+    if (scorer) record('scoring', prediction ? 'assessment_accepted' : 'rules_fallback', started);
     const result = await assist(
       prediction?.result ?? base,
       false,

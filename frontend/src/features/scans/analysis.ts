@@ -59,7 +59,7 @@ export const rules = [
   [
     'Payment request',
     65,
-    /\b(?:pay|payments?|transfer|wire|gift cards?|vouchers?|crypto|money|funds|deposit|fees?|wallet|bitcoin|upi|invoices?|paying|charges?|dues|fine|recharge|paid|rs|inr|rupees)\b|₹|৳|रुपये|रुपए|राशि|पेमेंट|পেমেন্ট|চার্জ|भुगतान|शुल्क|फीस|पैसे|টাকা|ফি(?=\s|[।,.!?]|$)/i,
+    /\b(?:pay|payments?|transfer|wire|gift cards?|vouchers?|crypto|money|funds|deposit|fees?|wallet|bitcoin|upi|invoices?|paying|charges?|dues|fine|recharge|paid|rs|inr|rupees)\b|₹|৳|रुपये|रुपए|राशि|पेमेंट|जमानत|डिपॉजिट|পেমেন্ট|চার্জ|জামানত|ডিপোজিট|भुगतान|शुल्क|फीस|पैसे|টাকা|ফি(?=\s|[।,.!?]|$)/i,
     'Confirm payment requests through a trusted channel.',
   ],
   [
@@ -192,6 +192,63 @@ const noExperience =
   /(?:अनुभव|इंटरव्यू|साक्षात्कार)[^।.!?]{0,34}(?:जर[ुू]रत|ज़रूरत|आवश्यकता|अनिवार्य|जरूरी|ज़रूरी) नहीं|(?:অভিজ্ঞতা|ইন্টারভিউ).{0,22}(?:লাগবে না|প্রয়োজন নেই|ছাড়াই)/i;
 const paid =
   /no (?:registration |processing |application )?fees?|payment (?:received|posted|confirmed|successful)|has been received|paid in full|no payment|कोई शुल्क नहीं|ফি নেই/i;
+// A candidate is being asked to fund a promised placement. A deposit noun
+// alone (salary deposits, receipts) is not an instruction to transfer money.
+const placement =
+  /\b(?:placement|on[- ]?boarding|appointment letter|offer letter|remote position|employment|job|internship|joining|recruitment|naukri)\b|नियुक्ति|ऑफर लेटर|नौकरी|भर्ती|प्लेसमेंट|নিয়োগ|নিয়োগ|চাকরি|অফার লেটার|প্লেসমেন্ট/iu;
+const candidateCharge =
+  /\b(?:fees?|deposit|charge|payment|funds|money)\b|शुल्क|फीस|भुगतान|पैसे|जमानत|डिपॉजिट|টাকা|ফি|জামানত|ডিপোজিট|পেমেন্ট/iu;
+const candidateInstruction =
+  /\b(?:send|pay|transfer|wire|submit|remit|must be paid|mandatory|required|bhejo|bharo|karo)\b|जमा (?:कर|कीजिए)|भेज|करें|देना होगा|পাঠান|জমা (?:কর|দিন)|দিতে হবে|করুন/iu;
+const condition =
+  /\b(?:reserve|secure|confirm|before|after|upon|once|only if|to receive|to get|to release|refundable|in advance|upfront|prior to)\b|पहले|के बाद|के लिए|पक्की|আগে|পরে|পেতে|জন্য|নিশ্চিত/iu;
+function settledOrWaived(phrase: string) {
+  const instruction = phrase.replace(
+    /\b(?:submit|send|attach|provide|upload) (?:a |your |the )?(?:proof of payment|payment receipt)\b/gi,
+    '',
+  );
+  if (instruction !== phrase && !candidateInstruction.test(instruction)) return true;
+  if (
+    /\b(?:(?:does|do|will) not (?:require|request|ask for)|requires? no|no need for) (?:an? |any )?(?:\w+ ){0,2}(?:deposit|payment|fees?)\b/i.test(
+      phrase,
+    ) &&
+    !/\b(?:pay|send|transfer|wire|remit)\b/i.test(phrase)
+  )
+    return true;
+  // A separate transfer instruction still needs assessment, even next to a waiver.
+  if (
+    /\b(?:wire|transfer|remit|send|pay)\s+(?:a |an |the |your |us )?(?:\w+ ){0,3}(?:fee|deposit|money|funds|charge)\b/i.test(
+      phrase.replace(/\b(?:we|employer|company) (?:will )?pay\b/gi, ''),
+    )
+  )
+    return false;
+  return /\b(?:direct deposit|salary deposit|(?:we|employer|company) (?:will )?pay (?:the |your )?(?:\w+ ){0,2}fee|no (?:\w+ ){0,3}(?:fees?|deposit|payment) (?:is |are )?(?:required|needed|due)|(?:fees?|deposit|payment) (?:has been |was |is |already )?(?:received|waived|paid|confirmed)|fee waiver)\b|भुगतान प्राप्त|জমা হয়েছে|ফি নেই/iu.test(
+    phrase,
+  );
+}
+function placementFee(phrase: string, nearby: string) {
+  if (
+    !candidateCharge.test(phrase) ||
+    paid.test(phrase) ||
+    /\b(?:optional|not needed)\b/i.test(phrase)
+  )
+    return false;
+  const context = nearby.normalize('NFC');
+  const kit =
+    /\b(?:starter[- ]kit|training deposit|training fee)\b|प्रशिक्षण|स्टार्टर किट|প্রশিক্ষণ|স্টার্টার কিট/iu;
+  const job = placement.test(context);
+  if (!job && !(kit.test(context) && /\b(?:remote|refundable|onboarding|joining)\b/i.test(context)))
+    return false;
+  if (
+    candidateInstruction.test(phrase) &&
+    (condition.test(context) || kit.test(context) || placement.test(phrase))
+  )
+    return true;
+  // A letter explicitly contingent on payment is itself a solicitation.
+  return /(?:appointment|offer) letter.{0,45}(?:after|upon|once).{0,20}(?:payment|deposit|fee)|(?:भुगतान|शुल्क) के बाद.{0,30}नियुक्ति|(?:ফি|পেমেন্ট|টাকা).{0,20}পরে.{0,30}নিয়োগ/iu.test(
+    phrase,
+  );
+}
 function dangerousFee(nearby: string) {
   return (
     recruitment.test(nearby) &&
@@ -265,7 +322,13 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
   switch (index) {
     case 0:
       if (suspension) return 28;
-      if (deadline.test(match) && dangerousFee(nearby) && !threat.test(match)) return 18;
+      if (
+        deadline.test(match) &&
+        !threat.test(match) &&
+        !settledOrWaived(phrase) &&
+        (dangerousFee(nearby) || placementFee(phrase, nearby))
+      )
+        return 18;
       if (
         /reminder|due date|scheduled|regular bill/i.test(phrase) &&
         !threat.test(phrase) &&
@@ -312,7 +375,8 @@ function contextWeight(index: number, match: string, phrase: string, nearby: str
         !/\b(?:pay|wire|transfer|send|remit|submit)\b/i.test(phrase)
       )
         return 0;
-      if (paid.test(phrase)) return 0;
+      if (paid.test(phrase) || settledOrWaived(phrase)) return 0;
+      if (placementFee(phrase, nearby)) return 65;
       const asks =
         demand.test(phrase) || /due|required|outstanding|unpaid|pending|बकाया|বকেয়া/i.test(phrase);
       if (coercion && (asks || money.test(phrase) || /payment|dues|भुगतान|পেমেন্ট/i.test(phrase)))

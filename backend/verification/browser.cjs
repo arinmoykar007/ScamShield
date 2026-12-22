@@ -818,6 +818,7 @@ async function contextual() {
     );
     if (language !== 'bn') await field('language', language);
     if (name === 'internship') await shot('scanner-language');
+    await field('confirmed', true);
     await click('Analyze');
     await has('Safety plan');
     check(
@@ -955,8 +956,7 @@ async function member() {
       await field('subject', 'Account alert');
       await field('language', 'hi');
     }
-    if (kind === 'Screenshot')
-      await run(() => document.querySelector('textarea').form.querySelector('[type=checkbox]').click());
+    await field('confirmed', true);
     if (kind === 'URL') await field('language', 'bn');
     await click('Analyze');
     await has('Safety plan');
@@ -1589,6 +1589,7 @@ async function main() {
           windowsVirtualKeyCode: 32,
         });
       await wait(() => document.querySelector('[name=reputation]').checked);
+      await field('confirmed', true);
       await click('Analyze');
       await has('Advisory provided by Google');
       check(

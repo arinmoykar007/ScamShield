@@ -11,7 +11,7 @@ import {
   type Input,
 } from '../../../frontend/src/features/scans/analysis';
 import { requireThat } from '../core';
-export const release = 'v1.2.0-rules.3';
+export const release = 'v1.2.0-rules.4';
 export const language = z.enum(['en', 'hi', 'bn']);
 const text = z
   .string()

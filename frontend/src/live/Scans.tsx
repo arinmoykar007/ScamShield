@@ -224,26 +224,32 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
             maxLength={5000}
             defaultValue={extraction?.text}
           />
+          <label>
+            <input
+              key={extraction?.attachmentId ?? kind}
+              type="checkbox"
+              name="confirmed"
+              required
+            />{' '}
+            {ui(
+              {
+                Message: 'I confirm that the message entered above is correct.',
+                Email: 'I confirm that the information entered above is correct.',
+                Screenshot: 'I confirm that the extracted text is correct.',
+                URL: 'I confirm that the URL entered above is correct.',
+              }[kind],
+            )}
+          </label>
           {eligible && (
             <label>
               <input key={extraction?.attachmentId ?? kind} type="checkbox" name="scoring" />{' '}
-              {ui(
-                'Allow AI scoring by Google Gemini, Groq or OpenRouter (Decart), including fallback between services. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.',
-              )}
+              {ui('Allow enhanced analysis using external AI services.')}
             </label>
           )}
           {kind === 'URL' && (
             <label>
               <input type="checkbox" name="reputation" />{' '}
-              {ui(
-                'Check a public domain with Google Safe Browsing if available. Only a short hash prefix of the domain is sent. It may identify the domain. Leave unchecked for private addresses.',
-              )}
-            </label>
-          )}
-          {kind === 'Screenshot' && (
-            <label>
-              <input key={extraction?.attachmentId ?? kind} type="checkbox" required />{' '}
-              {ui('I have reviewed the information above and confirm it is ready for analysis.')}
+              {ui('Allow external domain reputation checks.')}
             </label>
           )}
           <Field

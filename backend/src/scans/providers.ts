@@ -1,6 +1,8 @@
 import { GeminiUsage } from '../database';
-type Service = 'ai' | 'ocr' | 'reputation';
+type Service = 'ai' | 'ocr' | 'reputation' | 'scoring';
 type State =
+  | 'assessment_accepted'
+  | 'rules_fallback'
   | 'operational'
   | 'unavailable'
   | 'provider_unavailable'

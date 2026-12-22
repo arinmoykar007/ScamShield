@@ -1,8 +1,57 @@
 export const messages: Record<string, readonly [string, string]> = {
-  'Allow AI scoring by Google Gemini, Groq or OpenRouter (Decart), including fallback between services. Send reduced text (including reviewed screenshot text or email subject) or URL structure signals for risk scoring. Do not submit private information. Rules apply if unavailable.':
+  'I confirm that the message entered above is correct.': [
+    'मैं पुष्टि करता/करती हूँ कि ऊपर दर्ज किया गया संदेश सही है।',
+    'আমি নিশ্চিত করছি যে উপরে দেওয়া বার্তাটি সঠিক।',
+  ],
+  'I confirm that the information entered above is correct.': [
+    'मैं पुष्टि करता/करती हूँ कि ऊपर दर्ज की गई जानकारी सही है।',
+    'আমি নিশ্চিত করছি যে উপরে দেওয়া তথ্য সঠিক।',
+  ],
+  'I confirm that the extracted text is correct.': [
+    'मैं पुष्टि करता/करती हूँ कि निकाला गया टेक्स्ट सही है।',
+    'আমি নিশ্চিত করছি যে ছবিটি থেকে নেওয়া লেখাটি সঠিক।',
+  ],
+  'I confirm that the URL entered above is correct.': [
+    'मैं पुष्टि करता/करती हूँ कि ऊपर दर्ज किया गया URL सही है।',
+    'আমি নিশ্চিত করছি যে উপরে দেওয়া URL সঠিক।',
+  ],
+  'Allow enhanced analysis using external AI services.': [
+    'बाहरी AI सेवाओं से अधिक विस्तृत विश्लेषण की अनुमति दें।',
+    'বাহ্যিক AI পরিষেবা দিয়ে আরও বিশদ বিশ্লেষণের অনুমতি দিন।',
+  ],
+  'Allow external domain reputation checks.': [
+    'बाहरी सेवाओं से डोमेन की विश्वसनीयता जाँचने की अनुमति दें।',
+    'বাহ্যিক পরিষেবা দিয়ে ডোমেনের বিশ্বাসযোগ্যতা যাচাইয়ের অনুমতি দিন।',
+  ],
+  'Learn what ScamShield processes and which checks you control.': [
+    'जानें कि ScamShield किस जानकारी का उपयोग करता है और कौन सी जाँच आप चुनते हैं।',
+    'ScamShield কী তথ্য ব্যবহার করে এবং কোন যাচাই আপনি বেছে নেন তা জানুন।',
+  ],
+  'Your scan choices': ['स्कैन के विकल्प', 'স্ক্যানের বিকল্প'],
+  'Confirming the content does not authorize external checks. AI analysis and domain reputation checks are optional and require separate permission for each scan.':
     [
-      'Google Gemini, Groq या OpenRouter (Decart) से AI जाँच और ज़रूरत पर दूसरी सेवा का उपयोग स्वीकार करें। जोखिम के आकलन के लिए सीमित पाठ (समीक्षित स्क्रीनशॉट पाठ या ईमेल विषय सहित) या URL संरचना के संकेत भेजें। निजी जानकारी न दें। सेवा उपलब्ध न होने पर नियम लागू होंगे।',
-      'Google Gemini, Groq বা OpenRouter (Decart) দিয়ে AI যাচাই এবং প্রয়োজনে অন্য পরিষেবায় পাঠানোর অনুমতি দিন। ঝুঁকি বিশ্লেষণের জন্য সীমিত লেখা (যাচাই করা স্ক্রিনশটের লেখা বা ইমেলের বিষয় সহ) বা URL গঠনের সংকেত পাঠান। ব্যক্তিগত তথ্য দেবেন না। পরিষেবা না পেলে নিয়ম প্রযোজ্য হবে।',
+      'सामग्री की पुष्टि से बाहरी जाँच की अनुमति नहीं मिलती। AI विश्लेषण और डोमेन की जाँच वैकल्पिक हैं। हर स्कैन में दोनों के लिए अलग अनुमति चाहिए।',
+      'তথ্য নিশ্চিত করলে বাহ্যিক যাচাইয়ের অনুমতি দেওয়া হয় না। AI বিশ্লেষণ ও ডোমেন যাচাই ঐচ্ছিক। প্রতি স্ক্যানে প্রতিটির জন্য আলাদা অনুমতি প্রয়োজন।',
+    ],
+  'ScamShield processes scans on its server. Remove personal, sensitive and confidential information, including passwords and one-time codes. Only submit content you have permission to share.':
+    [
+      'ScamShield अपने सर्वर पर स्कैन करता है। पासवर्ड और एक बार इस्तेमाल होने वाले कोड सहित निजी, संवेदनशील और गोपनीय जानकारी हटाएँ। केवल वही सामग्री भेजें जिसे साझा करने की अनुमति है।',
+      'ScamShield নিজস্ব সার্ভারে স্ক্যান করে। পাসওয়ার্ড ও একবারের কোডসহ ব্যক্তিগত, সংবেদনশীল ও গোপন তথ্য সরান। শুধু অনুমতি আছে এমন তথ্য জমা দিন।',
+    ],
+  'The server checks messages, emails and URLs. Screenshot uploads require permission for temporary server OCR. Review the extracted text before analysis. External AI receives only reduced message text, email subject and body, reviewed screenshot text or URL structure signals. Images, sender fields and full URLs are excluded from AI requests.':
+    [
+      'सर्वर संदेश, ईमेल और URL की जाँच करता है। स्क्रीनशॉट से अस्थायी रूप से पाठ निकालने के लिए अनुमति चाहिए। विश्लेषण से पहले पाठ जाँचें। बाहरी AI को केवल संदेश, ईमेल के विषय व मुख्य भाग या समीक्षित पाठ का सीमित अंश या URL संरचना के संकेत मिलते हैं। चित्र, प्रेषक फ़ील्ड और पूरे URL नहीं भेजे जाते।',
+      'সার্ভার বার্তা, ইমেল ও URL পরীক্ষা করে। স্ক্রিনশট থেকে সাময়িকভাবে লেখা তুলতে অনুমতি লাগে। বিশ্লেষণের আগে লেখা যাচাই করুন। বাহ্যিক AI শুধু বার্তা, ইমেলের বিষয় ও মূল অংশ বা পর্যালোচিত লেখার সীমিত অংশ অথবা URL কাঠামোর সংকেত পায়। ছবি, প্রেরকের ঘর ও সম্পূর্ণ URL পাঠানো হয় না।',
+    ],
+  'Scan history stores summaries according to your retention settings. You can delete saved scans. Reduced text may still reveal private details. Provider processing and retention depend on the applicable service terms and legal obligations.':
+    [
+      'आपकी सेटिंग के अनुसार इतिहास में स्कैन के सारांश रखे जाते हैं। आप सहेजे गए स्कैन हटा सकते हैं। सीमित पाठ में भी निजी विवरण हो सकते हैं। बाहरी सेवाओं में डेटा का उपयोग और भंडारण उनकी शर्तों और कानूनी दायित्वों पर निर्भर है।',
+      'আপনার সেটিং অনুযায়ী ইতিহাসে স্ক্যানের সারাংশ থাকে। সংরক্ষিত স্ক্যান মুছতে পারেন। সীমিত লেখাতেও ব্যক্তিগত তথ্য থাকতে পারে। পরিষেবার শর্ত ও আইনি দায়বদ্ধতা অনুযায়ী তথ্য ব্যবহৃত ও সংরক্ষিত হয়।',
+    ],
+  'The Groq pilot is restricted to approved adults. With AI permission, eligible scans may use Google Gemini, Groq or OpenRouter via Decart, including fallback between eligible services. Local rules apply if no assessment passes validation. Separately, Google Safe Browsing may receive a four-byte hash prefix of a public domain. This may identify the domain. Leave this off for private addresses. Session cookies support sign-in.':
+    [
+      'Groq पायलट केवल अनुमोदित वयस्कों के लिए है। AI की अनुमति मिलने पर पात्र स्कैन Google Gemini, Groq या OpenRouter के माध्यम से Decart को भेजे जा सकते हैं। ज़रूरत पर दूसरी पात्र सेवा आज़माई जा सकती है। कोई मान्य आकलन न मिलने पर स्थानीय नियम लागू होते हैं। अलग अनुमति से Google Safe Browsing को सार्वजनिक डोमेन के हैश के पहले चार बाइट मिल सकते हैं। इससे डोमेन पहचाना जा सकता है। निजी पतों के लिए इसे बंद रखें। सत्र कुकी साइन-इन में मदद करती हैं।',
+      'Groq পাইলট শুধু অনুমোদিত প্রাপ্তবয়স্কদের জন্য। AI ব্যবহারের অনুমতি দিলে যোগ্য স্ক্যান Google Gemini, Groq বা OpenRouter-এর মাধ্যমে Decart-এ পাঠানো হতে পারে। প্রয়োজনে অন্য যোগ্য পরিষেবা চেষ্টা করা হয়। কোনো মূল্যায়ন যাচাইয়ে না টিকলে স্থানীয় নিয়ম প্রযোজ্য। আলাদা অনুমতিতে Google Safe Browsing প্রকাশ্য ডোমেনের হ্যাশের প্রথম চার বাইট পেতে পারে। এতে ডোমেন শনাক্ত হতে পারে। ব্যক্তিগত ঠিকানার জন্য এটি বন্ধ রাখুন। সেশন কুকি সাইন-ইনে সহায়তা করে।',
     ],
   'AI assessment': ['AI का आकलन', 'AI মূল্যায়ন'],
   'AI could not score this scan. Local rules were used.': [
@@ -31,11 +80,7 @@ export const messages: Record<string, readonly [string, string]> = {
     '5,000 से अधिक अक्षर मिले। छवि को भागों में काटकर अलग-अलग स्कैन करें।',
     '৫,০০০টির বেশি অক্ষর পাওয়া গেছে। ছবিটি কয়েকটি অংশে কেটে আলাদাভাবে স্ক্যান করুন।',
   ],
-  'Check a public domain with Google Safe Browsing if available. Only a short hash prefix of the domain is sent. It may identify the domain. Leave unchecked for private addresses.':
-    [
-      'उपलब्ध होने पर Google Safe Browsing से सार्वजनिक डोमेन जाँचें। डोमेन के हैश का केवल शुरुआती हिस्सा भेजा जाता है। इससे डोमेन की पहचान हो सकती है। निजी पते के लिए इसे न चुनें।',
-      'উপলব্ধ থাকলে Google Safe Browsing দিয়ে প্রকাশ্য ডোমেন যাচাই করুন। কেবল ডোমেনের হ্যাশের প্রথম অংশ পাঠানো হয়। এটি দিয়ে ডোমেন চেনা যেতে পারে। ব্যক্তিগত ঠিকানার জন্য এটি বাছবেন না।',
-    ],
+
   'This domain may be dangerous. No link was opened.': [
     'यह डोमेन खतरनाक हो सकता है। कोई लिंक नहीं खोला गया।',
     'এই ডোমেন বিপজ্জনক হতে পারে। কোনো লিংক খোলা হয়নি।',
@@ -300,10 +345,7 @@ export const messages: Record<string, readonly [string, string]> = {
       'साफ़ और पढ़ने योग्य स्क्रीनशॉट अपलोड करें। अनावश्यक हिस्से काटें और बहुत लंबी या धुंधली तस्वीरें न भेजें।',
       'পড়ার উপযোগী স্পষ্ট স্ক্রিনশট আপলোড করুন। অপ্রয়োজনীয় অংশ কেটে দিন। খুব লম্বা বা ঝাপসা ছবি এড়িয়ে চলুন।',
     ],
-  'I have reviewed the information above and confirm it is ready for analysis.': [
-    'मैंने ऊपर दी गई जानकारी जाँच ली है और पुष्टि करता हूँ कि यह विश्लेषण के लिए तैयार है।',
-    'আমি উপরের তথ্য পর্যালোচনা করেছি এবং নিশ্চিত করছি যে এটি বিশ্লেষণের জন্য প্রস্তুত।',
-  ],
+
   'Upload this image for server OCR. Images are processed transiently.': [
     'पाठ पहचानने के लिए यह चित्र सर्वर पर भेजें। चित्र केवल अस्थायी रूप से संसाधित होता है।',
     'লেখা পড়ার জন্য ছবিটি সার্ভারে পাঠান। ছবিটি সাময়িকভাবে প্রক্রিয়া করা হয়।',
