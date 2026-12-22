@@ -1,4 +1,32 @@
 export const messages: Record<string, readonly [string, string]> = {
+  'Google account': ['Google खाता', 'Google অ্যাকাউন্ট'],
+  'Google account linked.': ['Google खाता जुड़ा है।', 'Google অ্যাকাউন্ট যুক্ত আছে।'],
+  'No Google account linked.': ['कोई Google खाता नहीं जुड़ा है।', 'কোনও Google অ্যাকাউন্ট যুক্ত নেই।'],
+  'Optional linking does not change login, verify age or grant AI access. Eligible scans still require consent.':
+    [
+      'खाता जोड़ना वैकल्पिक है। इससे लॉगिन नहीं बदलता, उम्र की पुष्टि नहीं होती और AI की अनुमति नहीं मिलती। पात्र स्कैन के लिए सहमति ज़रूरी है।',
+      'অ্যাকাউন্ট যুক্ত করা ঐচ্ছিক। এতে লগইন বদলায় না, বয়স যাচাই হয় না এবং AI ব্যবহারের অনুমতি মেলে না। যোগ্য স্ক্যানের জন্য সম্মতি প্রয়োজন।',
+    ],
+  'Link Google account': ['Google खाता जोड़ें', 'Google অ্যাকাউন্ট যুক্ত করুন'],
+  'Unlink Google account': ['Google खाता अलग करें', 'Google অ্যাকাউন্ট বিচ্ছিন্ন করুন'],
+  'Confirm unlinking': ['खाता अलग करने की पुष्टि करें', 'বিচ্ছিন্ন করা নিশ্চিত করুন'],
+  'Remove this link and revoke any AI access that depends on it?': [
+    'यह लिंक हटाएँ और इस पर निर्भर AI की अनुमति रद्द करें?',
+    'এই সংযোগ ও এর ওপর নির্ভরশীল AI ব্যবহারের অনুমতি বাতিল করবেন?',
+  ],
+  'Confirm your identity to load Google’s account chooser. Only a coded account identifier is kept.':
+    [
+      'Google खाता चुनने के लिए अपनी पहचान की पुष्टि करें। केवल खाते का कोडित पहचानकर्ता रखा जाता है।',
+      'Google অ্যাকাউন্ট বেছে নিতে আপনার পরিচয় নিশ্চিত করুন। শুধু অ্যাকাউন্টের কোডে রূপান্তরিত শনাক্তকারী রাখা হয়।',
+    ],
+  'Google linking expired. Start again.': [
+    'Google खाता जोड़ने का समय समाप्त हो गया। फिर शुरू करें।',
+    'Google অ্যাকাউন্ট যুক্ত করার সময় শেষ। আবার শুরু করুন।',
+  ],
+  'Google linking is unavailable.': [
+    'अभी Google खाता नहीं जोड़ा जा सकता।',
+    'এখন Google অ্যাকাউন্ট যুক্ত করা যাচ্ছে না।',
+  ],
   'I confirm that the message entered above is correct.': [
     'मैं पुष्टि करता/करती हूँ कि ऊपर दर्ज किया गया संदेश सही है।',
     'আমি নিশ্চিত করছি যে উপরে দেওয়া বার্তাটি সঠিক।',
@@ -102,6 +130,8 @@ export const messages: Record<string, readonly [string, string]> = {
   Uptime: ['सक्रिय समय', 'চালু থাকার সময়'],
   Reputation: ['डोमेन जाँच', 'ডোমেন যাচাই'],
   'AI assistance': ['एआई सहायता', 'এআই সহায়তা'],
+  'Synthetic only': ['केवल कृत्रिम उदाहरण', 'শুধু কৃত্রিম উদাহরণ'],
+  'Daily neurons': ['दैनिक न्यूरॉन', 'দৈনিক নিউরন'],
   development: ['विकास मोड', 'ডেভেলপমেন্ট মোড'],
   'Change type': ['प्रकार बदलें', 'ধরন বদলান'],
   Analyze: ['विश्लेषण करें', 'বিশ্লেষণ করুন'],

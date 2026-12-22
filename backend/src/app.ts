@@ -9,6 +9,7 @@ import { profileRoutes } from './member/profile';
 import { scanRoutes } from './scans/routes';
 import { sessionRoutes } from './auth/sessions';
 import { accountRoutes } from './auth/accounts';
+import { googleRoutes } from './auth/google';
 import { adminRoutes } from './auth/admin';
 import { mailer, type Mailer } from './auth/security';
 import { base, finish } from './core';
@@ -20,6 +21,7 @@ export function createApp(
   const { app, api } = base(config);
   sessionRoutes(api);
   accountRoutes(api, delivery);
+  googleRoutes(api);
   adminRoutes(api);
   management(api, delivery);
   governance(api);

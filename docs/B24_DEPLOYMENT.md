@@ -1,5 +1,28 @@
 # ScamShield deployment and rollout
 
+## U44 release candidate
+
+Keep GitHub private. Before pushing, verify Render Auto-Deploy is off and Vercel Ignored Build Step is set to Don't build anything. Record both currently working deployment IDs and protected settings. Deploy one approved revision manually, backend first. Do not rely on push ordering.
+
+**Render.** Replace any legacy AI_PROVIDER_ORDER with the following order. Preserve the current pilot and keep the other switches off. Cloudflare defaults to off if omitted.
+
+```env
+AI_PROVIDER_ORDER=groq,gemini,cloudflare,openrouter
+GROQ_ENABLED=true
+GEMINI_ENABLED=false
+CLOUDFLARE_AI_ENABLED=false
+OPENROUTER_ENABLED=false
+RESEND_ENABLED=false
+```
+
+Leave GOOGLE_CLIENT_ID unset. No new secrets. Preserve GROQ_API_KEY, GROQ_SCORING_USERS, ZDR, admin AI policy and the existing lower of project limits or GROQ_DAILY_LIMIT=80, GROQ_RPM=8, GROQ_TPM=8000 and GROQ_TPD=200000. Keep one process for minute limits and recovery. Keep NODE_ENV=production, ORIGINS, MONGODB_URI, SECURITY_KEY, ORIGIN_SECRET, OCR and Safe Browsing settings unchanged. Do not supply optional disabled-provider keys or synthetic flags. Startup creates the sparse unique Google subject index. No account backfill or verification changes are required.
+
+**Vercel.** No new variables. Leave VITE_GOOGLE_CLIENT_ID unset. Preserve BACKEND_URL and the matching server-side ORIGIN_SECRET. Deploy the exact backend revision with the existing live build. Do not set a Google ID on either platform for this rollout. Both IDs together would expose enrollment across signed-in accounts. External Testing alone cannot restrict this to the owner.
+
+**Smoke and rollback.** Check Render /api/v1/health and /api/v1/ready before deploying Vercel. Check the same paths through the existing public URL, then ordinary login/logout, hidden Google controls, administrator MFA and health. Confirm only Groq is enabled for the existing pilot. With external checks declined, verify synthetic message, email, public URL and OCR transcript results, including critical credential phishing and rules fallback. Confirm a non-pilot cannot obtain AI access. Check existing Groq telemetry and quota continuity. Mark fresh inference unverified unless separately authorized and confirmed. Never force a production outage to test fallback.
+
+If backend startup fails, hold the frontend and restore the previous Render deployment and saved settings. If both changed, restore the previous Vercel deployment first and then Render, including the previous provider order (the old backend expects three names). Preserve the database, index and encryption keys. Recheck readiness and login. Keep v1.2.0 intact. Record production results and deployment identifiers before tagging the verified revision.
+
 ## v1.2.0 production record
 
 The owner confirmed application commit `3b24b8268f3c904b051e60015626ac5a2954572c` on [Render](https://scamshield-backend-hqjz.onrender.com/api/v1/health) and [Vercel](https://scamshield-tau-rust.vercel.app). Render Auto-Deploy is off. Vercel Automatic is restored and can build a documentation push. The final tag adds only release documentation. Compare application trees when deployment hashes differ.
@@ -59,7 +82,13 @@ The [Groq Services Agreement](https://console.groq.com/docs/legal/services-agree
 
 Keep results advisory and evaluate accuracy. Do not make financial decisions, give professional advice, send protected health information or use the service for prohibited activities under the [AUP](https://console.groq.com/docs/legal/ai-policy). Use only submissions authorized for external analysis, including third-party content. Route private or uncertain material to local rules. No paid upgrade requirement for this integration was found in the reviewed terms. [Free plan limits](https://console.groq.com/docs/rate-limits) are ceilings shared with other usage.
 
-Keep all three providers disabled for public traffic. Deploy the backend first with `AI_PROVIDER_ORDER=gemini,groq,openrouter`, then the matching frontend. Check readiness, signed-in rules results and administrator health. No migration is required. Retain the existing MongoDB replica set for transactional accounting. Rolling limits, cooldowns and recovery telemetry assume a single backend process.
+Keep external scoring restricted to authorized pilots. The local v1.3.0 default is `AI_PROVIDER_ORDER=groq,gemini,cloudflare,openrouter`. A previously saved three-provider order preserves its explicit priority and appends Cloudflare. Update that setting only at an approved rollout. Deploy the backend first, then the matching frontend. Check readiness, signed-in rules results and administrator health. Retain the existing MongoDB replica set for transactional accounting. Rolling limits, cooldowns and recovery telemetry assume a single backend process.
+
+### Cloudflare local verification only
+
+Copy the Cloudflare block from [the backend template](../backend/.env.example) into private `backend/.env`. Enter `CLOUDFLARE_ACCOUNT_ID` and the account-scoped Workers AI Read/Edit `CLOUDFLARE_AI_API_TOKEN` only there. Keep `CLOUDFLARE_AI_ENABLED=false` for the web server. No hosting changes are approved. Use `CLOUDFLARE_AI_MODEL=@cf/openai/gpt-oss-120b`, `CLOUDFLARE_AI_DAILY_LIMIT=40`, `CLOUDFLARE_AI_RPM=2` and `CLOUDFLARE_AI_DAILY_NEURONS=8000`. Never enable Workers Paid, prepaid credits, Gateway logging or model substitution for this workflow.
+
+After owner confirmation of Workers Free and available neurons, separate approval is required for an isolated development process to enable the adapter and call `ProviderPool.synthetic` for each approved fixture once. Stop on refusal, incompatible output or unavailable model. Production configuration rejects activation. Verify the [property-wide payment card restriction](https://www.cloudflare.com/terms/), [AI terms](https://www.cloudflare.com/service-specific-terms-developer-platform/), applicable privacy notices and processing rights before considering web eligibility.
 
 Only after separate approval, verify project-specific limits, data rights, age and region controls, ZDR, applicable terms and the administrator AI switch. For a restricted adult pilot set backend-only `GROQ_API_KEY`, `GROQ_SCORING_USERS` (comma-separated approved account IDs subject to verification or the U33 grant), `GROQ_ENABLED=true` and limits no higher than `GROQ_DAILY_LIMIT=80`, `GROQ_RPM=8`, `GROQ_TPM=8000`, `GROQ_TPD=200000`. Reduce these to any lower project caps. Use synthetic content until review clears other data. Verify an opted-in scan, quota and fallback. Disable Groq to roll back. Keep `GEMINI_ENABLED=false` under the existing restrictions and `OPENROUTER_ENABLED=false` pending separate approval and successful zero-cost validation.
 

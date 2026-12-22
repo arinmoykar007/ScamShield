@@ -19,6 +19,10 @@ export const log = pino({
       'gemini',
       'groq',
       'openrouter',
+      'cloudflare',
+      'accountId',
+      '*.accountId',
+      '*.apiKey',
       'safeBrowsing',
       'resend',
       '*.password',
@@ -27,7 +31,8 @@ export const log = pino({
     remove: true,
   },
 });
-export const providerNames = ['gemini', 'groq', 'openrouter'] as const;
+export const providerNames = ['groq', 'gemini', 'cloudflare', 'openrouter'] as const;
+export const cloudflareModel = '@cf/openai/gpt-oss-120b';
 const chatConfig = (max: number) =>
   z
     .strictObject({
@@ -43,13 +48,34 @@ const chatConfig = (max: number) =>
     })
     .optional();
 const config = z.strictObject({
+  googleClientId: z
+    .string()
+    .max(256)
+    .regex(/^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/)
+    .optional(),
+  disabledProviders: z.array(z.enum(providerNames)).optional(),
   providerOrder: z
     .array(z.enum(providerNames))
-    .length(3)
-    .refine((a) => new Set(a).size === 3)
+    .length(providerNames.length)
+    .refine((a) => new Set(a).size === providerNames.length)
     .optional(),
   groq: chatConfig(80),
   openrouter: chatConfig(40),
+  cloudflare: z
+    .strictObject({
+      apiKey: z
+        .string()
+        .trim()
+        .min(12)
+        .max(512)
+        .regex(/^[A-Za-z0-9_-]+$/),
+      accountId: z.string().regex(/^[a-f0-9]{32}$/i),
+      model: z.literal(cloudflareModel),
+      daily: z.coerce.number().int().min(1).max(40),
+      rpm: z.coerce.number().int().min(1).max(2),
+      neurons: z.coerce.number().int().min(1).max(8000),
+    })
+    .optional(),
   production: z.boolean(),
   ocrEnabled: z.boolean().optional(),
   originSecret: z
@@ -135,8 +161,28 @@ export function configuration(env: NodeJS.ProcessEnv) {
           tpd: env[prefix + '_TPD'] ?? 200000,
         }
       : undefined;
+  const order = env.AI_PROVIDER_ORDER?.split(',').map((s) => s.trim());
+  // Existing deployments may still explicitly configure the three original providers.
+  if (order?.length === 3 && !order.includes('cloudflare')) order.push('cloudflare');
+  const cf = env.CLOUDFLARE_AI_ENABLED === 'true';
+  if (cf && (env.NODE_ENV !== 'development' || env.RENDER || env.VERCEL))
+    throw new ConfigurationError('providers');
   const result = config.safeParse({
-    providerOrder: env.AI_PROVIDER_ORDER?.split(',').map((s) => s.trim()),
+    googleClientId: env.GOOGLE_CLIENT_ID?.trim() || undefined,
+    disabledProviders: providerNames.filter((name) =>
+      name === 'cloudflare' ? !cf : env[name.toUpperCase() + '_ENABLED'] === 'false',
+    ),
+    providerOrder: order ?? [...providerNames],
+    cloudflare: cf
+      ? {
+          apiKey: env.CLOUDFLARE_AI_API_TOKEN,
+          accountId: env.CLOUDFLARE_ACCOUNT_ID,
+          model: env.CLOUDFLARE_AI_MODEL ?? cloudflareModel,
+          daily: env.CLOUDFLARE_AI_DAILY_LIMIT ?? 40,
+          rpm: env.CLOUDFLARE_AI_RPM ?? 2,
+          neurons: env.CLOUDFLARE_AI_DAILY_NEURONS ?? 8000,
+        }
+      : undefined,
     groq: chat('GROQ'),
     openrouter: chat('OPENROUTER'),
     safeBrowsing:
@@ -147,7 +193,7 @@ export function configuration(env: NodeJS.ProcessEnv) {
           }
         : undefined,
     gemini:
-      env.GEMINI_ENABLED === 'true'
+      env.GEMINI_ENABLED === 'true' && env.GEMINI_SCORING_MODE !== 'synthetic-only'
         ? {
             apiKey: env.GEMINI_API_KEY,
             model: env.GEMINI_MODEL,
@@ -180,6 +226,7 @@ export function configuration(env: NodeJS.ProcessEnv) {
   for (const name of [
     'GEMINI_ENABLED',
     'GROQ_ENABLED',
+    'CLOUDFLARE_AI_ENABLED',
     'OPENROUTER_ENABLED',
     'RESEND_ENABLED',
     'OCR_ENABLED',
@@ -200,6 +247,7 @@ export function configuration(env: NodeJS.ProcessEnv) {
       gemini: 'gemini',
       groq: 'providers',
       openrouter: 'providers',
+      cloudflare: 'providers',
       providerOrder: 'providers',
       safeBrowsing: 'safeBrowsing',
       resend: 'resend',

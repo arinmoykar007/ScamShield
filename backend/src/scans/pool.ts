@@ -1,9 +1,10 @@
 import { createHmac } from 'node:crypto';
-import { providerNames, type Config } from '../config';
+import { cloudflareModel, providerNames, type Config } from '../config';
 import { GeminiUsage } from '../database';
-import { chat, estimate, type Receipt } from './chat';
-import { day, ProviderFailure, record, reserve } from './providers';
-import type { Scorer, Rejection } from './scoring';
+import { chat, estimate, reserveNeurons, type Receipt } from './chat';
+import { syntheticCase, type Example } from './cloudflare';
+import { day, ProviderFailure, record, reserve, scoringDeadlineMs } from './providers';
+import { verifyScore, type Scorer, type Rejection } from './scoring';
 
 type Name = (typeof providerNames)[number];
 type Slot = {
@@ -14,7 +15,7 @@ type Slot = {
   lastSuccess?: number;
   recovered?: number;
   error?: string;
-  outcome?: 'connected_response_rejected' | 'rate_limited';
+  outcome?: 'connected_response_rejected' | 'rate_limited' | 'upstream_capacity';
   latency?: number;
   quotaDay?: string;
   minuteLimited?: boolean;
@@ -29,6 +30,8 @@ function dayId(name: Name, now: number) {
     : name + ':' + new Date(now).toISOString().slice(0, 10);
 }
 function limits(c: Config, name: Name) {
+  if (name === 'cloudflare')
+    return { daily: c.cloudflare?.daily ?? 40, rpm: c.cloudflare?.rpm ?? 2, tpm: 0, tpd: 0 };
   if (name === 'gemini') return { daily: c.gemini?.daily ?? 20, rpm: 10, tpm: 250000, tpd: 0 };
   return c[name];
 }
@@ -36,13 +39,20 @@ const userId = (key: string, user: string) =>
   'scan:' + day.format(Date.now()) + ':' + createHmac('sha256', key).update(user).digest('hex');
 // One transaction per chat attempt. Reserve a conservative token allowance
 // before network I/O. Failures without usage retain the full reservation.
-async function reserveChat(id: string, daily: number, tpd: number, tokens: number) {
+async function reserveChat(
+  id: string,
+  daily: number,
+  budgetKey: string,
+  budget: number,
+  units: number,
+) {
+  if (units > budget) throw new ProviderFailure('quota_exhausted');
   try {
     await GeminiUsage.db.transaction(
       async (session) => {
         for (const [key, amount, max] of [
           [id, 1, daily],
-          [id + ':tokens', tokens, tpd],
+          [budgetKey, units, budget],
         ] as const) {
           const result = await GeminiUsage.updateOne(
             { _id: key, used: { $lte: max - amount } },
@@ -86,7 +96,9 @@ export function pool(c: Config) {
   return p;
 }
 export class ProviderPool {
-  private slots = { gemini: slot(), groq: slot(), openrouter: slot() };
+  private slots = { gemini: slot(), groq: slot(), openrouter: slot(), cloudflare: slot() };
+  // Coalesce only concurrent work. No retained assessment or cross-account reuse.
+  private pending = new Map<string, Promise<unknown>>();
   constructor(private readonly c: Config) {}
   reserveScan(user: string) {
     return reserve(userId(this.c.key, user), 30);
@@ -100,37 +112,115 @@ export class ProviderPool {
   ): Scorer | undefined {
     const order = (this.c.providerOrder ?? providerNames).filter(
       (name) =>
+        name !== 'cloudflare' &&
+        !this.c.disabledProviders?.includes(name) &&
         (verified || (groqPilot && name === 'groq')) &&
         (!legacy || name === 'gemini') &&
         this.c[name]?.scoringUsers?.includes(user) &&
         (name !== 'gemini' || gemini),
     );
     if (!order.length) return;
+    return this.scorer(user, order, gemini);
+  }
+  // Local operator only. The web eligibility path above always excludes Cloudflare.
+  async synthetic(name: Example) {
+    if (this.c.production || !this.c.cloudflare || this.c.disabledProviders?.includes('cloudflare'))
+      throw new ProviderFailure('unavailable');
+    const { base, input, payload } = syntheticCase(name);
+    let receipt: Receipt | undefined,
+      proposal: number | undefined,
+      rejection: Rejection | undefined;
+    let prediction: ReturnType<typeof verifyScore>;
+    const user = 'cloudflare-synthetic';
+    const start = Date.now();
+    const deadline = AbortSignal.timeout(15000);
+    await this.scorer(user, ['cloudflare'], undefined, true)
+      .score(
+        payload.document,
+        deadline,
+        user,
+        (value, reject) => {
+          if (
+            value &&
+            typeof value === 'object' &&
+            'score' in value &&
+            typeof value.score === 'number' &&
+            Number.isInteger(value.score) &&
+            value.score >= 0 &&
+            value.score <= 100
+          )
+            proposal = value.score;
+          prediction = verifyScore(base, input, payload, value, (r) => {
+            rejection = r;
+            reject?.(r);
+          });
+          return !!prediction;
+        },
+        (r) => {
+          receipt = r;
+        },
+      )
+      .catch(() => {
+        prediction = undefined;
+      });
     return {
-      score: async (doc, signal, id, accept) => {
-        if (user !== id || !accept) throw new ProviderFailure('unavailable');
+      name,
+      http: receipt?.http,
+      ms: Date.now() - start,
+      inputTokens: receipt?.inputTokens,
+      outputTokens: receipt?.outputTokens,
+      estimatedNeurons: receipt?.neurons,
+      rules: base.score,
+      proposal,
+      accepted: !!prediction,
+      reason: prediction
+        ? undefined
+        : deadline.aborted
+          ? 'timeout'
+          : (rejection ?? this.slots.cloudflare.error ?? 'unavailable'),
+      final: prediction?.result.score ?? base.score,
+    };
+  }
+  private scorer(
+    user: string,
+    order: Name[],
+    gemini: Scorer | undefined,
+    isolated = false,
+  ): Scorer {
+    const runner: Scorer = {
+      score: async (doc, signal, id, accept, observeReceipt) => {
+        if (!accept) throw new ProviderFailure('unavailable');
+        // Leave time for accounting and validation within the caller's hard deadline.
+        const stopAt = performance.now() + scoringDeadlineMs - 500;
         let charged = false;
         for (const name of order) {
           signal.throwIfAborted();
+          const cf = name === 'cloudflare';
+          const standalone = isolated && cf;
+          const remaining = Math.floor(stopAt - performance.now());
+          // Skip before reserving quota. A faster provider may still fit after Cloudflare.
+          if (!standalone && remaining < (cf ? 10_000 : 1000)) continue;
           const s = this.slots[name],
             limit = limits(this.c, name)!,
             now = Date.now(),
             dailyId = dayId(name, now);
           const tokens =
             name === 'gemini' ? Buffer.byteLength(JSON.stringify(doc)) + 5000 : estimate(name, doc);
+          const units = cf ? reserveNeurons(doc) : tokens;
+          const budgetKey = dailyId + (cf ? ':neurons' : ':tokens');
           s.window = s.window.filter((x) => now - x.at < 60000);
           if (
             s.until > now ||
             s.probing ||
-            s.active >= 2 ||
+            s.active >= (cf ? 1 : 2) ||
             s.quotaDay === dailyId ||
-            tokens > limit.tpm ||
+            (limit.tpm && tokens > limit.tpm) ||
             (limit.tpd && tokens > limit.tpd)
           )
             continue;
           if (
             s.window.length >= limit.rpm ||
-            s.window.reduce((sum, v) => sum + v.tokens, 0) + tokens > limit.tpm
+            (limit.tpm && s.window.reduce((sum, v) => sum + v.tokens, 0) + tokens > limit.tpm)
           ) {
             s.minuteLimited = true;
             continue;
@@ -141,7 +231,13 @@ export class ProviderPool {
           s.active++;
           const entry = { at: now, tokens };
           s.window.push(entry);
-          const attempt = AbortSignal.any([signal, AbortSignal.timeout(5000)]);
+          // Only the standalone Cloudflare fixture uses its own single deadline.
+          const attempt = standalone
+            ? signal
+            : AbortSignal.any([
+                signal,
+                AbortSignal.timeout(Math.min(remaining, cf ? 11_000 : 5000)),
+              ]);
           let receipt: Receipt | undefined;
           let rejection: Rejection | undefined;
           try {
@@ -156,15 +252,30 @@ export class ProviderPool {
             }
             attempt.throwIfAborted();
             if (name !== 'gemini') {
-              await reserveChat(dailyId, limit.daily, limit.tpd, tokens);
+              await reserveChat(
+                dailyId,
+                limit.daily,
+                budgetKey,
+                cf ? this.c.cloudflare!.neurons : limit.tpd,
+                units,
+              );
+              attempt.throwIfAborted();
             }
             const observe = (r: Receipt) => {
               receipt = r;
+              observeReceipt?.(r);
             };
             const raw = await bounded(attempt, () =>
               name === 'gemini'
                 ? gemini!.score(doc, attempt, user, undefined, observe)
-                : chat(name, this.c[name]!.apiKey, doc, attempt, observe),
+                : chat(
+                    name,
+                    this.c[name]!.apiKey,
+                    doc,
+                    attempt,
+                    observe,
+                    cf ? this.c.cloudflare?.accountId : undefined,
+                  ),
             );
             attempt.throwIfAborted();
             if (
@@ -174,12 +285,12 @@ export class ProviderPool {
             )
               throw new ProviderFailure('invalid_response');
             s.lastSuccess = Date.now();
-            s.outcome = undefined;
             if (recovering) {
               s.recovered = s.lastSuccess;
               s.minuteLimited = false;
             }
             if (s.until <= now) {
+              s.outcome = undefined;
               s.failures = 0;
               s.until = 0;
               s.quotaDay = undefined;
@@ -211,9 +322,14 @@ export class ProviderPool {
                   ),
               );
             }
-            s.error = state === 'invalid_response' ? (rejection ?? 'malformed_output') : state;
-            s.outcome =
-              receipt?.http === 429
+            s.error = receipt?.sharedCapacity
+              ? 'upstream_provider_shared_pool'
+              : state === 'invalid_response'
+                ? (rejection ?? 'malformed_output')
+                : state;
+            s.outcome = receipt?.sharedCapacity
+              ? 'upstream_capacity'
+              : receipt?.http === 429
                 ? 'rate_limited'
                 : state === 'invalid_response' &&
                     receipt &&
@@ -233,12 +349,13 @@ export class ProviderPool {
               (receipt.left === 0 || (receipt.tokensLeft !== null && receipt.tokensLeft < tokens))
             )
               s.until = Math.max(s.until, Date.now() + 60000);
-            if (name !== 'gemini' && receipt?.tokens && receipt.tokens < tokens) {
-              entry.tokens = receipt.tokens;
+            const actual = cf ? receipt?.neurons : receipt?.tokens;
+            if (name !== 'gemini' && actual && actual !== units) {
+              entry.tokens = receipt?.tokens ?? tokens;
               await GeminiUsage.updateOne(
-                { _id: dailyId + ':tokens', used: { $gte: tokens } },
-                { $inc: { used: receipt.tokens - tokens } },
-                { maxTimeMS: 500 },
+                { _id: budgetKey, used: { $gte: units } },
+                { $inc: { used: actual - units } },
+                { maxTimeMS: 500, writeConcern: { w: 'majority' } },
               ).catch(() => {});
             }
           }
@@ -246,46 +363,88 @@ export class ProviderPool {
         throw new ProviderFailure('unavailable');
       },
     };
+    return {
+      score: async (doc, signal, id, accept, observe) => {
+        signal.throwIfAborted();
+        if (user !== id || !accept) throw new ProviderFailure('unavailable');
+        const key = createHmac('sha256', this.c.key)
+          .update(JSON.stringify([user, order, doc]))
+          .digest('hex');
+        const existing = this.pending.get(key);
+        if (existing) {
+          const raw = await bounded(signal, () => existing);
+          signal.throwIfAborted();
+          // Different original inputs may minimize to the same clauses.
+          if (!accept(raw)) throw new ProviderFailure('invalid_response');
+          return raw;
+        }
+        const task = runner.score(doc, signal, id, accept, observe);
+        this.pending.set(key, task);
+        try {
+          return await task;
+        } finally {
+          this.pending.delete(key);
+        }
+      },
+    };
   }
   async health(enabled: boolean, database: boolean) {
     const now = Date.now(),
-      ids = providerNames.map((n) => dayId(n, now));
+      names = this.c.providerOrder ?? providerNames,
+      ids = names.map((n) => dayId(n, now));
     const rows = database
-      ? await GeminiUsage.find({ _id: { $in: ids.flatMap((id) => [id, id + ':tokens']) } })
+      ? await GeminiUsage.find({
+          _id: {
+            $in: ids.flatMap((id) => [
+              id,
+              id + (id.startsWith('cloudflare:') ? ':neurons' : ':tokens'),
+            ]),
+          },
+        })
           .select('used')
           .maxTimeMS(1200)
           .lean()
           .catch(() => null)
       : null;
     const used = (id: string) => (rows ? (rows.find((r) => r._id === id)?.used ?? 0) : null);
-    return providerNames.map((name, i) => {
+    return names.map((name, i) => {
+      const cf = name === 'cloudflare';
+      const neuronLimit = this.c.cloudflare?.neurons ?? 8000;
+      const neuronUsage = cf ? used(ids[i] + ':neurons') : null;
       const s = this.slots[name],
         limit = limits(this.c, name),
         count = used(ids[i]),
         tokens = used(ids[i] + ':tokens');
       const window = s.window.filter((x) => now - x.at < 60000);
-      const status = !this.c[name]
-        ? 'unconfigured'
-        : !enabled || !this.c[name]?.scoringUsers?.length
+      const status =
+        !enabled || this.c.disabledProviders?.includes(name)
           ? 'disabled'
-          : count === null || !limit
-            ? 'unavailable'
-            : count >= limit.daily ||
-                s.quotaDay === ids[i] ||
-                (limit.tpd && tokens !== null && tokens >= limit.tpd)
-              ? 'quota_exhausted'
-              : s.until > now
-                ? 'cooldown'
-                : s.probing ||
-                    s.active >= 2 ||
-                    window.length >= limit.rpm ||
-                    window.reduce((n, v) => n + v.tokens, 0) >= limit.tpm
-                  ? 'busy'
-                  : s.failures || !s.lastSuccess || now - s.lastSuccess > 300000
-                    ? 'configured_unprobed'
-                    : 'operational';
+          : !this.c[name]
+            ? 'unconfigured'
+            : name !== 'cloudflare' && !this.c[name]?.scoringUsers?.length
+              ? 'eligibility_restricted'
+              : count === null || !limit
+                ? 'unavailable'
+                : count >= limit.daily ||
+                    s.quotaDay === ids[i] ||
+                    (cf && neuronUsage !== null && neuronUsage >= neuronLimit) ||
+                    (limit.tpd && tokens !== null && tokens >= limit.tpd)
+                  ? 'quota_exhausted'
+                  : s.until > now
+                    ? 'cooldown'
+                    : s.probing ||
+                        s.active >= (cf ? 1 : 2) ||
+                        window.length >= limit.rpm ||
+                        (limit.tpm && window.reduce((n, v) => n + v.tokens, 0) >= limit.tpm)
+                      ? 'busy'
+                      : s.failures || !s.lastSuccess || now - s.lastSuccess > 300000
+                        ? 'configured_unprobed'
+                        : 'operational';
       return {
         name,
+        ...(cf
+          ? { model: cloudflareModel, neurons: neuronUsage, neuronLimit, syntheticOnly: true }
+          : {}),
         status:
           s.outcome && (status === 'cooldown' || status === 'configured_unprobed')
             ? status === 'cooldown'

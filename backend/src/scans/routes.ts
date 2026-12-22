@@ -1,5 +1,6 @@
 import { safeBrowsing } from './reputation';
 import { pool } from './pool';
+import { groqAuthorization } from '../auth/eligibility';
 import { Policy, singleton, supplemental } from '../admin/governance';
 import { original } from '../../../frontend/src/features/scans/analysis';
 import { notify } from '../member/inbox';
@@ -40,17 +41,7 @@ export function scanRoutes(api: Routes) {
   const providers = pool(c);
   // state(req) loads the current account and security epoch on every request.
   const scorer = (user: Account, legacy = false) =>
-    providers.forUser(
-      user.id,
-      user.verified,
-      ai,
-      legacy,
-      !user.verified &&
-        user.role === 'user' &&
-        !user.suspended &&
-        !!user.totp &&
-        user.groqPilotEpoch === user.epoch,
-    );
+    providers.forUser(user.id, user.verified, ai, legacy, groqAuthorization(user));
   add(
     'get',
     '/scans/ai-eligibility',

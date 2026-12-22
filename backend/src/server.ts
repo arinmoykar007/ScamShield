@@ -7,7 +7,7 @@ let stage = 'configuration';
 async function start() {
   const config = configuration(process.env);
   stage = 'MongoDB connection';
-  await connect(config.uri, !config.production);
+  await connect(config.uri);
   stage = 'application';
   const app = createApp(config);
   const host = config.production ? '0.0.0.0' : '127.0.0.1';

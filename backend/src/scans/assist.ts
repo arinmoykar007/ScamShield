@@ -6,7 +6,7 @@ import {
   type ContextProvider,
 } from './context';
 import type { scanBody } from './engine';
-import { day, reserve, gate, failure, record } from './providers';
+import { day, reserve, gate, failure, record, scoringDeadlineMs } from './providers';
 import { eligibleRoot, type Reputation, type Verdict } from './reputation';
 import { riskFor } from '../../../frontend/src/components/shared/risk/risk';
 import { z } from 'zod';
@@ -444,7 +444,7 @@ export async function analyzeScan(
     if (scorer && user && base.score !== null && (!url || publicHost(url))) {
       const payload = scoringInput(base, input, data.scoringConsent === 'multi-score-v1');
       if (payload) {
-        const timed = AbortSignal.any([signal, AbortSignal.timeout(13000)]);
+        const timed = AbortSignal.any([signal, AbortSignal.timeout(scoringDeadlineMs)]);
         try {
           const output = await bounded(timed, () =>
             scorer.score(payload.document, timed, user, (value, rejected) => {

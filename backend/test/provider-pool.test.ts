@@ -3,7 +3,7 @@ import { isolated, config } from './setup';
 import { configuration, type Config } from '../src/config';
 import { GeminiUsage } from '../src/database';
 import { ProviderPool } from '../src/scans/pool';
-import { models, resetDelay } from '../src/scans/chat';
+import { chat, estimate, models, resetDelay } from '../src/scans/chat';
 import { analyzeScan, gemini } from '../src/scans/assist';
 import { evaluate, scanBody } from '../src/scans/engine';
 import { day, recent } from '../src/scans/providers';
@@ -20,6 +20,8 @@ const shared = {
 };
 const setup: Config = {
   ...config,
+  // Keep exercising explicit Gemini-first priority independently of the new default.
+  providerOrder: ['gemini', 'groq', 'openrouter', 'cloudflare'],
   gemini: { ...shared, model: 'gemini-3.1-flash-lite' },
   groq: shared,
   openrouter: shared,
@@ -209,7 +211,11 @@ it('restores preferred provider on Retry-After expiry with one recovery probe du
   now += 2000;
   const probe = scan();
   await vi.waitFor(() => expect(calls.at(-1)).toBe('gemini'));
-  const other = await scan();
+  // Use different content so the concurrent scan is not a duplicate of the probe.
+  const other = await scan({
+    ...doc,
+    input: { kind: 'Message', text: 'Wire the processing fee to reserve a place.' },
+  });
   release();
   expect((await probe).score).toBe(64);
   expect(other.score).toBe(64);
@@ -299,7 +305,7 @@ it('recovers after timeout and skips inputs above configured token caps', async 
   expect(calls).toEqual(['gemini', 'openrouter']);
 });
 it('applies configured priorities and honors reset formats', async () => {
-  const { scan } = fixture(response, { ...setup, providerOrder: ['groq', 'gemini', 'openrouter'] });
+  const { scan } = fixture(response, { ...setup, providerOrder: undefined });
   await scan();
   expect(calls).toEqual(['groq']);
   expect(
@@ -308,6 +314,11 @@ it('applies configured priorities and honors reset formats', async () => {
     ),
   ).toBe(62500);
   expect(resetDelay(new Headers({ 'x-ratelimit-reset': String(now + 40000) }))).toBe(40000);
+  expect(
+    resetDelay(
+      new Headers({ 'x-ratelimit-remaining': '7', 'x-ratelimit-reset': String(now + 40000) }),
+    ),
+  ).toBe(0);
   expect(() =>
     configuration({
       NODE_ENV: 'development',
@@ -317,4 +328,129 @@ it('applies configured priorities and honors reset formats', async () => {
       AI_PROVIDER_ORDER: 'groq,groq,openrouter',
     }),
   ).toThrow();
+});
+
+it('shares concurrent work only for the same eligible account and discards completed work', async () => {
+  const other = 'b'.repeat(24);
+  const { scan } = fixture(response, {
+    ...setup,
+    gemini: { ...setup.gemini!, scoringUsers: [id, other] },
+  });
+  const results = await Promise.all([scan(), scan(), scan(doc, other), scan(doc, id, false)]);
+  expect(results.map((x) => x.method)).toEqual(['ai-scored', 'ai-scored', 'ai-scored', 'rules']);
+  expect(calls).toEqual(['gemini', 'gemini']);
+  expect((await GeminiUsage.find({ _id: /^scan:/ })).map((x) => x.used)).toEqual([1, 1]);
+  await scan();
+  expect(calls).toHaveLength(3);
+});
+
+it('revalidates joined output independently', async () => {
+  const { p } = fixture(response);
+  const scorer = p.forUser(id, true, gemini(setup.gemini!))!;
+  const sample = { kind: 'Message' as const, language: 'en' as const, clauses: [doc.input.text] };
+  const signal = new AbortController().signal;
+  const first = scorer.score(sample, signal, id, () => true);
+  const joined = scorer.score(sample, signal, id, () => false);
+  await expect(first).resolves.toMatchObject(verdict);
+  await expect(joined).rejects.toThrow('invalid_response');
+  expect(calls).toHaveLength(1);
+});
+
+it('distinguishes shared upstream capacity from daily exhaustion and honors longer retry instructions', async () => {
+  const { scan, p } = fixture(
+    (n) =>
+      calls.length === 1
+        ? Response.json(
+            {
+              error: {
+                metadata: {
+                  limit_source: 'upstream_provider_shared_pool',
+                  raw: 'private diagnostic',
+                },
+              },
+            },
+            { status: 429, headers: { 'retry-after': '90' } },
+          )
+        : response(n),
+    { ...setup, gemini: undefined, groq: undefined },
+  );
+  expect((await scan()).method).toBe('rules');
+  const health = await p.health(true, true);
+  expect(health[2]).toMatchObject({
+    status: 'upstream_capacity_cooldown',
+    cooldown: 90,
+    error: 'upstream_provider_shared_pool',
+    used: 1,
+  });
+  expect(JSON.stringify(health)).not.toContain('private diagnostic');
+  now += 89000;
+  await scan();
+  expect(calls).toHaveLength(1);
+  now += 2000;
+  expect((await scan()).method).toBe('ai-scored');
+  expect((await p.health(true, true))[2]).toMatchObject({
+    status: 'operational',
+    recovered: now,
+    error: null,
+  });
+});
+
+it('reports explicit disablement, absent configuration and eligibility restriction separately', async () => {
+  const c = configuration({
+    NODE_ENV: 'development',
+    MONGODB_URI: 'mongodb://127.0.0.1/scamshield',
+    ORIGINS: 'http://localhost:5173',
+    SECURITY_KEY: config.key,
+    GEMINI_ENABLED: 'true',
+    GEMINI_API_KEY: shared.apiKey,
+    GEMINI_MODEL: setup.gemini!.model,
+    GROQ_ENABLED: 'false',
+  });
+  const p = new ProviderPool(c);
+  expect((await p.health(true, true)).map((x) => x.status)).toEqual([
+    'disabled',
+    'eligibility_restricted',
+    'disabled',
+    'unconfigured',
+  ]);
+  expect(p.forUser(id, true, gemini(c.gemini!))).toBeUndefined();
+});
+
+it('preserves daily limits across pool recreation while minute windows are local', async () => {
+  const c = { ...setup, gemini: undefined, openrouter: undefined, groq: { ...shared, daily: 1 } };
+  const first = fixture(response, c);
+  expect((await first.scan()).score).toBe(64);
+  const second = fixture(response, c);
+  expect((await second.p.health(true, true))[1]).toMatchObject({
+    status: 'quota_exhausted',
+    used: 1,
+    tokens: 850,
+    minute: 0,
+  });
+  expect((await second.scan()).method).toBe('rules');
+  expect(calls).toEqual(['groq']);
+});
+
+it('keeps compact clause indices, placeholders and non-English text in order', async () => {
+  const clauses = ['_', 'नौकरी', 'ফি', 'wire payment'];
+  const sample = { kind: 'Message' as const, language: 'en' as const, clauses };
+  const send = vi.fn<typeof fetch>().mockImplementation(async () => response('groq'));
+  vi.stubGlobal('fetch', send);
+  await chat('groq', shared.apiKey, sample, new AbortController().signal, () => {});
+  const body = JSON.parse(String(send.mock.calls[0][1]?.body));
+  const data = JSON.parse(body.messages[1].content);
+  expect(data.clauses).toEqual(clauses.map((text, i) => [i, text]));
+  const old = clauses.map((text, index) => ({ index, text }));
+  expect(estimate('groq', sample)).toBe(Buffer.byteLength(JSON.stringify(body)) + 1400 + 256);
+  expect(JSON.stringify(data.clauses).length).toBeLessThan(JSON.stringify(old).length);
+});
+
+it('bounds oversized rate-limit diagnostics and leaves the source unknown', async () => {
+  const { scan, p } = fixture(() => new Response('x'.repeat(8193), { status: 429 }), {
+    ...setup,
+    gemini: undefined,
+    groq: undefined,
+  });
+  expect((await scan()).method).toBe('rules');
+  expect((await p.health(true, true))[2].status).toBe('rate_limited_cooldown');
 });

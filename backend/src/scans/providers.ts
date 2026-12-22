@@ -1,4 +1,5 @@
 import { GeminiUsage } from '../database';
+export const scoringDeadlineMs = 13_000;
 type Service = 'ai' | 'ocr' | 'reputation' | 'scoring';
 type State =
   | 'assessment_accepted'

@@ -17,6 +17,7 @@ const configurationReasons = {
   gemini: 'Check GEMINI_API_KEY, GEMINI_MODEL and GEMINI_DAILY_LIMIT',
   providers: 'Check provider order, keys, approved users and budgets',
   GROQ_ENABLED: 'GROQ_ENABLED must be true or false',
+  CLOUDFLARE_AI_ENABLED: 'CLOUDFLARE_AI_ENABLED must be true or false',
   OPENROUTER_ENABLED: 'OPENROUTER_ENABLED must be true or false',
   resend: 'Check RESEND_API_KEY and RESEND_FROM. Production requires a non-test sender',
   invalid: 'Invalid backend configuration',

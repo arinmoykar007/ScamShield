@@ -10,6 +10,7 @@ import { Policy, singleton } from '../src/admin/governance';
 import { day, recent } from '../src/scans/providers';
 import { GeminiUsage } from '../src/database';
 import { configuration } from '../src/config';
+import { syntheticPlan } from '../verification/gemini-synthetic';
 isolated();
 afterEach(() => vi.unstubAllGlobals());
 const consent = { scoringConsent: 'gemini-score-v1', language: 'en' };
@@ -29,6 +30,49 @@ const payload = (value: unknown) =>
     candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(value) }] } }],
   });
 const model = { apiKey: 'synthetic-only', model: 'gemini-3.1-flash-lite', daily: 4 };
+it('isolates free evaluation from HTTP scoring and accepts only preselected development fixtures', async () => {
+  const env = {
+    NODE_ENV: 'development',
+    MONGODB_URI: 'mongodb://127.0.0.1/scamshield',
+    ORIGINS: origin,
+    SECURITY_KEY: config.key,
+    GEMINI_SCORING_MODE: 'synthetic-only',
+    GEMINI_ENABLED: 'false',
+    GEMINI_API_KEY: model.apiKey,
+    GEMINI_MODEL: model.model,
+  };
+  const args = ['--approved-synthetic', 'delivery'];
+  const send = vi.fn<typeof fetch>().mockImplementation(async () =>
+    payload({
+      score: 0,
+      classification: 'ordinary',
+      evidence: [],
+      explanation: ['insufficient'],
+      recommendations: ['verify_source'],
+    }),
+  );
+  vi.stubGlobal('fetch', send);
+  for (const invalid of [[], ['--approved-synthetic', 'user text'], [...args, 'extra']])
+    expect(() => syntheticPlan(env, invalid)).toThrow();
+  for (const change of [
+    { NODE_ENV: 'production' },
+    { RENDER: 'true' },
+    { GEMINI_ENABLED: 'true' },
+    { GEMINI_SCORING_MODE: 'restricted-paid' },
+    { MONGODB_URI: 'mongodb://127.0.0.1/scamshield_production' },
+  ])
+    expect(() => syntheticPlan({ ...env, ...change }, args)).toThrow();
+  expect(
+    configuration({ ...env, GEMINI_ENABLED: 'true', GEMINI_SCORING_USERS: 'a'.repeat(24) }).gemini,
+  ).toBeUndefined();
+  expect(send).not.toHaveBeenCalled();
+  const plan = syntheticPlan(env, args);
+  await expect(plan.run()).resolves.toMatchObject({ http: 200, accepted: true, final: 0 });
+  await expect(plan.run()).rejects.toThrow('quota_exhausted');
+  expect(send).toHaveBeenCalledTimes(1);
+  expect((await GeminiUsage.findById(day.format(Date.now())))?.used).toBe(1);
+  await GeminiUsage.deleteMany({});
+});
 it('reports only bounded rejection categories and keeps risk safeguards', () => {
   const data = scanBody.parse({ ...consent, input });
   const base = evaluate(data, 'id', 0);

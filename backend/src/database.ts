@@ -34,6 +34,22 @@ const user = new Schema(
     verified: { type: Boolean, default: false },
     // A separate Groq grant expires on any account security epoch change.
     groqPilotEpoch: Number,
+    googleSubject: { type: String, unique: true, sparse: true },
+    // Reserved for independently established proof. Linking never issues a grant.
+    groqGrant: {
+      type: new Schema(
+        {
+          binding: required,
+          epoch: { type: Number, required: true },
+          policy: required,
+          country: required,
+          issuedAt: { type: Date, required: true },
+          proofUntil: { type: Date, required: true },
+          expiresAt: { type: Date, required: true },
+        },
+        { _id: false, strict: 'throw' },
+      ),
+    },
     operatorEstablished: { type: Boolean, immutable: true },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
     suspended: { type: Boolean, default: false },
@@ -71,6 +87,8 @@ const session = new Schema(
     device: required,
     pending: String,
     pendingUntil: Date,
+    googleChallenge: String,
+    googleUntil: Date,
     seen: { type: Date, default: Date.now },
   },
   options,
@@ -159,10 +177,8 @@ export const GeminiUsage = model(
     { versionKey: false, strict: 'throw' },
   ),
 );
-export async function connect(uri: string, localDevelopment = false) {
+export async function connect(uri: string) {
   await mongoose.connect(uri, {
-    // The local IPv6 route reaches Atlas TCP but fails before TLS authentication.
-    ...(localDevelopment && uri.startsWith('mongodb+srv://') ? { family: 4 } : {}),
     serverSelectionTimeoutMS: 8000,
     maxPoolSize: 10,
   });

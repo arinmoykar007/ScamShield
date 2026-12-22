@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 release candidate · U44
+
+- Prioritize Groq, Gemini, Cloudflare and OpenRouter in that order, with automatic recovery and independent rules. Only the existing Groq pilot is intended for production.
+- Add isolated Workers AI evaluation, persistent neuron accounting, deadline-aware routing and provider health reporting. Preserve Gemini synthetic evaluation and the pinned free OpenRouter route.
+- Prepare optional Google linking with local reauthentication and revocable provider-specific access checks. Keep linking and ordinary-user AI expansion disabled. Live Google verification and production smoke tests are pending.
+- Restore default address selection for the local Atlas connection. Local connectivity remains intermittent. See [deployment and rollback](docs/B24_DEPLOYMENT.md#u44-release-candidate).
+
 ## v1.2.0
 
 Application revision `3b24b8268f3c904b051e60015626ac5a2954572c`. The release tag includes the closing documentation.

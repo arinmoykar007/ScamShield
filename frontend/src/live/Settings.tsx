@@ -14,6 +14,7 @@ import { Meter, Heading, Go, Row, Panel, Button, Note } from '../pages/member/Sh
 import { channels } from '../pages/member/model';
 import { change, download, identity, str, bool, num, id, page, prefs } from '../services/live';
 import { Task, Field, Resource, Pager } from './Controls';
+import { GoogleLink } from './GoogleLink';
 const devices = z.array(z.object({ id, current: bool, device: str, lastActive: num }));
 const tickets = page(z.object({ id, subject: str, status: str, category: str }));
 const thread = z.object({ messages: z.array(z.object({ text: str, staff: bool })), status: str });
@@ -146,6 +147,11 @@ function Security({ section = 'security' }: { section?: string }) {
             {server?.mfa && <Field name="code" type="password" label="Fresh authenticator code" />}
           </Task>
         </Panel>
+      )}
+      {all && (
+        <GoogleLink>
+          <Proof />
+        </GoogleLink>
       )}
       {(all || section === 'two') && (
         <Panel title="Two-factor authentication">
