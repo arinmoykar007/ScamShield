@@ -112,7 +112,8 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
       </header>
       <Hint title="Privacy">
         Remove personal information before sending content to the server. Only summaries can be
-        retained. A low score does not prove safety.
+        retained. Enhanced analysis may use external AI services with your consent for this scan. A
+        low score does not prove safety.
       </Hint>
       {kind === 'Screenshot' && (
         <Panel title="Screenshot">
@@ -243,7 +244,7 @@ function Editor({ kind, choose }: { kind: Kind; choose: () => void }) {
           {eligible && (
             <label>
               <input key={extraction?.attachmentId ?? kind} type="checkbox" name="scoring" />{' '}
-              {ui('Allow enhanced analysis using external AI services.')}
+              {ui('Allow enhanced analysis using services.')}
             </label>
           )}
           {kind === 'URL' && (
@@ -297,7 +298,8 @@ function Scanner() {
       <Choices />
       <Hint title="Privacy">
         Remove personal information before sending content to the server. Only summaries can be
-        retained. A low score does not prove safety.
+        retained. Enhanced analysis may use external AI services with your consent for this scan. A
+        low score does not prove safety.
       </Hint>
     </>
   );

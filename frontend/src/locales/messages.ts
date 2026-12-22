@@ -43,9 +43,9 @@ export const messages: Record<string, readonly [string, string]> = {
     'मैं पुष्टि करता/करती हूँ कि ऊपर दर्ज किया गया URL सही है।',
     'আমি নিশ্চিত করছি যে উপরে দেওয়া URL সঠিক।',
   ],
-  'Allow enhanced analysis using external AI services.': [
-    'बाहरी AI सेवाओं से अधिक विस्तृत विश्लेषण की अनुमति दें।',
-    'বাহ্যিক AI পরিষেবা দিয়ে আরও বিশদ বিশ্লেষণের অনুমতি দিন।',
+  'Allow enhanced analysis using services.': [
+    'सेवाओं की मदद से अधिक विस्तृत विश्लेषण की अनुमति दें।',
+    'পরিষেবার মাধ্যমে আরও বিশদ বিশ্লেষণের অনুমতি দিন।',
   ],
   'Allow external domain reputation checks.': [
     'बाहरी सेवाओं से डोमेन की विश्वसनीयता जाँचने की अनुमति दें।',
@@ -135,10 +135,10 @@ export const messages: Record<string, readonly [string, string]> = {
   development: ['विकास मोड', 'ডেভেলপমেন্ট মোড'],
   'Change type': ['प्रकार बदलें', 'ধরন বদলান'],
   Analyze: ['विश्लेषण करें', 'বিশ্লেষণ করুন'],
-  'Remove personal information before sending content to the server. Only summaries can be retained. A low score does not prove safety.':
+  'Remove personal information before sending content to the server. Only summaries can be retained. Enhanced analysis may use external AI services with your consent for this scan. A low score does not prove safety.':
     [
-      'सर्वर पर भेजने से पहले निजी जानकारी हटा दें। केवल सारांश रखे जा सकते हैं। कम स्कोर सुरक्षा का प्रमाण नहीं है।',
-      'সার্ভারে পাঠানোর আগে ব্যক্তিগত তথ্য সরিয়ে দিন। কেবল সারাংশ রাখা যেতে পারে। কম স্কোর নিরাপত্তার প্রমাণ নয়।',
+      'सर्वर पर भेजने से पहले निजी जानकारी हटा दें। केवल सारांश रखे जा सकते हैं। इस स्कैन के लिए आपकी सहमति से अधिक विस्तृत विश्लेषण में बाहरी AI सेवाओं का इस्तेमाल हो सकता है। कम स्कोर सुरक्षा का प्रमाण नहीं है।',
+      'সার্ভারে পাঠানোর আগে ব্যক্তিগত তথ্য সরিয়ে দিন। কেবল সারাংশ রাখা যেতে পারে। এই স্ক্যানে আপনার সম্মতি থাকলে আরও বিশদ বিশ্লেষণের জন্য বাহ্যিক AI পরিষেবা ব্যবহার করা হতে পারে। কম স্কোর নিরাপত্তার প্রমাণ নয়।',
     ],
   disabled: ['बंद', 'বন্ধ'],
   unconfigured: ['सेट नहीं किया गया', 'সেট করা হয়নি'],

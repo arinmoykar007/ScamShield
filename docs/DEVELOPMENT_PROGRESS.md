@@ -2,6 +2,8 @@
 
 ## Current status
 
+Post-release copy update. All four scanners use a shorter optional consent label. The privacy notices explain external AI use in English, Hindi and Bengali. Focused translation, form comparison, lint and formatting checks passed. No consent behavior changed.
+
 ### v1.3.0 · U39–U44 complete
 
 Owner-approved application revision `aaba0cd40776fb87046ff5ab605eb0d260c5b36f` deployed on Render and Vercel. Removing AI_PROVIDER_ORDER from Render resolved startup. The default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules, subject to eligibility, availability, consent, quotas and evidence validation. Only Groq is enabled for the authorized pilot. Four-provider recovery was simulated.
