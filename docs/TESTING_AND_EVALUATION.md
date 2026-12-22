@@ -2,6 +2,23 @@
 
 ## Production smoke tests
 
+### v1.3.0 · U44
+
+The owner confirmed Render and Vercel deployed application commit `aaba0cd40776fb87046ff5ab605eb0d260c5b36f`. Health and readiness were true. Member sign-in, administrator sign-in with MFA and System Health worked. Google linking remained hidden. Release closure changed documentation only.
+
+| Scanner | Owner-reported final scores out of 100 |
+| --- | --- |
+| Message | M01 100 · M02 83 · M03 0 |
+| Email | E01 100 · E02 65 · E03 0 |
+| Screenshot | S01 English 100 · S02 Hindi 83 · S03 Bengali 100 · S04 genuine 0 |
+| URL | U01 0 · U02 62 · U03 65 · U04 80 |
+
+All expected classifications passed. At a threshold of 60 inclusive, TP 10, TN 4, FP 0 and FN 0 give 100% precision, recall, F1 and accuracy on these 14 synthetic examples only. The sample cannot establish real-world performance, calibrated probabilities or a provider-specific accuracy rate.
+
+**Owner-reported health snapshot.** Database active. Groq was connected. Request latency was 1,539 ms. The latest response was rejected for `unsupported_evidence`. Rules fallback measured 1,607 ms. Daily usage was 8/80 requests and 10,305/200,000 tokens. These timings describe separate reported measurements. The snapshot cannot attribute any individual case to an accepted AI prediction or rules alone. Gemini, Cloudflare and OpenRouter were disabled. Four-provider switching and recovery were simulated. OCR was operational at 9,904 ms. Email was unconfigured. URL reputation was configured and awaiting a check, so the URL scores provide no evidence of a live reputation match.
+
+### v1.2.0 · historical production checks
+
 The owner checked the deployed v1.2.0 application at `3b24b8268f3c904b051e60015626ac5a2954572c` and confirmed the updated scanner forms, remaining scanner workflows, ordinary registration and login.
 
 | Scenario | Production result | Observation |

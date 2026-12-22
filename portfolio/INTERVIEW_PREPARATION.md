@@ -1,5 +1,9 @@
 # Explaining ScamShield in an interview
 
+## v1.3.0 release evidence
+
+**What did the production checks establish?** All 14 synthetic inputs met their expected classifications. That does not establish real-world accuracy or isolate the contribution of AI. Only the restricted Groq pilot was enabled. The latest response failed evidence validation. Four-provider failover and recovery were simulated.
+
 ## v1.2.0 release questions
 
 **When can the model change the score?** After an eligible member opts in, the backend checks the proposed score against cited evidence, totals and strong independent findings. Risk protection rejected a downgrade in production. A later Groq assessment passed for a registration fee at 65 High.

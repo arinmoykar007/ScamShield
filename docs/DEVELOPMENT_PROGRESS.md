@@ -2,13 +2,18 @@
 
 ## Current status
 
-### U44 · consolidated v1.3.0 deployment checkpoint
+### v1.3.0 · U39–U44 complete
 
-Prepared a local release candidate. Production verification and tagging are pending. The owner confirmed local login and visibility of the linking section before local service instability returned. Real Google authentication was never completed. Do not configure either Google ID in production. The client ID gate is installation-wide, with no per-tester restriction. Retain the previous development client secret exposure as unresolved. Resend remains disabled with its previously exposed key unrotated.
+Owner-approved application revision `aaba0cd40776fb87046ff5ab605eb0d260c5b36f` deployed on Render and Vercel. Removing AI_PROVIDER_ORDER from Render resolved startup. The default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules, subject to eligibility, availability, consent, quotas and evidence validation. Only Groq is enabled for the authorized pilot. Four-provider recovery was simulated.
 
-Keep Groq limited to the existing approved pilot. An identity link or self-declared age alone cannot satisfy the existing eligibility policy. No approved independent adult and geographic assurance or ordinary-user grant issuer is in place. Preserve synthetic-only Gemini and Cloudflare work and the disabled OpenRouter route. No production activation follows from synthetic success.
+- U39 and U40 completed Gemini synthetic controls and free-route eligibility review.
+- U41 and U42 completed access design, concurrent request sharing, quota protections and operational diagnostics.
+- U43 completed bounded evaluations, the synthetic-only Cloudflare adapter, deadline handling, optional linking and grant checks. Google linking remains hidden and live authentication is unverified. Ordinary-user AI enrollment is deferred. Gemini, Cloudflare and OpenRouter remain restricted.
+- U44 completed production builds, six focused regression tests and owner verification. All 14 synthetic cases passed. The latest Groq response failed evidence validation and fell back to rules. See [production evidence](TESTING_AND_EVALUATION.md#production-smoke-tests), [deployment and rollback](B24_DEPLOYMENT.md#u44-production-record) and [security limitations](SECURITY_AND_PRIVACY.md).
 
-Backend typecheck and build, OCR asset check and live-mode frontend build passed. Six targeted simulated regression tests passed covering provider order, eligibility, MFA and revocation, quota, routing recovery and independent rules. A production configuration fixture verified the restricted pilot path and disabled services. No Google client ID was present in the release bundle. No new live inference. See [U44 deployment steps](B24_DEPLOYMENT.md#u44-release-candidate).
+## Historical implementation notes
+
+The U44 production record supersedes earlier rollout instructions and pending-status statements.
 
 **U43.7 local startup follow-up.** Vite served the development client but proxied API calls returned 502 because the local IPv4 override failed the TLS handshake on all three Atlas nodes (alert 80) before port 4000 opened. IPv6 and default address selection both passed authenticated development pings. Removed the development-only override, preserving certificate checks and production behavior. Both local client IDs matched without displaying values. Launcher readiness, direct and proxied health, readiness and guest session checks passed. Local Chrome loaded the home and login pages without the service error. The Google status route rejected guest access. Backend typecheck, scoped lint and formatting passed. Interactive login and Google linking require owner participation.
 
@@ -41,11 +46,11 @@ The database stores a unique sparse digest of canonical issuer and subject, a te
 
 [Cloudflare agreement §2.2.1(h–i)](https://www.cloudflare.com/terms/) covers card collection or processing across the free-service web property and requires written consent for protected health information transmission or storage. Arbitrary scanner inputs and screenshots could contain both before filtering. [Stateless inference](https://developers.cloudflare.com/workers-ai/platform/data-usage/) cannot resolve that scope. Seek written clarification covering the actual property and data flows or restrict use to an independent fixed-example environment with no shared user input. No production Cloudflare path. OpenRouter remains disabled under existing zero-cost, ZDR and fixed endpoint restrictions after the prior capacity failure.
 
-**Future rollout only.** Preserve the owner-reported Groq pilot, ZDR, admin AI policy, private `GROQ_API_KEY` and existing `GROQ_SCORING_USERS`. Keep `GROQ_ENABLED=true` within verified project limits, at most `GROQ_DAILY_LIMIT=80`, `GROQ_RPM=8`, `GROQ_TPM=8000`, `GROQ_TPD=200000`. Keep `GEMINI_ENABLED=false`, `CLOUDFLARE_AI_ENABLED=false`, `OPENROUTER_ENABLED=false` and `RESEND_ENABLED=false`. No production secrets for new integrations needed. Set `AI_PROVIDER_ORDER=groq,gemini,cloudflare,openrouter` only at approved backend rollout to override legacy ordering. Rules remain the baseline and fallback. Production settings were not inspected or changed.
+**Historical rollout proposal.** Superseded by the U44 production record. Leave AI_PROVIDER_ORDER absent on Render.
 
 **Timing and evidence.** The shared AI deadline remains 13 seconds. Reserve 500 ms for finishing work. Skip before quota reservation below 1 second for ordinary providers (5-second cap) or 10 seconds for simulated future Cloudflare eligibility (11-second cap). Clip each timeout to remaining time, propagate cancellation and retain the 15-second isolated fixture. Two simulated 1-second failures left 10.5 seconds for the prior 9.489-second observation. Two 5-second failures skipped Cloudflare and left 2.5 seconds for OpenRouter. Two 5.9-second stages including cleanup left no viable attempt. This is a scheduling heuristic based on one success, with no latency guarantee.
 
-19 focused tests passed with disposable MongoDB and simulated providers, including access denial, registration/login, MFA, consent, revocation, quotas, concurrent work, routing, recovery and fallback. Backend typecheck, build, scoped lint and formatting passed. No live inference or identity-linking tests. Self-service remains blocked and v1.3.0 is unreleased.
+19 focused tests passed with disposable MongoDB and simulated providers, including access denial, registration/login, MFA, consent, revocation, quotas, concurrent work, routing, recovery and fallback. Backend typecheck, build, scoped lint and formatting passed. No live inference or identity-linking tests. Self-service remained blocked at this checkpoint.
 
 ### U43.2 and U43.3 · local Workers AI adapter and priority
 
@@ -67,7 +72,7 @@ Development Atlas returned TLS alert 80. The owner approved a disposable loopbac
 
 ### U39–U42 · v1.3.0 Batch A, local work only
 
-Production stays on v1.2.0. Groq remains the only demonstrated production scoring provider, restricted to its existing pilot. No generation requests, activation, new accounts, paid services or deployment changes in this batch.
+Production was on v1.2.0 during Batch A. Groq remains the only demonstrated production scoring provider, restricted to its existing pilot. No generation requests, activation, new accounts, paid services or deployment changes in this batch.
 
 **U39.** The authenticated Gemini model lookup succeeded. [Unpaid terms](https://ai.google.dev/gemini-api/terms) allow eligible professional development in supported regions such as India, subject to adult audience and content restrictions. Inputs and outputs can be used for product improvement and human review. [Abuse monitoring](https://ai.google.dev/gemini-api/docs/usage-policies) includes 55-day logging. Never send personal, sensitive or confidential inputs. Removing identifiers, abstracting relationships or receiving consent cannot establish eligibility of private submissions. Label prioritization cannot independently score omitted context.
 

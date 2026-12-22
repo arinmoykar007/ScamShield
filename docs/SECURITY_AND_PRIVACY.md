@@ -1,5 +1,13 @@
 # Security and privacy boundaries
 
+## v1.3.0 production boundaries
+
+Only the authorized Groq pilot remains enabled. Preserve allowlists, administrator and operator-pilot MFA, separate per-scan consent, input minimization, evidence checks and atomic quotas. Ordinary-user AI enrollment remains deferred pending trustworthy age and location evidence. Google linking is hidden and live verification is incomplete. Leave both Google client IDs unset in production. Linking alone cannot grant access or change email verification. Basic OAuth testing status cannot isolate a single tester.
+
+Gemini remains disabled under audience and unpaid data restrictions. Cloudflare stays synthetic-only pending written clarification of property-wide card-processing restrictions and any necessary health-data permissions. OpenRouter remains disabled after upstream capacity limits, pending eligibility and free-route verification. No paid fallback.
+
+Keep the repository private. The owner declined rotation of the exposed development OAuth client secret and Resend key. Neither is used for this release. Revoke or replace exposed credentials, confirm the earlier Gemini revocation and complete the publication review below before any public release. Email delivery remains unconfigured.
+
 ## v1.2.0 release-delta review
 
 Local regression and code review covered production proxy authentication, member ownership filters, CSRF, MFA, admin denial, input limits, throttles, OCR worker bounds and provider fallback. Consent to upload a screenshot or review a transcript grants no external processing permission. The server checks authorization independently of per-scan consent. Neither minimization nor consent overrides provider terms.

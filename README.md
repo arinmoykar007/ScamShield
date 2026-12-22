@@ -1,16 +1,16 @@
 # ScamShield
 
-## v1.2.0 release
+## v1.3.0 release
 
-ScamShield now connects payment requests to recruitment promises across sentences in English, Hindi, Bengali and mixed-language text. In an owner-confirmed production check, a refundable deposit tied to an appointment letter rose from 12 Low to 83 Critical. A genuine delivery notice stayed at 0 Low.
+The owner verified the deployed application at `aaba0cd40776fb87046ff5ab605eb0d260c5b36f`. All 14 synthetic production examples received the expected classification. This small check does not establish real-world accuracy.
 
-Ordinary members can sign up, log in and scan with deterministic rules. Eligible pilot members can separately consent to external AI scoring. Groq is the only provider demonstrated live in production. The backend checks evidence and protects severe findings before accepting an assessment. Gemini and OpenRouter remain disabled.
+Ordinary members can register, sign in and use deterministic analysis. The default order is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules. Only approved pilot users can opt into Groq. The other three providers and Google account linking are disabled. The latest Groq response failed evidence validation and the rules supplied the result. Four-provider recovery was simulated.
 
 Tall screenshots can be split for OCR before transcript review. Accuracy confirmation grants no external consent. Optional Google Safe Browsing v5 checks use a four-byte domain-root hash prefix. A missed threat or imperfect transcript can affect the result. See the [changelog](CHANGELOG.md), [production and local evidence](docs/TESTING_AND_EVALUATION.md#production-smoke-tests) and [security limits](docs/SECURITY_AND_PRIVACY.md).
 
 ### Local setup
 
-Use Node 24.19+, install both packages with `npm ci` in each folder and configure the ignored `backend/.env` for the development database. Keep external services off for regression tests. On Windows use `Start-ScamShield.bat` and check running services with `Start-ScamShield.bat --check`. The API uses port 4000 and live Vite uses 5173. Standard Atlas startup has been intermittent. A separate local verification used default address selection with TLS verification intact. The launcher itself still uses the standard startup path.
+Use Node 24.19+, install both packages with `npm ci` in each folder and configure the ignored `backend/.env` for the development database. Keep external services off for regression tests. On Windows use `Start-ScamShield.bat` and check running services with `Start-ScamShield.bat --check`. The API uses port 4000 and live Vite uses 5173. Standard Atlas startup has been intermittent. The launcher now uses default address selection with TLS verification intact.
 
 **Review a suspicious message, email, screenshot or URL before acting.** ScamShield highlights the evidence behind a risk score and suggests a next step in English, Hindi or Bengali.
 

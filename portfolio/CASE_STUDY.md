@@ -1,5 +1,9 @@
 # ScamShield · Designing a pause before payment
 
+## v1.3.0 · validating a provider response
+
+The latest production Groq response failed the evidence check. ScamShield returned the independent rules result. The owner confirmed all 14 synthetic classifications across four scanners. Per-scan attribution was unavailable. Only the restricted Groq pilot was enabled. Recovery across four adapters was simulated.
+
 ## v1.2.0 · recognizing a condition attached to an offer
 
 A recruiter promised an appointment letter after a refundable deposit. The original scanner scored the message 12 Low. Connecting the payment condition to the offer across sentences raised it to 83 Critical in the owner’s production check. A genuine parcel notice scored 0 Low.
@@ -10,7 +14,7 @@ The design separates confirmation of the text from permission to use external se
 
 ![Local landing page with a sample risk assessment](screenshots/home.png)
 
-**Project** · Full-stack educational web application, released as v1.2.0
+**Project** · Full-stack educational web application, released as v1.3.0
 **Scope** · Product decisions, interface design, AI-assisted implementation, testing and deployment  
 **Central question** · How can someone understand why a message deserves caution before they send money or reveal a code?
 

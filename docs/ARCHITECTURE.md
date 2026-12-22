@@ -1,16 +1,16 @@
 # ScamShield architecture
 
-## v1.2.0 scoring pipeline
+## v1.3.0 scoring pipeline
 
 The API validates the scanner-specific input and calls the shared deterministic rules (`v1.2.0-rules.4`). Evidence offsets refer to the original input. The server processes screenshot pixels with Sharp and Tesseract, including optional whitespace splits for tall images. A user reviews the transcript before scoring. The same text engine handles multilingual messages, emails and reviewed screenshots.
 
 The backend combines three sources of evidence.
 
 - Rules establish an independent baseline. The text engine connects requests across nearby clauses, distinguishes solicitation from warnings and avoids counting repeated signals twice.
-- After separate consent and server-side eligibility checks, the [provider pool](../backend/src/scans/pool.ts) tries providers in configured order. The local v1.3.0 default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules. Web scans always skip Cloudflare. Only the [four fixed synthetic examples](../backend/src/scans/cloudflare.ts) can exercise its isolated adapter. The first valid assessment wins. The [validator](../backend/src/scans/scoring.ts) checks source references, evidence categories, point totals and unsafe downgrades. Rejected responses, timeouts and exhausted quotas allow the next eligible provider or the baseline.
+- After separate consent and server-side eligibility checks, the [provider pool](../backend/src/scans/pool.ts) tries providers in configured order. The deployed default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules. Web scans always skip Cloudflare. Only the [four fixed synthetic examples](../backend/src/scans/cloudflare.ts) can exercise its isolated adapter. The first valid assessment wins. The [validator](../backend/src/scans/scoring.ts) checks source references, evidence categories, point totals and unsafe downgrades. Rejected responses, timeouts and exhausted quotas allow the next eligible provider or the baseline.
 - Opted-in eligible URL roots use a fixed Google v5 endpoint. Four SHA-256 bytes select candidates. The full 32 bytes must match locally for a listed verdict. An enforceable match sets a floor of 80. Other outcomes preserve the original score.
 
-Daily reservations are atomic in MongoDB. Rolling limits, cooldowns, concurrency gates and recent health observations are per process. New scans reconsider the highest eligible provider after recovery without background generations. Admin health separates transport outcomes from assessment acceptance and fallback. Only Groq is active for the restricted pilot. [Verification scope](TESTING_AND_EVALUATION.md#production-smoke-tests).
+Daily reservations are atomic in MongoDB. Rolling limits, cooldowns, concurrency gates and recent health observations are per process. New scans reconsider the highest eligible provider after recovery without background generations. Admin health separates transport outcomes from assessment acceptance and fallback. Only Groq is active for the restricted pilot. Four-provider failover and priority restoration were verified in simulations. The pool clips attempts to the remaining 13-second AI deadline and skips attempts with insufficient time before reserving quota. [Verification scope](TESTING_AND_EVALUATION.md#production-smoke-tests).
 
 [Start locally](../README.md#start-scamshield-on-windows) · [API](API_REFERENCE.md) · [Storage](DATABASE.md) · [Controls](SECURITY_AND_PRIVACY.md)
 

@@ -1,10 +1,10 @@
 # ScamShield · application materials
 
-## ScamShield v1.2.0 · deployed project
+## ScamShield v1.3.0 · deployed project
 
 - Built multilingual risk assessment across messages, email, reviewed OCR transcripts and URLs with server-validated evidence and optional Google Safe Browsing v5 hash-prefix lookups.
-- Integrated Gemini, Groq and OpenRouter adapters with evidence checks, quotas and automatic fallback. Verified priority restoration in simulations and live Groq scoring in a restricted production pilot.
-- Verified production-mode browser workflows against an isolated API and database, including MFA, access control, OCR and localized results.
+- Integrated four provider adapters with quotas, evidence checks and deterministic fallback. Simulated priority restoration across providers. Only Groq was enabled for the restricted production pilot.
+- Verified production-mode browser workflows locally. The owner confirmed the expected classifications for 14 synthetic production cases across four scanners.
 - Improved recruitment scam detection across sentences. An onboarding-deposit example rose from 12 to 83 in production checks while a genuine delivery message scored 0.
 
 [Live app](https://scamshield-tau-rust.vercel.app) · [Repository](https://github.com/arinmoykar007/ScamShield) · [Case study](CASE_STUDY.md)

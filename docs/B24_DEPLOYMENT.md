@@ -1,27 +1,14 @@
 # ScamShield deployment and rollout
 
-## U44 release candidate
+## U44 production record
 
-Keep GitHub private. Before pushing, verify Render Auto-Deploy is off and Vercel Ignored Build Step is set to Don't build anything. Record both currently working deployment IDs and protected settings. Deploy one approved revision manually, backend first. Do not rely on push ordering.
+The owner confirmed the Render backend and Vercel frontend deployed application commit `aaba0cd40776fb87046ff5ab605eb0d260c5b36f`. Health, database readiness, authentication, MFA and [production smoke tests](TESTING_AND_EVALUATION.md#production-smoke-tests) passed. The release tag points to the subsequent documentation-only commit. Automatic builds from documentation pushes require separate hosting evidence.
 
-**Render.** Replace any legacy AI_PROVIDER_ORDER with the following order. Preserve the current pilot and keep the other switches off. Cloudflare defaults to off if omitted.
+**Render.** Removing `AI_PROVIDER_ORDER` entirely resolved startup. Leave it absent. An empty string fails validation. The application default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules. Preserve the existing Groq key, approved users, ZDR, budgets, administrator policy and single-process limits. Keep Groq enabled and Gemini, Cloudflare, OpenRouter and Resend disabled. Preserve the database, origin and encryption credentials. URL reputation was configured and awaiting a check.
 
-```env
-AI_PROVIDER_ORDER=groq,gemini,cloudflare,openrouter
-GROQ_ENABLED=true
-GEMINI_ENABLED=false
-CLOUDFLARE_AI_ENABLED=false
-OPENROUTER_ENABLED=false
-RESEND_ENABLED=false
-```
+**Google and Vercel.** Leave `GOOGLE_CLIENT_ID` and `VITE_GOOGLE_CLIENT_ID` unset. Keep the existing backend URL and server-only origin secret. The linking UI remained hidden. No manual deployment is required for release documentation.
 
-Leave GOOGLE_CLIENT_ID unset. No new secrets. Preserve GROQ_API_KEY, GROQ_SCORING_USERS, ZDR, admin AI policy and the existing lower of project limits or GROQ_DAILY_LIMIT=80, GROQ_RPM=8, GROQ_TPM=8000 and GROQ_TPD=200000. Keep one process for minute limits and recovery. Keep NODE_ENV=production, ORIGINS, MONGODB_URI, SECURITY_KEY, ORIGIN_SECRET, OCR and Safe Browsing settings unchanged. Do not supply optional disabled-provider keys or synthetic flags. Startup creates the sparse unique Google subject index. No account backfill or verification changes are required.
-
-**Vercel.** No new variables. Leave VITE_GOOGLE_CLIENT_ID unset. Preserve BACKEND_URL and the matching server-side ORIGIN_SECRET. Deploy the exact backend revision with the existing live build. Do not set a Google ID on either platform for this rollout. Both IDs together would expose enrollment across signed-in accounts. External Testing alone cannot restrict this to the owner.
-
-**Smoke and rollback.** Check Render /api/v1/health and /api/v1/ready before deploying Vercel. Check the same paths through the existing public URL, then ordinary login/logout, hidden Google controls, administrator MFA and health. Confirm only Groq is enabled for the existing pilot. With external checks declined, verify synthetic message, email, public URL and OCR transcript results, including critical credential phishing and rules fallback. Confirm a non-pilot cannot obtain AI access. Check existing Groq telemetry and quota continuity. Mark fresh inference unverified unless separately authorized and confirmed. Never force a production outage to test fallback.
-
-If backend startup fails, hold the frontend and restore the previous Render deployment and saved settings. If both changed, restore the previous Vercel deployment first and then Render, including the previous provider order (the old backend expects three names). Preserve the database, index and encryption keys. Recheck readiness and login. Keep v1.2.0 intact. Record production results and deployment identifiers before tagging the verified revision.
+**Rollback.** Retain the saved working deployments and protected settings. To recover v1.2.0, restore the previous Vercel deployment first, then Render with its compatible settings. Leaving the order unset also works with the earlier three-provider validator. Preserve data, encryption credentials and indexes. Verify readiness and sign-in.
 
 ## v1.2.0 production record
 
@@ -82,7 +69,7 @@ The [Groq Services Agreement](https://console.groq.com/docs/legal/services-agree
 
 Keep results advisory and evaluate accuracy. Do not make financial decisions, give professional advice, send protected health information or use the service for prohibited activities under the [AUP](https://console.groq.com/docs/legal/ai-policy). Use only submissions authorized for external analysis, including third-party content. Route private or uncertain material to local rules. No paid upgrade requirement for this integration was found in the reviewed terms. [Free plan limits](https://console.groq.com/docs/rate-limits) are ceilings shared with other usage.
 
-Keep external scoring restricted to authorized pilots. The local v1.3.0 default is `AI_PROVIDER_ORDER=groq,gemini,cloudflare,openrouter`. A previously saved three-provider order preserves its explicit priority and appends Cloudflare. Update that setting only at an approved rollout. Deploy the backend first, then the matching frontend. Check readiness, signed-in rules results and administrator health. Retain the existing MongoDB replica set for transactional accounting. Rolling limits, cooldowns and recovery telemetry assume a single backend process.
+The U44 production record above supersedes the historical provider settings. Preserve one process for rolling limits, cooldowns and recovery telemetry.
 
 ### Cloudflare local verification only
 
@@ -250,7 +237,7 @@ The new account, encrypted TOTP, hashed recovery codes, role, session and token 
 
 ## B28.4 and B28.5 production checklist
 
-Historical settings for the original rollout follow. Use the v1.2.0 production record above for current provider policy.
+Historical settings for the original rollout follow. Use the U44 production record above for current provider policy.
 
 1. Review the [scanner measurements and limits](B28_SCANNERS.md). No environment changes are needed for scoring. GitHub pushes may trigger automatic deployments. Check the running commit in both dashboards before testing. Stop on revision mismatch, including a stale frontend validator that lacks the new URL reason. Keep Render OCR_ENABLED=false, GEMINI_ENABLED=false and RESEND_ENABLED=false. No Vercel variable changes.
 2. Check live mode, guest session, readiness, direct protected ingress rejection and a synthetic manual transcript. Verify the account-verification example gives 35 Moderate, Partial and unknown reputation. Check a genuine notification and explicit OTP theft in each language. Do not open submitted URLs.
