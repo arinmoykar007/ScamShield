@@ -1,4 +1,25 @@
-# Verification and evaluation · v1.0.0
+# Verification and evaluation
+
+## Production smoke tests
+
+The owner checked the deployed v1.2.0 application at `3b24b8268f3c904b051e60015626ac5a2954572c` and confirmed the updated scanner forms, remaining scanner workflows, ordinary registration and login.
+
+| Scenario | Production result | Observation |
+| --- | --- | --- |
+| Refundable onboarding deposit | 83/100 Critical | Previously 12/100 Low |
+| Genuine parcel notification | 0/100 Low | No escalation |
+| Recruitment registration fee | 65/100 High | Live Groq assessment accepted |
+
+Admin System Health showed Groq operational. Provider latency was 1,007 ms and total accepted AI assistance took 1,072 ms. Daily application counters showed 2/80 requests and 2,473/200,000 tokens. Risk protection rejected an earlier assessment. Deterministic fallback preserved the expected classifications. Subsequent acceptance demonstrated Groq recovery.
+
+## Local and simulated verification
+
+- U35–U36 passed 109 focused backend tests and 29 frontend tests. Local browser checks covered all four scanners in English, Hindi and Bengali. These are completed checks from development.
+- Simulated providers verified priority, rate limits, timeouts, concurrent recovery, failover and failback. Production did not exercise a complete three-provider switch.
+- Four isolated U34 Groq requests yielded three accepted assessments and one protected downgrade. Both U36.1 OpenRouter requests returned 429 with no assessment. [Provider findings](DEVELOPMENT_PROGRESS.md#current-status) distinguish shared capacity from account allowance.
+- Live Safe Browsing checks verified no-match responses. Positive matching used fixtures only. Limited root coverage cannot prove a URL safe.
+
+The studies below describe earlier builds. Synthetic outcomes and selected smoke tests cannot establish real-world accuracy.
 
 ## U25 independent evaluation
 

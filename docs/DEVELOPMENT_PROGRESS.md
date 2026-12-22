@@ -2,6 +2,10 @@
 
 ## Current status
 
+### U38 · v1.2.0 release
+
+The owner confirmed deployment of application commit `3b24b8268f3c904b051e60015626ac5a2954572c` to Render and Vercel. The annotated release tag includes the final documentation. [Owner-confirmed smoke tests](TESTING_AND_EVALUATION.md#production-smoke-tests) recorded 83 Critical for onboarding, 0 Low for delivery and an accepted Groq assessment at 65 High for the registration fee. The restricted Groq pilot is the only demonstrated production AI scoring path. Ordinary users retain rules. See the [release summary](../CHANGELOG.md) and [publication restrictions](SECURITY_AND_PRIVACY.md#before-making-the-repository-public).
+
 ### U36.1 · free provider readiness at the U37 local checkpoint
 
 All three external adapters are implemented. Only Groq is enabled for the authorized pilot. U34 returned four live Groq assessments, accepted three and blocked one downgrade. Simulated failover and failback establish routing behavior, not live availability. Deterministic scoring remains available independently.
@@ -10,7 +14,7 @@ OpenRouter authenticated the free account and listed `z-ai/glm-5.3:free` on the 
 
 Gemini remains disabled. Its unpaid terms can accommodate eligible adult professional synthetic evaluation in supported regions, but prohibit personal, sensitive or confidential inputs. ScamShield separately requires restricted-paid scoring and verified allowlisted accounts. No Gemini request was made in U36.1.
 
-Ordinary registration and login remain unchanged. Membership alone grants no external scoring. Self-service access still needs approved identity, adult and regional checks, revocable provider authorization and per-scan consent. Pilot and administrator MFA remain mandatory. Only a local checkpoint is approved.
+Ordinary registration and login remain unchanged. Membership alone grants no external scoring. Self-service access still needs approved identity, adult and regional checks, revocable provider authorization and per-scan consent. Pilot and administrator MFA remain mandatory.
 
 ### U35 and U36 · local scanner consent and provider readiness
 

@@ -1,14 +1,14 @@
 # ScamShield
 
-## v1.2.0 release notes · local candidate
+## v1.2.0 release
 
-The public link still points to the existing release. This candidate improves English, Hindi, Bengali and mixed-script detection, including credential requests, payment redirection and warnings. Screenshot recognition can split tall images before transcript review. Small or faint text may still fail.
+ScamShield now connects payment requests to recruitment promises across sentences in English, Hindi, Bengali and mixed-language text. In an owner-confirmed production check, a refundable deposit tied to an appointment letter rose from 12 Low to 83 Critical. A genuine delivery notice stayed at 0 Low.
 
-The live client uses rules by default. An optional Google Safe Browsing v5 check sends a four-byte domain-root hash prefix after consent. A no-match result cannot establish safety. Real scan text stays out of Gemini. Separate synthetic experiments tested evidence-checked AI interpretation.
+Ordinary members can sign up, log in and scan with deterministic rules. Eligible pilot members can separately consent to external AI scoring. Groq is the only provider demonstrated live in production. The backend checks evidence and protects severe findings before accepting an assessment. Gemini and OpenRouter remain disabled.
 
-On [64 fresh scenarios](docs/TESTING_AND_EVALUATION.md#u25-independent-evaluation), the rules caught 23 of 32 scams and flagged none of 24 genuine examples. Eight ambiguous cases were scored separately. See the [deployment checklist](docs/B24_DEPLOYMENT.md#v120-upgrade-checklist) before promoting this candidate.
+Tall screenshots can be split for OCR before transcript review. Accuracy confirmation grants no external consent. Optional Google Safe Browsing v5 checks use a four-byte domain-root hash prefix. A missed threat or imperfect transcript can affect the result. See the [changelog](CHANGELOG.md), [production and local evidence](docs/TESTING_AND_EVALUATION.md#production-smoke-tests) and [security limits](docs/SECURITY_AND_PRIVACY.md).
 
-### Local candidate setup
+### Local setup
 
 Use Node 24.19+, install both packages with `npm ci` in each folder and configure the ignored `backend/.env` for the development database. Keep external services off for regression tests. On Windows use `Start-ScamShield.bat` and check running services with `Start-ScamShield.bat --check`. The API uses port 4000 and live Vite uses 5173. Standard Atlas startup has been intermittent. A separate local verification used default address selection with TLS verification intact. The launcher itself still uses the standard startup path.
 
@@ -35,13 +35,11 @@ A legitimate payment reminder and a disconnection threat can both mention a dead
 
 These are local B25 interface captures with synthetic data. Earlier scores and controls can differ from the released build.
 
-## v1.1.0 candidate · local review only
+## Earlier versions
 
-The [released v1.0.0](https://github.com/arinmoykar007/ScamShield/tree/v1.0.0) remains the hosted baseline. This candidate removes the unavailable optional AI control, keeps screenshot upload consent separate from transcript review and improves translated guidance. OCR remains server-side with the same upload, pixel and time limits. Tall images can be split at a clear gap. The rules address multilingual credential requests, fees, earnings lures, changed beneficiaries and suspicious billing hosts.
+The [v1.1.0 evaluation](docs/TESTING_AND_EVALUATION.md#v110-candidate) records an intermediate local build. The following notes describe v1.0.0 at release.
 
-[Candidate results and limitations](docs/TESTING_AND_EVALUATION.md#v110-candidate) include a remaining false positive. Review recognized text before acting. A low score cannot guarantee safety. Hosted verification and release approval are pending.
-
-## ScamShield v1.0.0 release notes
+### ScamShield v1.0.0 release notes
 
 [Open ScamShield](https://scamshield-tau-rust.vercel.app) · [Backend health](https://scamshield-backend-hqjz.onrender.com/api/v1/health) · [Verification record](docs/DEVELOPMENT_PROGRESS.md)
 
@@ -176,7 +174,7 @@ Sessions use HTTP-only cookies and CSRF protection. Administrators require a sec
 
 ## Future work
 
-Priorities for a future iteration include comparing OCR text with corrected transcripts, improving mixed-language and advance-fee detection, and evaluating broader examples with independent reviewers. External reputation and email recovery would need separate privacy and operational review. These are proposals.
+Priorities for a future iteration include comparing OCR text with corrected transcripts, improving mixed-language and advance-fee detection, and evaluating broader examples with independent reviewers. Broader reputation coverage and email recovery would need separate privacy and operational review. These are proposals.
 
 ## Portfolio
 

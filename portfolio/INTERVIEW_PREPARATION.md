@@ -1,12 +1,14 @@
 # Explaining ScamShield in an interview
 
-## v1.2.0 candidate questions
+## v1.2.0 release questions
 
-**Why keep the model out of the scoring decision?** It can suggest observations, but the server checks category and evidence before assigning bounded points. Four of eight historical synthetic responses failed validation. One timed out and one returned 503. Real user text stays off that provider path.
+**When can the model change the score?** After an eligible member opts in, the backend checks the proposed score against cited evidence, totals and strong independent findings. Risk protection rejected a downgrade in production. A later Groq assessment passed for a registration fee at 65 High.
+
+**How did you test provider recovery?** On each new scan the backend tries the highest eligible provider whose quota and cooldown permit it. Simulations covered the full chain. Production demonstrated Groq recovery only. Gemini remains ineligible and Decart reported shared rate limiting.
 
 **How did a successful HTTP request fail?** Google returned protobuf to a JSON decoder. Explicit JSON negotiation restored two live no-match responses. A four-byte prefix can collide, so enforcement needs a local full-hash match. Positive matches were tested with fixtures only.
 
-**Which result would you improve first?** Email recall was 4/8. A late password request scored 28. I would collect a separate set of long emails and legitimate warnings before considering changes. A 64-case synthetic exercise cannot establish real-world reliability.
+**Which result would you improve first?** In the earlier U25 study, email recall was 4/8. A late password request scored 28. I would collect a separate set of long emails and legitimate warnings before considering changes. A 64-case synthetic exercise cannot establish real-world reliability.
 
 [Live site](https://scamshield-tau-rust.vercel.app) · [Design walkthrough](CASE_STUDY.md) · [System diagram](../docs/ARCHITECTURE.md) · [Evidence](../docs/TESTING_AND_EVALUATION.md)
 
@@ -22,7 +24,7 @@ If I say “never share your OTP” and “send your OTP immediately,” both se
 
 I designed the interface around the evidence and next action. The React frontend runs on Vercel. It calls a Node and Express API on Render through a same-origin proxy. MongoDB Atlas stores account records and optional scan summaries. The project also includes a learning centre, moderated reporting and an administrator workspace with mandatory two-factor authentication.
 
-I used AI assistance to implement and test the project, then checked the hosted behavior. The biggest lesson was that good synthetic scores can hide real failures. A mixed-language phishing example still scored zero, so I documented it.
+I used AI assistance to implement and test the project, then checked the hosted behavior. The biggest lesson was that good synthetic scores can hide real failures. In an earlier build a mixed-language phishing example still scored zero, so I documented it.
 
 ## Three-minute technical walkthrough
 
@@ -58,7 +60,7 @@ I used AI assistance to implement and test the project, then checked the hosted 
 
 ### Detection and OCR
 
-13. **Is this a trained classifier?** No. Rules assess context deterministically. Tesseract recognizes text. The optional Gemini path can prioritize existing findings only.
+13. **Did you train a classifier?** I integrated external models with deterministic rules and evidence validation. Tesseract extracts text. Groq is the only provider demonstrated for production scoring.
 14. **How is a score calculated?** Take the strongest contribution per signal family, account for related pressure and cap the sum. Low starts at 0, Moderate at 30, High at 60 and Critical at 80.
 15. **Can you give a concrete example?** “Send your OTP immediately” scores 93 from 65 credential points and 28 pressure points. “Never share your OTP” is a warning and scores zero in the tested example.
 16. **Why can a score be Unknown?** Insufficient usable input can leave no defensible score. A zero on scorable text only says no weighted evidence was found.

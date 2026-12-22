@@ -35,7 +35,7 @@ Scores indicate risk and have no established statistical interpretation as fraud
 The frontend comes first. The [frontend guide](../frontend/README.md) documents installed tooling. F17 prepares service contracts and integration boundaries. Backend implementation falls outside F00–F17.
 
 - Node.js and Express use MongoDB with Mongoose. HttpOnly session cookies, origin validation, CSRF, ownership and server permissions protect private records. Scan history is opt-in and excludes originals. OCR uploads are transient.
-- The shared deterministic rules assign scores. Local Tesseract OCR accepts reviewed transcripts. Optional Gemini prioritization uses predefined labels, language and input type only. External reputation remains unconfigured.
+- Rules remain available to ordinary users. Server-side Tesseract OCR feeds a reviewed transcript into the scanner. Eligible pilot members can opt into validated Groq scoring. Optional domain reputation checks have separate consent. See [provider boundaries](ARCHITECTURE.md#v120-scoring-pipeline).
 - Vitest and headless Chrome exercise the local app with isolated MongoDB replicas. Prior Atlas verification was limited to authorized connectivity and reads. The live development server uses the operator's configured database.
 
 ## Planned authentication and privacy

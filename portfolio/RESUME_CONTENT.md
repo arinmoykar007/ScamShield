@@ -1,12 +1,11 @@
 # ScamShield · application materials
 
-## v1.2.0 candidate · local engineering evidence
+## ScamShield v1.2.0 · deployed project
 
 - Built multilingual risk assessment across messages, email, reviewed OCR transcripts and URLs with server-validated evidence and optional Google Safe Browsing v5 hash-prefix lookups.
-- Evaluated 64 synthetic scenarios, separating eight ambiguous cases. Deterministic rules achieved 71.9% recall and 83.6% F1 on 56 labeled cases. Tested Gemini contextual interpretation separately with synthetic input.
+- Integrated Gemini, Groq and OpenRouter adapters with evidence checks, quotas and automatic fallback. Verified priority restoration in simulations and live Groq scoring in a restricted production pilot.
 - Verified production-mode browser workflows against an isolated API and database, including MFA, access control, OCR and localized results.
-
-Describe this as a local candidate until deployment is confirmed.
+- Improved recruitment scam detection across sentences. An onboarding-deposit example rose from 12 to 83 in production checks while a genuine delivery message scored 0.
 
 [Live app](https://scamshield-tau-rust.vercel.app) · [Repository](https://github.com/arinmoykar007/ScamShield) · [Case study](CASE_STUDY.md)
 
@@ -25,7 +24,7 @@ Integrated multilingual OCR, session-based authentication and MongoDB history wi
 
 ## Detailed project description
 
-ScamShield is an educational web application for reviewing suspicious requests before acting. I directed the design and implementation using AI-assisted coding and testing. The product combines a React workspace with an Express API, a same-origin Vercel proxy and MongoDB Atlas. Members can inspect evidence, correct OCR text, follow safety steps, review saved summaries, report incidents and practice with quizzes. Administrative actions use server-side permissions and mandatory MFA. I compared synthetic checks with hosted behavior and documented where multilingual detection, resource limits and unavailable external services constrain the results.
+ScamShield is an educational web application for reviewing suspicious requests before acting. I directed the design and implementation using AI-assisted coding and testing. The product combines a React workspace with an Express API, a same-origin Vercel proxy and MongoDB Atlas. Members can inspect evidence, correct OCR text, follow safety steps, review saved summaries, report incidents and practice with quizzes. Administrative actions use server-side permissions and mandatory MFA. I compared synthetic checks with hosted behavior and documented where multilingual detection, resource limits and provider eligibility constrain the results.
 
 ## Technology summary
 

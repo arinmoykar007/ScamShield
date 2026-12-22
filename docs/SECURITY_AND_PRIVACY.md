@@ -2,9 +2,9 @@
 
 ## v1.2.0 release-delta review
 
-Local regression and code review covered production proxy authentication, member ownership filters, CSRF, MFA, admin denial, input limits, throttles, OCR worker bounds and provider fallback. Consent to upload a screenshot or review a transcript grants no external processing permission. The live client omits AI consent. The contextual provider remains disconnected for real content. Neither redaction nor consent overrides provider terms. A future change requires eligibility review and separate localized disclosure.
+Local regression and code review covered production proxy authentication, member ownership filters, CSRF, MFA, admin denial, input limits, throttles, OCR worker bounds and provider fallback. Consent to upload a screenshot or review a transcript grants no external processing permission. The server checks authorization independently of per-scan consent. Neither minimization nor consent overrides provider terms.
 
-In synthetic contextual tests the prompt treats clauses as data. Server checks reject unsupported evidence and model-selected scores. These controls reduce injection risk without proving immunity. English, Hindi and Bengali domain-consent copy explains that prefixes may identify public domains. Only eligible roots are hashed. The request forbids redirects and uses a fixed HTTPS destination. The submitted URL is never fetched. Negative results preserve structural evidence.
+Treat submitted clauses as untrusted data. Reject unsupported claims and unsafe risk reductions. The restricted Groq pilot requires an approved account ID, independently established ownership and adult eligibility, a revocable operator grant for the unverified member and fresh MFA. The grant leaves email verification unchanged. Administrator MFA remains mandatory.
 
 **Open credential risk.** The owner declined rotation of an exposed Resend key. Delivery remains disabled. Disabling delivery does not revoke the credential or prevent independent use. Revoke it before enabling email and assess provider activity. Keep the repository private pending the existing publication checks below. Do not replace the production encryption key with a development value.
 
@@ -31,7 +31,7 @@ Production login checks require an eligible, unsuspended administrator with TOTP
 
 - [Configuration](../backend/src/config.ts) separates development and production database names, requires a production Atlas SRV address, rejects unsafe TLS options and requires a canonical HTTPS origin. Keep certificate validation enabled.
 - The [Vercel function](../frontend/api/proxy.ts) supplies server-side origin proof. The [API boundary](../backend/src/core.ts) checks origin, session and CSRF requirements. Do not expose private server settings through frontend build variables.
-- Strict schemas, size limits, upload checks, rate limits and OCR concurrency limits constrain requests. Ordinary throttles use process memory and reset on restart. Optional Gemini usage reservations are persisted separately.
+- Strict schemas, size limits, upload checks, rate limits and OCR concurrency limits constrain requests. Ordinary throttles use process memory and reset on restart. External AI usage reservations are persisted separately.
 - Use separate database access for each environment. Keep server encryption material separate from proxy credentials. Losing encryption material can make existing MFA enrollment unusable. Avoid dumping environments, requests or screenshots into diagnostics.
 
 ## What leaves the browser
@@ -39,11 +39,12 @@ Production login checks require an eligible, unsuspended administrator with TOTP
 1. Live analysis sends submitted content through the proxy to the backend. Server-side OCR requires explicit upload consent. Uploaded bytes and extracted text are processed transiently. Manual entry avoids sending an image but still submits the transcript.
 2. Immediate results include matched text. [History](../backend/src/scans/history.ts) retains selected summary fields under the user's retention policy. Original text and screenshots are excluded. Summary labels can still disclose sensitive context. Handle downloads and printed results as private.
 3. Reports and support tickets are independent stored submissions. Publication choice and moderation gate the limited community projection. Do not assume that disabling history removes these records.
-4. Gemini is disabled. The optional consent path sends indicator metadata, not raw messages or screenshots, and cannot change the score. Email delivery and external reputation are unavailable. URL structure checks do not fetch the submitted site.
+4. The opted-in Groq pilot can send minimized text or URL structure for scoring. Do not submit private, sensitive or confidential information. Screenshots are never AI inputs. Gemini and OpenRouter remain disabled.
+5. Separate reputation consent permits a four-byte hash prefix for eligible domain roots. A prefix can reveal a guessable domain. The backend checks full hashes locally and never opens the submitted URL. A no-match cannot establish safety.
 
 ## Before making the repository public
 
-The v1.1.0 candidate removes the unavailable AI checkbox. Local transcript confirmation grants no external consent. The OCR path still sends the image to the application's backend only after explicit upload consent.
+Email verification and email-based recovery remain restricted while delivery is disabled. Revoke and replace the exposed Resend key before reuse.
 
 Visibility remains blocked pending owner confirmation that the previously exposed Gemini key has been revoked. A disabled integration does not invalidate a leaked credential. Confirm acceptance of historical Git author metadata, public infrastructure references, Figma link access and redistribution rights for exported graphics and branding. Font and Lucide notices are present. There is no repository-wide license. Do not infer permission to redistribute from file availability.
 

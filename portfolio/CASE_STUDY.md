@@ -1,16 +1,16 @@
 # ScamShield · Designing a pause before payment
 
-## v1.2.0 local review
+## v1.2.0 · recognizing a condition attached to an offer
 
-A payment reminder and a request to divert funds can sound alike. I recorded expected labels before scoring and kept uncertain messages separate. The rules caught 23 of 32 scams. Four misses came from email, including a credential demand near the end of a long bulletin. None of 24 genuine examples crossed the high-risk threshold.
+A recruiter promised an appointment letter after a refundable deposit. The original scanner scored the message 12 Low. Connecting the payment condition to the offer across sentences raised it to 83 Critical in the owner’s production check. A genuine parcel notice scored 0 Low.
 
-Users can review extracted evidence and opt into a domain-root prefix check without submitting a full URL to Google. A negative lookup leaves structural risk in place. Gemini contextual analysis was evaluated separately on synthetic inputs. The public deployment and existing gallery predate this candidate. [Evaluation and limitations](../docs/TESTING_AND_EVALUATION.md#u25-independent-evaluation).
+The design separates confirmation of the text from permission to use external services. A member can correct OCR, decline AI and still see the evidence behind the rules. In the restricted pilot, Groq supplied an accepted assessment for a registration fee. The gallery predates these controls. [Evaluation and limitations](../docs/TESTING_AND_EVALUATION.md#production-smoke-tests).
 
 [Live website](https://scamshield-tau-rust.vercel.app) · [Figma reference](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) · [Architecture](../docs/ARCHITECTURE.md) · [Evaluation](../docs/TESTING_AND_EVALUATION.md)
 
 ![Local landing page with a sample risk assessment](screenshots/home.png)
 
-**Project** · Full-stack educational web application, released as v1.0.0  
+**Project** · Full-stack educational web application, released as v1.2.0
 **Scope** · Product decisions, interface design, AI-assisted implementation, testing and deployment  
 **Central question** · How can someone understand why a message deserves caution before they send money or reveal a code?
 
@@ -80,7 +80,7 @@ The project separates site language from analysis language. Longer translated la
 | Different links received the same score.                               | Evaluate host, path, credential terms and HTTP together.                       | Structural suspicion cannot confirm reputation.           |
 | Saved history could expose sensitive source text.                      | Persist limited summaries and show originals only in the immediate result.     | How clearly do users understand what a summary retains?   |
 
-On the owner's selected hosted examples, 4/4 genuine inputs scored Low. Suspicious examples reaching at least Moderate increased from 4/12 to 10/12. Message, Email and URL passed that set. Screenshot results exposed a Hindi discrepancy, underestimated Bengali advance fees and missed mixed-language credential theft. The [evaluation report](../docs/TESTING_AND_EVALUATION.md) separates these results from the synthetic benchmark.
+On the owner's earlier v1.0.0 hosted examples, 4/4 genuine inputs scored Low. Suspicious examples reaching at least Moderate increased from 4/12 to 10/12. Message, Email and URL passed that set. Screenshot results exposed a Hindi discrepancy, underestimated Bengali advance fees and missed mixed-language credential theft. The [evaluation report](../docs/TESTING_AND_EVALUATION.md) separates these results from the synthetic benchmark.
 
 ## Collaboration and learning
 
