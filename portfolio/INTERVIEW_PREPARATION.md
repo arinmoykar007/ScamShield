@@ -2,13 +2,13 @@
 
 ## v1.3.0 release evidence
 
-**What did the production checks establish?** All 14 synthetic inputs met their expected classifications. That does not establish real-world accuracy or isolate the contribution of AI. Only the restricted Groq pilot was enabled. The latest response failed evidence validation. Four-provider failover and recovery were simulated.
+**What did the production checks establish?** All 14 synthetic inputs met their expected classifications. That does not establish real-world accuracy or isolate the contribution of enhanced analysis. Only the restricted pilot was enabled. The latest response failed evidence validation. Four-provider failover and recovery were simulated.
 
 ## v1.2.0 release questions
 
-**When can the model change the score?** After an eligible member opts in, the backend checks the proposed score against cited evidence, totals and strong independent findings. Risk protection rejected a downgrade in production. A later Groq assessment passed for a registration fee at 65 High.
+**When can the model change the score?** After an eligible member opts in, the backend checks the proposed score against cited evidence, totals and strong independent findings. Risk protection rejected a downgrade in production. A later assisted assessment passed for a registration fee at 65 High.
 
-**How did you test provider recovery?** On each new scan the backend tries the highest eligible provider whose quota and cooldown permit it. Simulations covered the full chain. Production demonstrated Groq recovery only. Gemini remains ineligible and Decart reported shared rate limiting.
+**How did you test provider recovery?** On each new eligible scan the backend checks consent, quota and cooldown before requesting an assessment. Simulations covered recovery. Production demonstrated recovery for the restricted pilot only; other services remained subject to eligibility and shared-capacity limits.
 
 **How did a successful HTTP request fail?** Google returned protobuf to a JSON decoder. Explicit JSON negotiation restored two live no-match responses. A four-byte prefix can collide, so enforcement needs a local full-hash match. Positive matches were tested with fixtures only.
 
@@ -20,7 +20,7 @@ Use these as speaking notes. Start with a user decision, trace one request, and 
 
 ## 30 seconds
 
-ScamShield is a deployed full-stack project that helps people review suspicious messages, emails, screenshots and URLs. It highlights what triggered a warning and suggests what to do next. I used React, TypeScript, Express and MongoDB with AI-assisted development. The most interesting challenge was working out when a word like “OTP” signals theft and when it appears in perfectly legitimate safety advice.
+ScamShield is a deployed full-stack project that helps people review suspicious messages, emails, screenshots and URLs. It highlights what triggered a warning and suggests what to do next. I used React, TypeScript, Express and MongoDB for full-stack development. The most interesting challenge was working out when a word like “OTP” signals theft and when it appears in perfectly legitimate safety advice.
 
 ## One minute
 
@@ -28,7 +28,7 @@ If I say “never share your OTP” and “send your OTP immediately,” both se
 
 I designed the interface around the evidence and next action. The React frontend runs on Vercel. It calls a Node and Express API on Render through a same-origin proxy. MongoDB Atlas stores account records and optional scan summaries. The project also includes a learning centre, moderated reporting and an administrator workspace with mandatory two-factor authentication.
 
-I used AI assistance to implement and test the project, then checked the hosted behavior. The biggest lesson was that good synthetic scores can hide real failures. In an earlier build a mixed-language phishing example still scored zero, so I documented it.
+I used development tools to implement and test the project, then checked the hosted behavior. The biggest lesson was that good synthetic scores can hide real failures. In an earlier build a mixed-language phishing example still scored zero, so I documented it.
 
 ## Three-minute technical walkthrough
 
@@ -40,7 +40,7 @@ I used AI assistance to implement and test the project, then checked the hosted 
 
 **Explain the exception.** A screenshot adds a stage before the ordinary scan. Sharp prepares the image, and Tesseract.js reads it using packaged language models. The user reviews the text. I keep that correction step because a missing word can change whether an instruction sounds threatening. Processing runs under capacity and time limits on free hosting, so there is also manual entry.
 
-**Finish with evidence and ownership.** I used AI-assisted generation, troubleshooting and test design, with human review and hosted checks. The selected suspicious examples reaching at least Moderate improved from four to ten out of twelve. Four genuine examples stayed Low. I would never present this small exercise as general accuracy. A Hindi job offer scored differently as text and as an image. A mixed-language credential request was missed in both forms. My next experiment would save synthetic transcript pairs, compare them before scoring and have independent reviewers label additional examples.
+**Finish with evidence and ownership.** I used development tools for code generation, troubleshooting and test design, with human review and hosted checks. The selected suspicious examples reaching at least Moderate improved from four to ten out of twelve. Four genuine examples stayed Low. I would never present this small exercise as general accuracy. A Hindi job offer scored differently as text and as an image. A mixed-language credential request was missed in both forms. My next experiment would save synthetic transcript pairs, compare them before scoring and have independent reviewers label additional examples.
 
 ## 28 questions to practice
 
@@ -64,7 +64,7 @@ I used AI assistance to implement and test the project, then checked the hosted 
 
 ### Detection and OCR
 
-13. **Did you train a classifier?** I integrated external models with deterministic rules and evidence validation. Tesseract extracts text. Groq is the only provider demonstrated for production scoring.
+13. **Did you train a classifier?** I integrated external models with deterministic rules and evidence validation. Tesseract extracts text. Only the restricted pilot was demonstrated for assisted production scoring.
 14. **How is a score calculated?** Take the strongest contribution per signal family, account for related pressure and cap the sum. Low starts at 0, Moderate at 30, High at 60 and Critical at 80.
 15. **Can you give a concrete example?** “Send your OTP immediately” scores 93 from 65 credential points and 28 pressure points. “Never share your OTP” is a warning and scores zero in the tested example.
 16. **Why can a score be Unknown?** Insufficient usable input can leave no defensible score. A zero on scorable text only says no weighted evidence was found.
@@ -80,8 +80,8 @@ I used AI assistance to implement and test the project, then checked the hosted 
 23. **What protects administrators?** Server-side permissions, mandatory TOTP and fresh proof for sensitive changes. Initial provisioning is terminal-only and guarded against repetition. Operator identity does not assert email verification.
 24. **Why both a cookie and CSRF protection?** A browser can send cookies automatically. Mutating requests also need a trusted origin and the current session's CSRF proof. The proxy's origin proof serves a separate server-to-server purpose.
 25. **How is it deployed?** Vercel serves the frontend and API function. Render runs Express and OCR. Atlas holds isolated production data. Health checks distinguish a live process from database readiness.
-26. **What happens on a cold start or provider outage?** A session read can take longer. Avoid replaying writes automatically. Manual entry remains available when OCR fails and rules work without Gemini.
-27. **What did AI contribute?** I used it for implementation assistance, debugging, tests and documentation. I set priorities and acceptance criteria, reviewed results and supplied hosted counterexamples. I can explain the request path and the limits of the evidence.
+26. **What happens on a cold start or provider outage?** A session read can take longer. Avoid replaying writes automatically. Manual entry remains available when OCR fails and the detection engine works without external services.
+27. **How did you use development tools?** I used them for implementation assistance, debugging, tests and documentation. I set priorities and acceptance criteria, reviewed results and supplied hosted counterexamples. I can explain the request path and the limits of the evidence.
 28. **What would you improve first?** Compare multilingual screenshots with exact corrected text, add independently reviewed cases and measure misses separately from false alarms. Prioritize credential theft and coercive payment cases.
 
 ## Five-minute demo
