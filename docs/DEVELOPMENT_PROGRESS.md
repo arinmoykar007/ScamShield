@@ -2,16 +2,18 @@
 
 ## Current status
 
-Post-release copy update. All four scanners use a shorter optional consent label. The privacy notices explain external AI use in English, Hindi and Bengali. Focused translation, form comparison, lint and formatting checks passed. No consent behavior changed.
+Post-release copy update. All four scanners use a shorter optional consent label. Privacy notices explain optional external processing in English, Hindi and Bengali. Focused translation, form comparison, lint and formatting checks passed. No consent behavior changed.
+
+Public-facing repository documentation was also refreshed to emphasize the ScamShield detection engine, explainable results and independent rule-based fallback. Application behavior and historical technical records are unchanged.
 
 ### v1.3.0 · U39–U44 complete
 
-Owner-approved application revision `aaba0cd40776fb87046ff5ab605eb0d260c5b36f` deployed on Render and Vercel. Removing AI_PROVIDER_ORDER from Render resolved startup. The default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules, subject to eligibility, availability, consent, quotas and evidence validation. Only Groq is enabled for the authorized pilot. Four-provider recovery was simulated.
+Owner-approved application revision `aaba0cd40776fb87046ff5ab605eb0d260c5b36f` deployed on Render and Vercel. A deployment configuration correction resolved startup. The engine supports optional enhanced analysis subject to eligibility, availability, consent, quotas and evidence validation, with deterministic rules as the independent fallback. Only one external route is enabled for the authorized pilot. Recovery across four routes was simulated.
 
-- U39 and U40 completed Gemini synthetic controls and free-route eligibility review.
+- U39 and U40 completed synthetic evaluation controls and free-route eligibility review.
 - U41 and U42 completed access design, concurrent request sharing, quota protections and operational diagnostics.
-- U43 completed bounded evaluations, the synthetic-only Cloudflare adapter, deadline handling, optional linking and grant checks. Google linking remains hidden and live authentication is unverified. Ordinary-user AI enrollment is deferred. Gemini, Cloudflare and OpenRouter remain restricted.
-- U44 completed production builds, six focused regression tests and owner verification. All 14 synthetic cases passed. The latest Groq response failed evidence validation and fell back to rules. See [production evidence](TESTING_AND_EVALUATION.md#production-smoke-tests), [deployment and rollback](B24_DEPLOYMENT.md#u44-production-record) and [security limitations](SECURITY_AND_PRIVACY.md).
+- U43 completed bounded evaluations, a synthetic-only external adapter, deadline handling, optional linking and grant checks. Google linking remains hidden and live authentication is unverified. Ordinary-user enhanced-analysis enrollment is deferred. Additional external routes remain restricted.
+- U44 completed production builds, six focused regression tests and owner verification. All 14 synthetic cases passed. The latest external response failed evidence validation and fell back to rules. See [production evidence](TESTING_AND_EVALUATION.md#production-smoke-tests), [deployment and rollback](B24_DEPLOYMENT.md#u44-production-record) and [security limitations](SECURITY_AND_PRIVACY.md).
 
 ## Historical implementation notes
 
