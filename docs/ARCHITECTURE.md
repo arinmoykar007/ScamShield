@@ -7,10 +7,10 @@ The API validates the scanner-specific input and calls the shared deterministic 
 The backend combines three sources of evidence.
 
 - Rules establish an independent baseline. The text engine connects requests across nearby clauses, distinguishes solicitation from warnings and avoids counting repeated signals twice.
-- After separate consent and server-side eligibility checks, the [provider pool](../backend/src/scans/pool.ts) tries providers in configured order. The deployed default is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules. Web scans always skip Cloudflare. Only the [four fixed synthetic examples](../backend/src/scans/cloudflare.ts) can exercise its isolated adapter. The first valid assessment wins. The [validator](../backend/src/scans/scoring.ts) checks source references, evidence categories, point totals and unsafe downgrades. Rejected responses, timeouts and exhausted quotas allow the next eligible provider or the baseline.
+- After separate consent and server-side eligibility checks, the [provider pool](../backend/src/scans/pool.ts) requests assessments from eligible external services. The independent engine remains available without them. One isolated adapter is limited to four fixed synthetic examples and cannot process web scans. The first valid assessment wins. The [validator](../backend/src/scans/scoring.ts) checks source references, evidence categories, point totals and unsafe downgrades. Rejected responses, timeouts and exhausted quotas allow the next eligible provider or the baseline.
 - Opted-in eligible URL roots use a fixed Google v5 endpoint. Four SHA-256 bytes select candidates. The full 32 bytes must match locally for a listed verdict. An enforceable match sets a floor of 80. Other outcomes preserve the original score.
 
-Daily reservations are atomic in MongoDB. Rolling limits, cooldowns, concurrency gates and recent health observations are per process. New scans reconsider the highest eligible provider after recovery without background generations. Admin health separates transport outcomes from assessment acceptance and fallback. Only Groq is active for the restricted pilot. Four-provider failover and priority restoration were verified in simulations. The pool clips attempts to the remaining 13-second AI deadline and skips attempts with insufficient time before reserving quota. [Verification scope](TESTING_AND_EVALUATION.md#production-smoke-tests).
+Daily reservations are atomic in MongoDB. Rolling limits, cooldowns, concurrency gates and recent health observations are per process. New scans reconsider the highest eligible provider after recovery without background generations. Admin health separates transport outcomes from assessment acceptance and fallback. Only the authorized pilot has access to enhanced analysis. Four-provider failover and priority restoration were verified in simulations. The pool clips attempts to the remaining 13-second enhanced-analysis deadline and skips attempts with insufficient time before reserving quota. [Verification scope](TESTING_AND_EVALUATION.md#production-smoke-tests).
 
 [Start locally](../README.md#start-scamshield-on-windows) · [API](API_REFERENCE.md) · [Storage](DATABASE.md) · [Controls](SECURITY_AND_PRIVACY.md)
 
@@ -51,7 +51,7 @@ flowchart TD
   V --> N["Normalize text and map original offsets"]
   N --> C["Context rules and link structure"]
   C --> W["Strongest finding per family and capped total"]
-  W --> A["Apply eligible reputation and validated AI or keep rules"]
+  W --> A["Apply eligible reputation and validated enhanced analysis or keep rules"]
   A --> H["Evidence spans, risk band and safety plan"]
   H --> X["Live results"]
   H -->|Retention enabled| Y["Owner-scoped summary"]
@@ -79,4 +79,4 @@ Screenshot upload, transcript confirmation and optional external analysis are in
 
 ## Provider boundaries
 
-[Assistance](../backend/src/scans/assist.ts) uses minimized clauses or URL structure. Raw images stay out of AI requests. The Groq pilot grant does not qualify a member for other providers. See [security boundaries](SECURITY_AND_PRIVACY.md) and [deployment settings](B24_DEPLOYMENT.md).
+[Assistance](../backend/src/scans/assist.ts) uses minimized clauses or URL structure. Raw images stay out of external assessment requests. A pilot grant cannot authorize other providers. See [security boundaries](SECURITY_AND_PRIVACY.md) and [deployment settings](B24_DEPLOYMENT.md).
