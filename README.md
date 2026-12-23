@@ -4,7 +4,7 @@
 
 The owner verified the deployed application at `aaba0cd40776fb87046ff5ab605eb0d260c5b36f`. All 14 synthetic production examples received the expected classification. This small check does not establish real-world accuracy.
 
-Ordinary members can register, sign in and use deterministic analysis. The default order is Groq → Gemini → Cloudflare → OpenRouter → deterministic rules. Only approved pilot users can opt into Groq. The other three providers and Google account linking are disabled. The latest Groq response failed evidence validation and the rules supplied the result. Four-provider recovery was simulated.
+Ordinary members can register, sign in and use the independent ScamShield detection engine. It evaluates contextual risk indicators and explains the evidence behind each result. Optional enhanced analysis is limited to approved pilot users who explicitly opt in; the engine remains available when external services are unavailable or a response fails validation. Recovery was verified through simulation. Google account linking remains disabled.
 
 Tall screenshots can be split for OCR before transcript review. Accuracy confirmation grants no external consent. Optional Google Safe Browsing v5 checks use a four-byte domain-root hash prefix. A missed threat or imperfect transcript can affect the result. See the [changelog](CHANGELOG.md), [production and local evidence](docs/TESTING_AND_EVALUATION.md#production-smoke-tests) and [security limits](docs/SECURITY_AND_PRIVACY.md).
 
@@ -48,7 +48,7 @@ ScamShield is a deployed full-stack portfolio application and educational scam-a
 **Risk scores indicate warning signs.** They are not fraud probabilities. A low score cannot establish safety. Verify sensitive requests independently. The selected hosted checks rated 4/4 genuine cases Low and 10/12 suspicious cases Moderate or higher, up from 4/12. Neither these checks nor the synthetic evaluation establishes real-world accuracy or guarantees fraud prevention.
 
 - Review OCR text before scanning. Large or dense screenshots can fail on free hosting. Hindi screenshot and direct-text scores differed for one job offer. The cause remains unknown. A Bengali lottery fee was underestimated, and mixed-language credential theft was missed even as direct text.
-- Two synthetic gaps remain. A payment redirection to another beneficiary and a billing-themed verification URL with an OTP path both scored zero. URL checks assess structure only. External reputation and Gemini semantic analysis are unavailable.
+- Two synthetic gaps remain. A payment redirection to another beneficiary and a billing-themed verification URL with an OTP path both scored zero. URL checks assess structure only. External reputation checks and enhanced analysis were unavailable in that release.
 - Email verification and email-based password recovery are unavailable while delivery is disabled. Free-tier cold starts can delay requests, and limited CPU and memory constrain OCR.
 
 The release uses Vercel, Render and MongoDB Atlas. See the [deployment guide](docs/B24_DEPLOYMENT.md) for operator procedures. The [verification report](docs/TESTING_AND_EVALUATION.md) separates local tests from hosted observations. The documentation and portfolio package follows the tagged release.
@@ -94,7 +94,7 @@ Edit the private `backend/.env` locally. Use a development replica set or a sepa
 | `MONGODB_URI` | A private URI selecting `scamshield`. Production explicitly requires `scamshield_production`. |
 | `SECURITY_KEY` | Generate an independent random 32-byte key locally, represented as 64 hexadecimal characters. Keep it stable and private. |
 | `OCR_ENABLED` | Optional boolean switch. Local OCR uses bundled models. |
-| `GEMINI_ENABLED`, `RESEND_ENABLED` | Leave disabled. No external account is needed for the core scanners. |
+| Optional external services and email delivery | Leave disabled for local regression tests; see the [deployment guide](docs/B24_DEPLOYMENT.md). No external account is needed for the core scanners. |
 
 Keep values out of Git, browser variables and screenshots. The [Windows setup notes](docs/B21_B23_IMPLEMENTATION.md#run-locally-on-windows) cover prerequisites and historical checks.
 
