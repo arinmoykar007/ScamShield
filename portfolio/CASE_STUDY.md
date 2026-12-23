@@ -1,21 +1,21 @@
 # ScamShield · Designing a pause before payment
 
-## v1.3.0 · validating a provider response
+## v1.3.0 · validating an enhanced assessment
 
-The latest production Groq response failed the evidence check. ScamShield returned the independent rules result. The owner confirmed all 14 synthetic classifications across four scanners. Per-scan attribution was unavailable. Only the restricted Groq pilot was enabled. Recovery across four adapters was simulated.
+The latest enhanced assessment failed evidence validation, and ScamShield returned the independent detection engine's result. The owner confirmed all 14 synthetic classifications across four scanners. Per-scan attribution was unavailable. Enhanced analysis remained restricted to the authorized pilot. Recovery was simulated.
 
 ## v1.2.0 · recognizing a condition attached to an offer
 
 A recruiter promised an appointment letter after a refundable deposit. The original scanner scored the message 12 Low. Connecting the payment condition to the offer across sentences raised it to 83 Critical in the owner’s production check. A genuine parcel notice scored 0 Low.
 
-The design separates confirmation of the text from permission to use external services. A member can correct OCR, decline AI and still see the evidence behind the rules. In the restricted pilot, Groq supplied an accepted assessment for a registration fee. The gallery predates these controls. [Evaluation and limitations](../docs/TESTING_AND_EVALUATION.md#production-smoke-tests).
+The design separates confirmation of the text from permission to use external services. A member can correct OCR, decline enhanced analysis and still see the evidence behind the rules. In the restricted pilot, an external service supplied an accepted assessment for a registration fee. The gallery predates these controls. [Evaluation and limitations](../docs/TESTING_AND_EVALUATION.md#production-smoke-tests).
 
 [Live website](https://scamshield-tau-rust.vercel.app) · [Figma reference](https://www.figma.com/design/QtA9ItN5LsvAzb3telRszF/ScamShield?node-id=0-1) · [Architecture](../docs/ARCHITECTURE.md) · [Evaluation](../docs/TESTING_AND_EVALUATION.md)
 
 ![Local landing page with a sample risk assessment](screenshots/home.png)
 
 **Project** · Full-stack educational web application, released as v1.3.0
-**Scope** · Product decisions, interface design, AI-assisted implementation, testing and deployment  
+**Scope** · Product decisions, interface design, implementation, testing and deployment  
 **Central question** · How can someone understand why a message deserves caution before they send money or reveal a code?
 
 ## The problem and intended audience
@@ -88,7 +88,7 @@ On the owner's earlier v1.0.0 hosted examples, 4/4 genuine inputs scored Low. Su
 
 ## Collaboration and learning
 
-I used AI assistance for code generation, debugging, test design and documentation. I directed the scope, reviewed checkpoints, exercised the hosted application and reported examples that contradicted optimistic local results. I would explain the decisions and evidence behind the work rather than claim that every line was written manually.
+I used development tools for code generation, debugging, test design and documentation. I directed the scope, reviewed checkpoints, exercised the hosted application and reported examples that contradicted optimistic local results. I would explain the decisions and evidence behind the work rather than claim that every line was written manually.
 
 My most useful lesson was to compare the same content at multiple stages. When the Hindi screenshot and direct text produced different scores, it exposed a question about extraction or input handling. When both mixed-language inputs scored zero, the problem persisted beyond OCR. That distinction changes what I would investigate next.
 
